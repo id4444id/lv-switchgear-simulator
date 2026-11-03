@@ -1,0 +1,116 @@
+{
+  "version": "1.0",
+  "id": "S2_T4_MAINT_TO_T3",
+  "name": "T4检修/退出 → T3通过母联转供BUS4 → 恢复",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "退出T4：分闸 4AA0 → 摇出至 DISCONNECTED。"
+    },
+    {
+      "step": 2,
+      "text": "检查：确认 3AA0 正常投入；3AA6 初始挂牌需先摘牌（tag_LOTO=OFF）。"
+    },
+    {
+      "step": 3,
+      "text": "投入母联：摇入并合上 3AA6 与 4AA6，使BUS3向BUS4转供。注意防并列。"
+    },
+    {
+      "step": 4,
+      "text": "恢复：先断开母联（4AA6→3AA6），再投入 4AA0。"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS4",
+      "mustBe": true,
+      "note": "转供后BUS4必须带电"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "R4_LOTO_TAG_BLOCKS_3AA6",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "挂牌/防并列"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": []
+  }
+}

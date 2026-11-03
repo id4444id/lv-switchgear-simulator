@@ -1,0 +1,45 @@
+{
+  "name": "lv-switchgear-sim-core",
+  "version": "1.0.0",
+  "description": "Low-voltage switchgear operation simulation core for training",
+  "main": "dist/index.js",
+  "module": "dist/browser.js",
+  "browser": "dist/browser.js",
+  "types": "dist/browser.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/browser.js",
+      "browser": "./dist/browser.js",
+      "types": "./dist/browser.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "cli": "node ./node_modules/ts-node/dist/bin.js ./src/cli.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:e2e": "npx playwright test",
+    "test:all": "jest && npx playwright test"
+  },
+  "keywords": [
+    "simulation",
+    "switchgear",
+    "electrical",
+    "training"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "json-logic-js": "^2.0.0"
+  }
+}

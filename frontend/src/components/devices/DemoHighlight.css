@@ -1,0 +1,51 @@
+/**
+ * Demo Mode Highlight Styles for MasterpactPanel
+ * 演示模式按钮高亮动画
+ */
+
+.push-btn.highlight,
+.rack-btn.highlight,
+.loto-btn.highlight {
+    position: relative;
+    border-color: #fbbf24 !important;
+    animation: demo-highlight 1.2s ease-in-out infinite;
+}
+
+.charge-handle.highlight {
+    outline: 3px solid #fbbf24;
+    outline-offset: 4px;
+    border-radius: 8px;
+    animation: demo-highlight 1.2s ease-in-out infinite;
+}
+
+/* Highlight for LOTO button */
+.push-btn.highlight::before {
+    content: '👆 点击操作';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fbbf24;
+    color: #1a202c;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+}
+
+@keyframes demo-highlight {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
+    }
+
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 20px 8px rgba(251, 191, 36, 0.4);
+    }
+}

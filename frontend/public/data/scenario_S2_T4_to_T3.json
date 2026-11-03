@@ -1,0 +1,316 @@
+{
+  "version": "1.0",
+  "id": "S2_T4_MAINT_TO_T3",
+  "name": "T4检修/退出 → T3通过母联转供BUS4 → 恢复",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "退出T4：分闸并摇出 4AA0",
+      "device": "4AA0",
+      "action": "OPEN",
+      "subSteps": [
+        {
+          "device": "4AA0",
+          "action": "OPEN",
+          "label": "分闸"
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_OUT",
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_OUT",
+          "label": "摇出至断开位"
+        }
+      ],
+      "verification": {
+        "type": "DEVICE_STATE",
+        "deviceId": "4AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        }
+      }
+    },
+    {
+      "step": 2,
+      "text": "摘除 3AA6 挂牌，准备投入母联",
+      "device": "3AA6",
+      "action": "LOTO_TAG_OFF",
+      "subSteps": [
+        {
+          "device": "3AA6",
+          "action": "LOTO_TAG_OFF",
+          "label": "摘除挂牌"
+        }
+      ],
+      "verification": {
+        "type": "DEVICE_STATE",
+        "deviceId": "3AA6",
+        "expect": {
+          "tag_LOTO": "OFF"
+        }
+      }
+    },
+    {
+      "step": 3,
+      "text": "投入母联 3AA6：摇入并合闸",
+      "device": "3AA6",
+      "action": "RACK_IN",
+      "subSteps": [
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "3AA6",
+          "action": "CHARGE",
+          "label": "储能"
+        },
+        {
+          "device": "3AA6",
+          "action": "CLOSE",
+          "label": "合闸"
+        }
+      ],
+      "verification": {
+        "type": "DEVICE_STATE",
+        "deviceId": "3AA6",
+        "expect": {
+          "pos": "CONNECTED",
+          "contact": "CLOSED"
+        }
+      }
+    },
+    {
+      "step": 4,
+      "text": "投入母联 4AA6：摇入并合闸",
+      "device": "4AA6",
+      "action": "RACK_IN",
+      "subSteps": [
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "4AA6",
+          "action": "CHARGE",
+          "label": "储能"
+        },
+        {
+          "device": "4AA6",
+          "action": "CLOSE",
+          "label": "合闸"
+        }
+      ],
+      "verification": {
+        "type": "DEVICE_STATE",
+        "deviceId": "4AA6",
+        "expect": {
+          "pos": "CONNECTED",
+          "contact": "CLOSED"
+        }
+      }
+    },
+    {
+      "step": 5,
+      "text": "验证 BUS4 恢复带电",
+      "device": null,
+      "action": null,
+      "verification": {
+        "type": "NODE_ENERGIZED",
+        "nodeId": "BUS4"
+      }
+    },
+    {
+      "step": 6,
+      "text": "恢复：断开母联 4AA6",
+      "device": "4AA6",
+      "action": "OPEN",
+      "subSteps": [
+        {
+          "device": "4AA6",
+          "action": "OPEN",
+          "label": "分闸 4AA6"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_OUT",
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_OUT",
+          "label": "摇出至断开位"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "text": "恢复：断开母联 3AA6 并挂牌",
+      "device": "3AA6",
+      "action": "OPEN",
+      "subSteps": [
+        {
+          "device": "3AA6",
+          "action": "OPEN",
+          "label": "分闸 3AA6"
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_OUT",
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_OUT",
+          "label": "摇出至断开位"
+        },
+        {
+          "device": "3AA6",
+          "action": "LOTO_TAG_ON",
+          "label": "挂牌"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "text": "恢复：投入 4AA0",
+      "device": "4AA0",
+      "action": "RACK_IN",
+      "subSteps": [
+        {
+          "device": "4AA0",
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "4AA0",
+          "action": "CHARGE",
+          "label": "储能"
+        },
+        {
+          "device": "4AA0",
+          "action": "CLOSE",
+          "label": "合闸 4AA0"
+        }
+      ],
+      "verification": {
+        "type": "NODE_ENERGIZED",
+        "nodeId": "BUS4"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS4",
+      "mustBe": true,
+      "note": "转供后BUS4必须带电"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "R4_LOTO_TAG_BLOCKS_3AA6",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "挂牌/防并列"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": []
+  }
+}

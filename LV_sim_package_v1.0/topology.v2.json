@@ -1,0 +1,276 @@
+{
+  "version": "2.0",
+  "name": "LV_TwinRing_With_ATS_Backfeed_BUS3",
+  "description": "Low-voltage topology for 4 transformers with twin-ring ties and ATS backfeed into BUS3 (4AA4->ATS Normal, 3AA8->ATS Emergency, ATS_OUT->BUS3).",
+  "nodes": [
+    {
+      "id": "BUS1",
+      "type": "BUS",
+      "label": "1#母线段"
+    },
+    {
+      "id": "BUS2",
+      "type": "BUS",
+      "label": "2#母线段"
+    },
+    {
+      "id": "BUS3",
+      "type": "BUS",
+      "label": "3#母线段（ATS反送点）"
+    },
+    {
+      "id": "BUS4",
+      "type": "BUS",
+      "label": "4#母线段"
+    },
+    {
+      "id": "LINK_12",
+      "type": "LINK",
+      "label": "T1-T2联络通道"
+    },
+    {
+      "id": "LINK_34",
+      "type": "LINK",
+      "label": "T3-T4主母联通道"
+    },
+    {
+      "id": "SRC_T1",
+      "type": "SOURCE",
+      "label": "T1低压进线源"
+    },
+    {
+      "id": "SRC_T2",
+      "type": "SOURCE",
+      "label": "T2低压进线源"
+    },
+    {
+      "id": "SRC_T3",
+      "type": "SOURCE",
+      "label": "T3低压进线源"
+    },
+    {
+      "id": "SRC_T4",
+      "type": "SOURCE",
+      "label": "T4低压进线源"
+    },
+    {
+      "id": "GEN_BUS",
+      "type": "SOURCE",
+      "label": "柴油发电机输出母线"
+    },
+    {
+      "id": "ATS_N_IN",
+      "type": "ATS_PORT",
+      "label": "3AA7 常用输入(Normal)"
+    },
+    {
+      "id": "ATS_E_IN",
+      "type": "ATS_PORT",
+      "label": "3AA7 应急输入(Emergency)"
+    },
+    {
+      "id": "ATS_OUT",
+      "type": "ATS_PORT",
+      "label": "3AA7 输出(Output)"
+    }
+  ],
+  "devices": [
+    {
+      "id": "1AA0",
+      "type": "ACB_DRAWOUT",
+      "label": "T1进线断路器"
+    },
+    {
+      "id": "2AA0",
+      "type": "ACB_DRAWOUT",
+      "label": "T2进线断路器"
+    },
+    {
+      "id": "3AA0",
+      "type": "ACB_DRAWOUT",
+      "label": "T3进线断路器"
+    },
+    {
+      "id": "4AA0",
+      "type": "ACB_DRAWOUT",
+      "label": "T4进线断路器"
+    },
+    {
+      "id": "1AA5",
+      "type": "ACB_DRAWOUT",
+      "label": "T1-T2联络端(1#侧)"
+    },
+    {
+      "id": "2AA5",
+      "type": "SWITCH_FIXED_ROTARY",
+      "label": "T1-T2联络端(2#侧, 旋转手柄)"
+    },
+    {
+      "id": "3AA6",
+      "type": "ACB_DRAWOUT_WITH_LOTO",
+      "label": "BUS3主母联(3#侧, 带挂牌)"
+    },
+    {
+      "id": "4AA6",
+      "type": "SWITCH_FIXED_ROTARY",
+      "label": "南侧母联隔离开关(2500A)"
+    },
+    {
+      "id": "4AA4",
+      "type": "ACB_DRAWOUT",
+      "label": "BUS4→ATS 常用源馈出"
+    },
+    {
+      "id": "3AA8",
+      "type": "ACB_DRAWOUT",
+      "label": "发电机应急源进ATS"
+    },
+    {
+      "id": "3AA7",
+      "type": "ATS_ASCO_BYPASS",
+      "label": "油机投切ATS（ASCO控制器+蓝色手柄）"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E_T1_IN",
+      "from": "SRC_T1",
+      "to": "BUS1",
+      "control": {
+        "kind": "breaker",
+        "id": "1AA0"
+      }
+    },
+    {
+      "id": "E_T2_IN",
+      "from": "SRC_T2",
+      "to": "BUS2",
+      "control": {
+        "kind": "breaker",
+        "id": "2AA0"
+      }
+    },
+    {
+      "id": "E_T3_IN",
+      "from": "SRC_T3",
+      "to": "BUS3",
+      "control": {
+        "kind": "breaker",
+        "id": "3AA0"
+      }
+    },
+    {
+      "id": "E_T4_IN",
+      "from": "SRC_T4",
+      "to": "BUS4",
+      "control": {
+        "kind": "breaker",
+        "id": "4AA0"
+      }
+    },
+    {
+      "id": "E_T12_1",
+      "from": "BUS1",
+      "to": "LINK_12",
+      "control": {
+        "kind": "breaker",
+        "id": "1AA5"
+      }
+    },
+    {
+      "id": "E_T12_2",
+      "from": "BUS2",
+      "to": "LINK_12",
+      "control": {
+        "kind": "switch_fixed_rotary",
+        "id": "2AA5"
+      }
+    },
+    {
+      "id": "E_T34_3",
+      "from": "BUS3",
+      "to": "LINK_34",
+      "control": {
+        "kind": "breaker",
+        "id": "3AA6"
+      }
+    },
+    {
+      "id": "E_T34_4",
+      "from": "BUS4",
+      "to": "LINK_34",
+      "control": {
+        "kind": "switch_fixed_rotary",
+        "id": "4AA6"
+      }
+    },
+    {
+      "id": "E_4AA4",
+      "from": "BUS4",
+      "to": "ATS_N_IN",
+      "control": {
+        "kind": "breaker",
+        "id": "4AA4"
+      }
+    },
+    {
+      "id": "E_3AA8",
+      "from": "GEN_BUS",
+      "to": "ATS_E_IN",
+      "control": {
+        "kind": "breaker",
+        "id": "3AA8"
+      }
+    },
+    {
+      "id": "E_ATS_N",
+      "from": "ATS_N_IN",
+      "to": "ATS_OUT",
+      "control": {
+        "kind": "ats",
+        "id": "3AA7",
+        "channel": "NORMAL_CONTACT"
+      }
+    },
+    {
+      "id": "E_ATS_E",
+      "from": "ATS_E_IN",
+      "to": "ATS_OUT",
+      "control": {
+        "kind": "ats",
+        "id": "3AA7",
+        "channel": "EMERG_CONTACT"
+      }
+    },
+    {
+      "id": "E_ATS_OUT",
+      "from": "ATS_OUT",
+      "to": "BUS3",
+      "control": {
+        "kind": "ats",
+        "id": "3AA7",
+        "channel": "OUTPUT_ISOLATOR"
+      }
+    }
+  ],
+  "defaults": {
+    "breaker_state": {
+      "contact": "OPEN",
+      "pos": "DISCONNECTED",
+      "tag_LOTO": "OFF"
+    },
+    "switch_fixed_rotary_state": {
+      "contact": "OPEN"
+    },
+    "ats_state": {
+      "mode": "AUTO",
+      "selectedSource": "NONE",
+      "bypassHandle": "AUTO",
+      "contacts": {
+        "NORMAL_CONTACT": "OPEN",
+        "EMERG_CONTACT": "OPEN",
+        "OUTPUT_ISOLATOR": "OPEN"
+      }
+    }
+  }
+}

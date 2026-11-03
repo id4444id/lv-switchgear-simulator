@@ -1,0 +1,591 @@
+/**
+ * 配电室倒闸仿真系统 - 增强版3D训练页面
+ * 实时展示开关变化、线路变化、数据变化
+ */
+
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+    Monitor,
+    Gamepad2,
+    FileEdit,
+    AlertTriangle,
+    ClipboardList,
+    Target,
+    Zap,
+    Plug,
+    ClipboardCheck,
+    Clapperboard,
+    Pause,
+    Play,
+    SkipForward,
+    RotateCcw,
+    Turtle,
+    PersonStanding,
+    Rocket,
+    Battery,
+    CheckCircle,
+    Circle,
+    Mouse,
+    Check
+} from 'lucide-react';
+import { useSimStore, useToast } from '../store';
+import { getSimBridge, initSimBridge } from '../bridge';
+import { SubstationScene3D } from '../components/topology';
+import { HMIPanel, DemoHintOverlay, StateChangeAlert, OperationHistory } from '../components/hmi';
+import type { StateChange, OperationRecord } from '../components/hmi';
+import '../components/topology/topology.css';
+import '../components/hmi/HMIPanel.css';
+import './training3d.css';
+import type { Action, Scenario } from '../types';
+import './pages.css';
+
+export function TrainingPage() {
+    const { scenarioId } = useParams<{ scenarioId: string }>();
+    const [searchParams] = useSearchParams();
+    const mode = searchParams.get('mode') || 'practice';
+
+    const [isLoading, setIsLoading] = useState(true);
+    const [scenario, setScenario] = useState<Scenario | null>(null);
+    const [lastAction, setLastAction] = useState<{ deviceId: string; type: string; time: number } | null>(null);
+    const [sources, setSources] = useState({ utilityA_ok: true, utilityB_ok: true });
+    const [gen, setGen] = useState({ running: false, ready: false });
+
+    // Demo mode enhancements
+    const [operationHistory, setOperationHistory] = useState<OperationRecord[]>([]);
+    const [stateChanges, setStateChanges] = useState<StateChange[]>([]);
+    const [showDemoHint, setShowDemoHint] = useState(false);
+    const operationIdRef = useRef(0);
+
+    // Auto/Manual demo control
+    const [autoPlay, setAutoPlay] = useState(false);
+    const [demoSpeed, setDemoSpeed] = useState<'slow' | 'normal' | 'fast'>('normal');
+    const autoPlayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    // Store hooks
+    const {
+        breakers,
+        switches,
+        ats,
+        nodes,
+        currentStep,
+        scriptHints,
+        objectives,
+        score,
+        violations,
+        selectedDeviceId,
+        syncFromEngine,
+        selectDevice,
+        loadScenario: loadScenarioToStore,
+        addViolation,
+        advanceStep,
+        updateObjective,
+    } = useSimStore();
+
+    const toast = useToast();
+
+    // 初始化仿真
+    useEffect(() => {
+        let unsubscribe: (() => void) | null = null;
+
+        const init = async () => {
+            try {
+                setIsLoading(true);
+                const bridge = await initSimBridge();
+
+                // 订阅状态变化，保存 unsubscribe 函数
+                unsubscribe = bridge.subscribe((state) => {
+                    syncFromEngine(state);
+                    setSources(state.sources);
+                    setGen(state.gen);
+                });
+
+                // 加载场景
+                if (scenarioId) {
+                    const loadedScenario = await bridge.loadScenario(scenarioId);
+                    setScenario(loadedScenario);
+                    loadScenarioToStore(loadedScenario);
+                    const initialState = bridge.getState();
+                    syncFromEngine(initialState);
+                    setSources(initialState.sources);
+                    setGen(initialState.gen);
+                }
+
+                setIsLoading(false);
+            } catch (error) {
+                console.error('初始化失败:', error);
+                toast.error('仿真系统初始化失败');
+                setIsLoading(false);
+            }
+        };
+
+        init();
+
+        // Cleanup: 取消订阅 + 清理定时器
+        return () => {
+            if (unsubscribe) {
+                unsubscribe();
+            }
+            if (autoPlayTimerRef.current) {
+                clearTimeout(autoPlayTimerRef.current);
+                autoPlayTimerRef.current = null;
+            }
+        };
+    }, [scenarioId]);
+
+    // 处理设备操作
+    const handleAction = useCallback((action: Action) => {
+        const bridge = getSimBridge();
+        const result = bridge.dispatch(action);
+
+        // 记录最后操作用于高亮显示
+        setLastAction({ deviceId: action.deviceId, type: action.type, time: Date.now() });
+
+        // 记录操作历史
+        operationIdRef.current += 1;
+        const opRecord: OperationRecord = {
+            id: `op-${operationIdRef.current}`,
+            deviceId: action.deviceId,
+            actionType: action.type,
+            timestamp: Date.now(),
+            success: result.success && !result.blocked,
+            message: result.blocked ? result.message : undefined,
+        };
+        setOperationHistory(prev => [...prev, opRecord]);
+
+        if (result.blocked) {
+            // 规则阻断 - 红色警告
+            toast.error(result.message || '操作被安全规则阻止', `规则违规: ${result.ruleId}`);
+            addViolation({
+                ruleId: result.ruleId || 'UNKNOWN',
+                severity: 'BLOCK',
+                message: result.message || '',
+                timestamp: Date.now(),
+                deviceId: action.deviceId,
+            });
+        } else if (result.success) {
+            // 操作成功 - 绿色提示
+            toast.success(`${action.deviceId} ${getActionText(action.type)}`);
+            // 演示模式自动推进步骤
+            if (mode === 'demo') {
+                setTimeout(() => advanceStep(), 500);
+            }
+        }
+    }, [mode, toast, addViolation, advanceStep]);
+
+    // Demo mode: 显示教学提示
+    useEffect(() => {
+        if (mode === 'demo' && scriptHints.length > 0) {
+            setShowDemoHint(true);
+        }
+    }, [mode, currentStep, scriptHints]);
+
+    // 状态变化检测器 - 关闭/删除变化记录
+    const handleDismissChange = useCallback((id: string) => {
+        setStateChanges(prev => prev.filter(c => c.id !== id));
+    }, []);
+
+    // 标记状态变化为已完成 - 自动变绿色
+    const handleCompleteChange = useCallback((id: string) => {
+        setStateChanges(prev => prev.map(c =>
+            c.id === id ? { ...c, completed: true } : c
+        ));
+    }, []);
+
+    // 状态变化ID计数器
+    const stateChangeIdRef = useRef(0);
+
+    // 前序状态追踪 (用于状态变化检测)
+    const prevBreakersRef = useRef<typeof breakers>({});
+    const prevNodesRef = useRef<typeof nodes>({});
+
+    // 检测状态变化并触发 StateChangeAlert
+    useEffect(() => {
+        const changes: StateChange[] = [];
+
+        // 检测断路器状态变化
+        Object.entries(breakers).forEach(([id, state]) => {
+            const prev = prevBreakersRef.current[id];
+            if (prev) {
+                if (prev.contact !== state.contact) {
+                    stateChangeIdRef.current += 1;
+                    const isOn = state.contact === 'CLOSED';
+                    changes.push({
+                        id: `sc-${stateChangeIdRef.current}`,
+                        deviceId: id,
+                        changeType: 'breaker',
+                        description: isOn ? '合闸' : '分闸',
+                        isPositive: isOn,
+                        timestamp: Date.now(),
+                    });
+                }
+                if (prev.pos !== state.pos) {
+                    stateChangeIdRef.current += 1;
+                    const isIn = state.pos === 'CONNECTED';
+                    changes.push({
+                        id: `sc-${stateChangeIdRef.current}`,
+                        deviceId: id,
+                        changeType: 'breaker',
+                        description: state.pos === 'CONNECTED' ? '摇入到位' : state.pos === 'TEST' ? '摇出至试验位' : '摇出至断开位',
+                        isPositive: isIn,
+                        timestamp: Date.now(),
+                    });
+                }
+            }
+        });
+
+        // 检测节点带电状态变化
+        Object.entries(nodes).forEach(([id, state]) => {
+            const prev = prevNodesRef.current[id];
+            if (prev && prev.energized !== state.energized) {
+                stateChangeIdRef.current += 1;
+                changes.push({
+                    id: `sc-${stateChangeIdRef.current}`,
+                    deviceId: id,
+                    changeType: 'bus',
+                    description: state.energized ? '得电' : '失压',
+                    isPositive: state.energized,
+                    timestamp: Date.now(),
+                });
+            }
+        });
+
+        // 更新前序状态
+        prevBreakersRef.current = { ...breakers };
+        prevNodesRef.current = { ...nodes };
+
+        // 添加变化到显示列表 - 保留更多历史记录
+        if (changes.length > 0) {
+            setStateChanges(prev => [...prev, ...changes].slice(-30)); // 最多保留30条
+        }
+    }, [breakers, nodes]);
+
+    // 自动检测目标完成状态
+    useEffect(() => {
+        objectives.forEach(obj => {
+            if (obj.completed) return; // 已完成的跳过
+
+            let isCompleted = false;
+
+            // 根据目标类型检测完成条件
+            if (obj.type === 'NODE_ENERGIZED' && obj.nodeId) {
+                const node = nodes[obj.nodeId];
+                isCompleted = node?.energized === obj.mustBe;
+            } else if (obj.type === 'NO_RULE_VIOLATION') {
+                // 检查是否有违规的规则
+                const violatedRules = violations.filter(v =>
+                    obj.ruleIds?.includes(v.ruleId)
+                );
+                isCompleted = violatedRules.length === 0;
+            }
+            // 注意: DEVICE_STATE 类型需要先扩展 ObjectiveStatus 接口才能支持
+
+            if (isCompleted) {
+                updateObjective(obj.id, true);
+                toast.success(`目标完成: ${obj.note}`);
+            }
+        });
+    }, [nodes, breakers, violations, objectives, updateObjective, toast]);
+
+    // 自动演示速度映射 (毫秒)
+    const speedMap = { slow: 4000, normal: 2000, fast: 1000 };
+
+    // 自动演示定时器
+    useEffect(() => {
+        if (mode === 'demo' && autoPlay && currentStep < scriptHints.length - 1) {
+            autoPlayTimerRef.current = setTimeout(() => {
+                advanceStep();
+            }, speedMap[demoSpeed]);
+        }
+
+        return () => {
+            if (autoPlayTimerRef.current) {
+                clearTimeout(autoPlayTimerRef.current);
+            }
+        };
+    }, [mode, autoPlay, currentStep, scriptHints.length, demoSpeed, advanceStep]);
+
+    // 切换自动播放
+    const toggleAutoPlay = useCallback(() => {
+        setAutoPlay(prev => !prev);
+    }, []);
+
+    // 手动下一步
+    const handleNextStep = useCallback(() => {
+        if (currentStep < scriptHints.length - 1) {
+            advanceStep();
+        }
+    }, [currentStep, scriptHints.length, advanceStep]);
+
+    // 重置演示
+    const handleResetDemo = useCallback(() => {
+        setAutoPlay(false);
+        // Reset would need store method - for now just stop
+    }, []);
+
+    // 获取操作描述文本
+    const getActionText = (type: string): string => {
+        const texts: Record<string, string> = {
+            'OPEN': '分闸完成',
+            'CLOSE': '合闸完成',
+            'RACK_IN': '摇入一档',
+            'RACK_OUT': '摇出一档',
+            'LOTO_TAG_ON': '挂牌完成',
+            'LOTO_TAG_OFF': '摘牌完成',
+            'SWITCH_ON': '开关闭合',
+            'SWITCH_OFF': '开关断开',
+        };
+        return texts[type] || '操作完成';
+    };
+
+    // 获取分数样式
+    const getScoreClass = () => {
+        if (score >= 90) return 'perfect';
+        if (score >= 70) return 'good';
+        if (score >= 50) return 'warning';
+        return 'fail';
+    };
+
+    if (isLoading) {
+        return (
+            <div className="loading-container">
+                <div className="loading-spinner" />
+                <p>正在加载 3D 配电室场景...</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="training-page training-3d enhanced">
+            {/* Header - 顶部状态栏 */}
+            <header className="training-header">
+                <div className="header-left">
+                    <Link to="/" className="back-link">← 返回</Link>
+                    <h1>{scenario?.name || '3D 配电室仿真'}</h1>
+                    <span className={`mode-badge ${mode}`}>
+                        {mode === 'demo' && <><Monitor size={14} style={{ marginRight: 4 }} />演示</>}
+                        {mode === 'practice' && <><Gamepad2 size={14} style={{ marginRight: 4 }} />练习</>}
+                        {mode === 'exam' && <><FileEdit size={14} style={{ marginRight: 4 }} />考核</>}
+                    </span>
+                </div>
+                <div className="header-center">
+                    {/* 最后操作提示 */}
+                    <AnimatePresence>
+                        {lastAction && Date.now() - lastAction.time < 3000 && (
+                            <motion.div
+                                className="last-action-hint"
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                            >
+                                <span className="action-device">{lastAction.deviceId}</span>
+                                <span className="action-type">{getActionText(lastAction.type)}</span>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
+                <div className="header-right">
+                    <div className={`score-badge ${getScoreClass()}`}>
+                        ⭐ {score}分
+                    </div>
+                    {violations.length > 0 && (
+                        <div className="violations-badge">
+                            <AlertTriangle size={14} style={{ marginRight: 4 }} />{violations.length}
+                        </div>
+                    )}
+                </div>
+            </header>
+
+            {/* 顶部状态栏 - 显示实时仿真数据 */}
+            <div className="top-status-bar">
+                <HMIPanel
+                    nodes={nodes}
+                    breakers={breakers}
+                    switches={switches}
+                    ats={ats}
+                    sources={sources}
+                    gen={gen}
+                    horizontal={true}
+                />
+            </div>
+
+            {/* Main Content - 两栏布局 */}
+            <div className="training-content-enhanced">
+                {/* 左侧 - 操作步骤指引 */}
+                <aside className="left-panel">
+                    <div className="panel-header">
+                        <h2><ClipboardList size={18} style={{ marginRight: 6, verticalAlign: 'middle' }} />操作步骤</h2>
+                        <span className="step-progress">{currentStep + 1}/{scriptHints.length}</span>
+                    </div>
+                    <div className="steps-container">
+                        {scriptHints.map((hint, idx) => (
+                            <motion.div
+                                key={hint.step}
+                                className={`step-card ${idx < currentStep ? 'completed' : idx === currentStep ? 'active' : 'pending'}`}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: idx * 0.05 }}
+                            >
+                                <div className="step-number">
+                                    {idx < currentStep ? <Check size={14} /> : hint.step}
+                                </div>
+                                <div className="step-content">
+                                    <p className="step-text">{hint.text}</p>
+                                    {hint.device && (
+                                        <span className="step-device"><Target size={14} style={{ marginRight: 4, verticalAlign: 'middle' }} />设备: <strong>{hint.device}</strong></span>
+                                    )}
+                                    {hint.action && (
+                                        <span className="step-action"><Zap size={14} style={{ marginRight: 4, verticalAlign: 'middle' }} />操作: <strong>{getActionText(hint.action)}</strong></span>
+                                    )}
+                                    {/* 子步骤详情 - 仅当前步骤展开显示 */}
+                                    {idx === currentStep && hint.subSteps && hint.subSteps.length > 0 && (
+                                        <div className="sub-steps">
+                                            <span className="sub-steps-label"><ClipboardCheck size={14} style={{ marginRight: 4, verticalAlign: 'middle' }} />详细步骤:</span>
+                                            <ol className="sub-steps-list">
+                                                {hint.subSteps.map((sub, subIdx) => (
+                                                    <li key={subIdx} className="sub-step-item">
+                                                        <span className="sub-device">{sub.device}</span>
+                                                        <span className="sub-action">{sub.label || sub.action}</span>
+                                                    </li>
+                                                ))}
+                                            </ol>
+                                        </div>
+                                    )}
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    {/* 目标列表 */}
+                    <div className="objectives-section">
+                        <h3><Target size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />目标</h3>
+                        {objectives.map((obj) => (
+                            <div key={obj.id} className={`objective-row ${obj.completed ? 'done' : ''}`}>
+                                <span className="obj-check">{obj.completed ? <CheckCircle size={16} /> : <Circle size={16} />}</span>
+                                <span className="obj-text">{obj.note}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* 演示控制面板 - 仅在 Demo 模式显示 */}
+                    {mode === 'demo' && (
+                        <div className="demo-controls">
+                            <h3><Clapperboard size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />演示控制</h3>
+                            <div className="demo-buttons">
+                                <button
+                                    className={`demo-btn ${autoPlay ? 'active' : ''}`}
+                                    onClick={toggleAutoPlay}
+                                >
+                                    {autoPlay ? <><Pause size={14} style={{ marginRight: 4 }} />暂停</> : <><Play size={14} style={{ marginRight: 4 }} />自动播放</>}
+                                </button>
+                                <button
+                                    className="demo-btn"
+                                    onClick={handleNextStep}
+                                    disabled={autoPlay || currentStep >= scriptHints.length - 1}
+                                >
+                                    <SkipForward size={14} style={{ marginRight: 4 }} />下一步
+                                </button>
+                            </div>
+                            <div className="speed-control">
+                                <span className="speed-label">速度:</span>
+                                <div className="speed-buttons">
+                                    {(['slow', 'normal', 'fast'] as const).map(speed => (
+                                        <button
+                                            key={speed}
+                                            className={`speed-btn ${demoSpeed === speed ? 'active' : ''}`}
+                                            onClick={() => setDemoSpeed(speed)}
+                                        >
+                                            {speed === 'slow' ? <Turtle size={14} /> : speed === 'normal' ? <PersonStanding size={14} /> : <Rocket size={14} />}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                            <button className="demo-btn reset" onClick={handleResetDemo}>
+                                <RotateCcw size={14} style={{ marginRight: 4 }} />重置
+                            </button>
+                        </div>
+                    )}
+
+                    {/* 快捷模拟按钮 */}
+                    <div className="simulation-buttons">
+                        <button
+                            className="sim-btn danger"
+                            onClick={() => {
+                                const bridge = getSimBridge();
+                                bridge.simulateUtilityLoss('BOTH');
+                                toast.warning('市电双路失压！', '模拟故障');
+                            }}
+                        >
+                            <Zap size={14} style={{ marginRight: 4 }} />模拟双路失电
+                        </button>
+                        <button
+                            className="sim-btn success"
+                            onClick={() => {
+                                const bridge = getSimBridge();
+                                bridge.simulateGeneratorStart();
+                                toast.info('柴油发电机启动中...', '应急响应');
+                            }}
+                        >
+                            <Battery size={14} style={{ marginRight: 4 }} />启动发电机
+                        </button>
+                        <button
+                            className="sim-btn info"
+                            onClick={() => {
+                                const bridge = getSimBridge();
+                                bridge.simulateUtilityRestore('BOTH');
+                                toast.success('市电已恢复！', '模拟恢复');
+                            }}
+                        >
+                            <Plug size={14} style={{ marginRight: 4 }} />恢复市电
+                        </button>
+                    </div>
+
+                    {/* 操作历史记录面板 */}
+                    <OperationHistory operations={operationHistory} maxItems={10} />
+                </aside>
+
+                {/* 中间 - 3D 场景 */}
+                <main className="center-panel">
+                    <SubstationScene3D
+                        nodes={nodes}
+                        breakers={breakers}
+                        switches={switches}
+                        ats={ats}
+                        selectedDeviceId={selectedDeviceId}
+                        onDeviceSelect={selectDevice}
+                        onAction={handleAction}
+                        currentStepDevice={scriptHints[currentStep]?.device || null}
+                        currentStepAction={scriptHints[currentStep]?.action || null}
+                        demoMode={mode === 'demo'}
+                    />
+
+                    {/* 3D 控制提示 */}
+                    <div className="scene-hint">
+                        <Mouse size={14} style={{ marginRight: 4, verticalAlign: 'middle' }} />左键旋转 | 右键平移 | 滚轮缩放 | 点击设备操作
+                    </div>
+                </main>
+            </div>
+
+            {/* 状态变化提示 - 2秒后自动变绿色，×关闭删除 */}
+            <StateChangeAlert
+                changes={stateChanges}
+                onDismiss={handleDismissChange}
+                onComplete={handleCompleteChange}
+                autoCompleteDelay={2000}
+            />
+
+            {/* 演示模式教学提示 */}
+            {mode === 'demo' && scriptHints[currentStep] && (
+                <DemoHintOverlay
+                    deviceId={scriptHints[currentStep]?.device || ''}
+                    deviceLabel={scriptHints[currentStep]?.text || ''}
+                    actionType={scriptHints[currentStep]?.action || 'OPEN'}
+                    stepNumber={currentStep + 1}
+                    totalSteps={scriptHints.length}
+                    visible={showDemoHint}
+                />
+            )}
+        </div>
+    );
+}

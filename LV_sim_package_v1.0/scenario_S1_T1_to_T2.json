@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "id": "S1_T1_MAINT_TO_T2",
+  "name": "T1检修/退出 → T2转供BUS1 → 恢复",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "退出T1：分闸 1AA0 → 摇出至 DISCONNECTED（挂牌/检修提示）。"
+    },
+    {
+      "step": 2,
+      "text": "投入联络：摇入并合上 1AA5（1#侧）与 2AA5（2#侧旋转手柄），实现BUS2向BUS1转供。"
+    },
+    {
+      "step": 3,
+      "text": "验证BUS1恢复带电且供电来源为T2。"
+    },
+    {
+      "step": 4,
+      "text": "恢复：先断开联络（2AA5→1AA5），再摇入并合上 1AA0，完成逆序恢复。"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS1",
+      "mustBe": true,
+      "note": "转供后BUS1必须带电"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G1_NO_PARALLEL_T12"
+      ],
+      "note": "不得并列"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": []
+  }
+}

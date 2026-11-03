@@ -1,0 +1,167 @@
+{
+  "version": "1.0",
+  "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+  "name": "两路市电全失 → 油机启动 → ATS反送BUS3 → 市电恢复回切",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {
+    "gen_start_delay_ms": 10000,
+    "gen_cooldown_stop_ms": 120000,
+    "utility_restore_stable_ms": 5000,
+    "ats_transfer_ms": 500
+  },
+  "initState": {
+    "breakers": {
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "EV_GRID_LOST_BOTH",
+      "type": "SOURCE_CHANGE",
+      "at": "T+0",
+      "payload": {
+        "utilityA_ok": false,
+        "utilityB_ok": false
+      },
+      "note": "两路市电失电"
+    },
+    {
+      "id": "EV_GEN_READY",
+      "type": "GEN_READY",
+      "afterParam": "gen_start_delay_ms",
+      "payload": {
+        "gen": {
+          "running": true,
+          "ready": true
+        }
+      },
+      "note": "油机电压到位"
+    },
+    {
+      "id": "EV_GRID_RESTORED",
+      "type": "EXTERNAL_TRIGGER",
+      "triggerName": "GRID_RESTORED",
+      "payload": {
+        "utilityA_ok": true,
+        "utilityB_ok": true
+      },
+      "note": "市电恢复（教员触发）"
+    },
+    {
+      "id": "EV_GEN_STOP",
+      "type": "GEN_STOP",
+      "afterParam": "gen_cooldown_stop_ms",
+      "note": "油机冷却延时停机（从回切时刻计时）"
+    }
+  ],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "市电全失后：分闸并摇出 3AA0，为ATS反送BUS3创造条件（R1前置）。"
+    },
+    {
+      "step": 2,
+      "text": "合上 3AA8（发电机应急源进ATS），等待油机就绪。"
+    },
+    {
+      "step": 3,
+      "text": "ATS(3AA7) 自动切至 EMERGENCY，并闭合输出隔离，BUS3 由油机反送带电。"
+    },
+    {
+      "step": 4,
+      "text": "市电恢复：先保证BUS4正常带电，再合上 4AA4；ATS回切到 NORMAL，仍反送BUS3（期间R3硬闭锁禁止合母联）。"
+    },
+    {
+      "step": 5,
+      "text": "退出反送：断开ATS输出隔离，恢复 3AA0 正常供电；油机冷却后停机。"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS3",
+      "mustBe": true,
+      "note": "油机阶段BUS3必须恢复带电"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "R2_ATS_MUTUAL_EXCLUSION_BBM",
+        "R3_HARD_BLOCK_TIE_DURING_ATS_BACKFEED_FROM_BUS4",
+        "R4_LOTO_TAG_BLOCKS_3AA6",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "关键闭锁不得触发"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": []
+  }
+}

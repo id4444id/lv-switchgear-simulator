@@ -1,0 +1,42 @@
+{
+  "package": "LV_sim_package_v1.0",
+  "generatedAt": "2026-01-12",
+  "contents": [
+    {
+      "file": "topology.v2.json",
+      "type": "topology"
+    },
+    {
+      "file": "rules.v2.json",
+      "type": "rules"
+    },
+    {
+      "file": "loads.v3.json",
+      "type": "loads"
+    },
+    {
+      "file": "redundancy_map.json",
+      "type": "redundancy"
+    },
+    {
+      "file": "load_shedding_profiles.json",
+      "type": "optional_shedding"
+    },
+    {
+      "file": "scenario_S1_T1_to_T2.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S2_T4_to_T3.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S3_ATS_backfeed_BUS3.json",
+      "type": "scenario"
+    }
+  ],
+  "notes": [
+    "联络柜外观差异：2AA5为旋转手柄固定式；3AA6带挂牌LOTO；3AA7为ASCO ATS柜。",
+    "回路去向（受电端）可后续补录，不影响倒闸与闭锁训练。"
+  ]
+}

@@ -1,0 +1,124 @@
+/**
+ * State Change Alert Styles
+ */
+
+.state-change-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 280px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.state-change-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+    cursor: default;
+    transition: all 0.3s ease;
+}
+
+.state-change-alert.positive {
+    border-left: 4px solid #22c55e;
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.2);
+}
+
+.state-change-alert.negative {
+    border-left: 4px solid #ef4444;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2);
+}
+
+/* 已完成状态 - 绿色高亮 */
+.state-change-alert.completed {
+    border-left: 4px solid #10b981 !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3) !important;
+}
+
+.state-change-alert.completed .alert-device {
+    color: #10b981;
+}
+
+.state-change-alert.completed .alert-desc {
+    color: #6ee7b7;
+}
+
+.alert-icon {
+    font-size: 20px;
+    line-height: 1;
+    min-width: 24px;
+    text-align: center;
+}
+
+.alert-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.alert-device {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.alert-desc {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.alert-close {
+    font-size: 16px;
+    color: #64748b;
+    padding: 2px 4px;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.alert-close:hover {
+    opacity: 1;
+    color: #ef4444;
+}
+
+/* 动画闪烁效果 - 仅未完成的负面状态 */
+@keyframes alert-flash {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.state-change-alert.negative:not(.completed) {
+    animation: alert-flash 1s ease-in-out 2;
+}
+
+/* 滚动条样式 */
+.state-change-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.state-change-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.state-change-container::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 2px;
+}

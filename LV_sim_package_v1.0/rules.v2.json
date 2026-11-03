@@ -1,0 +1,392 @@
+{
+  "version": "2.0",
+  "name": "LV_Rules_v2",
+  "description": "Interlocks and safety rules for LV twin-ring + ATS backfeed into BUS3. Includes R3 hard block.",
+  "exprLanguage": "jsonlogic",
+  "rules": [
+    {
+      "id": "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+      "severity": "BLOCK",
+      "appliesTo": {
+        "deviceIds": [
+          "3AA7"
+        ],
+        "actions": [
+          "ATS_CLOSE_OUTPUT"
+        ]
+      },
+      "when": {
+        "==": [
+          {
+            "var": "ctx.action"
+          },
+          "ATS_CLOSE_OUTPUT"
+        ]
+      },
+      "denyIf": {
+        "not": {
+          "and": [
+            {
+              "==": [
+                {
+                  "var": "state.breakers.3AA0.contact"
+                },
+                "OPEN"
+              ]
+            },
+            {
+              "==": [
+                {
+                  "var": "state.breakers.3AA0.pos"
+                },
+                "DISCONNECTED"
+              ]
+            }
+          ]
+        }
+      },
+      "denyMessage": "禁止ATS并入BUS3：必须先将 3AA0 分闸并摇出（防止并列/倒送）。"
+    },
+    {
+      "id": "R2_ATS_MUTUAL_EXCLUSION_BBM",
+      "severity": "BLOCK",
+      "appliesTo": {
+        "deviceIds": [
+          "3AA7"
+        ],
+        "actions": [
+          "ATS_INTERNAL_COMMIT"
+        ]
+      },
+      "when": {
+        "==": [
+          {
+            "var": "ctx.action"
+          },
+          "ATS_INTERNAL_COMMIT"
+        ]
+      },
+      "denyIf": {
+        "and": [
+          {
+            "==": [
+              {
+                "var": "state.ats.3AA7.contacts.NORMAL_CONTACT"
+              },
+              "CLOSED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.ats.3AA7.contacts.EMERG_CONTACT"
+              },
+              "CLOSED"
+            ]
+          }
+        ]
+      },
+      "denyMessage": "ATS互锁冲突：常用与应急触点不允许同时闭合（Break-Before-Make）。"
+    },
+    {
+      "id": "R3_HARD_BLOCK_TIE_DURING_ATS_BACKFEED_FROM_BUS4",
+      "severity": "BLOCK",
+      "appliesTo": {
+        "deviceIds": [
+          "3AA6",
+          "4AA6"
+        ],
+        "actions": [
+          "RACK_IN",
+          "CLOSE"
+        ]
+      },
+      "when": {
+        "in": [
+          {
+            "var": "ctx.action"
+          },
+          [
+            "RACK_IN",
+            "CLOSE"
+          ]
+        ]
+      },
+      "denyIf": {
+        "and": [
+          {
+            "==": [
+              {
+                "var": "state.ats.3AA7.contacts.OUTPUT_ISOLATOR"
+              },
+              "CLOSED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.ats.3AA7.selectedSource"
+              },
+              "NORMAL"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.breakers.4AA4.contact"
+              },
+              "CLOSED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.nodes.BUS4.energized"
+              },
+              true
+            ]
+          }
+        ]
+      },
+      "denyMessage": "R3硬闭锁：BUS4 正经由 ATS 反送 BUS3，禁止合 3AA6/4AA6 形成闭环（BUS4→ATS→BUS3→母联→BUS4）。请先退出反送后再操作母联。"
+    },
+    {
+      "id": "R4_LOTO_TAG_BLOCKS_3AA6",
+      "severity": "BLOCK",
+      "appliesTo": {
+        "deviceIds": [
+          "3AA6"
+        ],
+        "actions": [
+          "RACK_IN",
+          "CLOSE"
+        ]
+      },
+      "when": {
+        "in": [
+          {
+            "var": "ctx.action"
+          },
+          [
+            "RACK_IN",
+            "CLOSE"
+          ]
+        ]
+      },
+      "denyIf": {
+        "==": [
+          {
+            "var": "state.breakers.3AA6.tag_LOTO"
+          },
+          "ON"
+        ]
+      },
+      "denyMessage": "安全闭锁：3AA6 已挂牌“禁止合闸 线路有人工作”，请先移除挂牌后再操作。"
+    },
+    {
+      "id": "R5_ATS_SOURCE_AVAILABILITY",
+      "severity": "BLOCK",
+      "appliesTo": {
+        "deviceIds": [
+          "3AA7"
+        ],
+        "actions": [
+          "ATS_SET_SOURCE"
+        ]
+      },
+      "when": {
+        "==": [
+          {
+            "var": "ctx.action"
+          },
+          "ATS_SET_SOURCE"
+        ]
+      },
+      "denyIf": {
+        "or": [
+          {
+            "and": [
+              {
+                "==": [
+                  {
+                    "var": "ctx.ats.requestedSource"
+                  },
+                  "NORMAL"
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "!=": [
+                      {
+                        "var": "state.breakers.4AA4.contact"
+                      },
+                      "CLOSED"
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "state.nodes.BUS4.energized"
+                      },
+                      false
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "==": [
+                  {
+                    "var": "ctx.ats.requestedSource"
+                  },
+                  "EMERGENCY"
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "==": [
+                      {
+                        "var": "state.gen.ready"
+                      },
+                      false
+                    ]
+                  },
+                  {
+                    "!=": [
+                      {
+                        "var": "state.breakers.3AA8.contact"
+                      },
+                      "CLOSED"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "denyMessage": "ATS切换条件不满足：请确认所选电源侧有压且对应进线断路器处于合闸状态。"
+    },
+    {
+      "id": "G1_NO_PARALLEL_T12",
+      "severity": "BLOCK",
+      "appliesTo": {
+        "deviceIds": [
+          "1AA5",
+          "2AA5"
+        ],
+        "actions": [
+          "CLOSE"
+        ]
+      },
+      "when": {
+        "==": [
+          {
+            "var": "ctx.action"
+          },
+          "CLOSE"
+        ]
+      },
+      "denyIf": {
+        "and": [
+          {
+            "==": [
+              {
+                "var": "state.breakers.1AA0.contact"
+              },
+              "CLOSED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.breakers.1AA0.pos"
+              },
+              "CONNECTED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.breakers.2AA0.contact"
+              },
+              "CLOSED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.breakers.2AA0.pos"
+              },
+              "CONNECTED"
+            ]
+          }
+        ]
+      },
+      "denyMessage": "禁止并列：1AA0 与 2AA0 同时投入时不允许合上联络回路（严防倒送/并列）。"
+    },
+    {
+      "id": "G2_NO_PARALLEL_T34",
+      "severity": "BLOCK",
+      "appliesTo": {
+        "deviceIds": [
+          "3AA6",
+          "4AA6"
+        ],
+        "actions": [
+          "CLOSE"
+        ]
+      },
+      "when": {
+        "==": [
+          {
+            "var": "ctx.action"
+          },
+          "CLOSE"
+        ]
+      },
+      "denyIf": {
+        "and": [
+          {
+            "==": [
+              {
+                "var": "state.breakers.3AA0.contact"
+              },
+              "CLOSED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.breakers.3AA0.pos"
+              },
+              "CONNECTED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.breakers.4AA0.contact"
+              },
+              "CLOSED"
+            ]
+          },
+          {
+            "==": [
+              {
+                "var": "state.breakers.4AA0.pos"
+              },
+              "CONNECTED"
+            ]
+          }
+        ]
+      },
+      "denyMessage": "禁止并列：3AA0 与 4AA0 同时投入时不允许闭合主母联（严防并列/倒送）。"
+    }
+  ]
+}

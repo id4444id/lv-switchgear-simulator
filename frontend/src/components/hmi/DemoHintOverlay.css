@@ -1,0 +1,330 @@
+/**
+ * Demo Mode Educational Hint Overlay Styles
+ */
+
+.demo-hint-overlay {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    z-index: 1100;
+
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    /* backdrop-filter removed to prevent blur conflicts */
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 16px;
+    padding: 20px 28px;
+    min-width: 380px;
+    max-width: 480px;
+
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(59, 130, 246, 0.15);
+}
+
+/* 进度条 */
+.hint-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+}
+
+/* 设备信息 */
+.hint-device {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.device-id {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f8fafc;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.device-label {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* 操作类型 */
+.hint-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--action-color, #3b82f6);
+}
+
+.action-icon {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.action-label {
+    font-size: 22px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+/* 操作说明 */
+.hint-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    padding-left: 4px;
+}
+
+/* 安全提示 */
+.hint-safety {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #fca5a5;
+    margin-bottom: 12px;
+}
+
+/* 键盘提示 */
+.hint-keyboard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: #64748b;
+    justify-content: center;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.hint-keyboard .key {
+    display: inline-block;
+    background: rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-right: 4px;
+}
+
+/* 动画效果 */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(59, 130, 246, 0.4);
+    }
+}
+
+.demo-hint-overlay {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ========== 操作动画演示 ========== */
+.action-animation {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.anim-label {
+    font-size: 10px;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+/* 摇柄旋转动画 */
+.anim-racking {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.anim-handle-socket {
+    width: 16px;
+    height: 16px;
+    background: #1e293b;
+    border: 2px solid #475569;
+    border-radius: 50%;
+}
+
+.anim-handle {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform-origin: left center;
+    display: flex;
+    align-items: center;
+}
+
+.anim-handle-shaft {
+    width: 24px;
+    height: 4px;
+    background: linear-gradient(180deg, #64748b, #475569);
+    border-radius: 2px;
+}
+
+.anim-handle-grip {
+    width: 8px;
+    height: 8px;
+    background: #334155;
+    border-radius: 50%;
+    margin-left: -2px;
+}
+
+.anim-handle.rotate-cw {
+    animation: handle-rotate-cw 1.5s ease-in-out infinite;
+}
+
+.anim-handle.rotate-ccw {
+    animation: handle-rotate-ccw 1.5s ease-in-out infinite;
+}
+
+@keyframes handle-rotate-cw {
+
+    0%,
+    100% {
+        transform: translateY(-50%) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-50%) rotate(180deg);
+    }
+}
+
+@keyframes handle-rotate-ccw {
+
+    0%,
+    100% {
+        transform: translateY(-50%) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-50%) rotate(-180deg);
+    }
+}
+
+/* 按钮按压动画 */
+.anim-button-press {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.anim-push-button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    color: #fff;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.anim-push-button.red {
+    background: linear-gradient(180deg, #ef4444, #dc2626);
+}
+
+.anim-push-button.green {
+    background: linear-gradient(180deg, #22c55e, #16a34a);
+}
+
+.anim-push-button.pressing {
+    animation: button-press 0.8s ease-in-out infinite;
+}
+
+@keyframes button-press {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    50% {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* 储能动画 */
+.anim-charge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.anim-charge-handle {
+    width: 6px;
+    height: 20px;
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+    border-radius: 3px;
+    position: relative;
+}
+
+.anim-charge-handle::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 14px;
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+}
+
+.anim-charge-handle.pumping {
+    animation: charge-pump 0.6s ease-in-out infinite;
+}
+
+@keyframes charge-pump {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}

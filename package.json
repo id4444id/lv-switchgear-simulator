@@ -1,0 +1,9 @@
+{
+  "name": "lv-switchgear-sim-monorepo",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix sim-core test",
+    "cli": "npm --prefix sim-core run cli --"
+  }
+}
+

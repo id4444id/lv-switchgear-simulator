@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(npm test:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run test:e2e:*)",
+      "Bash(npm run test:all:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{
+    "version": "1.0",
+    "id": "S5_UTILITY2_LOSS",
+    "name": "市电II停电处理（2#/4#变压器转供）",
+    "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+    },
+    "parameters": {},
+    "initState": {
+        "breakers": {
+            "1AA0": {
+                "contact": "CLOSED",
+                "pos": "CONNECTED"
+            },
+            "2AA0": {
+                "contact": "OPEN",
+                "pos": "DISCONNECTED"
+            },
+            "1AA5": {
+                "contact": "OPEN",
+                "pos": "DISCONNECTED"
+            },
+            "2AA5": {
+                "contact": "OPEN"
+            },
+            "3AA0": {
+                "contact": "CLOSED",
+                "pos": "CONNECTED"
+            },
+            "4AA0": {
+                "contact": "OPEN",
+                "pos": "DISCONNECTED"
+            },
+            "3AA6": {
+                "contact": "OPEN",
+                "pos": "DISCONNECTED",
+                "tag_LOTO": "ON"
+            },
+            "4AA6": {
+                "contact": "OPEN",
+                "pos": "DISCONNECTED"
+            },
+            "4AA4": {
+                "contact": "OPEN",
+                "pos": "DISCONNECTED"
+            },
+            "3AA8": {
+                "contact": "OPEN",
+                "pos": "DISCONNECTED"
+            }
+        },
+        "ats": {
+            "3AA7": {
+                "mode": "AUTO",
+                "selectedSource": "NONE",
+                "bypassHandle": "AUTO",
+                "contacts": {
+                    "NORMAL_CONTACT": "OPEN",
+                    "EMERG_CONTACT": "OPEN",
+                    "OUTPUT_ISOLATOR": "OPEN"
+                }
+            }
+        },
+        "sources": {
+            "utilityA_ok": true,
+            "utilityB_ok": false,
+            "gen": {
+                "running": false,
+                "ready": false
+            }
+        }
+    },
+    "events": [],
+    "scriptHints": [
+        {
+            "step": 1,
+            "text": "2号变：分闸并摇出 2AA0",
+            "device": "2AA0",
+            "action": "OPEN",
+            "subSteps": [
+                {
+                    "device": "2AA0",
+                    "action": "OPEN",
+                    "label": "分闸 2AA0（如未分则分）"
+                },
+                {
+                    "device": "2AA0",
+                    "action": "RACK_OUT",
+                    "label": "摇出断路器（2次）"
+                },
+                {
+                    "device": "2AA0",
+                    "action": "LOTO_TAG_ON",
+                    "label": "挂禁止合闸牌"
+                }
+            ],
+            "note": "拔出钥匙（仿真暂未建模钥匙拔出动作）"
+        },
+        {
+            "step": 2,
+            "text": "2号变：投入联络 1AA5",
+            "device": "1AA5",
+            "action": "RACK_IN",
+            "subSteps": [
+                {
+                    "device": "1AA5",
+                    "action": "RACK_IN",
+                    "label": "摇入 1AA5（2次）"
+                },
+                {
+                    "device": "1AA5",
+                    "action": "CLOSE",
+                    "label": "合闸 1AA5"
+                }
+            ]
+        },
+        {
+            "step": 3,
+            "text": "2号变：投入联络 2AA5",
+            "device": "2AA5",
+            "action": "SWITCH_ON",
+            "subSteps": [
+                {
+                    "device": "2AA5",
+                    "action": "SWITCH_ON",
+                    "label": "旋转开关至ON（固定式）"
+                }
+            ],
+            "note": "2AA5为固定式联络开关，按资料文档'摇进2AA5'实际映射为SWITCH_ON"
+        },
+        {
+            "step": 4,
+            "text": "验证 BUS2 恢复带电",
+            "device": null,
+            "action": null,
+            "verification": {
+                "type": "NODE_ENERGIZED",
+                "nodeId": "BUS2"
+            }
+        },
+        {
+            "step": 5,
+            "text": "4号变：分闸并摇出 4AA0",
+            "device": "4AA0",
+            "action": "OPEN",
+            "subSteps": [
+                {
+                    "device": "4AA0",
+                    "action": "OPEN",
+                    "label": "分闸 4AA0（如未分则分）"
+                },
+                {
+                    "device": "4AA0",
+                    "action": "RACK_OUT",
+                    "label": "摇出断路器（2次）"
+                },
+                {
+                    "device": "4AA0",
+                    "action": "LOTO_TAG_ON",
+                    "label": "挂禁止合闸牌"
+                }
+            ],
+            "note": "拔出钥匙（仿真暂未建模钥匙拔出动作）"
+        },
+        {
+            "step": 6,
+            "text": "4号变：投入联络 3AA6+4AA6",
+            "device": "3AA6",
+            "action": "LOTO_TAG_OFF",
+            "subSteps": [
+                {
+                    "device": "3AA6",
+                    "action": "LOTO_TAG_OFF",
+                    "label": "摘牌 3AA6"
+                },
+                {
+                    "device": "3AA6",
+                    "action": "RACK_IN",
+                    "label": "摇入 3AA6（2次）"
+                },
+                {
+                    "device": "3AA6",
+                    "action": "CLOSE",
+                    "label": "合闘 3AA6"
+                },
+                {
+                    "device": "4AA6",
+                    "action": "RACK_IN",
+                    "label": "摇入 4AA6（2次）"
+                },
+                {
+                    "device": "4AA6",
+                    "action": "CLOSE",
+                    "label": "合闸 4AA6"
+                }
+            ],
+            "note": "资料只写3AA6，但拓扑需双侧母联(3AA6+4AA6)都投入"
+        },
+        {
+            "step": 7,
+            "text": "验证 BUS4 恢复带电",
+            "device": null,
+            "action": null,
+            "verification": {
+                "type": "NODE_ENERGIZED",
+                "nodeId": "BUS4"
+            }
+        }
+    ],
+    "objectives": [
+        {
+            "id": "OBJ1",
+            "type": "NODE_ENERGIZED",
+            "nodeId": "BUS2",
+            "mustBe": true,
+            "note": "T1转供后BUS2必须带电"
+        },
+        {
+            "id": "OBJ2",
+            "type": "NODE_ENERGIZED",
+            "nodeId": "BUS4",
+            "mustBe": true,
+            "note": "T3转供后BUS4必须带电"
+        },
+        {
+            "id": "OBJ3",
+            "type": "DEVICE_STATE",
+            "deviceId": "2AA0",
+            "state": {
+                "tag_LOTO": "ON"
+            },
+            "note": "2AA0必须挂牌隔离"
+        },
+        {
+            "id": "OBJ4",
+            "type": "DEVICE_STATE",
+            "deviceId": "4AA0",
+            "state": {
+                "tag_LOTO": "ON"
+            },
+            "note": "4AA0必须挂牌隔离"
+        }
+    ],
+    "scoring": {
+        "startScore": 100,
+        "violations": []
+    }
+}

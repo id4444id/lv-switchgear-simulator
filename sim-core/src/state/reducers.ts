@@ -1,0 +1,716 @@
+/**
+ * Reducers - Pure functions for state transformations
+ * These functions take current state and an action, return new state
+ *
+ * NOTE: Device model validation should be performed BEFORE calling reducers.
+ * Reducers assume preconditions are met and will silently skip invalid operations.
+ */
+
+import {
+  GlobalState,
+  BreakerState,
+  FixedRotaryState,
+  ATSState,
+  Action,
+  BreakerAction,
+  SwitchAction,
+  LOTOAction,
+  ATSAction,
+  KeyAction,
+  SourceChangeAction,
+  ATSSelectedSource
+} from '../types';
+
+/**
+ * Custom clone function with structuredClone fallback
+ * More efficient than JSON.parse/stringify for complex objects
+ */
+function cloneState(state: GlobalState): GlobalState {
+  // Use structuredClone if available (Node 17+, modern browsers)
+  if (typeof structuredClone === 'function') {
+    return structuredClone(state);
+  }
+  // Fallback to JSON clone
+  return JSON.parse(JSON.stringify(state));
+}
+
+/**
+ * 同步 MT32 真实建模字段
+ * 根据当前位置更新 position_contacts, engagement
+ */
+function syncMT32Fields(breaker: BreakerState): void {
+  // 更新位置触点 (CE/CT/CD) - 只有一个为 true
+  breaker.position_contacts = {
+    CE: breaker.pos === 'CONNECTED',
+    CT: breaker.pos === 'TEST',
+    CD: breaker.pos === 'DISCONNECTED'
+  };
+
+  // 更新接入状态
+  // Connected: 一次+二次 都接入
+  // Test: 一次断开, 二次接入 (可测试控制)
+  // Disconnected: 一次+二次 都断开
+  breaker.engagement = {
+    primary_clusters: breaker.pos === 'CONNECTED' ? 'ENGAGED' : 'DISENGAGED',
+    secondary_control: breaker.pos === 'DISCONNECTED' ? 'DISENGAGED' : 'ENGAGED'
+  };
+
+  // 初始化 trip_state (如果未设置)
+  if (!breaker.trip_state) {
+    breaker.trip_state = 'NOT_TRIPPED';
+  }
+
+  // 初始化 spring_energy (如果未设置)
+  if (!breaker.spring_energy) {
+    breaker.spring_energy = breaker.charged ? 'CHARGED' : 'DISCHARGED';
+  }
+}
+
+/**
+ * Breaker OPEN reducer
+ */
+export function reduceBreakerOpen(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  breaker.contact = 'OPEN';
+  breaker.charged = false;
+  breaker.spring_energy = 'DISCHARGED'; // Opening releases stored energy
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Breaker CLOSE reducer
+ */
+export function reduceBreakerClose(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  // Precondition: pos == CONNECTED
+  if (breaker.pos !== 'CONNECTED') {
+    console.warn(`[Reducer] Cannot close ${action.breakerId}: not in CONNECTED position`);
+    return state;
+  }
+
+  // Precondition: must be charged (spring energy stored)
+  if (breaker.spring_energy === 'DISCHARGED') {
+    console.warn(`[Reducer] Cannot close ${action.breakerId}: spring not charged`);
+    return state;
+  }
+
+  breaker.contact = 'CLOSED';
+  breaker.charged = false;
+  breaker.spring_energy = 'DISCHARGED'; // Closing uses stored energy
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Breaker RACK_OUT reducer
+ */
+export function reduceBreakerRackOut(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  // Must be OPEN before racking out
+  if (breaker.contact !== 'OPEN') {
+    console.warn(`[Reducer] Cannot rack out ${action.breakerId}: contact must be OPEN`);
+    return state;
+  }
+
+  // Progress through positions: CONNECTED -> TEST -> DISCONNECTED
+  if (breaker.pos === 'CONNECTED') {
+    breaker.pos = 'TEST';
+  } else if (breaker.pos === 'TEST') {
+    breaker.pos = 'DISCONNECTED';
+  } else {
+    // Already at DISCONNECTED
+    console.warn(`[Reducer] ${action.breakerId} already at DISCONNECTED position`);
+    return state;
+  }
+
+  // 同步 MT32 字段
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Breaker RACK_IN reducer
+ */
+export function reduceBreakerRackIn(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  // Must be OPEN before racking in (physical constraint)
+  if (breaker.contact !== 'OPEN') {
+    console.warn(`[Reducer] Cannot rack in ${action.breakerId}: contact must be OPEN`);
+    return state;
+  }
+
+  // Progress through positions: DISCONNECTED -> TEST -> CONNECTED
+  if (breaker.pos === 'DISCONNECTED') {
+    breaker.pos = 'TEST';
+  } else if (breaker.pos === 'TEST') {
+    breaker.pos = 'CONNECTED';
+  } else {
+    // Already at CONNECTED
+    console.warn(`[Reducer] ${action.breakerId} already at CONNECTED position`);
+    return state;
+  }
+
+  // 同步 MT32 字段
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Breaker CHARGE reducer
+ */
+export function reduceBreakerCharge(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  if (breaker.pos !== 'CONNECTED') {
+    console.warn(`[Reducer] Cannot charge ${action.breakerId}: must be in CONNECTED position`);
+    return state;
+  }
+
+  if (breaker.charged) {
+    console.warn(`[Reducer] ${action.breakerId} already charged`);
+    return state;
+  }
+
+  breaker.charged = true;
+  breaker.spring_energy = 'CHARGED';
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Breaker TRIP reducer (protection action)
+ * 保护动作触发脱扣
+ */
+export function reduceBreakerTrip(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  if (breaker.contact !== 'CLOSED') {
+    console.warn(`[Reducer] Cannot trip ${action.breakerId}: already open`);
+    return state;
+  }
+
+  breaker.contact = 'OPEN';
+  breaker.trip_state = 'TRIPPED';
+  breaker.charged = false;
+  breaker.spring_energy = 'DISCHARGED';
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Breaker RESET reducer
+ * 复位脱扣状态 (需要重新储能才能再次合闸)
+ */
+export function reduceBreakerReset(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  if (breaker.trip_state !== 'TRIPPED') {
+    console.warn(`[Reducer] Cannot reset ${action.breakerId}: not tripped`);
+    return state;
+  }
+
+  breaker.trip_state = 'NOT_TRIPPED';
+  // 复位后储能状态保持不变，需要手动重新储能
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Switch OPEN reducer
+ */
+export function reduceSwitchOpen(state: GlobalState, action: SwitchAction): GlobalState {
+  const newState = cloneState(state);
+  const switchDevice = newState.switches[action.switchId];
+  if (!switchDevice) {
+    console.warn(`[Reducer] Unknown switch: ${action.switchId}`);
+    return state;
+  }
+
+  if (switchDevice.contact === 'OPEN') {
+    console.warn(`[Reducer] ${action.switchId} already OPEN`);
+    return state;
+  }
+
+  switchDevice.contact = 'OPEN';
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Switch CLOSE reducer
+ */
+export function reduceSwitchClose(state: GlobalState, action: SwitchAction): GlobalState {
+  const newState = cloneState(state);
+  const switchDevice = newState.switches[action.switchId];
+  if (!switchDevice) {
+    console.warn(`[Reducer] Unknown switch: ${action.switchId}`);
+    return state;
+  }
+
+  if (switchDevice.contact === 'CLOSED') {
+    console.warn(`[Reducer] ${action.switchId} already CLOSED`);
+    return state;
+  }
+
+  switchDevice.contact = 'CLOSED';
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * LOTO ATTACH reducer
+ */
+export function reduceLOTOAttach(state: GlobalState, action: LOTOAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker for LOTO: ${action.breakerId}`);
+    return state;
+  }
+
+  // Preconditions: OPEN and DISCONNECTED
+  if (breaker.contact !== 'OPEN' || breaker.pos !== 'DISCONNECTED') {
+    console.warn(`[Reducer] Cannot attach LOTO to ${action.breakerId}: must be OPEN and DISCONNECTED`);
+    return state;
+  }
+
+  if (breaker.tag_LOTO === 'ON') {
+    console.warn(`[Reducer] ${action.breakerId} already has LOTO tag`);
+    return state;
+  }
+
+  breaker.tag_LOTO = 'ON';
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * LOTO REMOVE reducer
+ */
+export function reduceLOTORemove(state: GlobalState, action: LOTOAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker for LOTO: ${action.breakerId}`);
+    return state;
+  }
+
+  if (breaker.tag_LOTO !== 'ON') {
+    console.warn(`[Reducer] ${action.breakerId} has no LOTO tag to remove`);
+    return state;
+  }
+
+  breaker.tag_LOTO = 'OFF';
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * ATS SET_SOURCE reducer
+ * Implements Break-Before-Make (BBM) logic
+ */
+export function reduceATSSetSource(state: GlobalState, action: ATSAction): GlobalState {
+  const newState = cloneState(state);
+  const ats = newState.ats[action.atsId];
+  if (!ats) {
+    console.warn(`[Reducer] Unknown ATS: ${action.atsId}`);
+    return state;
+  }
+
+  if (!action.requestedSource) {
+    console.warn(`[Reducer] No requestedSource specified for ATS_SET_SOURCE`);
+    return state;
+  }
+
+  const requestedSource = action.requestedSource;
+
+  // BBM: First open current contact
+  if (ats.selectedSource === 'NORMAL') {
+    ats.contacts.NORMAL_CONTACT = 'OPEN';
+  } else if (ats.selectedSource === 'EMERGENCY') {
+    ats.contacts.EMERG_CONTACT = 'OPEN';
+  }
+
+  // Update selected source
+  ats.selectedSource = requestedSource;
+
+  // Close new contact
+  if (requestedSource === 'NORMAL') {
+    ats.contacts.NORMAL_CONTACT = 'CLOSED';
+  } else if (requestedSource === 'EMERGENCY') {
+    ats.contacts.EMERG_CONTACT = 'CLOSED';
+  }
+
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * ATS CLOSE_OUTPUT reducer
+ */
+export function reduceATSCloseOutput(state: GlobalState, action: ATSAction): GlobalState {
+  const newState = cloneState(state);
+  const ats = newState.ats[action.atsId];
+  if (!ats) {
+    console.warn(`[Reducer] Unknown ATS: ${action.atsId}`);
+    return state;
+  }
+
+  if (ats.contacts.OUTPUT_ISOLATOR === 'CLOSED') {
+    console.warn(`[Reducer] ${action.atsId} OUTPUT_ISOLATOR already CLOSED`);
+    return state;
+  }
+
+  ats.contacts.OUTPUT_ISOLATOR = 'CLOSED';
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * ATS OPEN_OUTPUT reducer
+ */
+export function reduceATSOpenOutput(state: GlobalState, action: ATSAction): GlobalState {
+  const newState = cloneState(state);
+  const ats = newState.ats[action.atsId];
+  if (!ats) {
+    console.warn(`[Reducer] Unknown ATS: ${action.atsId}`);
+    return state;
+  }
+
+  if (ats.contacts.OUTPUT_ISOLATOR === 'OPEN') {
+    console.warn(`[Reducer] ${action.atsId} OUTPUT_ISOLATOR already OPEN`);
+    return state;
+  }
+
+  ats.contacts.OUTPUT_ISOLATOR = 'OPEN';
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * ATS SET_MODE reducer
+ */
+export function reduceATSSetMode(state: GlobalState, action: ATSAction): GlobalState {
+  const newState = cloneState(state);
+  const ats = newState.ats[action.atsId];
+  if (!ats) {
+    console.warn(`[Reducer] Unknown ATS: ${action.atsId}`);
+    return state;
+  }
+
+  if (!action.mode) {
+    console.warn(`[Reducer] No mode specified for ATS_SET_MODE`);
+    return state;
+  }
+
+  if (ats.mode === action.mode) {
+    console.warn(`[Reducer] ${action.atsId} already in ${action.mode} mode`);
+    return state;
+  }
+
+  ats.mode = action.mode;
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * SOURCE_CHANGE reducer
+ */
+export function reduceSourceChange(state: GlobalState, action: SourceChangeAction): GlobalState {
+  const newState = cloneState(state);
+
+  if (action.payload.utilityA_ok !== undefined) {
+    newState.sources.utilityA_ok = action.payload.utilityA_ok;
+  }
+  if (action.payload.utilityB_ok !== undefined) {
+    newState.sources.utilityB_ok = action.payload.utilityB_ok;
+  }
+  if (action.payload.gen) {
+    newState.sources.gen = { ...newState.sources.gen, ...action.payload.gen };
+    newState.gen = newState.sources.gen;
+  }
+
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * KEY_REMOVE reducer
+ * Remove key from a device to operator's hand
+ */
+export function reduceKeyRemove(state: GlobalState, action: KeyAction): GlobalState {
+  const newState = cloneState(state);
+  const key = newState.keys[action.keyId];
+
+  if (!key) {
+    console.warn(`[Reducer] Unknown key: ${action.keyId}`);
+    return state;
+  }
+
+  // Verify key is at the specified device
+  if (key.location !== action.deviceId) {
+    console.warn(`[Reducer] Key ${action.keyId} not at ${action.deviceId}, current: ${key.location}`);
+    return state;
+  }
+
+  // Check device is OPEN
+  const breaker = newState.breakers[action.deviceId];
+  if (breaker && breaker.contact !== 'OPEN') {
+    console.warn(`[Reducer] Cannot remove key from ${action.deviceId}: breaker not OPEN`);
+    return state;
+  }
+
+  const switchDevice = newState.switches[action.deviceId];
+  if (switchDevice && switchDevice.contact !== 'OPEN') {
+    console.warn(`[Reducer] Cannot remove key from ${action.deviceId}: switch not OPEN`);
+    return state;
+  }
+
+  // Move key to operator
+  key.location = 'OPERATOR';
+
+  // Clear keySlot on breaker if applicable
+  if (breaker) {
+    breaker.keySlot = null;
+  }
+
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * KEY_INSERT reducer
+ * Insert key from operator's hand into a device
+ */
+export function reduceKeyInsert(state: GlobalState, action: KeyAction): GlobalState {
+  const newState = cloneState(state);
+  const key = newState.keys[action.keyId];
+
+  if (!key) {
+    console.warn(`[Reducer] Unknown key: ${action.keyId}`);
+    return state;
+  }
+
+  // Verify key is at OPERATOR
+  if (key.location !== 'OPERATOR') {
+    console.warn(`[Reducer] Key ${action.keyId} not at OPERATOR, current: ${key.location}`);
+    return state;
+  }
+
+  // Verify device is in linkedDevices
+  if (!key.linkedDevices.includes(action.deviceId)) {
+    console.warn(`[Reducer] Key ${action.keyId} not compatible with ${action.deviceId}`);
+    return state;
+  }
+
+  // Check device doesn't already have a different key
+  const breaker = newState.breakers[action.deviceId];
+  if (breaker && breaker.keySlot && breaker.keySlot !== action.keyId) {
+    console.warn(`[Reducer] Device ${action.deviceId} already has key ${breaker.keySlot}`);
+    return state;
+  }
+
+  // Move key to device
+  key.location = action.deviceId;
+
+  // Set keySlot on breaker if applicable
+  if (breaker) {
+    breaker.keySlot = action.keyId;
+  }
+
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * Normalize action type to canonical form
+ * This consolidates alias handling in one place
+ */
+export function normalizeActionType(type: string): string {
+  const aliases: Record<string, string> = {
+    'OPEN': 'BREAKER_OPEN',
+    'CLOSE': 'BREAKER_CLOSE',
+    'RACK_IN': 'BREAKER_RACK_IN',
+    'RACK_OUT': 'BREAKER_RACK_OUT'
+  };
+  return aliases[type] || type;
+}
+
+/**
+ * Main reducer - routes action to specific reducer
+ */
+export function reduce(state: GlobalState, action: Action): GlobalState {
+  switch (action.type) {
+    case 'BREAKER_OPEN':
+    case 'OPEN':
+      if ('breakerId' in action) {
+        return reduceBreakerOpen(state, action as BreakerAction);
+      } else if ('switchId' in action) {
+        return reduceSwitchOpen(state, action as SwitchAction);
+      }
+      break;
+
+    case 'BREAKER_CLOSE':
+    case 'CLOSE':
+      if ('breakerId' in action) {
+        return reduceBreakerClose(state, action as BreakerAction);
+      } else if ('switchId' in action) {
+        return reduceSwitchClose(state, action as SwitchAction);
+      }
+      break;
+
+    case 'BREAKER_RACK_OUT':
+    case 'RACK_OUT':
+      if ('breakerId' in action) {
+        return reduceBreakerRackOut(state, action as BreakerAction);
+      }
+      break;
+
+    case 'BREAKER_RACK_IN':
+    case 'RACK_IN':
+      if ('breakerId' in action) {
+        return reduceBreakerRackIn(state, action as BreakerAction);
+      }
+      break;
+
+    case 'BREAKER_CHARGE':
+    case 'CHARGE':
+      if ('breakerId' in action) {
+        return reduceBreakerCharge(state, action as BreakerAction);
+      }
+      break;
+
+    case 'BREAKER_TRIP':
+      if ('breakerId' in action) {
+        return reduceBreakerTrip(state, action as BreakerAction);
+      }
+      break;
+
+    case 'BREAKER_RESET':
+    case 'RESET_TRIP':
+      if ('breakerId' in action) {
+        return reduceBreakerReset(state, action as BreakerAction);
+      }
+      break;
+
+    case 'SWITCH_OPEN':
+      if ('switchId' in action) {
+        return reduceSwitchOpen(state, action as SwitchAction);
+      }
+      break;
+
+    case 'SWITCH_CLOSE':
+      if ('switchId' in action) {
+        return reduceSwitchClose(state, action as SwitchAction);
+      }
+      break;
+
+    case 'LOTO_ATTACH':
+      if ('breakerId' in action) {
+        return reduceLOTOAttach(state, action as LOTOAction);
+      }
+      break;
+
+    case 'LOTO_REMOVE':
+      if ('breakerId' in action) {
+        return reduceLOTORemove(state, action as LOTOAction);
+      }
+      break;
+
+    case 'ATS_SET_SOURCE':
+      if ('atsId' in action) {
+        return reduceATSSetSource(state, action as ATSAction);
+      }
+      break;
+
+    case 'ATS_CLOSE_OUTPUT':
+      if ('atsId' in action) {
+        return reduceATSCloseOutput(state, action as ATSAction);
+      }
+      break;
+
+    case 'ATS_OPEN_OUTPUT':
+      if ('atsId' in action) {
+        return reduceATSOpenOutput(state, action as ATSAction);
+      }
+      break;
+
+    case 'ATS_SET_MODE':
+      if ('atsId' in action) {
+        return reduceATSSetMode(state, action as ATSAction);
+      }
+      break;
+
+    case 'SOURCE_CHANGE':
+      return reduceSourceChange(state, action as SourceChangeAction);
+
+    case 'KEY_REMOVE':
+      if ('keyId' in action && 'deviceId' in action) {
+        return reduceKeyRemove(state, action as KeyAction);
+      }
+      break;
+
+    case 'KEY_INSERT':
+      if ('keyId' in action && 'deviceId' in action) {
+        return reduceKeyInsert(state, action as KeyAction);
+      }
+      break;
+
+    default:
+      console.warn(`[Reducer] Unknown action type: ${(action as any).type}`);
+      return state;
+  }
+
+  // If we got here, action was recognized but missing required fields
+  console.warn(`[Reducer] Action missing required fields`);
+  return state;
+}
+
+export default reduce;

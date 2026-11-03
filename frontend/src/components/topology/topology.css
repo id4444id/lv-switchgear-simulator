@@ -1,0 +1,87 @@
+/**
+ * 3D 拓扑视图样式
+ */
+
+.scene-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+/* 当面板打开时隐藏3D场景中的Html标签 */
+.scene-container.panel-open canvas~div {
+    visibility: hidden;
+}
+
+.scene-controls-hint {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    pointer-events: none;
+}
+
+/* 设备 Tooltip 样式 */
+.device-tooltip {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    min-width: 150px;
+    box-shadow: var(--shadow-lg);
+    pointer-events: auto;
+}
+
+.tooltip-header {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-xs);
+    font-family: var(--font-mono);
+}
+
+.tooltip-content {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.tooltip-content>div {
+    margin-bottom: 2px;
+}
+
+.loto-warning {
+    color: var(--color-warning);
+    font-weight: 600;
+}
+
+.tooltip-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.tooltip-actions button {
+    flex: 1;
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.tooltip-actions button:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}

@@ -1,0 +1,403 @@
+/**
+ * HMI 实时数据面板样式
+ */
+
+.hmi-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    height: 100%;
+    overflow-y: auto;
+}
+
+.hmi-section {
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+}
+
+.hmi-section h3 {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+/* ========== 电源状态 ========== */
+.power-source-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.power-source {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--color-border);
+}
+
+.power-source.ok {
+    border-left-color: var(--color-success);
+}
+
+.power-source.lost {
+    border-left-color: var(--color-error);
+    opacity: 0.7;
+}
+
+.power-source.running {
+    border-left-color: var(--color-warning);
+}
+
+.source-icon {
+    font-size: 16px;
+}
+
+.source-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.source-name {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.source-status {
+    font-size: 10px;
+    color: var(--color-text-muted);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-bus-off);
+}
+
+.status-dot.on {
+    background: var(--color-success);
+    box-shadow: 0 0 8px var(--color-success);
+    animation: pulse 2s infinite;
+}
+
+.status-dot.off {
+    background: var(--color-error);
+}
+
+.status-dot.warming {
+    background: var(--color-warning);
+    animation: pulse 0.5s infinite;
+}
+
+/* ========== 母线数据网格 ========== */
+.bus-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.bus-data-card {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm);
+    transition: all var(--transition-fast);
+}
+
+.bus-data-card.energized {
+    border-color: var(--color-success);
+}
+
+.bus-data-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xs);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.bus-data-id {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+}
+
+.bus-data-status {
+    font-size: 10px;
+}
+
+.bus-data-status.on {
+    color: var(--color-success);
+}
+
+.bus-data-status.off {
+    color: var(--color-text-muted);
+}
+
+.bus-data-values {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.data-label {
+    font-size: 10px;
+    color: var(--color-text-muted);
+}
+
+.data-value {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-primary);
+}
+
+.source-row {
+    margin-top: 2px;
+    padding-top: 2px;
+    border-top: 1px dashed var(--color-border);
+}
+
+.source-tag {
+    background: var(--color-primary);
+    color: white;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-size: 9px;
+}
+
+.bus-data-offline {
+    text-align: center;
+    padding: var(--spacing-sm);
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+/* ========== 断路器状态矩阵 ========== */
+.breaker-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.breaker-status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-sm);
+}
+
+.breaker-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.breaker-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.circuit-line {
+    width: 2px;
+    height: 8px;
+    background: var(--color-bus-off);
+}
+
+.circuit-line.energized {
+    background: var(--color-success);
+    box-shadow: 0 0 4px var(--color-success);
+}
+
+.breaker-symbol {
+    width: 28px;
+    height: 14px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 700;
+    color: white;
+    background: var(--color-error);
+}
+
+.breaker-detail {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.pos-badge {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 600;
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-muted);
+}
+
+.pos-badge.connected {
+    background: var(--color-primary);
+    color: white;
+}
+
+.pos-badge.test {
+    background: var(--color-warning);
+    color: black;
+}
+
+.loto-badge {
+    font-size: 12px;
+}
+
+/* ========== 潮流说明 ========== */
+.flow-explanation {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.flow-explanation p {
+    margin-bottom: var(--spacing-xs);
+}
+
+.flow-explanation strong {
+    color: var(--color-primary-light);
+}
+
+.flow-legend {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    border-top: 1px dashed var(--color-border);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 10px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-bus-off);
+}
+
+.legend-dot.energized {
+    background: var(--color-success);
+    box-shadow: 0 0 4px var(--color-success);
+}
+
+/* ========== 水平布局模式 ========== */
+.hmi-panel.horizontal {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-lg);
+    height: auto;
+    overflow: visible;
+    padding: 0;
+}
+
+.hmi-compact-section {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+}
+
+.section-label {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+.compact-status {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.compact-status.ok {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+}
+
+.compact-status.lost {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.compact-status.running {
+    background: rgba(234, 179, 8, 0.2);
+    color: #eab308;
+}
+
+.compact-status.standby {
+    background: rgba(100, 116, 139, 0.2);
+    color: #64748b;
+}
+
+.compact-bus {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.compact-bus.on {
+    color: #22c55e;
+    text-shadow: 0 0 6px #22c55e;
+}
+
+.compact-bus.off {
+    color: #64748b;
+}
+
+.compact-breaker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.compact-breaker.closed {
+    color: #22c55e;
+}
+
+.compact-breaker.open {
+    color: #64748b;
+}

@@ -1,0 +1,627 @@
+/**
+ * 设备组件样式
+ */
+
+/* ============ 设备卡片基础样式 ============ */
+.device-card {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.device-card:hover {
+    border-color: var(--color-border-light);
+    box-shadow: var(--shadow-md);
+}
+
+.device-card.selected {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-glow-primary);
+}
+
+.device-card.has-loto {
+    border-color: var(--color-warning);
+}
+
+/* ============ 设备头部 ============ */
+.device-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.device-id {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.device-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.device-type-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    background: var(--color-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+
+/* ============ 状态指示器 ============ */
+.device-indicators {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.indicator {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast);
+}
+
+.indicator.closed {
+    background: var(--color-breaker-closed);
+    color: white;
+    box-shadow: var(--shadow-glow-success);
+}
+
+.indicator.open {
+    background: var(--color-breaker-open);
+    color: white;
+    box-shadow: var(--shadow-glow-error);
+}
+
+.indicator-label {
+    font-family: var(--font-mono);
+}
+
+/* ============ 位置指示器 ============ */
+.position-indicator {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.pos-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+}
+
+.pos-dot.active {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* ============ 控制面板 ============ */
+.device-controls {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.control-row {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.control-row.main-controls {
+    margin-top: var(--spacing-sm);
+}
+
+.btn-sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    flex: 1;
+}
+
+/* ============ 储能按钮状态 ============ */
+.charge-btn {
+    transition: all var(--transition-normal);
+}
+
+.charge-btn.charging {
+    background: var(--color-warning);
+    color: white;
+    animation: pulse 1s infinite;
+}
+
+.charge-btn.charged {
+    background: var(--color-success);
+    color: white;
+}
+
+/* ============ LOTO 警示牌 ============ */
+.loto-tag {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background: var(--color-warning);
+    color: #000;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+    box-shadow: var(--shadow-md);
+    z-index: 10;
+}
+
+.loto-control {
+    justify-content: center;
+}
+
+/* ============ 旋转手柄开关样式 ============ */
+.rotary-handle-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.rotary-handle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+    border-radius: var(--radius-full);
+    position: relative;
+    border: 3px solid #444;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.handle-grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 8px;
+    background: linear-gradient(to bottom, #555 0%, #333 100%);
+    border-radius: 4px;
+    transform: translate(-50%, -50%);
+}
+
+.handle-labels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.handle-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+}
+
+.handle-label.active {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+/* ============ ATS ASCO 样式 ============ */
+.asco-panel {
+    background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 100%);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    color: #333;
+}
+
+.asco-mode {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid #bbb;
+}
+
+.mode-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: #666;
+}
+
+.mode-value {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.mode-value.auto {
+    color: var(--color-success);
+}
+
+.mode-value.manual {
+    color: var(--color-warning);
+}
+
+.asco-sources {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.source-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+}
+
+.led {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid #999;
+}
+
+.led.off {
+    background: #666;
+}
+
+.led.green {
+    background: var(--color-success);
+    box-shadow: 0 0 8px var(--color-success);
+}
+
+.led.red {
+    background: var(--color-error);
+    box-shadow: 0 0 8px var(--color-error);
+}
+
+.asco-output {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.output-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: #666;
+}
+
+.output-status {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.output-status.closed {
+    color: var(--color-success);
+}
+
+.output-status.open {
+    color: var(--color-error);
+}
+
+.ats-contacts-display {
+    display: flex;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-family: var(--font-mono);
+}
+
+.contact {
+    padding: 2px 6px;
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+}
+
+
+.charge-btn.charged {
+    background: var(--color-success);
+    color: white;
+}
+
+/* ============ LOTO 警示牌 ============ */
+.loto-tag {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background: var(--color-warning);
+    color: #000;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+    box-shadow: var(--shadow-md);
+    z-index: 10;
+}
+
+.loto-control {
+    justify-content: center;
+}
+
+/* ============ 旋转手柄开关样式 ============ */
+.rotary-handle-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.rotary-handle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+    border-radius: var(--radius-full);
+    position: relative;
+    border: 3px solid #444;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.handle-grip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 8px;
+    background: linear-gradient(to bottom, #555 0%, #333 100%);
+    border-radius: 4px;
+    transform: translate(-50%, -50%);
+}
+
+.handle-labels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.handle-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+}
+
+.handle-label.active {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+/* ============ ATS ASCO 样式 ============ */
+.asco-panel {
+    background: linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 100%);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    color: #333;
+}
+
+.asco-mode {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid #bbb;
+}
+
+.mode-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: #666;
+}
+
+.mode-value {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.mode-value.auto {
+    color: var(--color-success);
+}
+
+.mode-value.manual {
+    color: var(--color-warning);
+}
+
+.asco-sources {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.source-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+}
+
+.led {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid #999;
+}
+
+.led.off {
+    background: #666;
+}
+
+.led.green {
+    background: var(--color-success);
+    box-shadow: 0 0 8px var(--color-success);
+}
+
+.led.red {
+    background: var(--color-error);
+    box-shadow: 0 0 8px var(--color-error);
+}
+
+.asco-output {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.output-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: #666;
+}
+
+.output-status {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.output-status.closed {
+    color: var(--color-success);
+}
+
+.output-status.open {
+    color: var(--color-error);
+}
+
+.ats-contacts-display {
+    display: flex;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-family: var(--font-mono);
+}
+
+.contact {
+    padding: 2px 6px;
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+}
+
+.contact.closed {
+    background: var(--color-success);
+    color: white;
+}
+
+.source-select {
+    justify-content: center;
+}
+
+/* ============ MT32 位置触点指示 (CE/CT/CD) ============ */
+.position-contacts {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-sm);
+}
+
+.contacts-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.contact-leds {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.contact-led {
+    width: 24px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    background: #333;
+    color: #666;
+    border-radius: var(--radius-xs);
+    border: 1px solid #444;
+    transition: all var(--transition-fast);
+}
+
+.contact-led.active {
+    background: var(--color-success);
+    color: white;
+    border-color: var(--color-success);
+    box-shadow: 0 0 6px var(--color-success);
+}
+
+/* ============ 接入状态指示 ============ */
+.engagement-status {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-sm);
+}
+
+.engage-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+}
+
+.engage-label {
+    color: var(--color-text-muted);
+}
+
+.engage-value {
+    font-weight: 600;
+    color: var(--color-error);
+    transition: all var(--transition-fast);
+}
+
+.engage-item.engaged .engage-value {
+    color: var(--color-success);
+}

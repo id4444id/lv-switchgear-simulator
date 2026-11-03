@@ -1,0 +1,456 @@
+{
+    "colors": {
+        "cabinet": "#e8e4dc",
+        "door": "#d8d4cc",
+        "topStrip": "#1e3a5f",
+        "breaker": "#2d3748",
+        "floor": "#228b22",
+        "buttonRed": "#dc2626",
+        "buttonGreen": "#16a34a",
+        "warning": "#fbbf24",
+        "busbar": "#b87333"
+    },
+    "quadrants": {
+        "T1": {
+            "cx": -12,
+            "cz": -8,
+            "label": "1# 变压器区",
+            "labelColor": "#3b82f6",
+            "busLabel": "BUS1"
+        },
+        "T2": {
+            "cx": -12,
+            "cz": 8,
+            "label": "2# 变压器区",
+            "labelColor": "#f97316",
+            "busLabel": "BUS2"
+        },
+        "T3": {
+            "cx": 12,
+            "cz": 8,
+            "label": "3# 变压器区",
+            "labelColor": "#3b82f6",
+            "busLabel": "BUS3"
+        },
+        "T4": {
+            "cx": 12,
+            "cz": -8,
+            "label": "4# 变压器区",
+            "labelColor": "#f97316",
+            "busLabel": "BUS4"
+        }
+    },
+    "cabinets": {
+        "T1": [
+            {
+                "id": "1AA12",
+                "dx": -5.5,
+                "type": "drawer",
+                "label": "应急照明",
+                "rows": 8
+            },
+            {
+                "id": "1AA11",
+                "dx": -4.5,
+                "type": "drawer",
+                "label": "消控/弱电(主)",
+                "rows": 9
+            },
+            {
+                "id": "1AA10",
+                "dx": -3.5,
+                "type": "drawer",
+                "label": "冷水机组/空调",
+                "rows": 6
+            },
+            {
+                "id": "1AA8",
+                "dx": -2.5,
+                "type": "drawer",
+                "label": "AV/排烟/电梯",
+                "rows": 9
+            },
+            {
+                "id": "1AA7",
+                "dx": -1.5,
+                "type": "drawer",
+                "label": "馈电柜",
+                "rows": 10
+            },
+            {
+                "id": "1AA6",
+                "dx": -0.5,
+                "type": "motor",
+                "label": "冷却塔1(主)",
+                "rows": 1
+            },
+            {
+                "id": "1AA5",
+                "dx": 0.5,
+                "type": "tie",
+                "label": "母联柜",
+                "rating": "3200A"
+            },
+            {
+                "id": "1AA4",
+                "dx": 1.5,
+                "type": "drawer",
+                "label": "冷水机组/备用",
+                "rows": 2
+            },
+            {
+                "id": "1AA3",
+                "dx": 2.5,
+                "type": "filter",
+                "label": "有源滤波柜",
+                "rows": 0
+            },
+            {
+                "id": "1AA2",
+                "dx": 3.5,
+                "type": "capacitor",
+                "label": "无功补偿柜#2",
+                "rows": 0
+            },
+            {
+                "id": "1AA1",
+                "dx": 4.5,
+                "type": "capacitor",
+                "label": "无功补偿柜#1",
+                "rows": 0
+            },
+            {
+                "id": "1AA0",
+                "dx": 5.5,
+                "type": "main",
+                "label": "T1进线柜",
+                "rating": "3200A"
+            }
+        ],
+        "T2": [
+            {
+                "id": "2AA12",
+                "dx": -5.5,
+                "type": "drawer",
+                "label": "裙房照明",
+                "rows": 7
+            },
+            {
+                "id": "2AA11",
+                "dx": -4.5,
+                "type": "drawer",
+                "label": "宴会厅照明",
+                "rows": 7
+            },
+            {
+                "id": "2AA10",
+                "dx": -3.5,
+                "type": "drawer",
+                "label": "SPA/排烟/电梯",
+                "rows": 8
+            },
+            {
+                "id": "2AA9",
+                "dx": -2.5,
+                "type": "drawer",
+                "label": "泳池/SPA/洗衣",
+                "rows": 8
+            },
+            {
+                "id": "2AA8",
+                "dx": -1.5,
+                "type": "drawer",
+                "label": "厨房动力",
+                "rows": 5
+            },
+            {
+                "id": "2AA7",
+                "dx": -0.5,
+                "type": "drawer",
+                "label": "宴会厅动力",
+                "rows": 8
+            },
+            {
+                "id": "2AA5",
+                "dx": 0.5,
+                "type": "switch",
+                "label": "母联柜(旋转)",
+                "rating": "3200A"
+            },
+            {
+                "id": "2AA6",
+                "dx": 1.5,
+                "type": "motor",
+                "label": "冷却泵3(备)",
+                "rows": 1
+            },
+            {
+                "id": "2AA4",
+                "dx": 2.5,
+                "type": "drawer",
+                "label": "冷水机组/锅炉",
+                "rows": 2
+            },
+            {
+                "id": "2AA3",
+                "dx": 3.5,
+                "type": "filter",
+                "label": "有源滤波柜",
+                "rows": 0
+            },
+            {
+                "id": "2AA2",
+                "dx": 4.5,
+                "type": "capacitor",
+                "label": "无功补偿柜#2",
+                "rows": 0
+            },
+            {
+                "id": "2AA1",
+                "dx": 5.5,
+                "type": "capacitor",
+                "label": "无功补偿柜#1",
+                "rows": 0
+            },
+            {
+                "id": "2AA0",
+                "dx": 6.5,
+                "type": "main",
+                "label": "T2进线柜",
+                "rating": "3200A"
+            }
+        ],
+        "T3": [
+            {
+                "id": "3AA0",
+                "dx": -6.0,
+                "type": "main",
+                "label": "T3进线柜",
+                "rating": "3200A"
+            },
+            {
+                "id": "3AA1",
+                "dx": -5.0,
+                "type": "capacitor",
+                "label": "无功补偿柜#1",
+                "rows": 0
+            },
+            {
+                "id": "3AA2",
+                "dx": -4.0,
+                "type": "capacitor",
+                "label": "无功补偿柜#2",
+                "rows": 0
+            },
+            {
+                "id": "3AA3",
+                "dx": -3.0,
+                "type": "filter",
+                "label": "有源滤波柜",
+                "rows": 0
+            },
+            {
+                "id": "3AA4",
+                "dx": -2.0,
+                "type": "drawer",
+                "label": "南侧客房照明干线",
+                "rows": 2
+            },
+            {
+                "id": "3AA5",
+                "dx": -1.0,
+                "type": "drawer",
+                "label": "北侧客房/德国餐厅",
+                "rows": 9
+            },
+            {
+                "id": "3AA6",
+                "dx": 0.0,
+                "type": "tie_loto",
+                "label": "母联柜",
+                "rating": "3200A"
+            },
+            {
+                "id": "3AA7",
+                "dx": 1.0,
+                "type": "ats",
+                "label": "油机切换柜",
+                "rating": "1600A"
+            },
+            {
+                "id": "3AA8",
+                "dx": 2.0,
+                "type": "gen",
+                "label": "发电机进线",
+                "rating": "1600A"
+            },
+            {
+                "id": "3AA9",
+                "dx": 3.0,
+                "type": "drawer",
+                "label": "生活泵/锅炉/空调",
+                "rows": 10
+            },
+            {
+                "id": "3AA10",
+                "dx": 4.0,
+                "type": "drawer",
+                "label": "安防/弱电/照明",
+                "rows": 10
+            },
+            {
+                "id": "3AA11",
+                "dx": 5.0,
+                "type": "drawer",
+                "label": "消防变配电/泵房",
+                "rows": 9
+            },
+            {
+                "id": "3AA12",
+                "dx": 6.0,
+                "type": "drawer",
+                "label": "消控/应急照明",
+                "rows": 9
+            }
+        ],
+        "T4": [
+            {
+                "id": "4AA0",
+                "dx": -5.0,
+                "type": "main",
+                "label": "T4进线柜",
+                "rating": "3200A"
+            },
+            {
+                "id": "4AA1",
+                "dx": -4.0,
+                "type": "capacitor",
+                "label": "无功补偿柜#1",
+                "rows": 0
+            },
+            {
+                "id": "4AA2",
+                "dx": -3.0,
+                "type": "capacitor",
+                "label": "无功补偿柜#2",
+                "rows": 0
+            },
+            {
+                "id": "4AA3",
+                "dx": -2.0,
+                "type": "filter",
+                "label": "有源滤波柜",
+                "rows": 0
+            },
+            {
+                "id": "4AA4",
+                "dx": -1.0,
+                "type": "tie",
+                "label": "ATS常用源馈出",
+                "rating": "1000A"
+            },
+            {
+                "id": "4AA5",
+                "dx": 0.0,
+                "type": "drawer",
+                "label": "厨房/洗衣/充电桩",
+                "rows": 8
+            },
+            {
+                "id": "4AA6",
+                "dx": 1.0,
+                "type": "switch",
+                "label": "母联柜(旋转)",
+                "rating": "2500A"
+            },
+            {
+                "id": "4AA7",
+                "dx": 2.0,
+                "type": "drawer",
+                "label": "生活泵/锅炉/冷库",
+                "rows": 10
+            },
+            {
+                "id": "4AA8",
+                "dx": 3.0,
+                "type": "drawer",
+                "label": "安防/IT/照明",
+                "rows": 10
+            },
+            {
+                "id": "4AA9",
+                "dx": 4.0,
+                "type": "drawer",
+                "label": "变配电所/消防泵",
+                "rows": 9
+            },
+            {
+                "id": "4AA10",
+                "dx": 5.0,
+                "type": "drawer",
+                "label": "消控/应急照明",
+                "rows": 9
+            }
+        ]
+    },
+    "tieLines": [
+        {
+            "id": "T1_T2",
+            "label": "T1-T2 联络",
+            "breaker1Id": "1AA5",
+            "breaker2Id": "2AA5",
+            "quadrants": [
+                "T1",
+                "T2"
+            ],
+            "color": "#06b6d4"
+        },
+        {
+            "id": "T3_T4",
+            "label": "T3-T4 联络",
+            "breaker1Id": "3AA6",
+            "breaker2Id": "4AA6",
+            "quadrants": [
+                "T3",
+                "T4"
+            ],
+            "color": "#06b6d4"
+        }
+    ],
+    "mainsSupply": [
+        {
+            "id": "MAINS_I",
+            "label": "市电 I",
+            "color": "#3b82f6",
+            "targetBuses": [
+                {
+                    "busId": "BUS1",
+                    "breakerId": "1AA0",
+                    "quadrant": "T1"
+                },
+                {
+                    "busId": "BUS3",
+                    "breakerId": "3AA0",
+                    "quadrant": "T3"
+                }
+            ]
+        },
+        {
+            "id": "MAINS_II",
+            "label": "市电 II",
+            "color": "#f97316",
+            "targetBuses": [
+                {
+                    "busId": "BUS2",
+                    "breakerId": "2AA0",
+                    "quadrant": "T2"
+                },
+                {
+                    "busId": "BUS4",
+                    "breakerId": "4AA0",
+                    "quadrant": "T4"
+                }
+            ]
+        }
+    ]
+}

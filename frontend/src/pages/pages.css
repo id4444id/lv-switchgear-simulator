@@ -1,0 +1,323 @@
+/**
+ * 页面样式
+ */
+
+/* ============ 首页样式 ============ */
+.home-page {
+    min-height: 100vh;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
+    padding: var(--spacing-2xl) var(--spacing-lg);
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xl);
+}
+
+.hero-features {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+}
+
+.feature-icon {
+    font-size: 1.25rem;
+}
+
+.scenarios-section {
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.scenarios-section h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.scenario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-sm);
+}
+
+.scenario-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-lg);
+}
+
+.info-section {
+    padding: var(--spacing-xl) var(--spacing-lg);
+    background: var(--color-bg-secondary);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-card {
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+}
+
+.info-card h3 {
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-lg);
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-card li {
+    padding: var(--spacing-xs) 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    position: relative;
+    padding-left: var(--spacing-md);
+}
+
+.info-card li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+}
+
+/* ============ 训练页面样式 ============ */
+.training-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.training-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.back-link {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+}
+
+.training-header h1 {
+    font-size: var(--font-size-lg);
+    margin: 0;
+}
+
+.mode-badge {
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-tertiary);
+}
+
+.mode-badge.demo {
+    background: var(--color-info);
+    color: white;
+}
+
+.mode-badge.practice {
+    background: var(--color-success);
+    color: white;
+}
+
+.mode-badge.exam {
+    background: var(--color-error);
+    color: white;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.score-badge {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-tertiary);
+}
+
+.score-badge.perfect {
+    color: var(--color-success);
+}
+
+.score-badge.good {
+    color: var(--color-primary);
+}
+
+.score-badge.warning {
+    color: var(--color-warning);
+}
+
+.score-badge.fail {
+    color: var(--color-error);
+}
+
+.violations-badge {
+    font-size: var(--font-size-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-error);
+    color: white;
+}
+
+/* ============ 训练内容布局 ============ */
+.training-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.bus-status-panel {
+    width: 200px;
+    padding: var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border-right: 1px solid var(--color-border);
+}
+
+.bus-status-panel h3 {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+.bus-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.bus-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.bus-item.energized {
+    border-left: 3px solid var(--color-success);
+}
+
+.bus-item.de-energized {
+    border-left: 3px solid var(--color-bus-off);
+    opacity: 0.7;
+}
+
+.bus-name {
+    font-family: var(--font-mono);
+    font-weight: 600;
+}
+
+.bus-source {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-left: auto;
+}
+
+.devices-panel {
+    flex: 1;
+    padding: var(--spacing-md);
+    overflow-y: auto;
+}
+
+.guidance-panel {
+    width: 320px;
+    padding: var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border-left: 1px solid var(--color-border);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.guidance-panel h3 {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+}
+
+.objectives-panel {
+    padding: var(--spacing-md);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-lg);
+}
+
+/* ============ 加载状态 ============ */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: var(--spacing-md);
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--color-bg-tertiary);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

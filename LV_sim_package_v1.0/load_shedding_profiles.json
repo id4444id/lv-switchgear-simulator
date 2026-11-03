@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "name": "load_shedding_profiles",
+  "profiles": [
+    {
+      "id": "GEN_LIMITED_ESSENTIALS",
+      "label": "油机容量受限（只保L0/L1）",
+      "strategy": [
+        {
+          "tier": "L2",
+          "action": "SUGGEST_OPEN",
+          "note": "建议切除空调/宴会/泛光等非关键负荷"
+        },
+        {
+          "tier": "L1",
+          "action": "KEEP",
+          "note": "尽量保留应急照明/必要风机/锅炉控制等"
+        },
+        {
+          "tier": "L0",
+          "action": "KEEP",
+          "note": "必须保障消防/消控/关键泵/UPS输入"
+        }
+      ]
+    }
+  ]
+}

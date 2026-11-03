@@ -1,0 +1,468 @@
+/**
+ * Core type definitions for LV Switchgear Simulation
+ */
+
+// ============ Source Types ============
+export enum SourceType {
+  T1 = 'T1',
+  T2 = 'T2',
+  T3 = 'T3',
+  T4 = 'T4',
+  GEN = 'GEN',
+  ATS_NORMAL = 'ATS_NORMAL',
+  ATS_EMERG = 'ATS_EMERG',
+  NONE = 'NONE'
+}
+
+// ============ Device State Types ============
+export type ContactState = 'OPEN' | 'CLOSED';
+export type PositionState = 'DISCONNECTED' | 'TEST' | 'CONNECTED';
+export type LOTOState = 'ON' | 'OFF';
+export type ATSMode = 'AUTO' | 'MANUAL';
+export type ATSSelectedSource = 'NONE' | 'NORMAL' | 'EMERGENCY';
+export type BypassHandle = 'AUTO' | 'BYPASS' | 'ISOLATE';
+
+// ============ Node State ============
+export interface NodeState {
+  id: string;
+  energized: boolean;
+  source: SourceType;
+  conflict: boolean;
+  voltage?: number;
+  activePath?: string[];
+}
+
+// ============ Breaker State ============
+// 位置触点 (CE/CT/CD) - 抽出式断路器位置指示
+export interface PositionContacts {
+  CE: boolean;  // Connected
+  CT: boolean;  // Test
+  CD: boolean;  // Disconnected
+}
+
+// 接入状态 - 一次/二次回路
+export interface EngagementState {
+  primary_clusters: 'ENGAGED' | 'DISENGAGED';   // 一次主回路
+  secondary_control: 'ENGAGED' | 'DISENGAGED';  // 二次控制回路
+}
+
+// 储能状态
+export type SpringEnergy = 'CHARGED' | 'DISCHARGED';
+
+// 脱扣状态
+export type TripState = 'NOT_TRIPPED' | 'TRIPPED';
+
+export interface BreakerState {
+  id: string;
+  contact: ContactState;
+  pos: PositionState;
+  tag_LOTO?: LOTOState;
+  keySlot?: string | null;
+  charged?: boolean;  // 保留向后兼容
+
+  // MT32 真实建模扩展
+  position_contacts?: PositionContacts;
+  engagement?: EngagementState;
+  spring_energy?: SpringEnergy;
+  trip_state?: TripState;
+}
+
+// ============ Fixed Rotary Switch State ============
+export interface FixedRotaryState {
+  id: string;
+  contact: ContactState;
+}
+
+// ============ ATS State ============
+export interface ATSContacts {
+  NORMAL_CONTACT: ContactState;
+  EMERG_CONTACT: ContactState;
+  OUTPUT_ISOLATOR: ContactState;
+}
+
+export interface ATSState {
+  id: string;
+  mode: ATSMode;
+  selectedSource: ATSSelectedSource;
+  bypassHandle: BypassHandle;
+  contacts: ATSContacts;
+}
+
+// ============ Key State ============
+export interface KeyState {
+  keyId: string;
+  location: string; // device ID or 'OPERATOR'
+  linkedDevices: string[];
+}
+
+// ============ Circuit State ============
+export type LoadTier = 'L0' | 'L1' | 'L2';
+
+export interface CircuitState {
+  panelId: string;
+  circuitId: string;
+  name: string;
+  tier: LoadTier;
+  energized: boolean;
+  tags: string[];
+  uncertain?: boolean;
+}
+
+// ============ Generator State ============
+export interface GeneratorState {
+  running: boolean;
+  ready: boolean;
+}
+
+// ============ Sources State ============
+export interface SourcesState {
+  utilityA_ok: boolean;
+  utilityB_ok: boolean;
+  gen: GeneratorState;
+}
+
+// ============ Global State ============
+export interface GlobalState {
+  nodes: Record<string, NodeState>;
+  breakers: Record<string, BreakerState>;
+  switches: Record<string, FixedRotaryState>;
+  ats: Record<string, ATSState>;
+  keys: Record<string, KeyState>;
+  sources: SourcesState;
+  gen: GeneratorState;
+  timestamp: number;
+}
+
+// ============ Action Types ============
+export type ActionType =
+  | 'BREAKER_OPEN'
+  | 'BREAKER_CLOSE'
+  | 'BREAKER_RACK_IN'
+  | 'BREAKER_RACK_OUT'
+  | 'BREAKER_CHARGE'
+  | 'BREAKER_TRIP'     // 脱扣 (保护动作)
+  | 'BREAKER_RESET'    // 复位
+  | 'SWITCH_OPEN'
+  | 'SWITCH_CLOSE'
+  | 'LOTO_ATTACH'
+  | 'LOTO_REMOVE'
+  | 'ATS_SET_SOURCE'
+  | 'ATS_CLOSE_OUTPUT'
+  | 'ATS_OPEN_OUTPUT'
+  | 'ATS_SET_MODE'
+  | 'ATS_INTERNAL_COMMIT'
+  | 'KEY_REMOVE'
+  | 'KEY_INSERT'
+  | 'SOURCE_CHANGE'
+  | 'RACK_IN'  // Alias
+  | 'RACK_OUT' // Alias
+  | 'CLOSE'    // Alias
+  | 'OPEN'     // Alias
+  | 'RESET_TRIP' // Alias
+  | 'CHARGE';    // Alias
+
+export interface BaseAction {
+  type: ActionType;
+  timestamp?: number;
+}
+
+export interface BreakerAction extends BaseAction {
+  type: 'BREAKER_OPEN' | 'BREAKER_CLOSE' | 'BREAKER_RACK_IN' | 'BREAKER_RACK_OUT' | 'BREAKER_CHARGE' | 'BREAKER_TRIP' | 'BREAKER_RESET' | 'RACK_IN' | 'RACK_OUT' | 'CLOSE' | 'OPEN' | 'RESET_TRIP' | 'CHARGE';
+  breakerId: string;
+}
+
+export interface SwitchAction extends BaseAction {
+  type: 'SWITCH_OPEN' | 'SWITCH_CLOSE' | 'CLOSE' | 'OPEN';
+  switchId: string;
+}
+
+export interface LOTOAction extends BaseAction {
+  type: 'LOTO_ATTACH' | 'LOTO_REMOVE';
+  breakerId: string;
+}
+
+export interface ATSAction extends BaseAction {
+  type: 'ATS_SET_SOURCE' | 'ATS_CLOSE_OUTPUT' | 'ATS_OPEN_OUTPUT' | 'ATS_SET_MODE' | 'ATS_INTERNAL_COMMIT';
+  atsId: string;
+  requestedSource?: ATSSelectedSource;
+  mode?: ATSMode;
+}
+
+export interface KeyAction extends BaseAction {
+  type: 'KEY_REMOVE' | 'KEY_INSERT';
+  keyId: string;
+  deviceId: string;
+}
+
+export interface SourceChangeAction extends BaseAction {
+  type: 'SOURCE_CHANGE';
+  payload: Partial<SourcesState>;
+}
+
+export type Action = BreakerAction | SwitchAction | LOTOAction | ATSAction | KeyAction | SourceChangeAction;
+
+// ============ Rule Types ============
+export type RuleSeverity = 'BLOCK' | 'WARNING';
+
+export interface RuleAppliesTo {
+  deviceIds: string[];
+  actions: string[];
+}
+
+export interface Rule {
+  id: string;
+  severity: RuleSeverity;
+  appliesTo: RuleAppliesTo;
+  when: any; // JSON-Logic expression
+  denyIf: any; // JSON-Logic expression
+  denyMessage: string;
+}
+
+export interface RulesConfig {
+  version: string;
+  name: string;
+  description: string;
+  exprLanguage: string;
+  rules: Rule[];
+}
+
+// ============ Topology Types ============
+export type NodeType = 'BUS' | 'LINK' | 'SOURCE' | 'ATS_PORT';
+export type DeviceType = 'ACB_DRAWOUT' | 'ACB_DRAWOUT_WITH_LOTO' | 'SWITCH_FIXED_ROTARY' | 'ATS_ASCO_BYPASS';
+export type EdgeControlKind = 'breaker' | 'switch_fixed_rotary' | 'ats';
+
+export interface TopologyNode {
+  id: string;
+  type: NodeType;
+  label: string;
+}
+
+export interface TopologyDevice {
+  id: string;
+  type: DeviceType;
+  label: string;
+}
+
+export interface EdgeControl {
+  kind: EdgeControlKind;
+  id: string;
+  channel?: string; // For ATS: NORMAL_CONTACT, EMERG_CONTACT, OUTPUT_ISOLATOR
+}
+
+export interface TopologyEdge {
+  id: string;
+  from: string;
+  to: string;
+  control: EdgeControl;
+}
+
+export interface TopologyDefaults {
+  breaker_state: Partial<BreakerState>;
+  switch_fixed_rotary_state: Partial<FixedRotaryState>;
+  ats_state: Partial<ATSState>;
+}
+
+export interface TopologyKeyConfig {
+  keyId: string;
+  defaultLocation: string;
+  linkedDevices: string[];
+  description?: string;
+}
+
+export interface TopologyConfig {
+  version: string;
+  name: string;
+  description: string;
+  nodes: TopologyNode[];
+  devices: TopologyDevice[];
+  edges: TopologyEdge[];
+  defaults: TopologyDefaults;
+  keys?: TopologyKeyConfig[];
+}
+
+// ============ Scenario Types ============
+export interface ScenarioEvent {
+  id: string;
+  type: 'SOURCE_CHANGE' | 'GEN_READY' | 'EXTERNAL_TRIGGER' | 'GEN_STOP';
+  at?: string;
+  afterParam?: string;
+  triggerName?: string;
+  payload?: any;
+  note?: string;
+}
+
+export interface ScriptHint {
+  step: number;
+  text: string;
+}
+
+export interface Objective {
+  id: string;
+  type: 'NODE_ENERGIZED' | 'NO_RULE_VIOLATION';
+  nodeId?: string;
+  mustBe?: boolean;
+  ruleIds?: string[];
+  note?: string;
+}
+
+export interface ScoringConfig {
+  startScore: number;
+  violations: any[];
+}
+
+export interface Scenario {
+  version: string;
+  id: string;
+  name: string;
+  modeOptions: {
+    demo: boolean;
+    practice: boolean;
+    exam: boolean;
+  };
+  parameters: Record<string, number>;
+  initState: {
+    breakers?: Record<string, Partial<BreakerState>>;
+    ats?: Record<string, Partial<ATSState>>;
+    sources?: Partial<SourcesState>;
+  };
+  events: ScenarioEvent[];
+  scriptHints: ScriptHint[];
+  objectives: Objective[];
+  scoring: ScoringConfig;
+}
+
+// ============ Load Types ============
+export interface CircuitConfig {
+  panelId: string;
+  circuitId: string;
+  name: string;
+  tier: LoadTier;
+  uncertain?: boolean;
+  rating?: string;
+  tags?: string[];
+  note?: string;
+}
+
+export interface PanelConfig {
+  label: string;
+  circuits: CircuitConfig[];
+}
+
+export interface LoadsConfig {
+  version: string;
+  name: string;
+  description: string;
+  updatedAt: string;
+  panels: Record<string, PanelConfig>;
+  notes: string[];
+}
+
+// ============ Redundancy Types ============
+export interface RedundancyPair {
+  system: string;
+  main: { panelId: string; circuitId: string };
+  backup: { panelId: string; circuitId: string };
+  uncertain?: boolean;
+  notes?: string;
+}
+
+export interface RedundancyConfig {
+  version: string;
+  name: string;
+  pairs: RedundancyPair[];
+}
+
+// ============ Load Shedding Types ============
+export interface SheddingStrategy {
+  tier: LoadTier;
+  action: 'KEEP' | 'SUGGEST_OPEN';
+  note?: string;
+}
+
+export interface SheddingProfile {
+  id: string;
+  label: string;
+  strategy: SheddingStrategy[];
+}
+
+export interface LoadSheddingConfig {
+  version: string;
+  name: string;
+  profiles: SheddingProfile[];
+}
+
+// ============ Output Types ============
+export type OperatorType = 'TRAINEE' | 'SCRIPT' | 'SYSTEM';
+
+export interface OperationLogEntry {
+  timestamp: number;
+  action: Action;
+  result: 'ALLOWED' | 'BLOCKED';
+  denyReason?: string;
+  operator: OperatorType;
+  stateSnapshot?: string;
+}
+
+export interface EnergizedChange {
+  nodeId: string;
+  from: { energized: boolean; source: SourceType };
+  to: { energized: boolean; source: SourceType };
+}
+
+export interface EnergizedDiff {
+  timestamp: number;
+  changes: EnergizedChange[];
+}
+
+export interface RuleViolation {
+  timestamp: number;
+  ruleId: string;
+  severity: RuleSeverity;
+  message: string;
+  attemptedAction: Action;
+  attemptBlocked?: boolean; // true if the violation was blocked, false if it was a WARNING that was allowed through
+}
+
+export interface ActivePath {
+  nodeId: string;
+  source: SourceType;
+  edgeIds: string[];
+  direction: 'FORWARD' | 'REVERSE';
+}
+
+// ============ Power Flow Result ============
+export interface ConflictInfo {
+  nodeId: string;
+  sources: SourceType[];
+}
+
+export interface PowerFlowResult {
+  nodes: Map<string, NodeState>;
+  paths: Map<string, string[]>;
+  conflicts: ConflictInfo[];
+}
+
+// ============ Rule Evaluation Result ============
+export interface RuleEvalResult {
+  allowed: boolean;
+  ruleId?: string;
+  severity?: RuleSeverity;
+  denyMessage?: string;
+}
+
+// ============ Action Result ============
+export interface ActionResult {
+  success: boolean;
+  allowed: boolean;
+  error?: string;
+  ruleViolation?: RuleViolation;
+  energizedDiff?: EnergizedDiff;
+  newState?: GlobalState;
+}
+
+// ============ Objective Result ============
+export interface ObjectiveResult {
+  id: string;
+  passed: boolean;
+  message?: string;
+}

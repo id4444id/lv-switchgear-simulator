@@ -1,0 +1,239 @@
+{
+  "version": "1.0",
+  "id": "S1_T1_MAINT_TO_T2",
+  "name": "T1检修/退出 → T2转供BUS1 → 恢复",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "分闸 1AA0",
+      "device": "1AA0",
+      "action": "OPEN",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "OPEN",
+          "label": "分闸"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "摇出至断开位"
+        },
+        {
+          "device": "1AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "挂牌"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "投入联络 1AA5 侧",
+      "device": "1AA5",
+      "action": "RACK_IN",
+      "subSteps": [
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "1AA5",
+          "action": "CHARGE",
+          "label": "储能"
+        },
+        {
+          "device": "1AA5",
+          "action": "CLOSE",
+          "label": "合闸"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "投入联络 2AA5 侧",
+      "device": "2AA5",
+      "action": "SWITCH_ON",
+      "subSteps": [
+        {
+          "device": "2AA5",
+          "action": "SWITCH_ON",
+          "label": "旋转至ON"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "验证 BUS1 恢复带电",
+      "device": null,
+      "action": null,
+      "verification": {
+        "type": "NODE_ENERGIZED",
+        "nodeId": "BUS1"
+      }
+    },
+    {
+      "step": 5,
+      "text": "恢复：断开联络",
+      "device": "2AA5",
+      "action": "SWITCH_OFF",
+      "subSteps": [
+        {
+          "device": "2AA5",
+          "action": "SWITCH_OFF",
+          "label": "旋转至OFF"
+        },
+        {
+          "device": "1AA5",
+          "action": "OPEN",
+          "label": "分闸 1AA5"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_OUT",
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_OUT",
+          "label": "摇出至断开位"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "text": "恢复：摇入合闸 1AA0",
+      "device": "1AA0",
+      "action": "RACK_IN",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "LOTO_TAG_OFF",
+          "label": "摘牌"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "1AA0",
+          "action": "CHARGE",
+          "label": "储能"
+        },
+        {
+          "device": "1AA0",
+          "action": "CLOSE",
+          "label": "合闸"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS1",
+      "mustBe": true,
+      "note": "转供后BUS1必须带电"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G1_NO_PARALLEL_T12"
+      ],
+      "note": "不得并列"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": []
+  }
+}

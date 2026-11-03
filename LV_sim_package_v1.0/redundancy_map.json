@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "name": "redundancy_map",
+  "pairs": [
+    {
+      "system": "消防控制中心",
+      "main": {
+        "panelId": "1AA11",
+        "circuitId": "1L7"
+      },
+      "backup": {
+        "panelId": "3AA11",
+        "circuitId": "1L3"
+      },
+      "notes": "ATS反送BUS3后应保障备路带电"
+    },
+    {
+      "system": "弱电机房/核心IT",
+      "main": {
+        "panelId": "1AA11",
+        "circuitId": "1L8"
+      },
+      "backup": {
+        "panelId": "3AA11",
+        "circuitId": "1L4"
+      },
+      "notes": "UPS输入另见 4AA10-1L6"
+    },
+    {
+      "system": "生活水泵",
+      "main": {
+        "panelId": "3AA10",
+        "circuitId": "1L1"
+      },
+      "backup": {
+        "panelId": "4AA6",
+        "circuitId": "1L5"
+      }
+    },
+    {
+      "system": "生活热水泵",
+      "main": {
+        "panelId": "3AA10",
+        "circuitId": "1L2"
+      },
+      "backup": {
+        "panelId": "4AA6",
+        "circuitId": "1L6"
+      }
+    },
+    {
+      "system": "消防水泵",
+      "main": {
+        "panelId": "3AA12",
+        "circuitId": "1L3"
+      },
+      "backup": {
+        "panelId": "4AA6",
+        "circuitId": "1L4"
+      },
+      "uncertain": false,
+      "notes": "主路3AA12-1L3(250A)为主消防泵动力；备路4AA6-1L4(55A)为稳压泵/控制电源。已根据电气设计说明复核确认。"
+    }
+  ]
+}

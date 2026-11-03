@@ -1,0 +1,498 @@
+/**
+ * 增强版 3D 训练页面样式
+ * 三栏布局：左侧操作步骤 | 中间3D场景 | 右侧实时数据
+ */
+
+/* ========== 增强版训练页面 ========== */
+.training-page.enhanced {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header 增强 */
+.training-page.enhanced .training-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-center {
+    display: flex;
+    justify-content: center;
+}
+
+.last-action-hint {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--color-success);
+    border-radius: var(--radius-full);
+    color: white;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.action-device {
+    font-family: var(--font-mono);
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+
+.action-type {
+    font-weight: 500;
+}
+
+/* ========== 两栏布局 ========== */
+.training-content-enhanced {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* 顶部状态栏 */
+.top-status-bar {
+    padding: var(--spacing-xs) var(--spacing-lg);
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* 左侧面板 - 操作步骤 */
+.left-panel {
+    background: var(--color-bg-secondary);
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-tertiary);
+}
+
+.panel-header h2 {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    margin: 0;
+}
+
+.step-progress {
+    font-size: var(--font-size-xs);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.steps-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+/* 步骤卡片 */
+.step-card {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    border-left: 3px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.step-card.active {
+    border-left-color: var(--color-primary);
+    background: rgba(37, 99, 235, 0.15);
+}
+
+.step-card.completed {
+    opacity: 0.5;
+    border-left-color: var(--color-success);
+}
+
+.step-card.pending {
+    opacity: 0.7;
+}
+
+.step-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-card.active .step-number {
+    background: var(--color-primary);
+    color: white;
+}
+
+.step-card.completed .step-number {
+    background: var(--color-success);
+    color: white;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-content p {
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.step-device {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--color-primary-light);
+    font-family: var(--font-mono);
+}
+
+/* 目标区域 */
+.objectives-section {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-tertiary);
+}
+
+.objectives-section h3 {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+}
+
+.objective-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) 0;
+    font-size: var(--font-size-xs);
+}
+
+.objective-row.done {
+    opacity: 0.5;
+}
+
+.objective-row.done .obj-text {
+    text-decoration: line-through;
+}
+
+.obj-check {
+    font-size: 12px;
+}
+
+.obj-text {
+    color: var(--color-text-secondary);
+}
+
+/* ========== 演示控制面板 ========== */
+.demo-controls {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, transparent 100%);
+}
+
+.demo-controls h3 {
+    font-size: var(--font-size-xs);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.demo-buttons {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.demo-btn {
+    flex: 1;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.demo-btn:hover:not(:disabled) {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-primary);
+}
+
+.demo-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.demo-btn.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-color: transparent;
+    color: white;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.demo-btn.reset {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+    background: transparent;
+    border-color: var(--color-text-muted);
+    color: var(--color-text-muted);
+}
+
+.demo-btn.reset:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+/* 速度控制 */
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.speed-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.speed-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.speed-btn {
+    width: 32px;
+    height: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-tertiary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.speed-btn:hover {
+    background: var(--color-bg-secondary);
+}
+
+.speed-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* 模拟按钮 */
+.simulation-buttons {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.sim-btn {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.sim-btn.danger {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: white;
+}
+
+.sim-btn.danger:hover {
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+    transform: translateY(-1px);
+}
+
+.sim-btn.success {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: white;
+}
+
+.sim-btn.success:hover {
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+    transform: translateY(-1px);
+}
+
+.sim-btn.info {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+}
+
+.sim-btn.info:hover {
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    transform: translateY(-1px);
+}
+
+/* ========== 中间面板 - 3D 场景 ========== */
+.center-panel {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0c1222 0%, #1a2744 100%);
+}
+
+.center-panel .scene-container {
+    height: 100%;
+}
+
+.scene-hint {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--spacing-xs) var(--spacing-lg);
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+/* ========== 右侧面板 - 实时数据 ========== */
+.right-panel {
+    background: var(--color-bg-secondary);
+    border-left: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.right-panel .panel-header {
+    flex-shrink: 0;
+}
+
+.right-panel .hmi-panel {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-sm);
+}
+
+/* ========== 响应式调整 ========== */
+@media (max-width: 1200px) {
+    .training-content-enhanced {
+        grid-template-columns: 240px 1fr 280px;
+    }
+}
+
+@media (max-width: 900px) {
+    .training-content-enhanced {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel,
+    .right-panel {
+        display: none;
+    }
+}
+
+/* ========== 动画效果 ========== */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes flowAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.circuit-line.energized {
+    background: linear-gradient(90deg,
+            var(--color-success) 0%,
+            #86efac 50%,
+            var(--color-success) 100%);
+    background-size: 200% 100%;
+    animation: flowAnimation 1s linear infinite;
+}
+
+/* ========== 子步骤样式 ========== */
+.step-action {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 10px;
+    color: var(--color-success);
+}
+
+.sub-steps {
+    margin-top: 8px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+    border-left: 2px solid var(--color-warning);
+}
+
+.sub-steps-label {
+    display: block;
+    font-size: 10px;
+    color: var(--color-warning);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.sub-steps-list {
+    margin: 0;
+    padding-left: 16px;
+}
+
+.sub-step-item {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+    display: flex;
+    gap: 6px;
+}
+
+.sub-step-item .sub-device {
+    font-family: var(--font-mono);
+    color: var(--color-primary-light);
+    font-weight: 600;
+}
+
+.sub-step-item .sub-action {
+    color: var(--color-text-primary);
+}
