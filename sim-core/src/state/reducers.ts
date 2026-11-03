@@ -60,8 +60,11 @@ function syncMT32Fields(breaker: BreakerState): void {
     breaker.trip_state = 'NOT_TRIPPED';
   }
 
-  // 初始化 spring_energy (如果未设置)
-  if (!breaker.spring_energy) {
+  // 统一 charged 与 spring_energy（两个字段表达同一事实，禁止出现互相矛盾的组合）
+  if (breaker.charged === undefined && breaker.spring_energy !== undefined) {
+    breaker.charged = breaker.spring_energy === 'CHARGED';
+  }
+  if (breaker.spring_energy === undefined && breaker.charged !== undefined) {
     breaker.spring_energy = breaker.charged ? 'CHARGED' : 'DISCHARGED';
   }
 }
@@ -105,6 +108,12 @@ export function reduceBreakerClose(state: GlobalState, action: BreakerAction): G
   // Precondition: must be charged (spring energy stored)
   if (breaker.spring_energy === 'DISCHARGED') {
     console.warn(`[Reducer] Cannot close ${action.breakerId}: spring not charged`);
+    return state;
+  }
+
+  // Precondition: must not be tripped（防线：模型校验应先拦截，这里兜底）
+  if (breaker.trip_state === 'TRIPPED') {
+    console.warn(`[Reducer] Cannot close ${action.breakerId}: tripped, must reset first`);
     return state;
   }
 
@@ -711,6 +720,25 @@ export function reduce(state: GlobalState, action: Action): GlobalState {
   // If we got here, action was recognized but missing required fields
   console.warn(`[Reducer] Action missing required fields`);
   return state;
+}
+
+/**
+ * reduce() 能实际执行的动作类型集合（不含 ATS_INTERNAL_COMMIT 这类仅用于规则声明的伪动作）。
+ * 执行入口（BrowserSimulation/ScenarioRunner）用它拒绝未知动作，杜绝"原状态返回=成功"。
+ */
+const KNOWN_ACTION_TYPES: ReadonlySet<string> = new Set([
+  'BREAKER_OPEN', 'BREAKER_CLOSE', 'BREAKER_RACK_IN', 'BREAKER_RACK_OUT', 'BREAKER_CHARGE',
+  'BREAKER_TRIP', 'BREAKER_RESET',
+  'SWITCH_OPEN', 'SWITCH_CLOSE',
+  'LOTO_ATTACH', 'LOTO_REMOVE',
+  'ATS_SET_SOURCE', 'ATS_CLOSE_OUTPUT', 'ATS_OPEN_OUTPUT', 'ATS_SET_MODE',
+  'KEY_REMOVE', 'KEY_INSERT',
+  'SOURCE_CHANGE',
+  'RACK_IN', 'RACK_OUT', 'CLOSE', 'OPEN', 'RESET_TRIP', 'CHARGE'
+]);
+
+export function isKnownActionType(type: string): boolean {
+  return KNOWN_ACTION_TYPES.has(type);
 }
 
 export default reduce;

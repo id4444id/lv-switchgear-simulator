@@ -189,6 +189,7 @@ export class StateStore {
    */
   applyScenarioState(scenarioState: {
     breakers?: Record<string, Partial<BreakerState>>;
+    switches?: Record<string, Partial<FixedRotaryState>>;
     ats?: Record<string, Partial<ATSState>>;
     sources?: Partial<SourcesState>;
   }): void {
@@ -198,10 +199,33 @@ export class StateStore {
     if (scenarioState.breakers) {
       for (const [id, override] of Object.entries(scenarioState.breakers)) {
         if (state.breakers[id]) {
-          state.breakers[id] = { ...state.breakers[id], ...override };
+          const merged = { ...state.breakers[id], ...override };
+          // 初态触碰储能字段时做一致性收敛（charged 与 spring_energy 表达同一事实，
+          // 以 override 意图为准，spring_energy 为规范字段），避免 UI 与校验各信一半
+          if (override.charged !== undefined || override.spring_energy !== undefined) {
+            if (merged.spring_energy !== undefined) {
+              merged.charged = merged.spring_energy === 'CHARGED';
+            } else {
+              merged.spring_energy = merged.charged ? 'CHARGED' : 'DISCHARGED';
+            }
+          }
+          state.breakers[id] = merged;
         } else if (state.switches[id]) {
           // Handle 2AA5 which is a switch
           state.switches[id] = { ...state.switches[id], ...override as Partial<FixedRotaryState> };
+        } else {
+          console.warn(`[StateStore] initState.breakers 引用了未知设备: ${id}（已忽略）`);
+        }
+      }
+    }
+
+    // Apply switch overrides
+    if (scenarioState.switches) {
+      for (const [id, override] of Object.entries(scenarioState.switches)) {
+        if (state.switches[id]) {
+          state.switches[id] = { ...state.switches[id], ...override };
+        } else {
+          console.warn(`[StateStore] initState.switches 引用了未知开关: ${id}（已忽略）`);
         }
       }
     }

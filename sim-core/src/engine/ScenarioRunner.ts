@@ -18,7 +18,7 @@ import {
   RulesConfig
 } from '../types';
 import { StateStore } from '../state/StateStore';
-import { reduce } from '../state/reducers';
+import { reduce, isKnownActionType } from '../state/reducers';
 import { RuleEngine } from './RuleEngine';
 import { PowerFlowSolver } from './PowerFlowSolver';
 import { DeviceModelManager } from '../models';
@@ -44,6 +44,8 @@ export class ScenarioRunner {
   private score: number = 100;
   private isRunning: boolean = false;
   private eventTimers: Map<string, ReturnType<typeof setTimeout>> = new Map();
+  /** "曾经达成"类目标（NODE_ENERGIZED/DEVICE_STATE）的锁存记录；NO_RULE_VIOLATION 不锁存、必须持续满足 */
+  private objectiveAchieved: Set<string> = new Set();
 
   constructor(config: ScenarioRunnerConfig) {
     this.scenario = config.scenario;
@@ -54,6 +56,10 @@ export class ScenarioRunner {
 
     // Initialize device models from topology
     this.deviceModelManager.initFromTopology(config.topology);
+    // 接线钥匙联锁配置（与 BrowserSimulation 保持一致）
+    if (config.topology.keys?.length) {
+      this.deviceModelManager.initKeyInterlocks(config.topology.keys);
+    }
 
     // Initialize state from topology
     this.stateStore.initFromTopology(config.topology);
@@ -209,6 +215,23 @@ export class ScenarioRunner {
   executeAction(action: Action, operator: OperatorType = 'TRAINEE'): ActionResult {
     const currentState = this.stateStore.getState();
 
+    // Step 0: 动作类型白名单
+    if (!isKnownActionType(action.type)) {
+      const logEntry: OperationLogEntry = {
+        timestamp: Date.now(),
+        action,
+        result: 'BLOCKED',
+        denyReason: `未知操作类型: ${action.type}`,
+        operator
+      };
+      this.operationLog.push(logEntry);
+      return {
+        success: false,
+        allowed: false,
+        error: `未知操作类型: ${action.type}`
+      };
+    }
+
     // Create snapshot before action
     const snapshotId = this.stateStore.createSnapshot(`Before ${action.type}`);
 
@@ -267,13 +290,12 @@ export class ScenarioRunner {
       };
     }
 
-    // Step 3: Apply the action (state change)
+    // Step 3: 先在候选状态上完成迁移与潮流求解，全部成功后一次性提交，
+    // 避免"返回失败但设备状态已改变"的半成品状态
     try {
       const oldState = currentState;
       const newState = reduce(currentState, action);
-      this.stateStore.setState(newState);
 
-      // Step 4: Recalculate power flow
       const powerFlowResult = this.powerFlowSolver.solve(newState);
       const stateWithPower = this.powerFlowSolver.updateStateWithPowerFlow(newState, powerFlowResult);
       this.stateStore.setState(stateWithPower);
@@ -308,7 +330,7 @@ export class ScenarioRunner {
       console.log(`[ScenarioRunner] Action failed: ${error.message}`);
       return {
         success: false,
-        allowed: true,
+        allowed: false,
         error: error.message
       };
     }
@@ -359,17 +381,22 @@ export class ScenarioRunner {
           if (objective.nodeId) {
             const node = state.nodes[objective.nodeId];
             const isEnergized = node?.energized || false;
-            passed = objective.mustBe ? isEnergized : !isEnergized;
+            // 可选来源校验：转供类场景要求带电来源正确（如 BUS1 必须来自 T2）
+            const sourceOk = !objective.source || node?.source === objective.source;
+            passed = objective.mustBe ? (isEnergized && sourceOk) : !isEnergized;
             message = passed
-              ? `${objective.nodeId} 带电状态符合预期`
-              : `${objective.nodeId} 带电状态不符合预期 (当前: ${isEnergized}, 期望: ${objective.mustBe})`;
+              ? `${objective.nodeId} 带电状态符合预期${objective.source ? `（来源 ${objective.source}）` : ''}`
+              : `${objective.nodeId} 带电状态不符合预期 (当前: ${isEnergized}` +
+                `${node ? `, 来源: ${node.source}` : ''}, 期望: ${objective.mustBe}` +
+                `${objective.source ? `, 来源: ${objective.source}` : ''})`;
           }
           break;
 
         case 'NO_RULE_VIOLATION':
           if (objective.ruleIds) {
+            // 配置错误（RULE_CONFIG_ERROR）属于系统故障：无论目标是否点名该规则，一律视为违规
             const relevantViolations = this.violations.filter(
-              v => objective.ruleIds!.includes(v.ruleId)
+              v => objective.ruleIds!.includes(v.ruleId) || v.ruleId === 'RULE_CONFIG_ERROR'
             );
             passed = relevantViolations.length === 0;
             message = passed
@@ -377,6 +404,38 @@ export class ScenarioRunner {
               : `触发了 ${relevantViolations.length} 次规则违规`;
           }
           break;
+
+        case 'DEVICE_STATE': {
+          // 兼容历史配置：expect 为规范字段，state 为别名
+          const expected = objective.expect ?? (objective as any).state;
+          if (objective.deviceId && expected && typeof expected === 'object') {
+            const device = (state.breakers[objective.deviceId] ??
+              state.switches[objective.deviceId] ??
+              state.ats[objective.deviceId]) as unknown as Record<string, unknown> | undefined;
+            const mismatches = Object.entries(expected)
+              .filter(([key, value]) => (device as any)?.[key] !== value);
+            passed = !!device && mismatches.length === 0;
+            message = passed
+              ? `${objective.deviceId} 设备状态符合预期`
+              : `${objective.deviceId} 状态不符合预期: ${mismatches
+                  .map(([k, v]) => `${k} 期望 ${JSON.stringify(v)} 实际 ${JSON.stringify((device as any)?.[k] ?? null)}`)
+                  .join(', ')}`;
+          }
+          break;
+        }
+      }
+
+      // 区分"曾经达成"与"必须持续满足"：
+      // 带电/设备状态类目标达成后锁存（如 S1 转供到位后进入恢复阶段，1AA0 会摇回 CONNECTED，
+      // 不锁存则场景永远无法保持完成）；无违规类目标不锁存，后续违规会使其重新失败。
+      const isEverAchieved = objective.type === 'NODE_ENERGIZED' || objective.type === 'DEVICE_STATE';
+      if (isEverAchieved) {
+        if (passed) {
+          this.objectiveAchieved.add(objective.id);
+        } else if (this.objectiveAchieved.has(objective.id)) {
+          passed = true;
+          message += '（曾达成，保持完成）';
+        }
       }
 
       results.push({

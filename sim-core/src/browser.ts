@@ -25,7 +25,7 @@ export { ATS_ASCO_BYPASS } from './models/ATS_ASCO_BYPASS';
 export { KeyInterlockManager } from './models/KeyInterlock';
 
 import { StateStore } from './state/StateStore';
-import { reduce } from './state/reducers';
+import { reduce, isKnownActionType } from './state/reducers';
 import { RuleEngine } from './engine/RuleEngine';
 import { PowerFlowSolver } from './engine/PowerFlowSolver';
 import { ScenarioRunner } from './engine/ScenarioRunner';
@@ -69,6 +69,10 @@ export class BrowserSimulation {
 
         this.deviceModelManager = new DeviceModelManager();
         this.deviceModelManager.initFromTopology(this.topology);
+        // 接线钥匙联锁配置：没有这一步，KEY_INSERT/KEY_REMOVE 会对已配置钥匙报"未知钥匙"
+        if (this.topology.keys?.length) {
+            this.deviceModelManager.initKeyInterlocks(this.topology.keys);
+        }
 
         // Calculate initial power flow
         this.recalculatePowerFlow();
@@ -115,6 +119,15 @@ export class BrowserSimulation {
     executeAction(action: Action): ActionResult {
         const currentState = this.stateStore.getState();
 
+        // Step 0: 动作类型白名单。未知动作必须报错，不允许"原状态返回=成功"
+        if (!isKnownActionType(action.type)) {
+            return {
+                success: false,
+                allowed: false,
+                error: `未知操作类型: ${action.type}`
+            };
+        }
+
         // Step 1: Device model validation
         const deviceCheck = this.deviceModelManager.validateAction(action, currentState);
         if (!deviceCheck.canDo) {
@@ -125,7 +138,7 @@ export class BrowserSimulation {
             };
         }
 
-        // Step 2: Rule engine validation
+        // Step 2: Rule engine validation（求值异常已由引擎转为 configError：allowed=false）
         const ruleResult = this.ruleEngine.evaluate(action, currentState);
         if (!ruleResult.allowed) {
             return {
@@ -136,13 +149,15 @@ export class BrowserSimulation {
             };
         }
 
-        // Step 3: Apply action
+        // Step 3: 先在候选状态上完成迁移与潮流求解，全部成功后一次性提交，
+        // 保证"拒绝/异常的操作不改变状态"
         try {
             const newState = reduce(currentState, action);
-            this.stateStore.setState(newState);
-
-            // Step 4: Recalculate power flow
-            this.recalculatePowerFlow();
+            const solved = this.powerFlowSolver.updateStateWithPowerFlow(
+                newState,
+                this.powerFlowSolver.solve(newState)
+            );
+            this.stateStore.setState(solved);
 
             return {
                 success: true,
@@ -152,7 +167,7 @@ export class BrowserSimulation {
         } catch (error: any) {
             return {
                 success: false,
-                allowed: true,
+                allowed: false,
                 error: error.message
             };
         }

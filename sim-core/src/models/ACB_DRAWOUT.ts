@@ -32,6 +32,9 @@ export class ACB_DRAWOUT {
     if (state.pos !== 'CONNECTED') {
       return { canDo: false, reason: `断路器 ${this.id} 必须处于 CONNECTED 位置才能合闸` };
     }
+    if (state.trip_state === 'TRIPPED') {
+      return { canDo: false, reason: `断路器 ${this.id} 处于脱扣状态，必须先复位（RESET）后才能合闸` };
+    }
     if (!state.charged) {
       return { canDo: false, reason: `断路器 ${this.id} 必须先储能才能合闸` };
     }

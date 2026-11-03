@@ -298,10 +298,16 @@ export interface ScriptHint {
 
 export interface Objective {
   id: string;
-  type: 'NODE_ENERGIZED' | 'NO_RULE_VIOLATION';
+  type: 'NODE_ENERGIZED' | 'NO_RULE_VIOLATION' | 'DEVICE_STATE';
   nodeId?: string;
   mustBe?: boolean;
+  /** NODE_ENERGIZED 可选：要求带电来源（如转供后 BUS1 必须来自 T2） */
+  source?: SourceType | string;
   ruleIds?: string[];
+  /** DEVICE_STATE：目标设备 ID（断路器/旋转开关/ATS） */
+  deviceId?: string;
+  /** DEVICE_STATE：期望的字段键值（规范字段；历史配置中的 state 字段按别名兼容读取） */
+  expect?: Record<string, unknown>;
   note?: string;
 }
 
@@ -322,6 +328,7 @@ export interface Scenario {
   parameters: Record<string, number>;
   initState: {
     breakers?: Record<string, Partial<BreakerState>>;
+    switches?: Record<string, Partial<FixedRotaryState>>;
     ats?: Record<string, Partial<ATSState>>;
     sources?: Partial<SourcesState>;
   };
@@ -448,6 +455,8 @@ export interface RuleEvalResult {
   ruleId?: string;
   severity?: RuleSeverity;
   denyMessage?: string;
+  /** true 表示规则求值失败/配置损坏（系统故障），而非安全违规；此时操作必须被拒绝 */
+  configError?: boolean;
 }
 
 // ============ Action Result ============

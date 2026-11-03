@@ -190,10 +190,16 @@ export interface ScriptHint {
 
 export interface Objective {
     id: string;
-    type: 'NODE_ENERGIZED' | 'NO_RULE_VIOLATION';
+    type: 'NODE_ENERGIZED' | 'NO_RULE_VIOLATION' | 'DEVICE_STATE';
     nodeId?: string;
+    /** NODE_ENERGIZED 可选：要求带电来源（如转供后 BUS1 必须来自 T2） */
+    source?: string;
     ruleIds?: string[];
     mustBe?: boolean;
+    /** DEVICE_STATE：目标设备 ID */
+    deviceId?: string;
+    /** DEVICE_STATE：期望的字段键值（历史配置的 state 字段按别名兼容） */
+    expect?: Record<string, unknown>;
     note?: string;
 }
 

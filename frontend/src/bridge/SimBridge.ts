@@ -59,8 +59,8 @@ const loadScenario = async (scenarioId: string): Promise<Scenario> => {
 function convertAction(action: { type: string; deviceId: string; payload?: Record<string, unknown> }): Action {
     const { type, deviceId, payload } = action;
 
-    // 断路器操作
-    if (['OPEN', 'CLOSE', 'RACK_IN', 'RACK_OUT'].includes(type)) {
+    // 断路器操作（RESET_TRIP 为脱扣复位，reducer 侧 case 'RESET_TRIP'）
+    if (['OPEN', 'CLOSE', 'RACK_IN', 'RACK_OUT', 'RESET_TRIP'].includes(type)) {
         return { type: type as any, breakerId: deviceId } as Action;
     }
 
@@ -114,6 +114,18 @@ function convertAction(action: { type: string; deviceId: string; payload?: Recor
 }
 
 // ============ SimBridge 类 ============
+
+/**
+ * convertAction 能映射的操作类型集合。之外的类型直接拒绝，
+ * 不允许落入"原样透传 → reducer 返回原状态 → 上层视为成功"的虚假成功路径。
+ */
+const CONVERTIBLE_ACTION_TYPES: ReadonlySet<string> = new Set([
+    'OPEN', 'CLOSE', 'RACK_IN', 'RACK_OUT', 'RESET_TRIP', 'CHARGE',
+    'LOTO_TAG_ON', 'LOTO_TAG_OFF',
+    'SWITCH_ON', 'SWITCH_OFF',
+    'ATS_SET_SOURCE', 'ATS_CLOSE_OUTPUT', 'ATS_OPEN_OUTPUT',
+    'KEY_INSERT', 'KEY_REMOVE',
+]);
 
 export class SimBridge {
     private simulation: BrowserSimulation | null = null;
@@ -171,6 +183,11 @@ export class SimBridge {
     dispatch(action: { type: string; deviceId: string; payload?: Record<string, unknown> }): FrontendActionResult {
         if (!this.simulation) {
             return { success: false, blocked: true, message: '仿真引擎未初始化' };
+        }
+
+        // 未映射的操作类型直接报错，杜绝未知动作返回成功
+        if (!CONVERTIBLE_ACTION_TYPES.has(action.type)) {
+            return { success: false, blocked: false, message: `未知操作类型: ${action.type}` };
         }
 
         // 转换 Action 格式

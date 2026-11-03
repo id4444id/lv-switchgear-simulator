@@ -221,7 +221,8 @@
       "type": "NODE_ENERGIZED",
       "nodeId": "BUS1",
       "mustBe": true,
-      "note": "转供后BUS1必须带电"
+      "note": "转供后BUS1必须带电且来源为T2",
+      "source": "T2"
     },
     {
       "id": "OBJ2",
@@ -230,6 +231,15 @@
         "G1_NO_PARALLEL_T12"
       ],
       "note": "不得并列"
+    },
+    {
+      "id": "OBJ3",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "1AA0 必须摇出至分离位（检修隔离，零操作不得通过）"
     }
   ],
   "scoring": {

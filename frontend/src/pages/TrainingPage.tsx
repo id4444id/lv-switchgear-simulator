@@ -264,29 +264,45 @@ export function TrainingPage() {
     // 自动检测目标完成状态
     useEffect(() => {
         objectives.forEach(obj => {
-            if (obj.completed) return; // 已完成的跳过
-
-            let isCompleted = false;
+            let isCompleted: boolean | undefined;
 
             // 根据目标类型检测完成条件
             if (obj.type === 'NODE_ENERGIZED' && obj.nodeId) {
                 const node = nodes[obj.nodeId];
-                isCompleted = node?.energized === obj.mustBe;
+                if (node === undefined) return;
+                const energizedOk = node.energized === obj.mustBe;
+                // 带电类目标：可选来源校验（如转供后 BUS1 必须来自 T2）
+                const sourceOk = !obj.mustBe || !obj.source || node.source === obj.source;
+                isCompleted = energizedOk && sourceOk;
+            } else if (obj.type === 'DEVICE_STATE' && obj.deviceId) {
+                // 兼容历史配置：expect 为规范字段，state 为别名
+                const expected = obj.expect ?? (obj as { state?: Record<string, unknown> }).state;
+                if (!expected) return;
+                const device = (breakers[obj.deviceId] ?? switches[obj.deviceId] ?? ats[obj.deviceId]) as unknown as Record<string, unknown> | undefined;
+                if (!device) return;
+                isCompleted = Object.entries(expected).every(([key, value]) => device[key] === value);
             } else if (obj.type === 'NO_RULE_VIOLATION') {
-                // 检查是否有违规的规则
-                const violatedRules = violations.filter(v =>
-                    obj.ruleIds?.includes(v.ruleId)
+                // 必须持续满足：不锁存，后续违规会撤销完成状态（含系统级规则配置错误）
+                const hasViolation = violations.some(v =>
+                    obj.ruleIds?.includes(v.ruleId) || v.ruleId === 'RULE_CONFIG_ERROR'
                 );
-                isCompleted = violatedRules.length === 0;
+                isCompleted = !hasViolation;
+            } else {
+                return;
             }
-            // 注意: DEVICE_STATE 类型需要先扩展 ObjectiveStatus 接口才能支持
 
-            if (isCompleted) {
-                updateObjective(obj.id, true);
-                toast.success(`目标完成: ${obj.note}`);
+            // 带电/设备状态类目标"曾经达成"即锁存；无违规类目标双向更新
+            const isEverAchieved = obj.type !== 'NO_RULE_VIOLATION';
+            const shouldUpdate = isEverAchieved ? (isCompleted && !obj.completed) : (obj.completed !== isCompleted);
+
+            if (shouldUpdate) {
+                updateObjective(obj.id, isEverAchieved ? true : isCompleted);
+                if (isCompleted && !obj.completed) {
+                    toast.success(`目标完成: ${obj.note}`);
+                }
             }
         });
-    }, [nodes, breakers, violations, objectives, updateObjective, toast]);
+    }, [nodes, breakers, switches, ats, violations, objectives, updateObjective, toast]);
 
     // 自动演示速度映射 (毫秒)
     const speedMap = { slow: 4000, normal: 2000, fast: 1000 };

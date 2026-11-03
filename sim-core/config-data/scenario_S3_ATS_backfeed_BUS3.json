@@ -338,7 +338,8 @@
       "type": "NODE_ENERGIZED",
       "nodeId": "BUS3",
       "mustBe": true,
-      "note": "油机阶段BUS3必须恢复带电"
+      "note": "油机阶段BUS3必须恢复带电，且回切后来源必须为 T3",
+      "source": "T3"
     },
     {
       "id": "OBJ2",
@@ -348,7 +349,8 @@
         "R2_ATS_MUTUAL_EXCLUSION_BBM",
         "R3_HARD_BLOCK_TIE_DURING_ATS_BACKFEED",
         "R4_LOTO_TAG_BLOCKS_3AA6",
-        "G2_NO_PARALLEL_T34"
+        "G2_NO_PARALLEL_T34",
+        "G_MULTI_SOURCE"
       ],
       "note": "关键闭锁不得触发"
     },
