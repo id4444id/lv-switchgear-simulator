@@ -62,6 +62,16 @@ export class ConfigLoader {
    * 文件缺失返回 null（旧配置兼容路径）；文件存在则先校验，
    * 坏配置抛出可定位错误（fail-fast），不允许静默当作虚拟设备继续运行。
    */
+  /** 加载支路物业服务映射（I5-03）；缺失返回 null（服务展示降级为基本带电） */
+  loadServiceMap(): any | null {
+    try {
+      return this.loadJson<any>('service-map.json');
+    } catch (err: any) {
+      if (err?.code === 'ENOENT') return null;
+      throw new Error(`service-map.json 解析失败: ${err.message}`);
+    }
+  }
+
   loadDeviceProfiles(topology?: TopologyConfig): DeviceProfilesConfig | null {
     let config: DeviceProfilesConfig;
     try {

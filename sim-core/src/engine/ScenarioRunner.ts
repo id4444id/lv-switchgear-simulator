@@ -28,6 +28,8 @@ import { PowerFlowSolver } from './PowerFlowSolver';
 import { DeviceModelManager } from '../models';
 import { validateScenario } from '../config/validate';
 import { ProcedureEngine } from './ProcedureEngine';
+import { ServiceEngine } from './ServiceEngine';
+import { FaultEngine } from './FaultEngine';
 import { SESSION_SCHEMA_VERSION } from './sessionSchema';
 
 /** 状态指纹（忽略 timestamp）：用于无变化检测 */
@@ -48,6 +50,11 @@ export interface ScenarioRunnerConfig {
   mode?: 'demo' | 'practice' | 'exam';
   /** 设备行为配置（I1-04）：电动再储能等行为按配置驱动 */
   deviceProfiles?: DeviceProfilesConfig;
+  /** 支路物业服务映射（I5-03）：提供后启用服务状态机 */
+  serviceMap?: any;
+  /** 故障引擎（I5-01）：外部创建以共享时钟，或仅注入 faultClock */
+  faultEngine?: FaultEngine;
+  faultClock?: any;
 }
 
 export class ScenarioRunner {
@@ -60,6 +67,10 @@ export class ScenarioRunner {
   readonly procedure: ProcedureEngine | null = null;
   /** 最近一次关键供电（带电状态）变化时的状态版本（I4-02b 证据失效依据） */
   private lastPowerChangeVersion: number = 0;
+  /** 支路物业服务引擎（I5-03/04）：场景配置提供 serviceMap 时创建 */
+  services: ServiceEngine | null = null;
+  /** 故障引擎（I5-01）：教员注入与课程排查 */
+  faults: FaultEngine | null = null;
   private scenario: Scenario;
   private stateStore: StateStore;
   private ruleEngine: RuleEngine;
@@ -112,6 +123,7 @@ export class ScenarioRunner {
         })
       : null;
     this.lastPowerChangeVersion = this.stateStore.getVersion();
+    this.faults = config.faultEngine ?? new FaultEngine(config.faultClock ?? this.clock);
 
     // Initialize device models from topology
     this.deviceModelManager.initFromTopology(config.topology);
@@ -130,6 +142,13 @@ export class ScenarioRunner {
 
     // Calculate initial power flow
     this.recalculatePowerFlow();
+
+    // I5-03/04：服务引擎在初态潮流之后建立（首次见电语义正确）
+    if (config.serviceMap) {
+      this.services = new ServiceEngine(config.serviceMap, this.clock, () => this.stateStore.getState());
+      this.services.observe(this.stateStore.getState());
+      this.services.refresh(this.stateStore.getState());
+    }
 
     // Initialize event queue
     this.eventQueue = [...this.scenario.events];
@@ -389,6 +408,9 @@ export class ScenarioRunner {
         if (powerChanged) {
           this.lastPowerChangeVersion = this.stateStore.getVersion();
         }
+        // I5-03：供电/开关变化后重算支路与服务状态（恢复延时走会话时钟）
+        this.services?.observe(outcome.newState);
+        this.services?.refresh(outcome.newState);
 
         const diffChanges = this.powerFlowSolver.calculateDiff(oldState, outcome.newState);
         const energizedDiff: EnergizedDiff = {
@@ -640,7 +662,8 @@ export class ScenarioRunner {
       objectiveAchieved: [...this.objectiveAchieved],
       triggeredEventIds: [...this.triggeredEvents],
       pendingEvents: pending,
-      operationLog: this.operationLog
+      operationLog: this.operationLog,
+      services: this.services?.exportState()
     };
   }
 
@@ -667,6 +690,8 @@ export class ScenarioRunner {
     this.objectiveAchieved = new Set(snapshot.objectiveAchieved);
     this.triggeredEvents = new Set(snapshot.triggeredEventIds);
     this.procedure?.restoreEvidence((snapshot as any).evidence ?? []);
+    // I5-04：服务状态纳入快照恢复（等待中的恢复任务按配置重排由 refresh 自然处理）
+    this.services?.restoreState((snapshot.services ?? []) as any);
 
     // 重排未触发事件：按剩余仿真时间
     for (const pending of snapshot.pendingEvents ?? []) {

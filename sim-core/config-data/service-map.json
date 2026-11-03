@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "note": "首批四类代表性教学服务（I5-03c）：照明/电梯/生活供水/IT。支路归属为教学假设（依据缺失，evidence 标注），非首批回路保持基本带电展示。",
+  "branches": [
+    {
+      "id": "BR_LIGHT_1",
+      "service": "lighting",
+      "label": "公共照明（教学）",
+      "busId": "BUS1",
+      "switchId": null,
+      "loadId": "LOAD_LIGHT_1",
+      "evidence": {
+        "source": "teaching",
+        "quote": "照明支路挂接 1AA3 为教学假设，现场回路未核验"
+      },
+      "directConnected": true,
+      "note": "教学直连负荷：回路级开关未建模（范围外），带电由上级母线直接决定"
+    },
+    {
+      "id": "BR_ELEV_1",
+      "service": "elevator",
+      "label": "客梯（教学）",
+      "busId": "BUS1",
+      "switchId": null,
+      "loadId": "LOAD_ELEV_1",
+      "backup": {
+        "busId": "BUS3",
+        "note": "消防/重要负荷双电源教学映射"
+      },
+      "evidence": {
+        "source": "teaching",
+        "quote": "电梯双电源末端互投为教学简化"
+      },
+      "directConnected": true,
+      "note": "教学直连负荷：回路级开关未建模（范围外），带电由上级母线直接决定"
+    },
+    {
+      "id": "BR_PUMP_1",
+      "service": "water",
+      "label": "生活水泵（教学）",
+      "busId": "BUS3",
+      "switchId": null,
+      "loadId": "LOAD_PUMP_1",
+      "evidence": {
+        "source": "teaching",
+        "quote": "水泵挂接 BUS3（应急母线）为教学假设"
+      },
+      "directConnected": true,
+      "note": "教学直连负荷：回路级开关未建模（范围外），带电由上级母线直接决定"
+    },
+    {
+      "id": "BR_IT_1",
+      "service": "it",
+      "label": "IT 机房 UPS（教学）",
+      "busId": "BUS3",
+      "switchId": null,
+      "loadId": "LOAD_IT_1",
+      "backup": {
+        "busId": "BUS1",
+        "note": "IT 双电源教学映射"
+      },
+      "evidence": {
+        "source": "teaching",
+        "quote": "IT 机房双电源为教学假设"
+      },
+      "directConnected": true,
+      "note": "教学直连负荷：回路级开关未建模（范围外），带电由上级母线直接决定"
+    }
+  ],
+  "recovery": {
+    "defaultDelayMs": 2000,
+    "note": "恢复延时为教学值（I5-04a）：支路开关合闸后服务经延时恢复，上级合闸不立即恢复全部服务"
+  }
+}

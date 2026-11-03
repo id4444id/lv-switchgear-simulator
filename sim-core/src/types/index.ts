@@ -662,4 +662,6 @@ export interface SessionSnapshot {
   /** 待执行事件：保存类型与剩余时间，而非函数 */
   pendingEvents: Array<{ eventId: string; remainingMs: number }>;
   operationLog?: OperationLogEntry[];
+  /** 支路服务状态（I5-04：状态纳入快照） */
+  services?: Array<{ branchId: string; status: string; outageSince?: number }>;
 }
