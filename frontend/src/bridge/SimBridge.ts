@@ -239,8 +239,8 @@ export class SimBridge {
         let coreAction: Action;
         try {
             coreAction = convertAction(action);
-        } catch (e: any) {
-            return { success: false, blocked: false, message: e.message, errorCode: 'UNKNOWN_TYPE' };
+        } catch (e: unknown) {
+            return { success: false, blocked: false, message: e instanceof Error ? e.message : String(e), errorCode: 'UNKNOWN_TYPE' };
         }
 
         const result = 'executeAction' in sim && sim instanceof ScenarioRunner
@@ -348,7 +348,7 @@ export class SimBridge {
                 utilityA_ok: utility === 'A' || utility === 'BOTH' ? false : undefined,
                 utilityB_ok: utility === 'B' || utility === 'BOTH' ? false : undefined
             }
-        } as any;
+        } as unknown as import('lv-switchgear-sim-core').Action;
 
         this.executeInternal(sourceChange);
         this.notifyListeners();
@@ -362,7 +362,7 @@ export class SimBridge {
         const genStart: Action = {
             type: 'SOURCE_CHANGE',
             payload: { gen: { running: true, ready: false } }
-        } as any;
+        } as unknown as import('lv-switchgear-sim-core').Action;
         this.executeInternal(genStart);
 
         let delay = 1000;
@@ -375,7 +375,7 @@ export class SimBridge {
             const genReady: Action = {
                 type: 'SOURCE_CHANGE',
                 payload: { gen: { running: true, ready: true } }
-            } as any;
+            } as unknown as import('lv-switchgear-sim-core').Action;
             this.executeInternal(genReady);
             this.notifyListeners();
         }, delay);
@@ -397,7 +397,7 @@ export class SimBridge {
                 utilityA_ok: utility === 'A' || utility === 'BOTH' ? true : undefined,
                 utilityB_ok: utility === 'B' || utility === 'BOTH' ? true : undefined
             }
-        } as any;
+        } as unknown as import('lv-switchgear-sim-core').Action;
 
         this.executeInternal(sourceChange);
         this.notifyListeners();

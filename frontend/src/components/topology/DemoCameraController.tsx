@@ -6,6 +6,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 
 interface DemoCameraControllerProps {
@@ -19,7 +20,7 @@ const lerp = (start: number, end: number, alpha: number) => start + (end - start
 
 export function DemoCameraController({ targetPosition, demoMode, zoomIn = false }: DemoCameraControllerProps) {
     const { camera } = useThree();
-    const controlsRef = useRef<any>(null);
+    const controlsRef = useRef<OrbitControlsImpl | null>(null);
 
     // 用户是否已交互过 - 一旦交互就永久禁用自动追踪
     const [hasUserInteracted, setHasUserInteracted] = useState(false);
@@ -73,15 +74,18 @@ export function DemoCameraController({ targetPosition, demoMode, zoomIn = false 
             const controls = controlsRef.current;
             const alpha = 0.03; // 动画速度 (0-1, 越小越慢)
 
-            // 平滑移动相机位置
+            // 平滑移动相机位置（r3f 帧循环内相机姿态变更，块级豁免）
+            /* eslint-disable react-hooks/immutability */
             camera.position.x = lerp(camera.position.x, cameraTargetRef.current.x, alpha);
             camera.position.y = lerp(camera.position.y, cameraTargetRef.current.y, alpha);
             camera.position.z = lerp(camera.position.z, cameraTargetRef.current.z, alpha);
 
-            // 平滑移动观察目标
+            // 平滑移动观察目标（r3f 帧循环内的对象变更，块级豁免）
+            /* eslint-disable react-hooks/immutability */
             controls.target.x = lerp(controls.target.x, targetRef.current.x, alpha);
             controls.target.y = lerp(controls.target.y, targetRef.current.y, alpha);
             controls.target.z = lerp(controls.target.z, targetRef.current.z, alpha);
+            /* eslint-enable react-hooks/immutability */
 
             controls.update();
         }

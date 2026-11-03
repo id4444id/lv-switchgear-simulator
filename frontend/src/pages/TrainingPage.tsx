@@ -48,7 +48,12 @@ export function TrainingPage() {
 
     const [isLoading, setIsLoading] = useState(true);
     const [scenario, setScenario] = useState<Scenario | null>(null);
-    const [lastAction, setLastAction] = useState<{ deviceId: string; type: string; time: number } | null>(null);
+    const [lastAction, setLastAction] = useState<{ deviceId: string; type: string; time: number; recent: boolean } | null>(null);
+    const lastActionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const scenarioRef = useRef<Scenario | null>(null);
+    useEffect(() => {
+        scenarioRef.current = scenario;
+    }, [scenario]);
     const [sources, setSources] = useState({ utilityA_ok: true, utilityB_ok: true });
     const [gen, setGen] = useState({ running: false, ready: false });
 
@@ -137,6 +142,21 @@ export function TrainingPage() {
         };
     }, [scenarioId]);
 
+    // 获取操作描述文本
+    const getActionText = (type: string): string => {
+        const texts: Record<string, string> = {
+            'OPEN': '分闸完成',
+            'CLOSE': '合闸完成',
+            'RACK_IN': '摇入一档',
+            'RACK_OUT': '摇出一档',
+            'LOTO_TAG_ON': '挂牌完成',
+            'LOTO_TAG_OFF': '摘牌完成',
+            'SWITCH_ON': '开关闭合',
+            'SWITCH_OFF': '开关断开',
+        };
+        return texts[type] || '操作完成';
+    };
+
     /**
      * 处理设备操作 —— 全页面唯一的命令入口。
      * 各组件（3D 面板/柜内操作/ATS）都通过 onAction 调到这里，由 bridge.dispatch
@@ -148,7 +168,11 @@ export function TrainingPage() {
         const result = bridge.dispatch({ type: action.type, deviceId: action.deviceId, payload: action.payload });
 
         // 记录最后操作用于高亮显示
-        setLastAction({ deviceId: action.deviceId, type: action.type, time: Date.now() });
+        if (lastActionTimerRef.current) clearTimeout(lastActionTimerRef.current);
+        setLastAction({ deviceId: action.deviceId, type: action.type, time: Date.now(), recent: true });
+        lastActionTimerRef.current = setTimeout(() => {
+            setLastAction(prev => (prev ? { ...prev, recent: false } : prev));
+        }, 3000);
 
         // 无变化（重复合闸等）不算有效操作：记入历史但不提示成功
         if (result.noChange) {
@@ -212,7 +236,7 @@ export function TrainingPage() {
     // Demo mode: 显示教学提示
     useEffect(() => {
         if (mode === 'demo' && scriptHints.length > 0) {
-            setShowDemoHint(true);
+            queueMicrotask(() => setShowDemoHint(true));
         }
     }, [mode, currentStep, scriptHints]);
 
@@ -290,9 +314,9 @@ export function TrainingPage() {
         prevBreakersRef.current = { ...breakers };
         prevNodesRef.current = { ...nodes };
 
-        // 添加变化到显示列表 - 保留更多历史记录
+        // 添加变化到显示列表 - 保留更多历史记录（延后到微任务，避免 effect 内同步 setState）
         if (changes.length > 0) {
-            setStateChanges(prev => [...prev, ...changes].slice(-30)); // 最多保留30条
+            queueMicrotask(() => setStateChanges(prev => [...prev, ...changes].slice(-30)));
         }
     }, [breakers, nodes]);
 
@@ -420,20 +444,6 @@ export function TrainingPage() {
         });
     }, [loadScenarioToStore, syncFromEngine, toast]);
 
-    // 获取操作描述文本
-    const getActionText = (type: string): string => {
-        const texts: Record<string, string> = {
-            'OPEN': '分闸完成',
-            'CLOSE': '合闸完成',
-            'RACK_IN': '摇入一档',
-            'RACK_OUT': '摇出一档',
-            'LOTO_TAG_ON': '挂牌完成',
-            'LOTO_TAG_OFF': '摘牌完成',
-            'SWITCH_ON': '开关闭合',
-            'SWITCH_OFF': '开关断开',
-        };
-        return texts[type] || '操作完成';
-    };
 
     // 获取分数样式
     const getScoreClass = () => {
@@ -468,7 +478,7 @@ export function TrainingPage() {
                 <div className="header-center">
                     {/* 最后操作提示 */}
                     <AnimatePresence>
-                        {lastAction && Date.now() - lastAction.time < 3000 && (
+                        {lastAction && lastAction.recent === true && (
                             <motion.div
                                 className="last-action-hint"
                                 initial={{ opacity: 0, y: -10 }}
@@ -602,6 +612,41 @@ export function TrainingPage() {
                             </button>
                         </div>
                     )}
+
+                    {/* 复盘导出：结构化会话记录（I6-02c） */}
+                    <div className="report-actions" style={{ margin: '8px 0' }}>
+                        <button
+                            className="sim-btn info"
+                            onClick={async () => {
+                                try {
+                                    const scenario = scenarioRef.current;
+                                    const report = {
+                                        exportedAt: new Date().toISOString(),
+                                        scenarioId,
+                                        scenarioName: scenario?.name,
+                                        mode,
+                                        score,
+                                        violations,
+                                        objectives: objectives.map(o => ({ id: o.id, type: o.type, completed: o.completed, note: o.note })),
+                                        operationHistory,
+                                        stateChanges: stateChanges.slice(-30),
+                                    };
+                                    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+                                    const url = URL.createObjectURL(blob);
+                                    const a = document.createElement('a');
+                                    a.href = url;
+                                    a.download = `training-report-${scenarioId}-${Date.now()}.json`;
+                                    a.click();
+                                    URL.revokeObjectURL(url);
+                                    toast.success('复盘报告已导出');
+                                } catch {
+                                    toast.error('导出失败（会话不受影响）');
+                                }
+                            }}
+                        >
+                            <FileEdit size={14} style={{ marginRight: 4 }} />导出复盘报告
+                        </button>
+                    </div>
 
                     {/* 快捷模拟按钮（教员工具：考核模式隐藏，核心同时拒绝注入命令） */}
                     <div className="simulation-buttons" style={mode === 'exam' ? { display: 'none' } : undefined}>

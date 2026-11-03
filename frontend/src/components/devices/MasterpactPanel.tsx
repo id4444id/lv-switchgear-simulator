@@ -72,20 +72,26 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
     useEffect(() => {
         const prevState = prevStateRef.current;
         if (prevState) {
-            // 触点状态变化
+            // 触点状态变化（setState 延后到微任务，避免渲染期同步级联）
             if (prevState.contact !== state.contact) {
-                setFlashSuccess('contact');
-                setTimeout(() => setFlashSuccess(null), 600);
+                queueMicrotask(() => {
+                    setFlashSuccess('contact');
+                    setTimeout(() => setFlashSuccess(null), 600);
+                });
             }
-            // 位置变化
+            // 位置变化（延后到微任务）
             if (prevState.pos !== state.pos) {
-                setFlashSuccess('position');
-                setTimeout(() => setFlashSuccess(null), 500);
+                queueMicrotask(() => {
+                    setFlashSuccess('position');
+                    setTimeout(() => setFlashSuccess(null), 500);
+                });
             }
-            // 储能完成
+            // 储能完成（延后到微任务）
             if (prevState.charged === false && state.charged !== false) {
-                setFlashSuccess('charged');
-                setTimeout(() => setFlashSuccess(null), 800);
+                queueMicrotask(() => {
+                    setFlashSuccess('charged');
+                    setTimeout(() => setFlashSuccess(null), 800);
+                });
             }
         }
         prevStateRef.current = state;

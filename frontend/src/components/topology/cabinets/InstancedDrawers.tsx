@@ -114,6 +114,7 @@ export function InstancedDrawers({
 /**
  * 从柜体配置生成抽屉实例数据
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export function generateDrawerInstances(
     cabinets: Array<{
         position: [number, number, number];

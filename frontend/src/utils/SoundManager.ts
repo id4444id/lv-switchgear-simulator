@@ -62,7 +62,7 @@ export async function preloadAllSounds(): Promise<void> {
             });
 
             audioCache.set(key, audio);
-        } catch (error) {
+        } catch {
             // 音效文件缺失时静默处理（生产环境不必要有音效）
             // 如需调试，可取消下面注释
             // console.debug(`[SoundManager] Skipped ${key}:`, error);

@@ -3,6 +3,8 @@
  * Provides memoized validation results for UI state
  */
 
+/* eslint-disable react-hooks/preserve-manual-memoization */
+// 预检 hooks 使用受控 memo 结构（react-hooks 编译器无法自动保留，人工保证依赖正确）
 import { useMemo } from 'react';
 import { getSimBridge } from '../bridge';
 import type { BreakerState, ATSState } from '../types';

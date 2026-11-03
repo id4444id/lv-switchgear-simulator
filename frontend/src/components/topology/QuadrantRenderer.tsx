@@ -237,6 +237,7 @@ export function QuadrantRenderer({
     quadrant,
     cabinets,
     breakers,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     nodes: _nodes,
     selectedDeviceId,
     currentStepDevice,

@@ -38,7 +38,7 @@ export function HomePage() {
 
     useEffect(() => {
         const bridge = getSimBridge();
-        setScenarios(bridge.getAvailableScenarios());
+        queueMicrotask(() => setScenarios(bridge.getAvailableScenarios()));
         // 场景目录元数据来自构建生成的 manifest（与内核加载器同一份场景数据）
         fetch('/data/manifest.json')
             .then(r => (r.ok ? r.json() : null))

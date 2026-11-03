@@ -98,7 +98,7 @@ export function SubstationScene3D({
             const allCabinets = getAllCabinets();
             const cab = allCabinets.find(c => c.id === currentStepDevice);
             if (cab && ['main', 'tie', 'tie_loto'].includes(cab.type)) {
-                setPanelDevice(currentStepDevice);
+                queueMicrotask(() => setPanelDevice(currentStepDevice));
             }
         }
     }, [demoMode, currentStepDevice]);
@@ -163,7 +163,7 @@ export function SubstationScene3D({
     // 处理柜体点击
     const handleCabinetClick = useCallback((deviceId: string, cabType: string) => {
         onDeviceSelect(deviceId);
-        if (isControllableCabinet(cabType as any)) {
+        if (isControllableCabinet(cabType as Parameters<typeof isControllableCabinet>[0])) {
             setPanelDevice(deviceId);
         }
     }, [onDeviceSelect]);

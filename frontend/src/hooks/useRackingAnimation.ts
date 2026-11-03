@@ -6,7 +6,7 @@
  * IDLE → INSERTING → PULLING → ENGAGED → RELEASED → ROTATING → POSITION_STOP
  */
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import type { BreakerPosition } from '../types';
 
 // 摇柄操作阶段
@@ -74,7 +74,9 @@ export function useRackingAnimation(
     });
 
     const actionCallbackRef = useRef(onAction);
-    actionCallbackRef.current = onAction;
+    useEffect(() => {
+        actionCallbackRef.current = onAction;
+    }, [onAction]);
 
     // 插入摇柄
     const insertHandle = useCallback(() => {

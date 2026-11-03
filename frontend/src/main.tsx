@@ -10,7 +10,7 @@ import App from './App.tsx'
 if (typeof navigator !== 'undefined') {
   if (!navigator.getGamepads) {
     // 如果不支持 Gamepad API，提供一个空实现
-    (navigator as any).getGamepads = () => [];
+    (navigator as unknown as { getGamepads: () => never[] }).getGamepads = () => [];
   }
 }
 

@@ -7,6 +7,7 @@ import React, { useRef, useEffect, useCallback, useState, Component } from 'reac
 import type { ErrorInfo } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
 import { PointerLockControls } from '@react-three/drei';
+import type { PointerLockControls as PointerLockControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import { Gamepad2 } from 'lucide-react';
 
@@ -18,11 +19,13 @@ interface ControlsErrorBoundaryState {
 class ControlsErrorBoundary extends Component<{ children: React.ReactNode }, ControlsErrorBoundaryState> {
     state: ControlsErrorBoundaryState = { hasError: false };
 
-    static getDerivedStateFromError(_: Error): ControlsErrorBoundaryState {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    static getDerivedStateFromError(_error: unknown): ControlsErrorBoundaryState {
         return { hasError: true };
     }
 
-    componentDidCatch(error: Error, _errorInfo: ErrorInfo) {
+    componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+        void errorInfo;
         // 静默处理 Gamepad API 相关错误
         if (error.message?.includes('connected') || error.message?.includes('getGamepads')) {
             console.debug('[ControlsErrorBoundary] Caught Gamepad API error, continuing without gamepad support');
@@ -67,7 +70,7 @@ export function FirstPersonController({
     onTogglePanel,
 }: FirstPersonControllerProps) {
     const { camera } = useThree();
-    const controlsRef = useRef<any>(null);
+    const controlsRef = useRef<PointerLockControlsImpl | null>(null);
     const [isLocked, setIsLocked] = useState(false);
     const [isMouseUnlocked, setIsMouseUnlocked] = useState(false); // 鼠标解锁但仍在第一人称
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -111,7 +114,7 @@ export function FirstPersonController({
             for (const intersect of intersects) {
                 let obj: THREE.Object3D | null = intersect.object;
                 while (obj) {
-                    const r3fHandlers = (obj as any).__r3f?.handlers;
+                    const r3fHandlers = (obj as unknown as { __r3f?: { handlers?: Record<string, ((e: unknown) => void) | undefined> } }).__r3f?.handlers;
                     if (r3fHandlers?.[eventName]) {
                         return { handler: r3fHandlers[eventName], intersect, obj };
                     }
@@ -154,7 +157,7 @@ export function FirstPersonController({
             const hasInteractive = intersects.some(intersect => {
                 let obj: THREE.Object3D | null = intersect.object;
                 while (obj) {
-                    const r3fHandlers = (obj as any).__r3f?.handlers;
+                    const r3fHandlers = (obj as unknown as { __r3f?: { handlers?: { onClick?: unknown; onPointerDown?: unknown } } }).__r3f?.handlers;
                     if (r3fHandlers?.onClick || r3fHandlers?.onPointerDown) return true;
                     obj = obj.parent;
                 }
@@ -240,7 +243,8 @@ export function FirstPersonController({
             if (keyState.left) camera.position.addScaledVector(right, -moveSpeed);
             if (keyState.right) camera.position.addScaledVector(right, moveSpeed);
 
-            // 限制活动范围
+            // 限制活动范围（r3f 帧循环内的相机姿态变更，行级豁免）
+            // eslint-disable-next-line react-hooks/immutability
             camera.position.y = 1.6; // 固定高度
         }
     });

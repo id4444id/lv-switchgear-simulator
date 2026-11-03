@@ -61,6 +61,7 @@ const getElectricalParams = (energized: boolean, loadFactor: number = 1): Electr
 };
 
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function HMIPanel({ nodes, breakers, switches: _switches, ats: _ats, sources, gen, horizontal = false }: HMIPanelProps) {
     // 计算各母线电气参数
     const busParams = useMemo(() => {

@@ -71,8 +71,9 @@ export function BreakerControls3DOrchestrated({ state, deviceId, onAction }: Bre
         getValidation,
     });
 
-    // 将 mesh refs 同步到 orchestrator
+    // 将 mesh refs 同步到 orchestrator（r3f refs 对象为可变容器，行级豁免）
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/immutability
         orchestrator.refs.current = {
             offButton: offButtonRef.current,
             onButton: onButtonRef.current,
