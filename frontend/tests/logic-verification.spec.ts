@@ -71,12 +71,12 @@ test.describe('交互逻辑验证', () => {
                                 const newContactStatus = await panel.locator('.contact-status').textContent();
                                 console.log(`   新触点状态: ${newContactStatus}`);
 
-                                // 验证状态变化
-                                if (newContactStatus?.includes('O') || newContactStatus?.includes('OFF')) {
-                                    console.log('✅ 分闸成功');
-                                } else {
-                                    console.log('⚠️ 分闸后状态未变化');
-                                }
+                                // 验证状态变化（强断言：分闸必须生效）
+                                expect(
+                                  newContactStatus?.includes('O') || newContactStatus?.includes('OFF'),
+                                  `分闸后触点状态应变为 OFF，实际: ${newContactStatus}`
+                                ).toBe(true);
+                                console.log('✅ 分闸成功');
 
                                 // 检查摇出按钮
                                 const rackOutBtn = panel.locator('.rack-btn').filter({ hasText: '摇出' });
@@ -110,9 +110,9 @@ test.describe('交互逻辑验证', () => {
                                             if (await posItems2.count() > 0) {
                                                 const posText2 = await posItems2.textContent();
                                                 console.log(`   当前位置: ${posText2}`);
-                                                if (posText2?.includes('Disconnected')) {
-                                                    console.log('✅ 摇出到断开位成功');
-                                                }
+                                                // 强断言：两段摇出后必须到达断开位
+                                                expect(posText2, `两段摇出后应到 Disconnected，实际: ${posText2}`).toContain('Disconnect');
+                                                console.log('✅ 摇出到断开位成功');
                                             }
                                         }
                                     } else {
@@ -130,9 +130,8 @@ test.describe('交互逻辑验证', () => {
             }
         }
 
-        if (!panelOpened) {
-            console.log('⚠️ 未能打开操作面板');
-        }
+        // 强断言：真实页面必须能打开操作面板（必要控件不存在即失败）
+        expect(panelOpened, 'S1 页面必须能通过点击打开 Masterpact 操作面板').toBe(true);
 
         console.log('\n✅ S1场景逻辑验证完成\n');
     });
@@ -165,11 +164,11 @@ test.describe('交互逻辑验证', () => {
                         const isDisabled = await rackOutBtn.isDisabled();
                         const isClosed = contactStatus?.includes('I') || contactStatus?.trim() === 'I';
 
-                        if (isClosed && isDisabled) {
+                        if (isClosed) {
+                            // 强断言：合闸状态下摇出按钮必须禁用
+                            expect(isDisabled, '合闸状态下摇出按钮必须禁用').toBe(true);
                             console.log('✅ 规则正确: 合闸状态下摇出按钮禁用');
-                        } else if (isClosed && !isDisabled) {
-                            console.log('❌ 规则错误: 合闸状态下摇出按钮应该禁用');
-                        } else if (!isClosed) {
+                        } else {
                             console.log(`   设备已分闸，摇出按钮: ${isDisabled ? '禁用' : '可用'}`);
                         }
                     }
@@ -189,22 +188,22 @@ test.describe('交互逻辑验证', () => {
         await page.goto('http://localhost:5173/training/S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3?mode=practice');
         await page.waitForTimeout(4000);
 
-        // 步骤1: 点击模拟双路失电
+        // 步骤1: 点击模拟双路失电（强断言：教员控件必须存在）
         const blackoutBtn = page.locator('.sim-btn').filter({ hasText: '模拟双路失电' });
-        if (await blackoutBtn.count() > 0) {
-            await blackoutBtn.click();
+        await expect(blackoutBtn).toHaveCount(1);
+        await blackoutBtn.click();
+        {
             console.log('✅ 点击: 模拟双路失电');
             await page.waitForTimeout(1500);
 
-            // 检查HMI面板状态变化
+            // 检查HMI面板状态变化（强断言：HMI 必须存在）
             const hmiPanel = page.locator('.hmi-panel');
-            if (await hmiPanel.count() > 0) {
-                const sourceStatus = await hmiPanel.evaluate(el => {
-                    const items = el.querySelectorAll('.source-item, [class*="source"]');
-                    return Array.from(items).map(i => i.textContent).join(', ');
-                });
-                console.log(`   电源状态: ${sourceStatus.substring(0, 80)}...`);
-            }
+            await expect(hmiPanel).toHaveCount(1);
+            const sourceStatus = await hmiPanel.evaluate(el => {
+                const items = el.querySelectorAll('.source-item, [class*="source"]');
+                return Array.from(items).map(i => i.textContent).join(', ');
+            });
+            console.log(`   电源状态: ${sourceStatus.substring(0, 80)}...`);
         }
 
         // 步骤2: 点击启动发电机
@@ -276,12 +275,9 @@ test.describe('交互逻辑验证', () => {
             const newStep = await page.locator('.step-progress').textContent();
             console.log(`新步骤: ${newStep}`);
 
-            // 验证步骤推进
-            if (initialStep !== newStep) {
-                console.log('✅ 步骤正确推进');
-            } else {
-                console.log('⚠️ 步骤未推进');
-            }
+            // 强断言：点击下一步后步骤必须推进
+            expect(initialStep?.trim()).not.toBe(newStep?.trim());
+            console.log('✅ 步骤正确推进');
         }
 
         // 继续推进几步
@@ -330,16 +326,12 @@ test.describe('交互逻辑验证', () => {
                             console.log('✅ 点击分闸按钮');
                             await page.waitForTimeout(800);
 
-                            // 检查Toast
+                            // 强断言：操作后必须有 Toast 反馈
                             const toast = page.locator('[class*="toast"], [class*="Toaster"]');
-                            const toastCount = await toast.count();
-                            console.log(`   Toast数量: ${toastCount}`);
-
-                            if (toastCount > 0) {
-                                const toastText = await toast.first().textContent();
-                                console.log(`   Toast内容: ${toastText?.substring(0, 50)}`);
-                                console.log('✅ Toast反馈正常');
-                            }
+                            await expect(toast.first()).toBeVisible();
+                            const toastText = await toast.first().textContent();
+                            console.log(`   Toast内容: ${toastText?.substring(0, 50)}`);
+                            console.log('✅ Toast反馈正常');
 
                             await page.screenshot({ path: './test-results/toast-feedback.png' });
                         }

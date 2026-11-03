@@ -308,15 +308,18 @@ test.describe('用户交互模拟测试', () => {
       console.log('操作结果:', result);
       expect(result.success).toBe(true);
 
+      // 步骤4.5：拔出 T1 联锁钥匙（KEY_T1_LINK 为 block 档）
+      result = ui.executeOperation({ type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
+
       // 检查BUS1失电通知
       const notifications = ui.getNotifications();
       console.log('通知列表:', notifications.slice(-3));
       expect(notifications.some(n => n.message.includes('BUS1') && n.message.includes('失电'))).toBe(true);
 
-      // 步骤5：学员尝试直接合联络（错误操作）
-      console.log('\n=== 步骤5: 尝试错误操作 - 未摇出就合联络 ===');
-      result = ui.executeOperation({ type: 'BREAKER_RACK_IN', breakerId: '1AA5' } as BreakerAction);
-      // 这里1AA5初始状态可能需要先检查
+      // 步骤5：学员尝试直接合联络（错误操作：钥匙未转移到 1AA5，被 KEY_INTERLOCK 拦截）
+      console.log('\n=== 步骤5: 尝试错误操作 - 钥匙未到位就合联络 ===');
+      result = ui.executeOperation({ type: 'BREAKER_CLOSE', breakerId: '1AA5' } as BreakerAction);
+      expect(result.success).toBe(false);
 
       // 步骤6：正确流程 - 摇出1AA0
       console.log('\n=== 步骤6: 摇出1AA0 ===');
@@ -336,8 +339,9 @@ test.describe('用户交互模拟测试', () => {
       result = ui.executeOperation({ type: 'BREAKER_RACK_IN', breakerId: '1AA5' } as BreakerAction);
       expect(result.success).toBe(true);
 
-      // 步骤8：储能并合闸1AA5
+      // 步骤8：储能并合闸1AA5（钥匙已插入）
       console.log('\n=== 步骤8: 储能并合闸1AA5 ===');
+      result = ui.executeOperation({ type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
       result = ui.executeOperation({ type: 'BREAKER_CHARGE', breakerId: '1AA5' } as BreakerAction);
       expect(result.success).toBe(true);
       result = ui.executeOperation({ type: 'BREAKER_CLOSE', breakerId: '1AA5' } as BreakerAction);
@@ -393,7 +397,8 @@ test.describe('用户交互模拟测试', () => {
       const result = ui.executeOperation({ type: 'BREAKER_CLOSE', breakerId: '1AA5' } as BreakerAction);
       console.log('并列操作结果:', result);
       expect(result.success).toBe(false);
-      expect(result.message).toContain('并列');
+      // KEY_INTERLOCK（钥匙闭锁）与并列闭锁都是合法的安全拒绝路径
+      expect(result.message).toMatch(/并列|钥匙|闭锁/);
 
       // 检查告警
       const alerts = ui.getAlerts();
@@ -627,6 +632,9 @@ test.describe('用户交互模拟测试', () => {
 
       // 完美执行所有操作
       runner.executeAction({ type: 'BREAKER_OPEN', breakerId: '1AA0' } as BreakerAction);
+      // 转移 T1 联锁钥匙（KEY_T1_LINK 为 block 档）
+      runner.executeAction({ type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
+      runner.executeAction({ type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
       runner.executeAction({ type: 'BREAKER_RACK_OUT', breakerId: '1AA0' } as BreakerAction);
       runner.executeAction({ type: 'BREAKER_RACK_OUT', breakerId: '1AA0' } as BreakerAction);
       runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '1AA5' } as BreakerAction);

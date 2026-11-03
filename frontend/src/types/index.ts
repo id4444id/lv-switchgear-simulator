@@ -141,8 +141,14 @@ export interface Action {
 export interface ActionResult {
     success: boolean;
     blocked?: boolean;
+    /** 动作被识别但状态无变化（重复合闸等），不算有效操作 */
+    noChange?: boolean;
     message?: string;
     ruleId?: string;
+    /** 入参问题的稳定错误码 */
+    errorCode?: 'UNKNOWN_TYPE' | 'MISSING_DEVICE' | 'MISSING_PARAM' | 'ENGINE_NOT_READY';
+    /** 场景运行时的当前分数 */
+    score?: number;
 }
 
 // ============ 规则类型 ============

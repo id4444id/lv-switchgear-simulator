@@ -56,8 +56,9 @@ export class DeviceModelManager {
 
   /**
    * Initialize key interlocks from configuration
+   * （block 档拦截在 RuleEngine 动态规则 KEY_INTERLOCK，此处仅注册钥匙与告警配置）
    */
-  initKeyInterlocks(keysConfig: { keyId: string; linkedDevices: string[] }[]): void {
+  initKeyInterlocks(keysConfig: { keyId: string; linkedDevices: string[]; enforcement?: 'block' | 'warn' }[]): void {
     this.keyManager.initFromConfig(keysConfig);
   }
 
@@ -210,28 +211,21 @@ export class DeviceModelManager {
       return modelCheck;
     }
 
-    // 检查钥匙联锁要求（目前仅作为警告，不阻止操作）
-    // TODO: 未来可添加严格模式配置
+    // 钥匙联锁的 block 拦截由 RuleEngine 动态规则（KEY_INTERLOCK）执行，
+    // 此处仅对 warn 档钥匙输出告警日志（不阻止操作）
     for (const [keyId, keyState] of Object.entries(state.keys)) {
-      if (keyState.linkedDevices.includes(breakerId)) {
-        // 钥匙在当前设备 - 正常
-        if (keyState.location === breakerId || breakerState.keySlot === keyId) {
-          continue;
-        }
+      if (!keyState.linkedDevices.includes(breakerId)) continue;
 
-        // 钥匙在另一个关联设备：检查那个设备是否已在工作位合闸
-        const otherDevice = keyState.location;
-        if (otherDevice !== 'OPERATOR') {
-          const otherBreaker = state.breakers[otherDevice];
-          if (otherBreaker && otherBreaker.pos === 'CONNECTED' && otherBreaker.contact === 'CLOSED') {
-            // 目前仅警告，不阻止（待未来启用严格模式）
-            console.warn(`[KeyInterlock] 钥匙 ${keyId} 在 ${otherDevice}（已合闸），建议先分闸拔出钥匙后转移到 ${breakerId}`);
-          }
-        }
+      // 钥匙已插入本设备 - 正常
+      if (keyState.location === breakerId || breakerState.keySlot === keyId) continue;
 
-        // 钥匙在操作员手中时也仅警告
-        if (keyState.location === 'OPERATOR') {
-          console.warn(`[KeyInterlock] 建议先将钥匙 ${keyId} 插入 ${breakerId} 再合闸`);
+      const otherDevice = keyState.location;
+      if (otherDevice === 'OPERATOR') {
+        console.warn(`[KeyInterlock] 建议先将钥匙 ${keyId} 插入 ${breakerId} 再合闸`);
+      } else {
+        const otherBreaker = state.breakers[otherDevice];
+        if (otherBreaker && otherBreaker.pos === 'CONNECTED' && otherBreaker.contact === 'CLOSED') {
+          console.warn(`[KeyInterlock] 钥匙 ${keyId} 在 ${otherDevice}（已合闸），建议先分闸拔出钥匙后转移到 ${breakerId}`);
         }
       }
     }

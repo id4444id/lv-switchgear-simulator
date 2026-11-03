@@ -96,10 +96,10 @@ test.describe('3个场景按钮交互验证', () => {
         await page.goto('http://localhost:5173/training/S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3?mode=demo');
         await page.waitForTimeout(3000);
 
-        // 验证步骤数量 - 应该是5步
+        // 验证步骤数量 - 以场景配置为准（S3 共 10 步）
         const stepCards = await page.locator('.step-card').count();
         console.log(`✅ S3 步骤数量: ${stepCards}`);
-        expect(stepCards).toBe(5);
+        expect(stepCards).toBe(10);
 
         // 验证关键步骤设备
         const expectedSteps = [
@@ -121,6 +121,7 @@ test.describe('3个场景按钮交互验证', () => {
             }
 
             const expected = expectedSteps[i];
+            if (!expected) continue; // 配置步骤数多于抽样清单时，多余的只打印不比较
             const deviceMatch = expected.device ? deviceText.includes(expected.device) : true;
             console.log(`   步骤 ${i + 1}: ${text?.substring(0, 30)}... ${deviceMatch ? '✅' : '❌'}`);
         }

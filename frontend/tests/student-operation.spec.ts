@@ -325,7 +325,7 @@ test.describe('学员操作面板测试 - S1场景', () => {
             if (step.button === 'Push OFF') {
                 const btn = page.locator('.push-btn.off-btn').first();
                 if (await btn.count() > 0) {
-                    const disabled = await btn.evaluate(el => el.classList.contains('disabled'));
+                    const disabled = await btn.isDisabled();
                     if (!disabled) {
                         await btn.click();
                         console.log(`✅ 执行: ${step.action}`);

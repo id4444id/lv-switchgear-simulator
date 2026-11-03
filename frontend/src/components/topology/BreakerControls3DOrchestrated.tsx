@@ -17,10 +17,10 @@ interface BreakerControls3DProps {
     state: BreakerState;
     deviceId: string;
     /** 
-     * Action 派发回调 - 可选
-     * 如果不提供，将直接使用 SimBridge.dispatch 并返回结果
+     * Action 派发回调 - 页面唯一命令入口（TrainingPage.dispatch 提交一次并返回结果）。
+     * 未提供时回退到 SimBridge.dispatch。组件内部不再叠加第二次派发。
      */
-    onAction?: (action: Action) => void;
+    onAction?: (action: Action) => ActionResult | void;
 }
 
 export function BreakerControls3DOrchestrated({ state, deviceId, onAction }: BreakerControls3DProps) {
@@ -48,19 +48,20 @@ export function BreakerControls3DOrchestrated({ state, deviceId, onAction }: Bre
     }, [validation, state.spring_energy]);
 
     /**
-     * 真正的 dispatch 函数 - 返回执行结果
-     * 如果提供了 onAction prop，则同时调用；但结果来自 SimBridge
+     * 真正的 dispatch 函数 - 只走一条命令路径，保证一次操作只提交一次：
+     * 有 onAction 时结果由页面（TrainingPage → SimBridge.dispatch）返回；
+     * 没有时回退到 SimBridge。绝不再"先 dispatch 再回调"造成双重提交。
      */
     const dispatchAction = useCallback((action: Action): ActionResult => {
-        const bridge = getSimBridge();
-        const result = bridge.dispatch({
+        if (onAction) {
+            const result = onAction(action);
+            return (result ?? { success: true, allowed: true }) as ActionResult;
+        }
+        return getSimBridge().dispatch({
             type: action.type,
             deviceId: action.deviceId || deviceId,
             payload: action.payload,
-        });
-        // 同时调用外部回调（用于兼容旧代码）
-        onAction?.(action);
-        return result;
+        }) as ActionResult;
     }, [deviceId, onAction]);
 
     // 使用 ActionOrchestrator

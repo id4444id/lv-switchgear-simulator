@@ -22,6 +22,14 @@ import { reduce, isKnownActionType } from '../state/reducers';
 import { RuleEngine } from './RuleEngine';
 import { PowerFlowSolver } from './PowerFlowSolver';
 import { DeviceModelManager } from '../models';
+import { validateScenario } from '../config/validate';
+
+/** 状态指纹（忽略 timestamp）：用于无变化检测 */
+function stateFingerprint(s: GlobalState): string {
+    const c = JSON.parse(JSON.stringify(s)) as GlobalState;
+    c.timestamp = 0;
+    return JSON.stringify(c);
+}
 
 export interface ScenarioRunnerConfig {
   topology: TopologyConfig;
@@ -46,9 +54,15 @@ export class ScenarioRunner {
   private eventTimers: Map<string, ReturnType<typeof setTimeout>> = new Map();
   /** "曾经达成"类目标（NODE_ENERGIZED/DEVICE_STATE）的锁存记录；NO_RULE_VIOLATION 不锁存、必须持续满足 */
   private objectiveAchieved: Set<string> = new Set();
+  /** 回放元数据：本次演练对应的拓扑/场景配置版本 */
+  private readonly configVersion: string;
 
   constructor(config: ScenarioRunnerConfig) {
+    // 装配期校验：目标类型、引用存在性、事件参数（fail-fast）
+    validateScenario(config.scenario, config.topology);
+
     this.scenario = config.scenario;
+    this.configVersion = `topology@${config.topology.version}/scenario@${config.scenario.version ?? 'unknown'}`;
     this.stateStore = new StateStore();
     this.ruleEngine = new RuleEngine(config.rules, { topology: config.topology });
     this.powerFlowSolver = new PowerFlowSolver(config.topology);
@@ -127,25 +141,47 @@ export class ScenarioRunner {
 
   /**
    * Schedule delayed events using real timers
+   * startOnTrigger 事件不在场景启动时调度，等待对应外部触发后再计时
    */
   private scheduleDelayedEvents(): void {
     for (const event of this.eventQueue) {
       if (this.triggeredEvents.has(event.id)) continue;
       if (event.type === 'EXTERNAL_TRIGGER') continue;
+      if (event.startOnTrigger) continue;
 
-      // Check if event has a delay parameter
-      if (event.afterParam && this.scenario.parameters[event.afterParam]) {
-        const delay = this.scenario.parameters[event.afterParam];
+      this.scheduleEventWithDelay(event);
+    }
+  }
 
-        const timer = setTimeout(() => {
-          if (this.isRunning && !this.triggeredEvents.has(event.id)) {
-            this.triggerEvent(event);
-          }
-        }, delay);
+  /**
+   * 以外部触发时刻为起点调度带 startOnTrigger 的延时事件
+   */
+  private scheduleEventsAfter(triggerName: string): void {
+    for (const event of this.eventQueue) {
+      if (this.triggeredEvents.has(event.id)) continue;
+      if (event.type === 'EXTERNAL_TRIGGER') continue;
+      if (event.startOnTrigger !== triggerName) continue;
 
-        this.eventTimers.set(event.id, timer);
-        console.log(`[ScenarioRunner] Scheduled event ${event.id} after ${delay}ms`);
-      }
+      this.scheduleEventWithDelay(event);
+    }
+  }
+
+  private scheduleEventWithDelay(event: ScenarioEvent): void {
+    // Check if event has a delay parameter
+    if (event.afterParam && this.scenario.parameters[event.afterParam]) {
+      const delay = this.scenario.parameters[event.afterParam];
+
+      const timer = setTimeout(() => {
+        if (this.isRunning && !this.triggeredEvents.has(event.id)) {
+          this.triggerEvent(event);
+        }
+      }, delay);
+
+      this.eventTimers.set(event.id, timer);
+      console.log(`[ScenarioRunner] Scheduled event ${event.id} after ${delay}ms`);
+    } else if (event.startOnTrigger) {
+      // 以触发为起点但无延时参数：立即触发
+      this.triggerEvent(event);
     }
   }
 
@@ -161,6 +197,7 @@ export class ScenarioRunner {
     for (const event of this.eventQueue) {
       if (this.triggeredEvents.has(event.id)) continue;
       if (event.type === 'EXTERNAL_TRIGGER') continue;
+      if (event.startOnTrigger) continue; // 等待外部触发，不按场景时钟调度
 
       if (event.afterParam && this.scenario.parameters[event.afterParam]) {
         const delay = this.scenario.parameters[event.afterParam];
@@ -173,6 +210,7 @@ export class ScenarioRunner {
 
   /**
    * Trigger an external event (e.g., instructor triggers "GRID_RESTORED")
+   * 同时调度以该触发为起点的延时事件（startOnTrigger）
    */
   trigger(triggerName: string): void {
     const event = this.eventQueue.find(
@@ -181,6 +219,8 @@ export class ScenarioRunner {
 
     if (event && !this.triggeredEvents.has(event.id)) {
       this.triggerEvent(event);
+      // 以此触发为计时起点的事件，从现在开始延时调度
+      this.scheduleEventsAfter(triggerName);
     } else {
       console.warn(`[ScenarioRunner] Unknown or already triggered event: ${triggerName}`);
     }
@@ -193,12 +233,18 @@ export class ScenarioRunner {
     this.triggeredEvents.add(event.id);
     console.log(`[ScenarioRunner] Event triggered: ${event.id} - ${event.note || event.type}`);
 
+    // GEN_STOP 无 payload 时按语义停机（原实现直接跳过，导致"停机事件不停机"）
+    let payload = event.payload;
+    if (!payload && event.type === 'GEN_STOP') {
+      payload = { gen: { running: false, ready: false } };
+    }
+
     // Apply event payload to state
-    if (event.payload) {
+    if (payload) {
       const currentState = this.stateStore.getState();
       const action: Action = {
         type: 'SOURCE_CHANGE',
-        payload: event.payload
+        payload
       };
 
       const newState = reduce(currentState, action);
@@ -222,7 +268,8 @@ export class ScenarioRunner {
         action,
         result: 'BLOCKED',
         denyReason: `未知操作类型: ${action.type}`,
-        operator
+        operator,
+        configVersion: this.configVersion
       };
       this.operationLog.push(logEntry);
       return {
@@ -268,18 +315,19 @@ export class ScenarioRunner {
       result: ruleResult.allowed ? 'ALLOWED' : 'BLOCKED',
       denyReason: ruleResult.denyMessage,
       operator,
-      stateSnapshot: snapshotId
+      stateSnapshot: snapshotId,
+      configVersion: this.configVersion
     };
     this.operationLog.push(logEntry);
 
-    // If blocked by rule, record violation (no penalty for blocked attempts)
+    // If blocked by rule, record violation and apply penalty (统一评分：安全违规按场景配置扣分)
     if (!ruleResult.allowed) {
       const violation = this.ruleEngine.createViolation(ruleResult, action);
       if (violation) {
         this.violations.push(violation);
-        // Note: Penalty is NOT applied for blocked actions - see fix #9
+        this.applyViolationPenalty(violation);
 
-        console.log(`[ScenarioRunner] Action BLOCKED by rule: ${ruleResult.denyMessage}`);
+        console.log(`[ScenarioRunner] Action BLOCKED by rule: ${ruleResult.denyMessage} (-penalty)`);
       }
 
       return {
@@ -298,6 +346,14 @@ export class ScenarioRunner {
 
       const powerFlowResult = this.powerFlowSolver.solve(newState);
       const stateWithPower = this.powerFlowSolver.updateStateWithPowerFlow(newState, powerFlowResult);
+
+      // 无变化检测：动作被识别但状态未变（如重复合闸、重复储能），
+      // 不算有效操作（Step 2 已记录 ALLOWED 日志，此处仅标记返回）
+      const noChange = JSON.stringify(oldState) === JSON.stringify(stateWithPower);
+      if (noChange) {
+        return { success: true, allowed: true, noChange: true };
+      }
+
       this.stateStore.setState(stateWithPower);
 
       // Calculate energized diff
@@ -477,7 +533,19 @@ export class ScenarioRunner {
   }
 
   /**
-   * Get current score
+   * Check rules without executing（与 executeAction 使用同一规则引擎，保证预览口径一致）
+   */
+  checkRules(action: Action): { allowed: boolean; ruleId?: string; message?: string } {
+    const result = this.ruleEngine.evaluate(action, this.stateStore.getState());
+    return {
+      allowed: result.allowed,
+      ruleId: result.ruleId,
+      message: result.denyMessage
+    };
+  }
+
+  /**
+   * Get current score（含违规扣分；浏览器端展示与 CLI 评分共用此口径）
    */
   getScore(): number {
     return this.score;
@@ -493,11 +561,19 @@ export class ScenarioRunner {
   /**
    * Get scenario info
    */
-  getScenarioInfo(): { id: string; name: string } {
+  getScenarioInfo(): { id: string; name: string; configVersion: string } {
     return {
       id: this.scenario.id,
-      name: this.scenario.name
+      name: this.scenario.name,
+      configVersion: this.configVersion
     };
+  }
+
+  /**
+   * Get scenario parameters（延时事件/教员操作与场景共用同一时间口径）
+   */
+  getScenarioParameters(): Record<string, number> {
+    return { ...this.scenario.parameters };
   }
 
   /**
@@ -520,7 +596,7 @@ export class ScenarioRunner {
    * Take a snapshot of current state
    */
   takeSnapshot(): string {
-    return this.stateStore.createSnapshot(`scenario_${Date.now()}`);
+    return this.stateStore.createSnapshot(`${this.configVersion} scenario_${Date.now()}`);
   }
 
   /**

@@ -2,8 +2,13 @@
   "name": "lv-switchgear-sim-monorepo",
   "private": true,
   "scripts": {
+    "verify": "npm run verify:core && npm run verify:frontend",
+    "verify:core": "npm --prefix sim-core run build && npm --prefix sim-core test && npm --prefix sim-core run test:e2e",
+    "verify:frontend": "npm --prefix frontend run build",
     "test": "npm --prefix sim-core test",
+    "test:e2e:core": "npm --prefix sim-core run test:e2e",
+    "test:e2e:frontend": "npm --prefix frontend run test:e2e",
+    "lint:frontend": "npm --prefix frontend run lint",
     "cli": "npm --prefix sim-core run cli --"
   }
 }
-

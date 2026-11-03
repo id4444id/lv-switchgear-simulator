@@ -22,7 +22,7 @@ import {
 } from '../../config';
 
 // 类型
-import type { BreakerState, SwitchState, ATSState, NodeState, Action } from '../../types';
+import type { BreakerState, SwitchState, ATSState, NodeState, Action, ActionResult } from '../../types';
 
 // 拆分组件
 import { QuadrantRenderer } from './QuadrantRenderer';
@@ -31,7 +31,8 @@ import { MainsSupplyLine3D } from './MainsSupplySystem';
 import { Floor, Lighting, GuideArrow } from './SceneHelpers';
 
 // 其他组件
-import { MasterpactPanel } from '../devices';
+import { MasterpactPanel, ATSASCO } from '../devices';
+import { getBusForCabinet } from '../../config';
 import { FirstPersonController, FirstPersonExitHint, FirstPersonControlsHint, FirstPersonCrosshair } from './FirstPersonController';
 import { CabinetInterior3D } from './CabinetInterior3D';
 import { DemoCameraController } from './DemoCameraController';
@@ -44,7 +45,7 @@ interface SubstationSceneProps {
     ats: Record<string, ATSState>;
     selectedDeviceId: string | null;
     onDeviceSelect: (deviceId: string | null) => void;
-    onAction: (action: Action) => void;
+    onAction: (action: Action) => ActionResult | void;
     currentStepDevice?: string | null;
     currentStepAction?: string | null;
     demoMode?: boolean;
@@ -79,7 +80,7 @@ function getDevicePosition(deviceId: string): DevicePositionInfo | null {
 
 // ============ 主场景 ============
 export function SubstationScene3D({
-    nodes, breakers, switches, selectedDeviceId, onDeviceSelect, onAction,
+    nodes, breakers, switches, ats, selectedDeviceId, onDeviceSelect, onAction,
     currentStepDevice, currentStepAction, demoMode = false,
 }: SubstationSceneProps) {
     const currentPos = currentStepDevice ? getDevicePosition(currentStepDevice) : null;
@@ -110,18 +111,24 @@ export function SubstationScene3D({
         if (!cab) return null;
         if (!isControllableCabinet(cab.type)) return null;
 
-        // 计算电气参数
-        const busId = cab.id.startsWith('1') ? 'BUS1' :
-            cab.id.startsWith('2') ? 'BUS2' :
-                cab.id.startsWith('3') ? 'BUS3' : 'BUS4';
+        // 所属母线：显式配置（getBusForCabinet），不再各自做首字符推断
+        const busId = getBusForCabinet(cab.id);
         const busEnergized = nodes[busId]?.energized ?? false;
         const breakerState = breakers[cab.id];
+        const atsState = ats[cab.id];
         const isClosed = breakerState?.contact === 'CLOSED';
 
+        // 稳定示意值：由设备 id 哈希确定，同一设备同一状态数值不随渲染抖动（非电气计算结果）
         let electricalData = { I1: 0, I2: 0, I3: 0 };
         if (isClosed && busEnergized) {
-            const baseI = cab.type === 'main' ? 2.1 + Math.random() * 0.4 :
-                cab.type === 'tie' ? 1.2 + Math.random() * 0.3 : 0.8;
+            const h = (salt: number) => {
+                let x = 2166136261 ^ salt;
+                const key = cab.id + ':' + salt;
+                for (let i = 0; i < key.length; i++) { x ^= key.charCodeAt(i); x = Math.imul(x, 16777619); }
+                return ((x >>> 0) % 1000) / 1000;
+            };
+            const baseI = cab.type === 'main' ? 2.1 + (h(1) - 0.5) * 0.4 :
+                cab.type === 'tie' ? 1.2 + h(2) * 0.3 : 0.8;
             electricalData = { I1: baseI, I2: baseI * 0.98, I3: baseI * 0.96 };
         }
 
@@ -131,9 +138,10 @@ export function SubstationScene3D({
             rating: cab.rating || '3200A',
             cabinetType: cab.type,
             state: breakerState || { contact: 'OPEN' as const, pos: 'DISCONNECTED' as const, tag_LOTO: cab.type === 'tie_loto' ? 'ON' as const : undefined },
+            atsState,
             electricalData
         };
-    }, [panelDevice, breakers, nodes]);
+    }, [panelDevice, breakers, ats, nodes]);
 
     // 获取第一人称目标设备信息
     const fpDeviceInfo = useMemo(() => {
@@ -379,8 +387,18 @@ export function SubstationScene3D({
                 </div>
             )}
 
-            {/* 操作面板 */}
-            {panelInfo && (
+            {/* 操作面板：按设备类型选择专用面板（ATS 不再落入普通断路器界面） */}
+            {panelInfo && panelInfo.cabinetType === 'ats' && panelInfo.atsState && (
+                <ATSASCO
+                    deviceId={panelInfo.deviceId}
+                    label={panelInfo.label}
+                    state={panelInfo.atsState}
+                    isSelected={true}
+                    onAction={onAction}
+                    onClick={() => setPanelDevice(null)}
+                />
+            )}
+            {panelInfo && panelInfo.cabinetType !== 'ats' && (
                 <MasterpactPanel
                     deviceId={panelInfo.deviceId}
                     state={panelInfo.state}

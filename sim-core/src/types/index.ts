@@ -267,6 +267,8 @@ export interface TopologyKeyConfig {
   defaultLocation: string;
   linkedDevices: string[];
   description?: string;
+  /** 联锁强度：'block'（无钥匙拒绝合闸）| 'warn'（仅告警）。缺省 warn。 */
+  enforcement?: 'block' | 'warn';
 }
 
 export interface TopologyConfig {
@@ -287,6 +289,11 @@ export interface ScenarioEvent {
   at?: string;
   afterParam?: string;
   triggerName?: string;
+  /**
+   * 延时起点：'scenario'（默认，从 start() 起算）或某个 EXTERNAL_TRIGGER 的 triggerName
+   * （如 GEN_STOP 在 GRID_RESTORED 后开始计时）
+   */
+  startOnTrigger?: string;
   payload?: any;
   note?: string;
 }
@@ -352,6 +359,8 @@ export interface CircuitConfig {
 
 export interface PanelConfig {
   label: string;
+  /** 该馈线屏所属母线（显式声明，禁止用编号首字符推断） */
+  busId?: string;
   circuits: CircuitConfig[];
 }
 
@@ -408,6 +417,8 @@ export interface OperationLogEntry {
   denyReason?: string;
   operator: OperatorType;
   stateSnapshot?: string;
+  /** 回放元数据：该操作发生时的配置版本 */
+  configVersion?: string;
 }
 
 export interface EnergizedChange {
@@ -467,6 +478,8 @@ export interface ActionResult {
   ruleViolation?: RuleViolation;
   energizedDiff?: EnergizedDiff;
   newState?: GlobalState;
+  /** true 表示动作被识别但状态无变化（如重复合闸）；不是错误，但不应记为有效操作 */
+  noChange?: boolean;
 }
 
 // ============ Objective Result ============

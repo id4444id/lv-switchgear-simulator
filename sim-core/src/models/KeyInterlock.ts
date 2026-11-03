@@ -214,8 +214,9 @@ export class KeyInterlockManager {
 
   /**
    * Initialize from topology config (if keys are defined)
+   * enforcement 由 DeviceModelManager.keyEnforcement 统一保管
    */
-  initFromConfig(keysConfig: { keyId: string; linkedDevices: string[] }[]): void {
+  initFromConfig(keysConfig: { keyId: string; linkedDevices: string[]; enforcement?: 'block' | 'warn' }[]): void {
     for (const config of keysConfig) {
       this.registerKey(config.keyId, config.linkedDevices);
     }

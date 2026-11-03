@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { useBreakerValidator } from '../../hooks/useActionValidator';
-import type { BreakerState, Action } from '../../types';
+import { getSimBridge } from '../../bridge/SimBridge';
+import type { BreakerState, Action, KeyState } from '../../types';
 import './MasterpactPanel.css';
 import './DemoHighlight.css';
 interface MasterpactPanelProps {
@@ -41,6 +42,10 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
 }) => {
     const [isCharging, setIsCharging] = useState(false);
     const [chargeProgress, setChargeProgress] = useState(0);
+
+    // 钥匙联锁：本设备关联的钥匙及当前位置（block 档钥匙未插入时合闸会被内核 KEY_INTERLOCK 拒绝）
+    const linkedKeys: KeyState[] = Object.values(getSimBridge().getState().keys ?? {})
+        .filter(k => k.linkedDevices.includes(deviceId));
 
     // 规则预检查 - 包含本地条件和规则引擎检查
     const validation = useBreakerValidator(deviceId, state);
@@ -184,8 +189,46 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                             <div className={`reset-indicator ${isTripped ? 'tripped' : ''}`} />
                         </div>
 
+                        {linkedKeys.length > 0 && (
+                            <div className="key-interlock-area" style={{ marginTop: 8, fontSize: 11 }}>
+                                <div style={{ color: '#94a3b8', marginBottom: 4 }}>钥匙联锁</div>
+                                {linkedKeys.map(k => {
+                                    const inserted = k.location === deviceId;
+                                    const atOperator = k.location === 'OPERATOR';
+                                    return (
+                                        <div key={k.keyId} style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+                                            <span style={{ fontFamily: 'monospace', color: '#cbd5e1' }}>{k.keyId}</span>
+                                            <span style={{ color: inserted ? '#22c55e' : '#f97316' }}>
+                                                {inserted ? '已插入' : atOperator ? '在操作员手中' : `在 ${k.location}`}
+                                            </span>
+                                            {inserted && (
+                                                <button
+                                                    className="key-btn"
+                                                    style={{ fontSize: 10, padding: '2px 6px', cursor: isOn ? 'not-allowed' : 'pointer' }}
+                                                    title={isOn ? '合闸状态下不能拔出钥匙' : '拔出钥匙'}
+                                                    disabled={isOn}
+                                                    onClick={() => onAction({ type: 'KEY_REMOVE', deviceId, payload: { keyId: k.keyId } } as Action)}
+                                                >
+                                                    拔出
+                                                </button>
+                                            )}
+                                            {atOperator && (
+                                                <button
+                                                    className="key-btn"
+                                                    style={{ fontSize: 10, padding: '2px 6px', cursor: 'pointer' }}
+                                                    onClick={() => onAction({ type: 'KEY_INSERT', deviceId, payload: { keyId: k.keyId } } as Action)}
+                                                >
+                                                    插入
+                                                </button>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+
                         <div className="micrologic-unit">
-                            <div className="micrologic-header">MicroLogic 5.0 E</div>
+                            <div className="micrologic-header">MicroLogic 5.0 E<span style={{ fontSize: 9, color: '#64748b', marginLeft: 6 }}>（读数为教学示意值）</span></div>
                             <div className="lcd-display">
                                 <div className="lcd-row">
                                     <span className="lcd-label">I1</span>

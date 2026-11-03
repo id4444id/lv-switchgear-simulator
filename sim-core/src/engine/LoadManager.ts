@@ -46,11 +46,17 @@ export class LoadManager {
     this.redundancyConfig = redundancyConfig;
     this.sheddingConfig = sheddingConfig;
 
-    // Build panel to bus mapping based on naming convention
+    // Build panel to bus mapping：优先使用配置显式声明的 busId，
+    // 未声明时才退回编号首字符推断（并告警提示补配置）
     this.panelToBusMap = new Map();
-    for (const panelId of Object.keys(loadsConfig.panels)) {
-      const busNumber = panelId.charAt(0); // e.g., "1AA12" -> "1"
-      this.panelToBusMap.set(panelId, `BUS${busNumber}`);
+    for (const [panelId, panel] of Object.entries(loadsConfig.panels)) {
+      if (panel.busId) {
+        this.panelToBusMap.set(panelId, panel.busId);
+      } else {
+        const busNumber = panelId.charAt(0); // e.g., "1AA12" -> "1"
+        this.panelToBusMap.set(panelId, `BUS${busNumber}`);
+        console.warn(`[LoadManager] 馈线屏 ${panelId} 未声明 busId，已按编号首字符推断为 BUS${busNumber}，请在 loads 配置中显式声明`);
+      }
     }
   }
 

@@ -26,6 +26,14 @@ describe('Batch 1 Regression (P0 fixes)', () => {
     rules = configLoader.loadRules();
   });
 
+  /** 关闭钥匙 block 档的拓扑克隆：闸门/评分等非钥匙专项测试使用，保证用例只验证目标行为 */
+  function warnKeysTopology(): TopologyConfig {
+    return {
+      ...topology,
+      keys: (topology.keys ?? []).map(k => ({ ...k, enforcement: 'warn' as const }))
+    };
+  }
+
   /** 依次执行动作，任一步失败即抛错（模拟 probe 脚本的 execOK） */
   function execOK(sim: BrowserSimulation | ScenarioRunner, action: any): any {
     const r = sim.executeAction(action);
@@ -153,7 +161,7 @@ describe('Batch 1 Regression (P0 fixes)', () => {
     });
 
     test('联络已接通时投入进线必须被拒绝（先联络后进线顺序）', () => {
-      const sim = new BrowserSimulation({ topology, rules });
+      const sim = new BrowserSimulation({ topology: warnKeysTopology(), rules });
       // 裸引擎全部设备初始为 OPEN/DISCONNECTED：先建 T2 侧供电，再打通联络
       connect(sim, '2AA0');
       connect(sim, '1AA5');
@@ -186,7 +194,7 @@ describe('Batch 1 Regression (P0 fixes)', () => {
     });
 
     test('合法顺序不受影响：T2 侧单源经联络向 BUS1 转供成功', () => {
-      const sim = new BrowserSimulation({ topology, rules });
+      const sim = new BrowserSimulation({ topology: warnKeysTopology(), rules });
       connect(sim, '2AA0');
       connect(sim, '1AA5');
       execOK(sim, { type: 'SWITCH_CLOSE', switchId: '2AA5' } as SwitchAction);
@@ -240,6 +248,69 @@ describe('Batch 1 Regression (P0 fixes)', () => {
     });
   });
 
+  // ============ P0-4 钥匙联锁（KEY_INTERLOCK 动态规则） ============
+
+  describe('P0-4 钥匙联锁分档', () => {
+    test('block 档（KEY_T2）：钥匙拔出后合闸被拒且记为规则违规（可评分）', () => {
+      const sim = new BrowserSimulation({ topology, rules });
+      // 拔出 2AA0 的钥匙（KEY_T2 为 block 档）后，合闸 2AA0 必须被 KEY_INTERLOCK 拦截
+      execOK(sim, { type: 'KEY_REMOVE', keyId: 'KEY_T2', deviceId: '2AA0' } as any);
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '2AA0' });
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '2AA0' });
+      execOK(sim, { type: 'BREAKER_CHARGE', breakerId: '2AA0' });
+      const result = sim.executeAction({ type: 'BREAKER_CLOSE', breakerId: '2AA0' } as BreakerAction);
+
+      expect(result.success).toBe(false);
+      expect(result.allowed).toBe(false);
+      expect(result.ruleViolation?.ruleId).toBe('KEY_INTERLOCK');
+      expect(result.ruleViolation?.message).toContain('KEY_T2');
+      expect(sim.getState().breakers['2AA0'].contact).toBe('OPEN');
+    });
+
+    test('warn 档（KEY_T1_LINK）：钥匙在运行设备中时合联络仅告警不拦截（S5 转供兼容）', () => {
+      const sim = new BrowserSimulation({ topology: warnKeysTopology(), rules });
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '1AA5' });
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '1AA5' });
+      execOK(sim, { type: 'BREAKER_CHARGE', breakerId: '1AA5' });
+      // 1AA0 尚未合闸（裸引擎），联络合闸不受钥匙拦截
+      execOK(sim, { type: 'BREAKER_CLOSE', breakerId: '1AA5' });
+      expect(sim.getState().breakers['1AA5'].contact).toBe('CLOSED');
+    });
+
+    test('S1 钥匙转移链：拔出 → 插入 → 合闸 → 归还 全流程可走通（操作语义不变）', () => {
+      const sim = new BrowserSimulation({ topology, rules });
+      expect(sim.getState().keys['KEY_T1_LINK'].location).toBe('1AA0');
+
+      execOK(sim, { type: 'BREAKER_OPEN', breakerId: '1AA0' });
+      execOK(sim, { type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
+      expect(sim.getState().keys['KEY_T1_LINK'].location).toBe('OPERATOR');
+
+      execOK(sim, { type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
+      connect(sim, '1AA5');
+      expect(sim.getState().breakers['1AA5'].contact).toBe('CLOSED');
+
+      // 归还路径：分闸后钥匙拔回，插回 1AA0，摇入储能后恢复合闸
+      execOK(sim, { type: 'BREAKER_OPEN', breakerId: '1AA5' });
+      execOK(sim, { type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
+      execOK(sim, { type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
+      execOK(sim, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
+      execOK(sim, { type: 'BREAKER_CLOSE', breakerId: '1AA0' });
+      expect(sim.getState().breakers['1AA0'].contact).toBe('CLOSED');
+    });
+
+    test('warn 档（KEY_T3_LINK/KEY_T4_LINK）：钥匙不在位仅告警不拦截（S2/S3 流程兼容）', () => {
+      const sim = new BrowserSimulation({ topology, rules });
+      // 3AA0 持有 KEY_T3_LINK 且初始 DISCONNECTED：摇入+储能+合闸 3AA6（钥匙在 3AA0）应放行
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '3AA6' });
+      execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '3AA6' });
+      execOK(sim, { type: 'BREAKER_CHARGE', breakerId: '3AA6' });
+      const result = sim.executeAction({ type: 'BREAKER_CLOSE', breakerId: '3AA6' } as BreakerAction);
+      expect(result.success).toBe(true);
+    });
+  });
+
   // ============ P0-5 场景目标 ============
 
   describe('P0-5 场景目标判定', () => {
@@ -256,10 +327,12 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       const runner = new ScenarioRunner({ topology, rules, scenario });
       runner.start();
 
-      // 转供阶段
+      // 转供阶段（KEY_T1_LINK 为 block 档：分闸后拔钥匙 → 插入 1AA5 才能合闸）
       execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA0' });
+      execOK(runner, { type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
+      execOK(runner, { type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
       connect(runner, '1AA5');
       execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' } as SwitchAction);
       expect(runner.getState().nodes['BUS1'].source).toBe(SourceType.T2);
@@ -268,6 +341,8 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       // 恢复阶段：1AA0 摇回 CONNECTED（设备/带电目标已锁存，完成状态保持）
       execOK(runner, { type: 'SWITCH_OPEN', switchId: '2AA5' } as SwitchAction);
       execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA5' });
+      execOK(runner, { type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
+      execOK(runner, { type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
@@ -280,7 +355,8 @@ describe('Batch 1 Regression (P0 fixes)', () => {
 
     test('S1 完成后的违规必须撤销完成状态（NO_RULE_VIOLATION 不锁存）', () => {
       const scenario = configLoader.loadScenario('S1_T1_MAINT_TO_T2');
-      const runner = new ScenarioRunner({ topology, rules, scenario });
+      // 本测试验证"违规撤销"机制本身，用 warn 钥匙拓扑隔离钥匙分档（block 档下并列尝试会被 KEY_INTERLOCK 先拦截）
+      const runner = new ScenarioRunner({ topology: warnKeysTopology(), rules, scenario });
       runner.start();
 
       execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA0' });
@@ -290,13 +366,15 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' } as SwitchAction);
       expect(runner.isComplete()).toBe(true);
 
-      // 违规尝试：并列投入 1AA0 → 被闸门拒绝并记为违规
+      // 违规尝试：并列投入 1AA0 → 被闸门拒绝并记为违规（同时触发扣分）
+      const scoreBefore = runner.getScore();
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
       const result = runner.executeAction({ type: 'BREAKER_CLOSE', breakerId: '1AA0' } as BreakerAction);
       expect(result.allowed).toBe(false);
       expect(result.ruleViolation?.ruleId).toBe('G1_NO_PARALLEL_T12');
+      expect(runner.getScore()).toBeLessThan(scoreBefore);
       expect(runner.isComplete()).toBe(false);
 
       runner.stop();
@@ -342,24 +420,22 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       runner.stop();
     });
 
-    test('S4 的 DEVICE_STATE 目标可求值；历史 state 别名字段兼容读取', () => {
+    test('S4 的 DEVICE_STATE 目标可求值；历史 state 字段在装配期被拒绝并给出迁移提示', () => {
       const raw = configLoader.loadScenario('S4_UTILITY1_LOSS');
       const runner = new ScenarioRunner({ topology, rules, scenario: raw });
       const obj3 = runner.checkObjectives().find(o => o.id === 'OBJ3');
       expect(obj3?.passed).toBe(false);
       expect(obj3?.message).toContain('1AA0');
 
-      // 别名兼容：把 expect 换成历史字段名 state，求值结果必须一致
+      // 历史字段名 state 在装配期被严格拒绝（统一为 expect），错误信息可指导迁移
       const legacy: Scenario = {
         ...raw,
         objectives: raw.objectives.map(o =>
           o.type === 'DEVICE_STATE' ? { ...o, state: o.expect, expect: undefined } as any : o
         )
       };
-      const legacyRunner = new ScenarioRunner({ topology, rules, scenario: legacy });
-      const legacyObj3 = legacyRunner.checkObjectives().find(o => o.id === 'OBJ3');
-      expect(legacyObj3?.passed).toBe(obj3?.passed);
-      expect(legacyObj3?.message).toBe(obj3?.message);
+      expect(() => new ScenarioRunner({ topology, rules, scenario: legacy }))
+        .toThrow(/expect/);
     });
   });
 

@@ -109,15 +109,18 @@ export class PowerFlowSolver {
 
   /**
    * Check if a source is active based on state
+   * 市电分组（依据设计资料与场景定义的交叉供电）：
+   *   市电I(A) → T1(BUS1) + T3(BUS3)；市电II(B) → T2(BUS2) + T4(BUS4)
+   * 求解器、失电事件、场景目标与 3D 供电线路绘制共用此归属关系。
    */
   private isSourceActive(sourceId: string, state: GlobalState): boolean {
     switch (sourceId) {
       case 'SRC_T1':
         return state.sources.utilityA_ok;
       case 'SRC_T2':
-        return state.sources.utilityA_ok;
-      case 'SRC_T3':
         return state.sources.utilityB_ok;
+      case 'SRC_T3':
+        return state.sources.utilityA_ok;
       case 'SRC_T4':
         return state.sources.utilityB_ok;
       case 'GEN_BUS':

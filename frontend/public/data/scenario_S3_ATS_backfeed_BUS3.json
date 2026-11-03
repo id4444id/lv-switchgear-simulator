@@ -51,9 +51,6 @@
       "1AA5": {
         "contact": "OPEN",
         "pos": "DISCONNECTED"
-      },
-      "2AA5": {
-        "contact": "OPEN"
       }
     },
     "ats": {
@@ -74,6 +71,11 @@
       "gen": {
         "running": false,
         "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
       }
     }
   },
@@ -114,7 +116,8 @@
       "id": "EV_GEN_STOP",
       "type": "GEN_STOP",
       "afterParam": "gen_cooldown_stop_ms",
-      "note": "油机冷却延时停机（从回切时刻计时）"
+      "note": "油机冷却延时停机（从回切时刻计时）",
+      "startOnTrigger": "GRID_RESTORED"
     }
   ],
   "scriptHints": [

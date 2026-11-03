@@ -18,7 +18,7 @@ interface ATSASCOProps {
     label: string;
     state: ATSState;
     isSelected: boolean;
-    onAction?: (action: Action) => void;  // 可选：兼容旧代码
+    onAction?: (action: Action) => ActionResult | void;  // 页面唯一命令入口
     onClick: () => void;
 }
 
@@ -45,18 +45,19 @@ export function ATSASCO({
     const [lastError, setLastError] = useState<string | null>(null);
 
     /**
-     * 执行 dispatch 并返回结果
+     * 执行 dispatch 并返回结果：有 onAction 时只走页面入口一次；
+     * 没有时回退到 SimBridge。不再双重派发。
      */
     const dispatchAction = useCallback((action: Action): ActionResult => {
-        const bridge = getSimBridge();
-        const result = bridge.dispatch({
+        if (onAction) {
+            const result = onAction(action);
+            return (result ?? { success: true, allowed: true }) as ActionResult;
+        }
+        return getSimBridge().dispatch({
             type: action.type,
             deviceId: action.deviceId || deviceId,
             payload: action.payload,
-        });
-        // 兼容旧代码
-        onAction?.(action);
-        return result;
+        }) as ActionResult;
     }, [deviceId, onAction]);
 
     /**

@@ -22,9 +22,6 @@
         "contact": "OPEN",
         "pos": "DISCONNECTED"
       },
-      "2AA5": {
-        "contact": "OPEN"
-      },
       "3AA0": {
         "contact": "CLOSED",
         "pos": "CONNECTED"
@@ -69,6 +66,11 @@
       "gen": {
         "running": false,
         "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
       }
     }
   },

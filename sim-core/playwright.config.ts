@@ -11,6 +11,7 @@ export default defineConfig({
     ['list']
   ],
   use: {
+    channel: 'chrome', // 使用系统 Chrome（离线环境无 playwright 下载源）
     trace: 'on-first-retry',
   },
   projects: [

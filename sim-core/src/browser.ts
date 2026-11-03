@@ -25,6 +25,13 @@ export { ATS_ASCO_BYPASS } from './models/ATS_ASCO_BYPASS';
 export { KeyInterlockManager } from './models/KeyInterlock';
 
 import { StateStore } from './state/StateStore';
+
+/** 状态指纹（忽略 timestamp）：用于无变化检测 */
+function stateFingerprint(s: GlobalState): string {
+    const c = JSON.parse(JSON.stringify(s)) as GlobalState;
+    c.timestamp = 0;
+    return JSON.stringify(c);
+}
 import { reduce, isKnownActionType } from './state/reducers';
 import { RuleEngine } from './engine/RuleEngine';
 import { PowerFlowSolver } from './engine/PowerFlowSolver';
@@ -94,6 +101,19 @@ export class BrowserSimulation {
     }
 
     /**
+     * Reset to topology defaults and apply a scenario initial state.
+     * 场景初始化的唯一入口：先回到拓扑默认，再叠加 initState，
+     * 保证重复加载/重置场景得到确定的初态（不残留上一次的改动）。
+     */
+    resetWithScenario(initState?: Scenario['initState']): void {
+        this.stateStore.initFromTopology(this.topology);
+        if (initState) {
+            this.stateStore.applyScenarioState(initState);
+        }
+        this.recalculatePowerFlow();
+    }
+
+    /**
      * Apply partial state updates
      */
     applyPartialState(partial: Partial<GlobalState>): void {
@@ -157,6 +177,12 @@ export class BrowserSimulation {
                 newState,
                 this.powerFlowSolver.solve(newState)
             );
+
+            // 无变化检测（忽略时间戳）：重复/无效操作仅标记，不算有效动作
+            if (stateFingerprint(currentState) === stateFingerprint(solved)) {
+                return { success: true, allowed: true, noChange: true };
+            }
+
             this.stateStore.setState(solved);
 
             return {

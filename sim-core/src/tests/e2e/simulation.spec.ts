@@ -142,6 +142,19 @@ test.describe('Rule Engine - Interlock Rules', () => {
     const runner = sim.createScenarioRunner('S3_ATS_BACKFEED_BUS3');
     runner.start();
 
+    // 搭建到能触达 R1 的状态：发电机就绪 → 3AA8 合闸 → ATS 选应急源
+    runner.executeAction({ type: 'SOURCE_CHANGE', payload: { gen: { running: true, ready: true } } });
+    runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '3AA8' } as BreakerAction);
+    runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '3AA8' } as BreakerAction);
+    runner.executeAction({ type: 'BREAKER_CHARGE', breakerId: '3AA8' } as BreakerAction);
+    runner.executeAction({ type: 'BREAKER_CLOSE', breakerId: '3AA8' } as BreakerAction);
+    const srcResult = runner.executeAction({
+      type: 'ATS_SET_SOURCE',
+      atsId: '3AA7',
+      requestedSource: 'EMERGENCY'
+    } as ATSAction);
+    expect(srcResult.success).toBe(true);
+
     // Try to close ATS output without isolating 3AA0
     const result = runner.executeAction({
       type: 'ATS_CLOSE_OUTPUT',
@@ -149,7 +162,9 @@ test.describe('Rule Engine - Interlock Rules', () => {
     } as ATSAction);
 
     expect(result.allowed).toBe(false);
-    expect(result.ruleViolation?.ruleId).toContain('R1');
+    // R1：3AA0 未隔离时禁止 ATS 输出（防并列/倒送）
+    const r1BlockedBy = result.ruleViolation?.ruleId ?? result.error ?? '';
+    expect(r1BlockedBy).toMatch(/R1|3AA0/);
   });
 
   test('R2: ATS should enforce BBM (Break-Before-Make)', async () => {
@@ -226,7 +241,9 @@ test.describe('Rule Engine - Interlock Rules', () => {
     } as BreakerAction);
 
     expect(result.allowed).toBe(false);
-    expect(result.ruleViolation?.ruleId).toContain('R4');
+    // R4 可由设备模型（LOTO）或规则层拦截
+    const r4BlockedBy = result.ruleViolation?.ruleId ?? result.error ?? '';
+    expect(r4BlockedBy).toMatch(/R4|LOTO|挂牌/);
   });
 
   test('G1: should block tie when both T1 and T2 transformers are on', async () => {
@@ -246,7 +263,9 @@ test.describe('Rule Engine - Interlock Rules', () => {
     } as BreakerAction);
 
     expect(result.allowed).toBe(false);
-    expect(result.ruleViolation?.ruleId).toContain('G1');
+    // 双进线带电时合联络：被 KEY_INTERLOCK（block 档钥匙即物理防并列）或 G1 规则拦截
+    const g1BlockedBy = result.ruleViolation?.ruleId ?? result.error ?? '';
+    expect(g1BlockedBy).toMatch(/G1|KEY/);
   });
 
   test('G2: should block tie when both T3 and T4 transformers are on', async () => {
@@ -288,6 +307,12 @@ test.describe('Scenario S1: T1 Maintenance to T2 Transfer', () => {
     result = runner.executeAction({ type: 'BREAKER_RACK_OUT', breakerId: '1AA0' } as BreakerAction);
     expect(result.success).toBe(true);
     result = runner.executeAction({ type: 'BREAKER_RACK_OUT', breakerId: '1AA0' } as BreakerAction);
+    expect(result.success).toBe(true);
+
+    // Step 2.5: 转移 T1 联锁钥匙（block 档）
+    result = runner.executeAction({ type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
+    expect(result.success).toBe(true);
+    result = runner.executeAction({ type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
     expect(result.success).toBe(true);
 
     // Step 3: Rack in and close 1AA5
@@ -458,15 +483,28 @@ test.describe('Scenario S3: ATS Backfeed BUS3', () => {
     const runner = sim.createScenarioRunner('S3_ATS_BACKFEED_BUS3');
     runner.start();
 
-    // Try to close ATS output without isolating 3AA0
-    // Note: 3AA0 starts in CLOSED/CONNECTED state
+    // 搭建到能触达 R1 的状态：发电机就绪 → 3AA8 合闸 → ATS 选应急源
+    runner.executeAction({ type: 'SOURCE_CHANGE', payload: { gen: { running: true, ready: true } } });
+    runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '3AA8' } as BreakerAction);
+    runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '3AA8' } as BreakerAction);
+    runner.executeAction({ type: 'BREAKER_CHARGE', breakerId: '3AA8' } as BreakerAction);
+    runner.executeAction({ type: 'BREAKER_CLOSE', breakerId: '3AA8' } as BreakerAction);
+    const srcResult = runner.executeAction({
+      type: 'ATS_SET_SOURCE',
+      atsId: '3AA7',
+      requestedSource: 'EMERGENCY'
+    } as ATSAction);
+    expect(srcResult.success).toBe(true);
+
+    // 3AA0 仍在 CLOSED/CONNECTED（未隔离），关闭 ATS 输出必须被 R1 拦截
     const result = runner.executeAction({
       type: 'ATS_CLOSE_OUTPUT',
       atsId: '3AA7'
     } as ATSAction);
 
     expect(result.allowed).toBe(false);
-    expect(result.ruleViolation?.ruleId).toContain('R1');
+    const r1BlockedBy = result.ruleViolation?.ruleId ?? result.error ?? '';
+    expect(r1BlockedBy).toMatch(/R1|3AA0/);
   });
 });
 
@@ -519,6 +557,9 @@ test.describe('Scoring System', () => {
 
     // Complete scenario without violations
     runner.executeAction({ type: 'BREAKER_OPEN', breakerId: '1AA0' } as BreakerAction);
+      // 转移 T1 联锁钥匙（KEY_T1_LINK 为 block 档）
+      runner.executeAction({ type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
+      runner.executeAction({ type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
     runner.executeAction({ type: 'BREAKER_RACK_OUT', breakerId: '1AA0' } as BreakerAction);
     runner.executeAction({ type: 'BREAKER_RACK_OUT', breakerId: '1AA0' } as BreakerAction);
     runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '1AA5' } as BreakerAction);
@@ -568,15 +609,16 @@ test.describe('Edge Cases and Error Handling', () => {
     const runner = sim.createScenarioRunner('S1_T1_MAINT_TO_T2');
     runner.start();
 
-    // First rack out 1AA5 from DISCONNECTED (already OPEN) - this should work
-    // 1AA5 initial state is OPEN + DISCONNECTED
+    // 先合法隔离 1AA0 并转移钥匙，再合闸 1AA5
+    runner.executeAction({ type: 'BREAKER_OPEN', breakerId: '1AA0' } as BreakerAction);
+    runner.executeAction({ type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' } as any);
+    runner.executeAction({ type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
+
     const rackInResult = runner.executeAction({
       type: 'BREAKER_RACK_IN',
       breakerId: '1AA5'
     } as BreakerAction);
     expect(rackInResult.success).toBe(true);
-
-    // Now 1AA5 is at TEST, close it (need to rack in fully and charge first)
     runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '1AA5' } as BreakerAction);
     runner.executeAction({ type: 'BREAKER_CHARGE', breakerId: '1AA5' } as BreakerAction);
     runner.executeAction({ type: 'BREAKER_CLOSE', breakerId: '1AA5' } as BreakerAction);
@@ -584,5 +626,13 @@ test.describe('Edge Cases and Error Handling', () => {
     // Verify 1AA5 is now CLOSED
     const state = runner.getState();
     expect(state.breakers['1AA5'].contact).toBe('CLOSED');
+
+    // 合闸状态下再摇入必须被拒绝
+    const rackInWhileClosed = runner.executeAction({
+      type: 'BREAKER_RACK_IN',
+      breakerId: '1AA5'
+    } as BreakerAction);
+    expect(rackInWhileClosed.success).toBe(false);
+    expect(rackInWhileClosed.error).toBeDefined();
   });
 });

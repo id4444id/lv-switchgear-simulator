@@ -8,10 +8,11 @@ export default defineConfig({
     workers: 1,
     reporter: [['list'], ['html', { open: 'never' }]],
     use: {
+    channel: 'chrome', // 使用系统 Chrome（离线环境无 playwright 下载源）
         baseURL: 'http://localhost:5173',
         trace: 'on-first-retry',
         screenshot: 'on',
-        video: 'on',
+        video: 'off', // 离线环境无 ffmpeg，关闭视频录制
     },
     projects: [
         {

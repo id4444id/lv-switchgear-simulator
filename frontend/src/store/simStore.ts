@@ -55,6 +55,7 @@ interface SimStoreState {
     addViolation: (violation: RuleViolation) => void;
     updateObjective: (objectiveId: string, completed: boolean) => void;
     setScenarioComplete: (complete: boolean) => void;
+    setScore: (score: number) => void;
 
     // UI 交互
     selectDevice: (deviceId: string | null) => void;
@@ -138,7 +139,18 @@ export const useSimStore = create<SimStoreState>()(
         addViolation: (violation) =>
             set((state) => {
                 state.violations.push(violation);
-                state.score = Math.max(0, state.score - 10); // 每次违规扣10分
+                // 扣分策略与内核一致：按场景违规映射，缺省 BLOCK 10 / WARNING 5。
+                // runner 模式下内核已扣分，由 setScore 以内核分数覆盖。
+                const scoring = (state.currentScenario?.scoring?.violations ?? []) as Array<{ ruleId: string; penalty?: number }>;
+                const rule = scoring.find(v => v.ruleId === violation.ruleId);
+                const penalty = rule?.penalty ?? (violation.severity === 'BLOCK' ? 10 : 5);
+                state.score = Math.max(0, state.score - penalty);
+            }),
+
+        /** 用内核运行时的分数覆盖本地分数（保证浏览器与 CLI 同口径） */
+        setScore: (score: number) =>
+            set((state) => {
+                state.score = score;
             }),
 
         updateObjective: (objectiveId, completed) =>

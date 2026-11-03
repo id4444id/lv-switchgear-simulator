@@ -47,6 +47,8 @@ export class RuleEngine {
 
   private rules: Rule[];
   private powerFlowSolver?: PowerFlowSolver;
+  /** keyId → 联锁强度（block=无钥匙拒绝合闸；warn=仅告警） */
+  private keyEnforcement: Map<string, 'block' | 'warn'> = new Map();
 
   constructor(rulesConfig: RulesConfig, options?: { topology?: TopologyConfig }) {
     this.rules = rulesConfig.rules;
@@ -56,6 +58,9 @@ export class RuleEngine {
     }
     if (options?.topology) {
       this.powerFlowSolver = new PowerFlowSolver(options.topology);
+      this.keyEnforcement = new Map(
+        (options.topology.keys ?? []).map(k => [k.keyId, k.enforcement ?? 'warn'])
+      );
     }
   }
 
@@ -346,6 +351,34 @@ export class RuleEngine {
   }
 
   /**
+   * 动态钥匙联锁规则（稳定 ID：KEY_INTERLOCK）：
+   * enforcement=block 的钥匙，其关联设备合闸时钥匙必须已插入该设备。
+   * 作为规则而非设备模型拒绝，保证违规记录、扣分与预览口径一致。
+   * warn 档钥匙不在此拦截（由 DeviceModelManager 输出告警日志）。
+   */
+  private checkDynamicKeyInterlock(context: RuleContext): RuleEvalResult | null {
+    const { action, deviceId, state } = context;
+
+    if (action !== 'CLOSE' && action !== 'BREAKER_CLOSE') return null;
+    const breaker = state.breakers[deviceId];
+    if (!breaker) return null;
+
+    for (const [keyId, keyState] of Object.entries(state.keys)) {
+      if (!keyState.linkedDevices.includes(deviceId)) continue;
+      if (keyState.location === deviceId || breaker.keySlot === keyId) continue;
+      if (this.keyEnforcement.get(keyId) !== 'block') continue;
+
+      return {
+        allowed: false,
+        ruleId: 'KEY_INTERLOCK',
+        severity: 'BLOCK',
+        denyMessage: `[KEY_INTERLOCK] 安全闭锁：断路器 ${deviceId} 合闸需要钥匙 ${keyId}（钥匙当前位置: ${keyState.location}）。请先按联锁路径转移钥匙。`
+      };
+    }
+    return null;
+  }
+
+  /**
    * 通用多源冲突闸门（替代原 G1+/G2+）：
    * 对任何"可能接通供电路径"的操作（断路器合闸/摇入、旋转开关合闸、ATS 输出闭合）
    * 干跑候选状态并求解；候选状态中任一节点出现多电源可达即拒绝。
@@ -411,6 +444,12 @@ export class RuleEngine {
     const lotoResult = this.checkDynamicLOTORule(context);
     if (lotoResult) {
       return lotoResult;
+    }
+
+    // Dynamic key interlock (enforcement=block 的钥匙)
+    const keyResult = this.checkDynamicKeyInterlock(context);
+    if (keyResult) {
+      return keyResult;
     }
 
     // Generic multi-source conflict gate (dry-run + PowerFlowSolver), covers all enable-path actions

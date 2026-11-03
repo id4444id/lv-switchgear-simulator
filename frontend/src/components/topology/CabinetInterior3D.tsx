@@ -5,7 +5,7 @@
 
 import { Suspense } from 'react';
 import { Html } from '@react-three/drei';
-import type { BreakerState, Action } from '../../types';
+import type { BreakerState, Action, ActionResult } from '../../types';
 import { BreakerControls3DOrchestrated } from './BreakerControls3DOrchestrated';
 import { RackingMechanism3D } from './RackingMechanism3D';
 import { Wrench } from 'lucide-react';
@@ -15,7 +15,7 @@ interface CabinetInterior3DProps {
     state: BreakerState;
     label: string;
     position: [number, number, number];
-    onAction: (action: Action) => void;
+    onAction: (action: Action) => ActionResult | void;
 }
 
 export function CabinetInterior3D({

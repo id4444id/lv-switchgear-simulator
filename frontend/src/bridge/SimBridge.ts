@@ -1,12 +1,20 @@
 /**
  * SimBridge - 仿真引擎桥接器
- * 使用真实 sim-core 引擎，消除重复逻辑
  *
- * 版本 2.0 - 集成 sim-core BrowserSimulation
+ * 运行时架构（v3）：
+ * - 未加载场景：BrowserSimulation（自由操作模式）
+ * - 已加载场景：ScenarioRunner（与 CLI 完全同一运行时——事件调度、目标判定、
+ *   评分、钥匙联锁全部由内核 ScenarioRunner 承担，浏览器不再自行拼装状态）
+ *
+ * 入口边界（状态写入只有三条路）：
+ * - 学员操作 → dispatch()（含类型/参数校验与稳定错误码）
+ * - 场景初始化 → loadScenario()/resetScenario()（内核 resetWithScenario/initFromTopology，
+ *   保证重复加载得到确定初态）
+ * - 教员事件 → simulateUtilityLoss/simulateGeneratorStart/simulateUtilityRestore
+ * 内部引擎实例不再对外暴露（getSimulation/getRuleEngine 已移除）。
  */
 
-// Import from sim-core browser entry
-import { BrowserSimulation } from 'lv-switchgear-sim-core';
+import { BrowserSimulation, ScenarioRunner } from 'lv-switchgear-sim-core';
 
 import type {
     GlobalState,
@@ -14,14 +22,21 @@ import type {
     TopologyConfig,
     RulesConfig,
     Scenario,
+    OperatorType,
 } from 'lv-switchgear-sim-core';
 
-// 前端 ActionResult 接口（与 sim-core 略有不同）
-interface FrontendActionResult {
+// 前端 ActionResult（扩展内核 ActionResult：错误码 + 当前分数）
+export interface FrontendActionResult {
     success: boolean;
     blocked?: boolean;
+    /** 动作被识别但状态无变化（重复合闸等），不算有效操作 */
+    noChange?: boolean;
     message?: string;
     ruleId?: string;
+    /** 稳定错误码：入参问题用固定码表达，杜绝"未知动作返回成功" */
+    errorCode?: 'UNKNOWN_TYPE' | 'MISSING_DEVICE' | 'MISSING_PARAM' | 'ENGINE_NOT_READY';
+    /** 场景运行时的当前分数（无场景时缺省） */
+    score?: number;
 }
 
 type StateListener = (state: GlobalState) => void;
@@ -43,6 +58,7 @@ const loadScenario = async (scenarioId: string): Promise<Scenario> => {
         S1_T1_MAINT_TO_T2: '/data/scenario_S1_T1_to_T2.json',
         S2_T4_MAINT_TO_T3: '/data/scenario_S2_T4_to_T3.json',
         S3_ATS_BACKFEED_BUS3: '/data/scenario_S3_ATS_backfeed_BUS3.json',
+        S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3: '/data/scenario_S3_ATS_backfeed_BUS3.json',
         S4_UTILITY1_LOSS: '/data/scenario_S4_Utility1_Loss.json',
         S5_UTILITY2_LOSS: '/data/scenario_S5_Utility2_Loss.json',
     };
@@ -61,28 +77,28 @@ function convertAction(action: { type: string; deviceId: string; payload?: Recor
 
     // 断路器操作（RESET_TRIP 为脱扣复位，reducer 侧 case 'RESET_TRIP'）
     if (['OPEN', 'CLOSE', 'RACK_IN', 'RACK_OUT', 'RESET_TRIP'].includes(type)) {
-        return { type: type as any, breakerId: deviceId } as Action;
+        return { type, breakerId: deviceId } as unknown as Action;
     }
 
     // CHARGE 需要映射到 BREAKER_CHARGE
     if (type === 'CHARGE') {
-        return { type: 'BREAKER_CHARGE', breakerId: deviceId } as Action;
+        return { type: 'BREAKER_CHARGE', breakerId: deviceId } as unknown as Action;
     }
 
     // LOTO 操作
     if (type === 'LOTO_TAG_ON') {
-        return { type: 'LOTO_ATTACH', breakerId: deviceId } as Action;
+        return { type: 'LOTO_ATTACH', breakerId: deviceId } as unknown as Action;
     }
     if (type === 'LOTO_TAG_OFF') {
-        return { type: 'LOTO_REMOVE', breakerId: deviceId } as Action;
+        return { type: 'LOTO_REMOVE', breakerId: deviceId } as unknown as Action;
     }
 
     // 开关操作
     if (type === 'SWITCH_ON') {
-        return { type: 'SWITCH_CLOSE', switchId: deviceId } as Action;
+        return { type: 'SWITCH_CLOSE', switchId: deviceId } as unknown as Action;
     }
     if (type === 'SWITCH_OFF') {
-        return { type: 'SWITCH_OPEN', switchId: deviceId } as Action;
+        return { type: 'SWITCH_OPEN', switchId: deviceId } as unknown as Action;
     }
 
     // ATS 操作
@@ -90,35 +106,30 @@ function convertAction(action: { type: string; deviceId: string; payload?: Recor
         return {
             type: 'ATS_SET_SOURCE',
             atsId: deviceId,
-            requestedSource: payload?.source as any
-        } as Action;
+            requestedSource: payload?.source
+        } as unknown as Action;
     }
     if (type === 'ATS_CLOSE_OUTPUT') {
-        return { type: 'ATS_CLOSE_OUTPUT', atsId: deviceId } as Action;
+        return { type: 'ATS_CLOSE_OUTPUT', atsId: deviceId } as unknown as Action;
     }
     if (type === 'ATS_OPEN_OUTPUT') {
-        return { type: 'ATS_OPEN_OUTPUT', atsId: deviceId } as Action;
+        return { type: 'ATS_OPEN_OUTPUT', atsId: deviceId } as unknown as Action;
     }
 
     // 钥匙操作
     if (type === 'KEY_INSERT' || type === 'KEY_REMOVE') {
         return {
-            type: type as any,
+            type,
             keyId: payload?.keyId as string,
             deviceId
-        } as Action;
+        } as unknown as Action;
     }
 
-    // 默认：原样返回
-    return { type, deviceId } as any;
+    // 调用方保证不会走到这里（dispatch 已用 CONVERTIBLE_ACTION_TYPES 校验）
+    throw new Error(`未映射的操作类型: ${type}`);
 }
 
-// ============ SimBridge 类 ============
-
-/**
- * convertAction 能映射的操作类型集合。之外的类型直接拒绝，
- * 不允许落入"原样透传 → reducer 返回原状态 → 上层视为成功"的虚假成功路径。
- */
+/** convertAction 能映射的操作类型集合（dispatch 的类型白名单） */
 const CONVERTIBLE_ACTION_TYPES: ReadonlySet<string> = new Set([
     'OPEN', 'CLOSE', 'RACK_IN', 'RACK_OUT', 'RESET_TRIP', 'CHARGE',
     'LOTO_TAG_ON', 'LOTO_TAG_OFF',
@@ -127,8 +138,25 @@ const CONVERTIBLE_ACTION_TYPES: ReadonlySet<string> = new Set([
     'KEY_INSERT', 'KEY_REMOVE',
 ]);
 
+/** 各操作类型的必填参数校验（缺设备/缺参数返回稳定错误码） */
+function validateActionParams(action: { type: string; deviceId: string; payload?: Record<string, unknown> }): string | null {
+    if (!action.deviceId) return 'MISSING_DEVICE';
+    if (action.type === 'KEY_INSERT' || action.type === 'KEY_REMOVE') {
+        if (!action.payload?.keyId) return 'MISSING_PARAM:keyId';
+    }
+    if (action.type === 'ATS_SET_SOURCE') {
+        const src = action.payload?.source;
+        if (src !== 'NORMAL' && src !== 'EMERGENCY') return 'MISSING_PARAM:source';
+    }
+    return null;
+}
+
+// ============ SimBridge 类 ============
+
 export class SimBridge {
     private simulation: BrowserSimulation | null = null;
+    private runner: ScenarioRunner | null = null;
+    private currentScenarioId: string | null = null;
     private topology: TopologyConfig | null = null;
     private rules: RulesConfig | null = null;
     private listeners: Set<StateListener> = new Set();
@@ -137,11 +165,9 @@ export class SimBridge {
      * 初始化仿真器
      */
     async initialize(): Promise<void> {
-        // 加载配置
         this.topology = await loadTopology();
         this.rules = await loadRules();
 
-        // 创建真实仿真引擎
         this.simulation = new BrowserSimulation({
             topology: this.topology,
             rules: this.rules
@@ -150,12 +176,17 @@ export class SimBridge {
         this.notifyListeners();
     }
 
+    /** 当前活动运行时：场景优先（与 CLI 同一 ScenarioRunner），否则自由模式 */
+    private active(): BrowserSimulation | ScenarioRunner | null {
+        return this.runner ?? this.simulation;
+    }
+
     /**
      * 获取当前状态
      */
     getState(): GlobalState {
-        if (!this.simulation) {
-            // 返回空状态
+        const sim = this.active();
+        if (!sim) {
             return {
                 nodes: {},
                 breakers: {},
@@ -167,7 +198,7 @@ export class SimBridge {
                 timestamp: 0
             };
         }
-        return this.simulation.getState();
+        return sim.getState();
     }
 
     /**
@@ -178,73 +209,92 @@ export class SimBridge {
     }
 
     /**
-     * 派发动作 (使用真实 sim-core 规则引擎)
+     * 派发动作 —— 学员/演示操作的唯一命令入口
+     * 一次调用只产生一次状态迁移；入参问题返回稳定错误码。
      */
-    dispatch(action: { type: string; deviceId: string; payload?: Record<string, unknown> }): FrontendActionResult {
-        if (!this.simulation) {
-            return { success: false, blocked: true, message: '仿真引擎未初始化' };
+    dispatch(
+        action: { type: string; deviceId: string; payload?: Record<string, unknown> },
+        operator: OperatorType = 'TRAINEE'
+    ): FrontendActionResult {
+        const sim = this.active();
+        if (!sim) {
+            return { success: false, blocked: true, message: '仿真引擎未初始化', errorCode: 'ENGINE_NOT_READY' };
         }
 
-        // 未映射的操作类型直接报错，杜绝未知动作返回成功
         if (!CONVERTIBLE_ACTION_TYPES.has(action.type)) {
-            return { success: false, blocked: false, message: `未知操作类型: ${action.type}` };
+            return { success: false, blocked: false, message: `未知操作类型: ${action.type}`, errorCode: 'UNKNOWN_TYPE' };
+        }
+        const paramError = validateActionParams(action);
+        if (paramError) {
+            const friendly = paramError === 'MISSING_DEVICE'
+                ? `操作缺少目标设备: ${action.type}`
+                : `操作缺少必要参数: ${paramError.split(':')[1]}`;
+            return { success: false, blocked: false, message: friendly, errorCode: paramError as FrontendActionResult['errorCode'] };
         }
 
-        // 转换 Action 格式
-        const simCoreAction = convertAction(action);
+        let coreAction: Action;
+        try {
+            coreAction = convertAction(action);
+        } catch (e: any) {
+            return { success: false, blocked: false, message: e.message, errorCode: 'UNKNOWN_TYPE' };
+        }
 
-        // 使用真实引擎执行
-        const result = this.simulation.executeAction(simCoreAction);
+        const result = 'executeAction' in sim && sim instanceof ScenarioRunner
+            ? sim.executeAction(coreAction, operator)
+            : (sim as BrowserSimulation).executeAction(coreAction);
 
-        // 通知监听器
-        if (result.success) {
+        // 通知监听器（成功且确有变化才触发 UI 刷新）
+        if (result.success && !result.noChange) {
             this.notifyListeners();
         }
 
         return {
             success: result.success,
             blocked: !result.allowed,
+            noChange: result.noChange,
             message: result.error,
-            ruleId: result.ruleViolation?.ruleId
+            ruleId: result.ruleViolation?.ruleId,
+            score: this.runner ? this.runner.getScore() : undefined
         };
     }
 
     /**
-     * 加载场景并初始化状态
+     * 加载场景：内核 ScenarioRunner 承担初态、事件调度（含 T+0）、目标与评分。
+     * 重复加载/切换场景都会得到确定初态，旧运行器的定时器先停止。
      */
     async loadScenario(scenarioId: string): Promise<Scenario> {
         const scenario = await loadScenario(scenarioId);
 
-        if (this.simulation) {
-            // 应用场景初始状态
-            const partialState: Partial<GlobalState> = {};
-
-            if (scenario.initState.breakers) {
-                partialState.breakers = {};
-                for (const [id, state] of Object.entries(scenario.initState.breakers)) {
-                    const current = this.simulation.getState().breakers[id];
-                    partialState.breakers[id] = { ...current, ...state };
-                }
-            }
-
-            if (scenario.initState.ats) {
-                partialState.ats = {};
-                for (const [id, state] of Object.entries(scenario.initState.ats)) {
-                    const current = this.simulation.getState().ats[id];
-                    partialState.ats[id] = { ...current, ...state };
-                }
-            }
-
-            if (scenario.initState.sources) {
-                const current = this.simulation.getState();
-                partialState.sources = { ...current.sources, ...scenario.initState.sources };
-            }
-
-            this.simulation.applyPartialState(partialState);
-            this.notifyListeners();
+        if (!this.topology || !this.rules) {
+            throw new Error('仿真引擎未初始化');
         }
 
+        this.runner?.stop(); // 旧场景定时器立刻失效
+        this.runner = new ScenarioRunner({ topology: this.topology, rules: this.rules, scenario });
+        this.currentScenarioId = scenarioId;
+        this.runner.start(); // T+0 事件立即生效，延时事件进入调度
+
+        this.notifyListeners();
         return scenario;
+    }
+
+    /**
+     * 重置当前场景：重建运行器（回到确定初态、清空违规与计分、重排事件）
+     */
+    async resetScenario(): Promise<Scenario | null> {
+        if (!this.currentScenarioId) return null;
+        return this.loadScenario(this.currentScenarioId);
+    }
+
+    /**
+     * 停止当前场景运行时（离开页面时调用）：取消全部事件定时器
+     */
+    stopScenario(): void {
+        this.runner?.stop();
+    }
+
+    getCurrentScenarioId(): string | null {
+        return this.currentScenarioId;
     }
 
     /**
@@ -255,9 +305,6 @@ export class SimBridge {
         return () => this.listeners.delete(listener);
     }
 
-    /**
-     * 通知所有监听器
-     */
     private notifyListeners(): void {
         const state = this.getState();
         this.listeners.forEach((l) => l(state));
@@ -276,12 +323,21 @@ export class SimBridge {
         ];
     }
 
+    /** 教员事件统一入口：走活动运行时的内核执行管线（SYSTEM 操作者） */
+    private executeInternal(action: Action): void {
+        const sim = this.active();
+        if (!sim) return;
+        if (sim instanceof ScenarioRunner) {
+            sim.executeAction(action, 'SYSTEM');
+        } else {
+            sim.executeAction(action);
+        }
+    }
+
     /**
-     * 模拟市电失压事件
+     * 模拟市电失压事件（教员操作）
      */
     simulateUtilityLoss(utility: 'A' | 'B' | 'BOTH'): void {
-        if (!this.simulation) return;
-
         const sourceChange: Action = {
             type: 'SOURCE_CHANGE',
             payload: {
@@ -290,38 +346,42 @@ export class SimBridge {
             }
         } as any;
 
-        this.simulation.executeAction(sourceChange);
+        this.executeInternal(sourceChange);
         this.notifyListeners();
     }
 
     /**
-     * 模拟油机启动
+     * 模拟油机启动（教员操作）
+     * 就绪延时优先取场景参数 gen_start_delay_ms，与场景事件口径一致
      */
     simulateGeneratorStart(): void {
-        if (!this.simulation) return;
-
         const genStart: Action = {
             type: 'SOURCE_CHANGE',
             payload: { gen: { running: true, ready: false } }
         } as any;
-        this.simulation.executeAction(genStart);
+        this.executeInternal(genStart);
+
+        let delay = 1000;
+        const params = this.runner?.getScenarioParameters();
+        if (params?.gen_start_delay_ms) {
+            delay = Math.min(params.gen_start_delay_ms, 10000);
+        }
 
         setTimeout(() => {
             const genReady: Action = {
                 type: 'SOURCE_CHANGE',
                 payload: { gen: { running: true, ready: true } }
             } as any;
-            this.simulation?.executeAction(genReady);
+            this.executeInternal(genReady);
             this.notifyListeners();
-        }, 1000);
+        }, delay);
     }
 
     /**
-     * 模拟市电恢复事件
+     * 模拟市电恢复事件（教员操作；恢复是外部事实，由此进入状态，
+     * 并发冲突由内核冲突检测以告警形式呈现）
      */
     simulateUtilityRestore(utility: 'A' | 'B' | 'BOTH'): void {
-        if (!this.simulation) return;
-
         const sourceChange: Action = {
             type: 'SOURCE_CHANGE',
             payload: {
@@ -330,39 +390,35 @@ export class SimBridge {
             }
         } as any;
 
-        this.simulation.executeAction(sourceChange);
+        this.executeInternal(sourceChange);
         this.notifyListeners();
     }
 
     /**
-     * 获取规则引擎 (用于高级功能)
-     */
-    getRuleEngine() {
-        return this.simulation?.getRuleEngine() || null;
-    }
-
-    /**
      * 预检查操作是否被规则允许 (不执行)
-     * 用于 UI 按钮的禁用状态预判断
+     * 用于 UI 按钮的禁用状态预判断（与实际执行同一规则引擎）
      */
     checkActionAllowed(action: { type: string; deviceId: string; payload?: Record<string, unknown> }): {
         allowed: boolean;
         ruleId?: string;
         message?: string;
     } {
-        if (!this.simulation) {
+        const sim = this.active();
+        if (!sim) {
             return { allowed: false, message: '仿真引擎未初始化' };
         }
 
-        const simCoreAction = convertAction(action);
-        return this.simulation.checkRules(simCoreAction);
-    }
+        let coreAction: Action;
+        try {
+            coreAction = convertAction(action);
+        } catch {
+            return { allowed: false, message: '未知操作类型' };
+        }
 
-    /**
-     * 获取当前仿真实例 (用于高级功能)
-     */
-    getSimulation() {
-        return this.simulation;
+        if (sim instanceof ScenarioRunner) {
+            return sim.checkRules(coreAction);
+        }
+        return (sim as BrowserSimulation).checkRules(coreAction);
     }
 }
 

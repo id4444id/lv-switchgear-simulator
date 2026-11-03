@@ -38,7 +38,7 @@ import type { StateChange, OperationRecord } from '../components/hmi';
 import '../components/topology/topology.css';
 import '../components/hmi/HMIPanel.css';
 import './training3d.css';
-import type { Action, Scenario } from '../types';
+import type { Action, ActionResult, Scenario } from '../types';
 import './pages.css';
 
 export function TrainingPage() {
@@ -62,6 +62,7 @@ export function TrainingPage() {
     const [autoPlay, setAutoPlay] = useState(false);
     const [demoSpeed, setDemoSpeed] = useState<'slow' | 'normal' | 'fast'>('normal');
     const autoPlayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const executingRef = useRef(false);
 
     // Store hooks
     const {
@@ -81,6 +82,7 @@ export function TrainingPage() {
         addViolation,
         advanceStep,
         updateObjective,
+        setScore,
     } = useSimStore();
 
     const toast = useToast();
@@ -122,7 +124,7 @@ export function TrainingPage() {
 
         init();
 
-        // Cleanup: 取消订阅 + 清理定时器
+        // Cleanup: 取消订阅 + 清理定时器 + 停止场景运行时（旧定时器不得影响下一个场景）
         return () => {
             if (unsubscribe) {
                 unsubscribe();
@@ -131,16 +133,36 @@ export function TrainingPage() {
                 clearTimeout(autoPlayTimerRef.current);
                 autoPlayTimerRef.current = null;
             }
+            getSimBridge().stopScenario();
         };
     }, [scenarioId]);
 
-    // 处理设备操作
-    const handleAction = useCallback((action: Action) => {
+    /**
+     * 处理设备操作 —— 全页面唯一的命令入口。
+     * 各组件（3D 面板/柜内操作/ATS）都通过 onAction 调到这里，由 bridge.dispatch
+     * 提交一次；返回执行结果供调用方（动画编排器）使用，避免双重派发。
+     * options.fromDemo: 演示模式自动执行的操作不再触发步骤推进（推进由演示引擎负责）。
+     */
+    const handleAction = useCallback((action: Action, options?: { fromDemo?: boolean }): ActionResult => {
         const bridge = getSimBridge();
-        const result = bridge.dispatch(action);
+        const result = bridge.dispatch({ type: action.type, deviceId: action.deviceId, payload: action.payload });
 
         // 记录最后操作用于高亮显示
         setLastAction({ deviceId: action.deviceId, type: action.type, time: Date.now() });
+
+        // 无变化（重复合闸等）不算有效操作：记入历史但不提示成功
+        if (result.noChange) {
+            operationIdRef.current += 1;
+            setOperationHistory(prev => [...prev, {
+                id: `op-${operationIdRef.current}`,
+                deviceId: action.deviceId,
+                actionType: action.type,
+                timestamp: Date.now(),
+                success: false,
+                message: '状态无变化（重复操作）',
+            }]);
+            return result;
+        }
 
         // 记录操作历史
         operationIdRef.current += 1;
@@ -150,29 +172,40 @@ export function TrainingPage() {
             actionType: action.type,
             timestamp: Date.now(),
             success: result.success && !result.blocked,
-            message: result.blocked ? result.message : undefined,
+            message: result.blocked || result.errorCode ? result.message : undefined,
         };
         setOperationHistory(prev => [...prev, opRecord]);
 
         if (result.blocked) {
-            // 规则阻断 - 红色警告
-            toast.error(result.message || '操作被安全规则阻止', `规则违规: ${result.ruleId}`);
-            addViolation({
-                ruleId: result.ruleId || 'UNKNOWN',
-                severity: 'BLOCK',
-                message: result.message || '',
-                timestamp: Date.now(),
-                deviceId: action.deviceId,
-            });
+            // 规则阻断 - 红色警告；只有带 ruleId 的拒绝才是安全违规（机械/钥匙拒绝按内核口径计分）
+            toast.error(result.message || '操作被安全规则阻止', result.ruleId ? `规则违规: ${result.ruleId}` : undefined);
+            if (result.ruleId) {
+                addViolation({
+                    ruleId: result.ruleId,
+                    severity: 'BLOCK',
+                    message: result.message || '',
+                    timestamp: Date.now(),
+                    deviceId: action.deviceId,
+                });
+            }
         } else if (result.success) {
-            // 操作成功 - 绿色提示
-            toast.success(`${action.deviceId} ${getActionText(action.type)}`);
-            // 演示模式自动推进步骤
-            if (mode === 'demo') {
+            if (result.errorCode) {
+                toast.error(result.message || '操作无效');
+            } else {
+                toast.success(`${action.deviceId} ${getActionText(action.type)}`);
+            }
+            // 演示模式手动操作的自动推进（演示引擎执行的步骤走 fromDemo 跳过）
+            if (mode === 'demo' && !options?.fromDemo) {
                 setTimeout(() => advanceStep(), 500);
             }
         }
-    }, [mode, toast, addViolation, advanceStep]);
+
+        // 内核分数回填（与 CLI 同口径）
+        if (typeof result.score === 'number') {
+            setScore(result.score);
+        }
+        return result;
+    }, [mode, toast, addViolation, advanceStep, setScore]);
 
     // Demo mode: 显示教学提示
     useEffect(() => {
@@ -307,20 +340,47 @@ export function TrainingPage() {
     // 自动演示速度映射 (毫秒)
     const speedMap = { slow: 4000, normal: 2000, fast: 1000 };
 
-    // 自动演示定时器
+    /**
+     * 自动演示引擎：按当前步骤的子步骤逐条执行并验证（任一步失败即暂停），
+     * 全部成功后推进到下一步；没有子步骤的提示按定时节奏推进。
+     * 执行走 bridge.dispatch（SCRIPT 操作者语义由桥接层记录），
+     * 演示产生的操作不触发手动操作的步骤推进逻辑。
+     */
     useEffect(() => {
-        if (mode === 'demo' && autoPlay && currentStep < scriptHints.length - 1) {
-            autoPlayTimerRef.current = setTimeout(() => {
-                advanceStep();
-            }, speedMap[demoSpeed]);
+        if (mode !== 'demo' || !autoPlay) return;
+        const hint = scriptHints[currentStep];
+        if (!hint) return;
+        const subSteps = hint.subSteps ?? [];
+
+        if (subSteps.length === 0) {
+            autoPlayTimerRef.current = setTimeout(() => advanceStep(), speedMap[demoSpeed]);
+            return () => {
+                if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
+            };
         }
 
-        return () => {
-            if (autoPlayTimerRef.current) {
-                clearTimeout(autoPlayTimerRef.current);
+        let cancelled = false;
+        executingRef.current = true;
+        (async () => {
+            const bridge = getSimBridge();
+            for (const sub of subSteps) {
+                if (cancelled) return;
+                await new Promise(r => setTimeout(r, Math.max(400, speedMap[demoSpeed] / 4)));
+                if (cancelled) return;
+                const res = bridge.dispatch({ type: sub.action, deviceId: sub.device });
+                if (!res.success) {
+                    toast.error(`演示步骤失败: ${sub.label ?? sub.device} — ${res.message ?? ''}`);
+                    setAutoPlay(false);
+                    executingRef.current = false;
+                    return;
+                }
             }
-        };
-    }, [mode, autoPlay, currentStep, scriptHints.length, demoSpeed, advanceStep]);
+            executingRef.current = false;
+            if (!cancelled) advanceStep();
+        })();
+
+        return () => { cancelled = true; executingRef.current = false; };
+    }, [mode, autoPlay, currentStep, scriptHints, demoSpeed, advanceStep, toast]);
 
     // 切换自动播放
     const toggleAutoPlay = useCallback(() => {
@@ -334,11 +394,21 @@ export function TrainingPage() {
         }
     }, [currentStep, scriptHints.length, advanceStep]);
 
-    // 重置演示
+    // 重置演示：重建场景运行时（确定初态、清空违规与计分、重排事件定时器），并复位前端演示状态
     const handleResetDemo = useCallback(() => {
         setAutoPlay(false);
-        // Reset would need store method - for now just stop
-    }, []);
+        executingRef.current = false;
+        const bridge = getSimBridge();
+        void bridge.resetScenario().then((scenario) => {
+            if (scenario) {
+                loadScenarioToStore(scenario);
+                syncFromEngine(bridge.getState());
+                setSources(bridge.getState().sources);
+                setGen(bridge.getState().gen);
+                toast.success('场景已重置');
+            }
+        });
+    }, [loadScenarioToStore, syncFromEngine, toast]);
 
     // 获取操作描述文本
     const getActionText = (type: string): string => {

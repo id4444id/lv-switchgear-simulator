@@ -26,7 +26,7 @@ interface HMIPanelProps {
     horizontal?: boolean;
 }
 
-// 电气参数计算
+// 电气参数（示意值）计算
 interface ElectricalParams {
     voltage: number;
     current: number;
@@ -34,15 +34,23 @@ interface ElectricalParams {
     frequency: number;
 }
 
+// 确定性伪随机（FNV 哈希）：示意值在会话内稳定，不随渲染抖动；数值并非电气计算结果
+const stableJitter = (salt: number, span: number): number => {
+    let x = 2166136261 ^ salt;
+    const key = `hmi:${salt}`;
+    for (let i = 0; i < key.length; i++) { x ^= key.charCodeAt(i); x = Math.imul(x, 16777619); }
+    return (((x >>> 0) % 200) / 100 - 1) * span;
+};
+
 const getElectricalParams = (energized: boolean, loadFactor: number = 1): ElectricalParams => {
     if (!energized) {
         return { voltage: 0, current: 0, power: 0, frequency: 0 };
     }
-    // 模拟真实电气参数（400V 系统）
-    const baseVoltage = 400 + (Math.random() - 0.5) * 4; // 400V ± 2V
-    const baseCurrent = 800 * loadFactor + (Math.random() - 0.5) * 20; // 负荷电流
+    // 模拟真实电气参数（400V 系统，教学示意值）
+    const baseVoltage = 400 + stableJitter(1, 2); // 400V ± 2V
+    const baseCurrent = 800 * loadFactor + stableJitter(2, 10); // 负荷电流
     const basePower = (baseVoltage * baseCurrent * 1.732) / 1000; // 三相功率 kW
-    const baseFreq = 50 + (Math.random() - 0.5) * 0.1; // 50Hz ± 0.05Hz
+    const baseFreq = 50 + stableJitter(3, 0.05); // 50Hz ± 0.05Hz
 
     return {
         voltage: Math.round(baseVoltage * 10) / 10,
@@ -149,7 +157,7 @@ export function HMIPanel({ nodes, breakers, switches: _switches, ats: _ats, sour
 
             {/* 母线实时数据 */}
             <div className="hmi-section">
-                <h3><BarChart3 size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />母线实时数据</h3>
+                <h3><BarChart3 size={16} style={{ marginRight: 6, verticalAlign: 'middle' }} />母线实时数据<span style={{ fontSize: 11, color: '#64748b', fontWeight: 400, marginLeft: 8 }}>（教学示意值，非实时计算）</span></h3>
                 <div className="bus-data-grid">
                     {['BUS1', 'BUS2', 'BUS3', 'BUS4'].map((busId) => {
                         const node = nodes[busId];

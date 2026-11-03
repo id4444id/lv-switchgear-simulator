@@ -22,9 +22,6 @@
         "contact": "OPEN",
         "pos": "DISCONNECTED"
       },
-      "2AA5": {
-        "contact": "OPEN"
-      },
       "3AA0": {
         "contact": "CLOSED",
         "pos": "CONNECTED"
@@ -70,6 +67,11 @@
         "running": false,
         "ready": false
       }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
     }
   },
   "events": [],
@@ -87,8 +89,18 @@
         },
         {
           "device": "1AA0",
+          "action": "KEY_REMOVE",
+          "label": "拔出 T1 联锁钥匙"
+        },
+        {
+          "device": "1AA0",
           "action": "RACK_OUT",
-          "label": "摇出"
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "摇出至断开位"
         },
         {
           "device": "1AA0",
@@ -105,8 +117,18 @@
       "subSteps": [
         {
           "device": "1AA5",
+          "action": "KEY_INSERT",
+          "label": "插入 T1 联锁钥匙"
+        },
+        {
+          "device": "1AA5",
           "action": "RACK_IN",
-          "label": "摇入"
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
         },
         {
           "device": "1AA5",
@@ -141,7 +163,8 @@
       "verification": {
         "type": "NODE_ENERGIZED",
         "nodeId": "BUS1"
-      }
+      },
+      "subSteps": []
     },
     {
       "step": 5,
@@ -161,8 +184,18 @@
         },
         {
           "device": "1AA5",
+          "action": "KEY_REMOVE",
+          "label": "拔出 T1 联锁钥匙"
+        },
+        {
+          "device": "1AA5",
           "action": "RACK_OUT",
-          "label": "摇出 1AA5"
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_OUT",
+          "label": "摇出至断开位"
         }
       ]
     },
@@ -179,8 +212,18 @@
         },
         {
           "device": "1AA0",
+          "action": "KEY_INSERT",
+          "label": "插入 T1 联锁钥匙"
+        },
+        {
+          "device": "1AA0",
           "action": "RACK_IN",
-          "label": "摇入"
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
         },
         {
           "device": "1AA0",

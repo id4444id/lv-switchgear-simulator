@@ -31,6 +31,7 @@ export interface CabinetConfig {
     label: string;
     rating?: string;      // 额定电流 (如 "3200A")
     rows?: number;        // 抽屉数量 (仅抽屉柜)
+    busId?: string;       // 柜体所属母线（显式声明；查询走 getBusForCabinet）
 }
 
 /** 象限配置 */
@@ -113,6 +114,16 @@ export function getCabinets(quadrantId: string): CabinetConfig[] {
 export function getAllCabinets(): CabinetConfig[] {
     const cabinets = layoutConfig.cabinets as Record<string, CabinetConfig[]>;
     return Object.values(cabinets).flat();
+}
+
+/**
+ * 柜体所属母线：显式 busId 优先，未配置时退回编号首字符并保留兜底语义。
+ * 禁止在调用方各自做首字符推断。
+ */
+export function getBusForCabinet(id: string): string {
+    const cab = getCabinetById(id);
+    if (cab?.busId) return cab.busId;
+    return `BUS${id.charAt(0)}`;
 }
 
 /** 根据ID查找柜体 */

@@ -77,22 +77,22 @@
   "devices": [
     {
       "id": "1AA0",
-      "type": "ACB_DRAWOUT",
+      "type": "ACB_DRAWOUT_WITH_LOTO",
       "label": "T1进线断路器"
     },
     {
       "id": "2AA0",
-      "type": "ACB_DRAWOUT",
+      "type": "ACB_DRAWOUT_WITH_LOTO",
       "label": "T2进线断路器"
     },
     {
       "id": "3AA0",
-      "type": "ACB_DRAWOUT",
+      "type": "ACB_DRAWOUT_WITH_LOTO",
       "label": "T3进线断路器"
     },
     {
       "id": "4AA0",
-      "type": "ACB_DRAWOUT",
+      "type": "ACB_DRAWOUT_WITH_LOTO",
       "label": "T4进线断路器"
     },
     {
@@ -281,7 +281,8 @@
         "1AA0",
         "1AA5"
       ],
-      "description": "T1侧钥匙: 控制 T1进线 和 T1-T2联络"
+      "description": "T1侧钥匙: 控制 T1进线 和 T1-T2联络",
+      "enforcement": "warn"
     },
     {
       "keyId": "KEY_T2",
@@ -289,7 +290,8 @@
       "linkedDevices": [
         "2AA0"
       ],
-      "description": "T2侧钥匙: 控制 T2进线"
+      "description": "T2侧钥匙: 控制 T2进线",
+      "enforcement": "block"
     },
     {
       "keyId": "KEY_T3_LINK",
@@ -298,7 +300,8 @@
         "3AA0",
         "3AA6"
       ],
-      "description": "T3侧钥匙: 控制 T3进线 和 BUS3主母联"
+      "description": "T3侧钥匙: 控制 T3进线 和 BUS3主母联",
+      "enforcement": "warn"
     },
     {
       "keyId": "KEY_T4_LINK",
@@ -308,7 +311,8 @@
         "4AA4",
         "4AA6"
       ],
-      "description": "T4侧钥匙: 控制 T4进线、ATS常用源馈出、BUS4主母联"
+      "description": "T4侧钥匙: 控制 T4进线、ATS常用源馈出、BUS4主母联",
+      "enforcement": "warn"
     },
     {
       "keyId": "KEY_GEN",
@@ -316,7 +320,8 @@
       "linkedDevices": [
         "3AA8"
       ],
-      "description": "发电机钥匙: 控制发电机断路器"
+      "description": "发电机钥匙: 控制发电机断路器",
+      "enforcement": "block"
     }
   ]
 }

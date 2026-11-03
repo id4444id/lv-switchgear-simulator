@@ -41,6 +41,14 @@ describe('Scenario Tests', () => {
       } as BreakerAction);
       expect(result.success).toBe(true);
 
+      // Step 1.5: 拔出 T1 联锁钥匙（KEY_T1_LINK 为 block 档，合联络前必须转移钥匙）
+      result = runner.executeAction({
+        type: 'KEY_REMOVE',
+        keyId: 'KEY_T1_LINK',
+        deviceId: '1AA0'
+      } as any);
+      expect(result.success).toBe(true);
+
       // Step 2: Rack out 1AA0
       result = runner.executeAction({
         type: 'BREAKER_RACK_OUT',
@@ -52,6 +60,14 @@ describe('Scenario Tests', () => {
         type: 'BREAKER_RACK_OUT',
         breakerId: '1AA0'
       } as BreakerAction);
+      expect(result.success).toBe(true);
+
+      // Step 2.5: 钥匙插入 1AA5
+      result = runner.executeAction({
+        type: 'KEY_INSERT',
+        keyId: 'KEY_T1_LINK',
+        deviceId: '1AA5'
+      } as any);
       expect(result.success).toBe(true);
 
       // Step 3: Rack in 1AA5
@@ -108,14 +124,16 @@ describe('Scenario Tests', () => {
       runner.executeAction({ type: 'BREAKER_RACK_IN', breakerId: '1AA5' } as BreakerAction);
       runner.executeAction({ type: 'BREAKER_CHARGE', breakerId: '1AA5' } as BreakerAction);
 
-      // Try to close - should be blocked by G1
+      // Try to close - must be blocked（KEY_T1_LINK 为 block 档：钥匙未转移时被 KEY_INTERLOCK 拦截；
+      // 该拦锁本身正是"两路不能同时合闸"的物理实现）
       const result = runner.executeAction({
         type: 'BREAKER_CLOSE',
         breakerId: '1AA5'
       } as BreakerAction);
 
       expect(result.allowed).toBe(false);
-      expect(result.ruleViolation?.ruleId).toBe('G1_NO_PARALLEL_T12');
+      const blockedBy = result.ruleViolation?.ruleId ?? result.error ?? '';
+      expect(blockedBy).toMatch(/G1_NO_PARALLEL_T12|KEY_INTERLOCK/);
     });
   });
 
