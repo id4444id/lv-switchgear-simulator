@@ -45,7 +45,7 @@
           ]
         }
       },
-      "denyMessage": "禁止ATS并入BUS3：必须先将 3AA0 分闸并摇出（防止并列/倒送）。"
+      "denyMessage": "[R1] 禁止ATS并入BUS3：必须先将 3AA0 分闸并摇出（防止并列/倒送）。"
     },
     {
       "id": "R2_ATS_MUTUAL_EXCLUSION_BBM",
@@ -86,7 +86,7 @@
           }
         ]
       },
-      "denyMessage": "ATS互锁冲突：常用与应急触点不允许同时闭合（Break-Before-Make）。"
+      "denyMessage": "[R2] ATS互锁冲突：常用与应急触点不允许同时闭合（Break-Before-Make）。"
     },
     {
       "id": "R3_HARD_BLOCK_TIE_DURING_ATS_BACKFEED",
@@ -141,6 +141,30 @@
                       },
                       "CLOSED"
                     ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "state.breakers.4AA4.contact"
+                      },
+                      "CLOSED"
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "state.breakers.4AA4.pos"
+                      },
+                      "CONNECTED"
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "state.nodes.BUS4.energized"
+                      },
+                      true
+                    ]
                   }
                 ]
               },
@@ -161,6 +185,30 @@
                       },
                       "CLOSED"
                     ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "state.gen.ready"
+                      },
+                      true
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "state.breakers.3AA8.contact"
+                      },
+                      "CLOSED"
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        "var": "state.breakers.3AA8.pos"
+                      },
+                      "CONNECTED"
+                    ]
                   }
                 ]
               }
@@ -168,7 +216,7 @@
           }
         ]
       },
-      "denyMessage": "R3硬闭锁：ATS 正在反送 BUS3，禁止合 3AA6/4AA6 形成闭环。请先断开 ATS 输出隔离开关后再操作母联。"
+      "denyMessage": "[R3] 硬闭锁：ATS 正在反送 BUS3，禁止投入 3AA6/4AA6 形成闭环。请先断开 ATS 输出隔离开关后再操作母联。"
     },
     {
       "id": "R4_LOTO_TAG_BLOCKS_3AA6",
@@ -201,7 +249,7 @@
           "ON"
         ]
       },
-      "denyMessage": "安全闭锁：3AA6 已挂牌“禁止合闸 线路有人工作”，请先移除挂牌后再操作。"
+      "denyMessage": "[R4] 安全闭锁：3AA6 已挂牌“禁止合闸 线路有人工作”，请先移除挂牌后再操作。"
     },
     {
       "id": "R5_ATS_SOURCE_AVAILABILITY",
@@ -290,7 +338,7 @@
           }
         ]
       },
-      "denyMessage": "ATS切换条件不满足：请确认所选电源侧有压且对应进线断路器处于合闸状态。"
+      "denyMessage": "[R5] ATS切换条件不满足：请确认所选电源侧有压且对应进线断路器处于合闸状态。"
     },
     {
       "id": "G1_NO_PARALLEL_T12",
@@ -348,7 +396,7 @@
           }
         ]
       },
-      "denyMessage": "禁止并列：1AA0 与 2AA0 同时投入时不允许合上联络回路（严防倒送/并列）。"
+      "denyMessage": "[G1] 禁止并列：1AA0 与 2AA0 同时投入时不允许合上联络回路（严防倒送/并列）。"
     },
     {
       "id": "G2_NO_PARALLEL_T34",
@@ -406,7 +454,7 @@
           }
         ]
       },
-      "denyMessage": "禁止并列：3AA0 与 4AA0 同时投入时不允许闭合主母联（严防并列/倒送）。"
+      "denyMessage": "[G2] 禁止并列：3AA0 与 4AA0 同时投入时不允许闭合主母联（严防并列/倒送）。"
     },
     {
       "id": "G1_REV_NO_PARALLEL_T12",
@@ -508,7 +556,7 @@
           }
         ]
       },
-      "denyMessage": "禁止并列：联络已合闸（1AA5或2AA5），必须先断开联络回路再合进线（严防T1/T2并列）。"
+      "denyMessage": "[G1_REV] 禁止并列：联络已合闸（1AA5或2AA5），必须先断开联络回路再合进线（严防T1/T2并列）。"
     },
     {
       "id": "G2_REV_NO_PARALLEL_T34",
@@ -626,7 +674,7 @@
           }
         ]
       },
-      "denyMessage": "禁止并列：主母联已合闸（3AA6或4AA6），必须先断开母联再合进线（严防T3/T4并列）。"
+      "denyMessage": "[G2_REV] 禁止并列：主母联已合闸（3AA6或4AA6），必须先断开母联再合进线（严防T3/T4并列）。"
     }
   ]
 }
