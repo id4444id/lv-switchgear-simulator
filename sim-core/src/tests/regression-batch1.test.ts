@@ -336,7 +336,8 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       connect(runner, '1AA5');
       execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' } as SwitchAction);
       expect(runner.getState().nodes['BUS1'].source).toBe(SourceType.T2);
-      expect(runner.isComplete()).toBe(true);
+      // I3-01b：转供证据目标已锁存，但恢复终态未达成 → 尚未完成（V14b 语义）
+      expect(runner.isComplete()).toBe(false);
 
       // 恢复阶段：1AA0 摇回 CONNECTED（设备/带电目标已锁存，完成状态保持）
       execOK(runner, { type: 'SWITCH_OPEN', switchId: '2AA5' } as SwitchAction);
@@ -364,14 +365,20 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
       connect(runner, '1AA5');
       execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' } as SwitchAction);
-      expect(runner.isComplete()).toBe(true);
 
-      // 违规尝试：并列投入 1AA0 → 被闸门拒绝并记为违规（同时触发扣分）
-      const scoreBefore = runner.getScore();
+      // 完成恢复段（本测试用 warn 钥匙拓扑，无钥匙转移步骤）
+      execOK(runner, { type: 'SWITCH_OPEN', switchId: '2AA5' });
+      execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA5' });
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
-      const result = runner.executeAction({ type: 'BREAKER_CLOSE', breakerId: '1AA0' } as BreakerAction);
+      execOK(runner, { type: 'BREAKER_CLOSE', breakerId: '1AA0' });
+      expect(runner.isComplete()).toBe(true);
+
+      // 完成后的违规尝试：补储能后重合联络 → G1 规则拒绝并记为违规（同时触发扣分）
+      const scoreBefore = runner.getScore();
+      execOK(runner, { type: 'BREAKER_CHARGE', breakerId: '1AA5' });
+      const result = runner.executeAction({ type: 'BREAKER_CLOSE', breakerId: '1AA5' } as BreakerAction);
       expect(result.allowed).toBe(false);
       expect(result.ruleViolation?.ruleId).toBe('G1_NO_PARALLEL_T12');
       expect(runner.getScore()).toBeLessThan(scoreBefore);

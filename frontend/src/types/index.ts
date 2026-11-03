@@ -210,9 +210,11 @@ export interface Objective {
     deviceId?: string;
     /** DEVICE_STATE：期望的字段键值（历史配置的 state 字段按别名兼容） */
     expect?: Record<string, unknown>;
-    note?: string;
-    /** 只有前置目标达成后才评估本目标，防止回切目标在初态提前锁存 */
+    /** 终态目标：不锁存、按当前状态持续评估（I3-01b） */
+    finalState?: boolean;
+    /** 前置目标（达成后才评估本目标） */
     requiresObjectiveIds?: string[];
+    note?: string;
 }
 
 export interface ObjectiveStatus extends Objective {

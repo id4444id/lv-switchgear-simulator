@@ -275,6 +275,32 @@
         "pos": "DISCONNECTED"
       },
       "note": "1AA0 必须摇出至分离位（检修隔离，零操作不得通过）"
+    },
+    {
+      "id": "OBJ4",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "pos": "CONNECTED",
+        "contact": "CLOSED"
+      },
+      "requiresObjectiveIds": [
+        "OBJ3"
+      ],
+      "finalState": true,
+      "note": "恢复完成：1AA0 摇回工作位并合闸（按现态检查）"
+    },
+    {
+      "id": "OBJ5",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS1",
+      "mustBe": true,
+      "source": "T1",
+      "requiresObjectiveIds": [
+        "OBJ1"
+      ],
+      "finalState": true,
+      "note": "恢复完成：BUS1 恢复由 T1 供电（按现态检查）"
     }
   ],
   "scoring": {

@@ -327,6 +327,11 @@ export interface Objective {
   note?: string;
   /** 只有前置目标达成后才评估本目标，防止回切目标在初态提前锁存 */
   requiresObjectiveIds?: string[];
+  /**
+   * 终态目标（I3-01b）：不锁存、按当前状态持续评估；
+   * 区别于"过程证据"类目标（转供曾发生即可锁存）。
+   */
+  finalState?: boolean;
 }
 
 export interface ScoringConfig {

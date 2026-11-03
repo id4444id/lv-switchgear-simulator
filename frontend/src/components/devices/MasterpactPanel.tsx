@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { useBreakerValidator } from '../../hooks/useActionValidator';
 import { getSimBridge } from '../../bridge/SimBridge';
+import { DeviceHelpPanel } from './DeviceHelpPanel';
 import type { BreakerState, Action, KeyState } from '../../types';
 import './MasterpactPanel.css';
 import './DemoHighlight.css';
@@ -188,6 +189,8 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                             </button>
                             <div className={`reset-indicator ${isTripped ? 'tripped' : ''}`} />
                         </div>
+
+                        <DeviceHelpPanel deviceId={deviceId} />
 
                         {linkedKeys.length > 0 && (
                             <div className="key-interlock-area" style={{ marginTop: 8, fontSize: 11 }}>

@@ -1,0 +1,641 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "← 返回" [ref=e6] [cursor=pointer]:
+        - /url: /
+      - heading "T1检修/退出 → T2转供BUS1 → 恢复" [level=1] [ref=e7]
+      - generic [ref=e8]:
+        - img [ref=e9]
+        - text: 练习
+    - generic [ref=e12]: ⭐ 100分
+  - generic [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]: "电源:"
+      - generic [ref=e17]: A✔
+      - generic [ref=e18]: B✔
+      - generic [ref=e19]: 发电待命
+    - generic [ref=e20]:
+      - generic [ref=e21]: "母线:"
+      - generic [ref=e22]:
+        - text: "1"
+        - img [ref=e23]
+      - generic [ref=e25]:
+        - text: "2"
+        - img [ref=e26]
+      - generic [ref=e28]:
+        - text: "3"
+        - img [ref=e29]
+      - generic [ref=e31]:
+        - text: "4"
+        - img [ref=e32]
+    - generic [ref=e34]:
+      - generic [ref=e35]: "断路器:"
+      - generic [ref=e36]: 1AA0●
+      - generic [ref=e37]: 2AA0●
+      - generic [ref=e38]: 3AA0●
+      - generic [ref=e39]: 4AA0●
+      - generic [ref=e40]: 1AA5○
+  - generic [ref=e41]:
+    - complementary [ref=e42]:
+      - generic [ref=e43]:
+        - heading "操作步骤" [level=2] [ref=e44]:
+          - img [ref=e45]
+          - text: 操作步骤
+        - generic [ref=e48]: 1/6
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]: "1"
+          - generic [ref=e52]:
+            - paragraph [ref=e53]: 分闸 1AA0
+            - generic [ref=e54]:
+              - img [ref=e55]
+              - text: "设备:"
+              - strong [ref=e59]: 1AA0
+            - generic [ref=e60]:
+              - img [ref=e61]
+              - text: "操作:"
+              - strong [ref=e63]: 分闸完成
+            - generic [ref=e64]:
+              - generic [ref=e65]:
+                - img [ref=e66]
+                - text: "详细步骤:"
+              - list [ref=e70]:
+                - listitem [ref=e71]:
+                  - generic [ref=e72]: 1AA0
+                  - generic [ref=e73]: 分闸
+                - listitem [ref=e74]:
+                  - generic [ref=e75]: 1AA0
+                  - generic [ref=e76]: 拔出 T1 联锁钥匙
+                - listitem [ref=e77]:
+                  - generic [ref=e78]: 1AA0
+                  - generic [ref=e79]: 摇出至试验位
+                - listitem [ref=e80]:
+                  - generic [ref=e81]: 1AA0
+                  - generic [ref=e82]: 摇出至断开位
+                - listitem [ref=e83]:
+                  - generic [ref=e84]: 1AA0
+                  - generic [ref=e85]: 挂牌
+        - generic [ref=e86]:
+          - generic [ref=e87]: "2"
+          - generic [ref=e88]:
+            - paragraph [ref=e89]: 投入联络 1AA5 侧
+            - generic [ref=e90]:
+              - img [ref=e91]
+              - text: "设备:"
+              - strong [ref=e95]: 1AA5
+            - generic [ref=e96]:
+              - img [ref=e97]
+              - text: "操作:"
+              - strong [ref=e99]: 摇入一档
+        - generic [ref=e100]:
+          - generic [ref=e101]: "3"
+          - generic [ref=e102]:
+            - paragraph [ref=e103]: 投入联络 2AA5 侧
+            - generic [ref=e104]:
+              - img [ref=e105]
+              - text: "设备:"
+              - strong [ref=e109]: 2AA5
+            - generic [ref=e110]:
+              - img [ref=e111]
+              - text: "操作:"
+              - strong [ref=e113]: 开关闭合
+        - generic [ref=e114]:
+          - generic [ref=e115]: "4"
+          - paragraph [ref=e117]: 验证 BUS1 恢复带电
+        - generic [ref=e118]:
+          - generic [ref=e119]: "5"
+          - generic [ref=e120]:
+            - paragraph [ref=e121]: 恢复：断开联络
+            - generic [ref=e122]:
+              - img [ref=e123]
+              - text: "设备:"
+              - strong [ref=e127]: 2AA5
+            - generic [ref=e128]:
+              - img [ref=e129]
+              - text: "操作:"
+              - strong [ref=e131]: 开关断开
+        - generic [ref=e132]:
+          - generic [ref=e133]: "6"
+          - generic [ref=e134]:
+            - paragraph [ref=e135]: 恢复：摇入合闸 1AA0
+            - generic [ref=e136]:
+              - img [ref=e137]
+              - text: "设备:"
+              - strong [ref=e141]: 1AA0
+            - generic [ref=e142]:
+              - img [ref=e143]
+              - text: "操作:"
+              - strong [ref=e145]: 摇入一档
+      - generic [ref=e146]:
+        - heading "目标" [level=3] [ref=e147]:
+          - img [ref=e148]
+          - text: 目标
+        - generic [ref=e152]:
+          - img [ref=e154]
+          - generic [ref=e156]: 转供后BUS1必须带电且来源为T2
+        - generic [ref=e157]:
+          - img [ref=e159]
+          - generic [ref=e162]: 不得并列
+        - generic [ref=e163]:
+          - img [ref=e165]
+          - generic [ref=e167]: 1AA0 必须摇出至分离位（检修隔离，零操作不得通过）
+        - generic [ref=e168]:
+          - img [ref=e170]
+          - generic [ref=e172]: 恢复完成：1AA0 摇回工作位并合闸（按现态检查）
+        - generic [ref=e173]:
+          - img [ref=e175]
+          - generic [ref=e177]: 恢复完成：BUS1 恢复由 T1 供电（按现态检查）
+      - generic [ref=e178]:
+        - button "模拟双路失电" [ref=e179] [cursor=pointer]:
+          - img [ref=e180]
+          - text: 模拟双路失电
+        - button "启动发电机" [ref=e182] [cursor=pointer]:
+          - img [ref=e183]
+          - text: 启动发电机
+        - button "恢复市电" [ref=e185] [cursor=pointer]:
+          - img [ref=e186]
+          - text: 恢复市电
+      - generic [ref=e188]:
+        - generic [ref=e189]:
+          - generic [ref=e190]:
+            - img [ref=e191]
+            - text: 操作历史
+          - generic [ref=e194]: "0"
+        - generic [ref=e196]: 暂无操作记录
+    - main [ref=e197]:
+      - generic [ref=e198]:
+        - generic [ref=e199]:
+          - generic [ref=e203]: 👆 请操作 1AA0
+          - generic [ref=e205]: 1# 变压器区
+          - generic:
+            - generic:
+              - generic: 1AA12
+          - generic:
+            - generic:
+              - generic: 应急照明
+          - generic:
+            - generic:
+              - generic: 1AA11
+          - generic:
+            - generic:
+              - generic: 消控/弱电(主)
+          - generic:
+            - generic:
+              - generic: 1AA10
+          - generic:
+            - generic:
+              - generic: 冷水机组/空调
+          - generic:
+            - generic:
+              - generic: 1AA8
+          - generic:
+            - generic:
+              - generic: AV/排烟/电梯
+          - generic:
+            - generic:
+              - generic: 1AA7
+          - generic:
+            - generic:
+              - generic: 馈电柜
+          - generic:
+            - generic:
+              - generic: 1AA6
+          - generic:
+            - generic:
+              - generic: 冷却塔1(主)
+          - generic:
+            - generic:
+              - generic: 1AA5
+          - generic:
+            - generic:
+              - generic: 联络柜
+          - generic:
+            - generic:
+              - generic: 1AA4
+          - generic:
+            - generic:
+              - generic: 冷水机组/备用
+          - generic:
+            - generic:
+              - generic: 1AA3
+          - generic:
+            - generic:
+              - generic: 有源滤波柜
+          - generic:
+            - generic:
+              - generic: 1AA2
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#2
+          - generic:
+            - generic:
+              - generic: 1AA1
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#1
+          - generic [ref=e207]:
+            - generic [ref=e208]: 👉 1AA0
+            - generic [ref=e209]: ✓合闸 | C
+            - generic [ref=e210]:
+              - button "分闸" [ref=e211] [cursor=pointer]
+              - button "储能" [ref=e212] [cursor=pointer]
+              - button "摇入" [disabled] [ref=e213]
+              - button "摇出" [disabled] [ref=e214]
+          - generic [ref=e216]: 2# 变压器区
+          - generic:
+            - generic:
+              - generic: 2AA12
+          - generic:
+            - generic:
+              - generic: 裙房照明
+          - generic:
+            - generic:
+              - generic: 2AA11
+          - generic:
+            - generic:
+              - generic: 宴会厅照明
+          - generic:
+            - generic:
+              - generic: 2AA10
+          - generic:
+            - generic:
+              - generic: SPA/排烟/电梯
+          - generic:
+            - generic:
+              - generic: 2AA9
+          - generic:
+            - generic:
+              - generic: 泳池/SPA/洗衣
+          - generic:
+            - generic:
+              - generic: 2AA8
+          - generic:
+            - generic:
+              - generic: 厨房动力
+          - generic:
+            - generic:
+              - generic: 2AA7
+          - generic:
+            - generic:
+              - generic: 宴会厅动力
+          - generic:
+            - generic:
+              - generic: 2AA6
+          - generic:
+            - generic:
+              - generic: 冷却泵3(备)
+          - generic:
+            - generic:
+              - generic: 2AA4
+          - generic:
+            - generic:
+              - generic: 冷水机组/锅炉
+          - generic:
+            - generic:
+              - generic: 2AA3
+          - generic:
+            - generic:
+              - generic: 有源滤波柜
+          - generic:
+            - generic:
+              - generic: 2AA2
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#2
+          - generic:
+            - generic:
+              - generic: 2AA1
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#1
+          - generic:
+            - generic:
+              - generic: 2AA0
+          - generic:
+            - generic:
+              - generic: 进线柜
+          - generic [ref=e218]: 3# 变压器区
+          - generic:
+            - generic:
+              - generic: 3AA0
+          - generic:
+            - generic:
+              - generic: 进线柜
+          - generic:
+            - generic:
+              - generic: 3AA1
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#1
+          - generic:
+            - generic:
+              - generic: 3AA2
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#2
+          - generic:
+            - generic:
+              - generic: 3AA3
+          - generic:
+            - generic:
+              - generic: 有源滤波柜
+          - generic:
+            - generic:
+              - generic: 3AA4
+          - generic:
+            - generic:
+              - generic: 南侧客房照明干线
+          - generic:
+            - generic:
+              - generic: 3AA5
+          - generic:
+            - generic:
+              - generic: 北侧客房/德国餐厅
+          - generic:
+            - generic:
+              - generic: 3AA6
+          - generic:
+            - generic:
+              - generic: 联络(挂牌)
+          - generic:
+            - generic:
+              - generic: ⚠禁止
+          - generic:
+            - generic:
+              - generic: 3AA7
+          - generic:
+            - generic:
+              - generic: ATS柜
+          - generic:
+            - generic:
+              - generic: 3AA8
+          - generic:
+            - generic:
+              - generic: 发电机
+          - generic:
+            - generic:
+              - generic: 3AA9
+          - generic:
+            - generic:
+              - generic: 生活泵/锅炉/空调
+          - generic:
+            - generic:
+              - generic: 3AA10
+          - generic:
+            - generic:
+              - generic: 安防/弱电/照明
+          - generic:
+            - generic:
+              - generic: 3AA11
+          - generic:
+            - generic:
+              - generic: 消防变配电/泵房
+          - generic:
+            - generic:
+              - generic: 3AA12
+          - generic:
+            - generic:
+              - generic: 消控/应急照明
+          - generic [ref=e220]: 4# 变压器区
+          - generic:
+            - generic:
+              - generic: 4AA0
+          - generic:
+            - generic:
+              - generic: 进线柜
+          - generic:
+            - generic:
+              - generic: 4AA1
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#1
+          - generic:
+            - generic:
+              - generic: 4AA2
+          - generic:
+            - generic:
+              - generic: 无功补偿柜#2
+          - generic:
+            - generic:
+              - generic: 4AA3
+          - generic:
+            - generic:
+              - generic: 有源滤波柜
+          - generic:
+            - generic:
+              - generic: 4AA4
+          - generic:
+            - generic:
+              - generic: 联络柜
+          - generic:
+            - generic:
+              - generic: 4AA5
+          - generic:
+            - generic:
+              - generic: 厨房/洗衣/充电桩
+          - generic:
+            - generic:
+              - generic: 4AA6
+          - generic:
+            - generic:
+              - generic: 联络柜
+          - generic:
+            - generic:
+              - generic: 4AA7
+          - generic:
+            - generic:
+              - generic: 生活泵/锅炉/冷库
+          - generic:
+            - generic:
+              - generic: 4AA8
+          - generic:
+            - generic:
+              - generic: 安防/IT/照明
+          - generic:
+            - generic:
+              - generic: 4AA9
+          - generic:
+            - generic:
+              - generic: 变配电所/消防泵
+          - generic:
+            - generic:
+              - generic: 4AA10
+          - generic:
+            - generic:
+              - generic: 消控/应急照明
+          - generic:
+            - generic:
+              - generic: T1-T2 联络
+          - generic:
+            - generic:
+              - generic: T3-T4 联络
+          - generic:
+            - generic:
+              - generic: 市电 I
+          - generic:
+            - generic:
+              - generic: 1AA0 合
+          - generic:
+            - generic:
+              - generic: 3AA0 合
+          - generic:
+            - generic:
+              - generic: 市电 II
+          - generic:
+            - generic:
+              - generic: 2AA0 合
+          - generic:
+            - generic:
+              - generic: 4AA0 合
+          - generic [ref=e222]:
+            - generic [ref=e223]: 2AA5
+            - generic [ref=e224]: ✕分闸 | D
+            - button "合闸" [disabled] [ref=e226]
+        - generic [ref=e228]:
+          - generic [ref=e229]:
+            - generic [ref=e230]:
+              - generic [ref=e231]: Schneider
+              - generic [ref=e232]: 2AA5
+            - generic [ref=e234]: 母联柜(旋转)
+            - button "×" [ref=e235] [cursor=pointer]
+          - generic [ref=e236]:
+            - generic [ref=e237]:
+              - button "Reset" [disabled] [ref=e239] [cursor=pointer]
+              - generic [ref=e241]:
+                - generic [ref=e242]:
+                  - img [ref=e243]
+                  - text: 部件说明
+                  - generic [ref=e245]: 教学旋转开关（固定式）（教学配置）
+                - generic [ref=e246]:
+                  - generic [ref=e247]:
+                    - generic [ref=e248]: 红色分闸按钮 (Push OFF)：
+                    - text: 按下使断路器分闸。分闸不消耗合闸弹簧储能，分闸后可直接再合闸（无需重新储能）。
+                  - generic [ref=e249]:
+                    - generic [ref=e250]: 绿色合闸按钮 (Push ON)：
+                    - text: 按下使断路器合闸。仅在工作位（或具备试验位合闸能力的配置）且弹簧已储能、未脱扣、无挂牌时可执行。
+                  - generic [ref=e251]:
+                    - generic [ref=e252]: 储能手柄：
+                    - text: 手动为合闸弹簧储能。工作位与试验位均可储能；分离位不可。
+                  - generic [ref=e253]:
+                    - generic [ref=e254]: 位置指示 (CE/CT/CD)：
+                    - text: CE=工作位（一次接通）、CT=试验位（一次断开，二次可测试）、CD=分离位（一次二次均断开）。
+                  - generic [ref=e255]:
+                    - generic [ref=e256]: 机械复位 (Reset)：
+                    - text: 脱扣后的机械复位，仅在分闸状态可执行。复位不清除保护指示，也不等于故障清除，更不会自动合闸。
+                  - generic [ref=e257]:
+                    - generic [ref=e258]: 钥匙联锁插槽：
+                    - text: 部分设备合闸需要联锁钥匙就位；钥匙拔出需设备先行分闸。
+                - generic [ref=e259]:
+                  - generic [ref=e260]: 本设备配置依据
+                  - generic [ref=e261]:
+                    - generic [ref=e262]: "[教学设定·已核验]"
+                    - text: 旋转开关为固定安装，不提供摇入摇出动作
+                  - generic [ref=e263]:
+                    - generic [ref=e264]: "[教学设定·待核验]"
+                    - text: 2AA5 现场旋转方向与操作行程未确认；教学假设 OFF=逆时针、ON=顺时针，不宣称现场事实
+              - generic [ref=e265]:
+                - generic [ref=e266]: MicroLogic 5.0 E（读数为教学示意值）
+                - generic [ref=e267]:
+                  - generic [ref=e268]:
+                    - generic [ref=e269]: I1
+                    - generic [ref=e270]: "0.00"
+                    - generic [ref=e271]: kA
+                  - generic [ref=e272]:
+                    - generic [ref=e273]: I2
+                    - generic [ref=e274]: "0.00"
+                    - generic [ref=e275]: kA
+                  - generic [ref=e276]:
+                    - generic [ref=e277]: I3
+                    - generic [ref=e278]: "0.00"
+                    - generic [ref=e279]: kA
+                - generic [ref=e280]:
+                  - button "◀" [ref=e281] [cursor=pointer]
+                  - button "▲" [ref=e282] [cursor=pointer]
+                  - button "▼" [ref=e283] [cursor=pointer]
+                  - button "▶" [ref=e284] [cursor=pointer]
+            - generic [ref=e285]:
+              - generic [ref=e286]:
+                - button "○ OFF" [disabled] [ref=e287] [cursor=pointer]:
+                  - generic [ref=e288]: ○
+                  - generic [ref=e289]: "OFF"
+                - button "● ON" [ref=e290] [cursor=pointer]:
+                  - generic [ref=e291]: ●
+                  - generic [ref=e292]: "ON"
+              - generic [ref=e294]:
+                - generic [ref=e295]:
+                  - generic [ref=e296]: O
+                  - generic [ref=e297]: "OFF"
+                - generic [ref=e298]:
+                  - generic [ref=e299]: Schneider
+                  - generic [ref=e300]: Electric
+              - generic [ref=e301]:
+                - generic [ref=e304]: Connected
+                - generic [ref=e307]: Test
+                - generic [ref=e310]: Disconnected
+              - generic [ref=e311]:
+                - generic [ref=e312]: "位置触点:"
+                - generic [ref=e313]:
+                  - generic "CE:Connected" [ref=e314]: CE
+                  - generic "CT:Test" [ref=e315]: CT
+                  - generic "CD:Disconnected" [ref=e316]: CD
+              - generic [ref=e317]:
+                - generic [ref=e318]:
+                  - generic [ref=e319]: "一次:"
+                  - generic [ref=e320]: 断开
+                - generic [ref=e321]:
+                  - generic [ref=e322]: "二次:"
+                  - generic [ref=e323]: 断开
+            - generic [ref=e325]:
+              - generic [ref=e326]:
+                - generic [ref=e327]: Masterpact
+                - generic [ref=e328]: MT32 H1
+              - generic [ref=e329]:
+                - generic [ref=e330]:
+                  - generic [ref=e331]: Ui
+                  - generic [ref=e332]: 1000V
+                - generic [ref=e333]:
+                  - generic [ref=e334]: Uimp
+                  - generic [ref=e335]: 12kV
+                - generic [ref=e336]:
+                  - generic [ref=e337]: In
+                  - generic [ref=e338]: 3200A
+                - generic [ref=e339]:
+                  - generic [ref=e340]: Icu
+                  - generic [ref=e341]: 65kA
+                - generic [ref=e342]:
+                  - generic [ref=e343]: Ics
+                  - generic [ref=e344]: 100%Icu
+                - generic [ref=e345]:
+                  - generic [ref=e346]: Icw
+                  - generic [ref=e347]: 50kA(3s)
+                - generic [ref=e348]:
+                  - generic [ref=e349]: Cat.
+                  - generic [ref=e350]: B
+              - generic [ref=e351]:
+                - generic [ref=e352]: IEC 60947-2
+                - generic [ref=e353]: GB 14048.2
+                - generic [ref=e354]: 50/60Hz
+          - generic [ref=e355]:
+            - generic [ref=e361]: Charged OK
+            - generic [ref=e362]:
+              - generic [ref=e363]: 抽架位置控制
+              - generic [ref=e364]:
+                - button "摇入" [disabled] [ref=e365]
+                - button "试验" [ref=e366] [cursor=pointer]
+                - button "摇出" [disabled] [ref=e367]
+            - generic [ref=e368]:
+              - button "🔓 挂牌" [ref=e369] [cursor=pointer]
+              - generic [ref=e372]: 钥匙联锁
+          - button "🎮 进入第一视角操作" [ref=e374] [cursor=pointer]
+          - generic [ref=e375]:
+            - generic [ref=e378]: 运行
+            - generic [ref=e381]: 分断
+            - generic [ref=e384]: 锁定
+            - generic [ref=e387]: 已抽出
+      - generic [ref=e388]:
+        - img [ref=e389]
+        - text: 左键旋转 | 右键平移 | 滚轮缩放 | 点击设备操作
+```

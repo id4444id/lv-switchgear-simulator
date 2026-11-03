@@ -217,14 +217,16 @@
       "type": "NODE_ENERGIZED",
       "nodeId": "BUS2",
       "mustBe": true,
-      "note": "T1转供后BUS2必须带电"
+      "note": "T1转供后BUS2必须带电",
+      "finalState": true
     },
     {
       "id": "OBJ2",
       "type": "NODE_ENERGIZED",
       "nodeId": "BUS4",
       "mustBe": true,
-      "note": "T3转供后BUS4必须带电"
+      "note": "T3转供后BUS4必须带电",
+      "finalState": true
     },
     {
       "id": "OBJ3",
@@ -233,7 +235,8 @@
       "note": "2AA0必须挂牌隔离",
       "expect": {
         "tag_LOTO": "ON"
-      }
+      },
+      "finalState": true
     },
     {
       "id": "OBJ4",
@@ -242,7 +245,8 @@
       "note": "4AA0必须挂牌隔离",
       "expect": {
         "tag_LOTO": "ON"
-      }
+      },
+      "finalState": true
     }
   ],
   "scoring": {

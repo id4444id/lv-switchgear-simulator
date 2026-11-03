@@ -535,7 +535,8 @@ export class ScenarioRunner {
       // 区分"曾经达成"与"必须持续满足"：
       // 带电/设备状态类目标达成后锁存（如 S1 转供到位后进入恢复阶段，1AA0 会摇回 CONNECTED，
       // 不锁存则场景永远无法保持完成）；无违规类目标不锁存，后续违规会使其重新失败。
-      const isEverAchieved = objective.type === 'NODE_ENERGIZED' || objective.type === 'DEVICE_STATE';
+      const isEverAchieved = (objective.type === 'NODE_ENERGIZED' || objective.type === 'DEVICE_STATE')
+        && objective.finalState !== true;
       if (isEverAchieved) {
         if (passed) {
           this.objectiveAchieved.add(objective.id);

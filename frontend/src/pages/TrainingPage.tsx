@@ -603,8 +603,8 @@ export function TrainingPage() {
                         </div>
                     )}
 
-                    {/* 快捷模拟按钮 */}
-                    <div className="simulation-buttons">
+                    {/* 快捷模拟按钮（教员工具：考核模式隐藏，核心同时拒绝注入命令） */}
+                    <div className="simulation-buttons" style={mode === 'exam' ? { display: 'none' } : undefined}>
                         <button
                             className="sim-btn danger"
                             onClick={() => {

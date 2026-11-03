@@ -342,7 +342,7 @@
       "nodeId": "BUS3",
       "mustBe": true,
       "source": "GEN",
-      "note": "油机阶段BUS3由发电机反送带电"
+      "note": "BUS3 曾由 GEN 反送供电（过程证据）"
     },
     {
       "id": "OBJ1",
@@ -353,7 +353,8 @@
       "source": "T3",
       "requiresObjectiveIds": [
         "OBJ_GEN"
-      ]
+      ],
+      "finalState": true
     },
     {
       "id": "OBJ2",
@@ -379,7 +380,8 @@
       "note": "回切后3AA0必须恢复运行",
       "requiresObjectiveIds": [
         "OBJ_GEN"
-      ]
+      ],
+      "finalState": true
     }
   ],
   "scoring": {

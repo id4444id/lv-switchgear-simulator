@@ -45,6 +45,9 @@ export function validateScenario(scenario: Scenario, topology: TopologyConfig): 
       if (o.type === 'NO_RULE_VIOLATION' && (!o.ruleIds || o.ruleIds.length === 0)) {
         problems.push(`objectives[${o.id}]: 缺少 ruleIds`);
       }
+      if (o.finalState === true && o.type === 'NO_RULE_VIOLATION') {
+        problems.push(`objectives[${o.id}]: NO_RULE_VIOLATION 本身按现态持续评估，无需 finalState`);
+      }
     }
   }
 
