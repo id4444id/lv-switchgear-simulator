@@ -116,7 +116,7 @@ export const T4_CABINETS: CabinetConfig[] = [
     { id: '4AA3', dx: -2.0, type: 'filter', label: '有源滤波柜', rows: 0 },
     { id: '4AA4', dx: -1.0, type: 'tie', label: 'ATS常用源馈出', rating: '1000A' },
     { id: '4AA5', dx: 0.0, type: 'drawer', label: '厨房/洗衣/充电桩', rows: 8 },
-    { id: '4AA6', dx: 1.0, type: 'switch', label: '母联柜(旋转)', rating: '2500A' },
+    { id: '4AA6', dx: 1.0, type: 'tie', label: '母联柜(抽出式)', rating: '2500A' },
     { id: '4AA7', dx: 2.0, type: 'drawer', label: '生活泵/锅炉/冷库', rows: 10 },
     { id: '4AA8', dx: 3.0, type: 'drawer', label: '安防/IT/照明', rows: 10 },
     { id: '4AA9', dx: 4.0, type: 'drawer', label: '变配电所/消防泵', rows: 9 },

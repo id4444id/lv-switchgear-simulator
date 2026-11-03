@@ -25,13 +25,25 @@ interface ScenarioInfo {
     difficulty: number;
 }
 
+interface ManifestMeta {
+    kernelVersion?: string;
+    configVersion?: string;
+    scenarios?: { id: string; name?: string; version?: string; objectiveCount?: number }[];
+}
+
 export function HomePage() {
     const navigate = useNavigate();
     const [scenarios, setScenarios] = useState<ScenarioInfo[]>([]);
+    const [manifest, setManifest] = useState<ManifestMeta | null>(null);
 
     useEffect(() => {
         const bridge = getSimBridge();
         setScenarios(bridge.getAvailableScenarios());
+        // 场景目录元数据来自构建生成的 manifest（与内核加载器同一份场景数据）
+        fetch('/data/manifest.json')
+            .then(r => (r.ok ? r.json() : null))
+            .then((m: ManifestMeta | null) => { if (m) setManifest(m); })
+            .catch(() => { /* manifest 缺失时保持基础目录 */ });
     }, []);
 
     const handleScenarioSelect = (scenarioId: string, mode: 'demo' | 'practice' | 'exam') => {
@@ -80,6 +92,12 @@ export function HomePage() {
             {/* Scenario Selection */}
             <section className="scenarios-section">
                 <h2>选择训练场景</h2>
+                <p style={{ color: '#64748b', fontSize: 13, margin: '4px 0 12px' }}>
+                    教学配置提示：本系统设备行为均为教学模型（教学抽出式断路器 / 教学旋转开关 / 教学 ATS），
+                    柜号保留现场编号，仪表读数为教学示意值
+                    {manifest?.configVersion ? ` · 配置版本 ${manifest.configVersion}` : ''}
+                    {manifest?.kernelVersion ? ` · 内核 v${manifest.kernelVersion}` : ''}。
+                </p>
                 <div className="scenario-grid">
                     {scenarios.map((scenario, index) => (
                         <motion.div
@@ -98,11 +116,19 @@ export function HomePage() {
 
                             <p className="scenario-description">
                                 {scenario.id === 'S1_T1_MAINT_TO_T2' &&
-                                    '模拟 T1 变压器计划检修场景，学习断路器隔离、联络投入和母线转供操作流程。'}
+                                    '模拟 T1 变压器计划检修场景，学习断路器隔离、联络投入和母线转供及恢复操作流程。'}
                                 {scenario.id === 'S2_T4_MAINT_TO_T3' &&
                                     '模拟 T4 变压器检修场景，包含 LOTO 挂牌/摘牌操作和南侧母联转供。'}
-                                {scenario.id === 'S3_ATS_BACKFEED_BUS3' &&
-                                    '高难度场景：双路市电失压后，通过柴油发电机 ATS 反送恢复 BUS3 供电。'}
+                                {(scenario.id === 'S3_ATS_BACKFEED_BUS3' || scenario.id === 'S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3') &&
+                                    '高难度场景：双路市电失压后，通过柴油发电机 ATS 反送恢复 BUS3 供电，市电恢复后回切。'}
+                                {scenario.id === 'S4_UTILITY1_LOSS' &&
+                                    '市电 I 停电处理：隔离并挂牌进线，经南北联络恢复 BUS1/BUS3 供电。'}
+                                {scenario.id === 'S5_UTILITY2_LOSS' &&
+                                    '市电 II 停电处理：隔离并挂牌进线，经联络恢复 BUS2/BUS4 供电。'}
+                                {(() => {
+                                    const meta = manifest?.scenarios?.find(m => m.id === scenario.id);
+                                    return meta?.objectiveCount ? `目标 ${meta.objectiveCount} 项 · 配置 v${meta.version ?? '1.0'}` : '';
+                                })()}
                             </p>
 
                             <div className="scenario-actions">

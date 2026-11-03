@@ -17,7 +17,7 @@ interface SwitchFixedRotaryProps {
     label: string;
     state: SwitchState;
     isSelected: boolean;
-    onAction?: (action: Action) => void;  // 可选：兼容旧代码
+    onAction?: (action: Action) => ActionResult | void;  // 可选：兼容旧代码
     onClick: () => void;
 }
 
@@ -39,15 +39,14 @@ export function SwitchFixedRotary({
      * 执行 dispatch 并返回结果
      */
     const dispatchAction = useCallback((action: Action): ActionResult => {
-        const bridge = getSimBridge();
-        const result = bridge.dispatch({
+        if (onAction) {
+            return onAction(action) ?? { success: true };
+        }
+        return getSimBridge().dispatch({
             type: action.type,
             deviceId: action.deviceId || deviceId,
             payload: action.payload,
         });
-        // 兼容旧代码
-        onAction?.(action);
-        return result;
     }, [deviceId, onAction]);
 
     /**

@@ -10,7 +10,9 @@ import {
   ATSState,
   Action,
   TopologyConfig,
-  DeviceType
+  DeviceType,
+  DeviceBehaviorProfile,
+  DeviceProfilesConfig
 } from '../types';
 import { ACB_DRAWOUT } from './ACB_DRAWOUT';
 import { ACB_DRAWOUT_WITH_LOTO } from './ACB_DRAWOUT_WITH_LOTO';
@@ -29,6 +31,9 @@ export class DeviceModelManager {
   private atsDevices: Map<string, ATS_ASCO_BYPASS> = new Map();
   private deviceTypes: Map<string, DeviceType> = new Map();
   private keyManager: KeyInterlockManager = new KeyInterlockManager();
+  /** 设备 → 行为配置映射（I1-04：显式教学配置，未初始化时返回 null） */
+  private deviceProfiles: Map<string, DeviceBehaviorProfile> = new Map();
+  private profilesVersion: string | null = null;
 
   /**
    * Initialize device models from topology configuration
@@ -60,6 +65,35 @@ export class DeviceModelManager {
    */
   initKeyInterlocks(keysConfig: { keyId: string; linkedDevices: string[]; enforcement?: 'block' | 'warn' }[]): void {
     this.keyManager.initFromConfig(keysConfig);
+  }
+
+  /**
+   * 建立设备 → 行为配置映射（I1-04c）：实例显式映射优先，其余按 legacy 类型映射。
+   * 批次 A 只登记与查询；行为语义在批次 B 由配置驱动。
+   */
+  initFromProfiles(profiles: DeviceProfilesConfig, topology: TopologyConfig): void {
+    this.deviceProfiles.clear();
+    this.profilesVersion = profiles.version;
+    const byId = new Map(profiles.behaviors.map(b => [b.id, b]));
+    const legacy = profiles.legacyTypeMapping ?? {};
+    for (const device of topology.devices) {
+      const explicit = profiles.instances.find(i => i.id === device.id);
+      const profileId = explicit?.profileId ?? legacy[device.type];
+      const profile = profileId ? byId.get(profileId) : undefined;
+      if (profile) {
+        this.deviceProfiles.set(device.id, profile);
+      }
+    }
+  }
+
+  /** 查询设备的行为配置；未建立映射返回 undefined */
+  getProfileForDevice(deviceId: string): DeviceBehaviorProfile | undefined {
+    return this.deviceProfiles.get(deviceId);
+  }
+
+  /** 已加载的设备配置版本（I1-04c：替换配置的版本入口） */
+  getProfilesVersion(): string | null {
+    return this.profilesVersion;
   }
 
   /**

@@ -14,6 +14,7 @@ import type {
     QuadrantConfig,
 } from '../../config';
 import { COLORS, getCabinetTopColor } from '../../config';
+import { getSimBridge } from '../../bridge/SimBridge';
 import type { BreakerState, NodeState, Action } from '../../types';
 
 // ============ 类型 ============
@@ -53,7 +54,6 @@ function MasterpactCabinet({
     const breakerGroupRef = useRef<THREE.Group>(null);  // P2 性能优化: ref 驱动
 
     const isClosed = state.contact === 'CLOSED';
-    const isConnected = state.pos === 'CONNECTED';
     const hasLOTO = state.tag_LOTO === 'ON';
 
     // === 阻尼平滑动画 - 使用 ref 驱动 (避免 React 重渲染) ===
@@ -192,21 +192,24 @@ function MasterpactCabinet({
                             {isClosed ? '✓合闸' : '✕分闸'} | {state.pos === 'CONNECTED' ? 'C' : state.pos === 'TEST' ? 'T' : 'D'}
                             {hasLOTO && <span style={{ color: '#dc2626' }}> ⚠挂牌</span>}
                         </div>
-                        <div style={{ display: 'flex', gap: '2px' }}>
-                            <button style={{
-                                flex: 1, padding: '4px', fontSize: '8px', fontWeight: 600,
-                                background: isClosed ? '#dc2626' : '#16a34a', color: '#fff', border: 'none', borderRadius: '3px',
-                                cursor: isConnected && !hasLOTO ? 'pointer' : 'not-allowed', opacity: isConnected && !hasLOTO ? 1 : 0.4,
-                            }} onClick={(e) => { e.stopPropagation(); onAction({ type: isClosed ? 'OPEN' : 'CLOSE', deviceId }); }}>
-                                {isClosed ? '分闸' : '合闸'}
-                            </button>
-                            <button style={{
-                                flex: 1, padding: '4px', fontSize: '8px', fontWeight: 600,
-                                background: '#475569', color: '#fff', border: 'none', borderRadius: '3px',
-                                cursor: isClosed ? 'not-allowed' : 'pointer', opacity: isClosed ? 0.4 : 1,
-                            }} onClick={(e) => { e.stopPropagation(); onAction({ type: isConnected ? 'RACK_OUT' : 'RACK_IN', deviceId }); }}>
-                                {isConnected ? '摇出' : '摇入'}
-                            </button>
+                        <div style={{ display: 'flex', gap: '2px', flexWrap: 'wrap' }}>
+                            {(cabinetType === 'switch'
+                                ? [{ type: isClosed ? 'SWITCH_OFF' : 'SWITCH_ON', text: isClosed ? '分闸' : '合闸' }]
+                                : [
+                                    { type: isClosed ? 'OPEN' : 'CLOSE', text: isClosed ? '分闸' : '合闸' },
+                                    { type: 'CHARGE', text: '储能' },
+                                    { type: 'RACK_IN', text: '摇入' },
+                                    { type: 'RACK_OUT', text: '摇出' },
+                                ]).map(control => {
+                                    const check = getSimBridge().checkActionAllowed({ type: control.type as Action['type'], deviceId });
+                                    return <button key={control.type} disabled={!check.allowed} title={check.message}
+                                        style={{ padding: '4px', fontSize: '8px', background: '#475569', color: '#fff',
+                                            border: 'none', borderRadius: '3px', opacity: check.allowed ? 1 : 0.4,
+                                            cursor: check.allowed ? 'pointer' : 'not-allowed' }}
+                                        onClick={e => { e.stopPropagation(); onAction({ type: control.type as Action['type'], deviceId }); }}>
+                                        {control.text}
+                                    </button>;
+                                })}
                         </div>
                     </div>
                 </Html>

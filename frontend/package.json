@@ -4,10 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node ../scripts/sync-config.mjs",
     "dev": "vite",
+    "prebuild": "node ../scripts/sync-config.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "sync-config": "node ../scripts/sync-config.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

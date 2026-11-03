@@ -3,6 +3,7 @@
  * 管理 UI 相关状态（模态框、Toast、抽屉等）
  */
 
+import { useMemo } from 'react';
 import { create } from 'zustand';
 
 export type ToastType = 'info' | 'success' | 'warning' | 'error';
@@ -126,7 +127,7 @@ export const useUIStore = create<UIStoreState>((set) => ({
 export const useToast = () => {
     const addToast = useUIStore((state) => state.addToast);
 
-    return {
+    return useMemo(() => ({
         info: (message: string, title?: string) =>
             addToast({ type: 'info', message, title }),
         success: (message: string, title?: string) =>
@@ -135,5 +136,5 @@ export const useToast = () => {
             addToast({ type: 'warning', message, title }),
         error: (message: string, title?: string) =>
             addToast({ type: 'error', message, title, duration: 8000 }),
-    };
+    }), [addToast]);
 };

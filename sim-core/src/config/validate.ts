@@ -4,7 +4,7 @@
  * 校验失败抛出含场景 id 与字段路径的错误（fail-fast），不允许带病运行。
  */
 
-import { Scenario, TopologyConfig } from '../types';
+import { DeviceCapabilities, DeviceProfilesConfig, FieldEvidence, Scenario, TopologyConfig } from '../types';
 
 const KNOWN_OBJECTIVE_TYPES = ['NODE_ENERGIZED', 'NO_RULE_VIOLATION', 'DEVICE_STATE'];
 const KNOWN_EVENT_TYPES = ['SOURCE_CHANGE', 'GEN_READY', 'EXTERNAL_TRIGGER', 'GEN_STOP'];
@@ -24,6 +24,12 @@ export function validateScenario(scenario: Scenario, topology: TopologyConfig): 
       if (!KNOWN_OBJECTIVE_TYPES.includes(o.type)) {
         problems.push(`objectives[${o.id}]: 未知目标类型 "${o.type}"（支持: ${KNOWN_OBJECTIVE_TYPES.join('/')}）`);
         continue;
+      }
+      for (const id of o.requiresObjectiveIds ?? []) {
+        const index = scenario.objectives.findIndex(candidate => candidate.id === id);
+        if (index < 0 || index >= scenario.objectives.indexOf(o) || scenario.objectives[index].type === 'NO_RULE_VIOLATION') {
+          problems.push(`objectives[${o.id}]: 前置目标 "${id}" 必须是之前定义的状态目标`);
+        }
       }
       if (o.type === 'NODE_ENERGIZED') {
         if (!o.nodeId) problems.push(`objectives[${o.id}]: 缺少 nodeId`);
@@ -86,3 +92,117 @@ export function validateScenario(scenario: Scenario, topology: TopologyConfig): 
 }
 
 export default validateScenario;
+
+// ============ 设备行为配置校验（I1-03） ============
+
+const KNOWN_KINDS = ['ACB_DRAWOUT', 'SWITCH_FIXED_ROTARY', 'ATS_ASCO_BYPASS'];
+
+/**
+ * 校验 device-profiles.json：重复 ID、未知引用、必填缺失、能力矛盾、依据合法性。
+ * 返回问题列表（空数组 = 通过）；由 ConfigLoader 汇总为可定位错误抛出。
+ */
+export function validateDeviceProfiles(config: DeviceProfilesConfig): string[] {
+  const problems: string[] = [];
+
+  if (!Array.isArray(config.behaviors) || config.behaviors.length === 0) {
+    problems.push('behaviors: 至少需要一个行为配置');
+    return problems;
+  }
+  if (!Array.isArray(config.instances)) {
+    problems.push('instances: 必须是数组');
+    return problems;
+  }
+
+  const behaviorIds = new Set<string>();
+  for (const b of config.behaviors) {
+    const at = `behaviors[${b.id ?? '(缺id)'}]`;
+    if (!b.id) { problems.push(`${at}: 缺少 id`); continue; }
+    if (behaviorIds.has(b.id)) { problems.push(`${at}: 重复的行为配置 id`); continue; }
+    behaviorIds.add(b.id);
+    if (!KNOWN_KINDS.includes(b.kind)) problems.push(`${at}: 未知设备类型 "${b.kind}"`);
+    if (!b.version) problems.push(`${at}: 缺少 version`);
+    if (!b.title) problems.push(`${at}: 缺少 title`);
+    if (typeof b.teaching !== 'boolean') problems.push(`${at}: 缺少 teaching 标识`);
+
+    const caps = b.capabilities ?? {} as Partial<DeviceCapabilities>;
+    for (const key of ['rackIn', 'rackOut', 'manualCharge', 'electricRecharge', 'closeAtTest', 'loto', 'keyInterlock'] as const) {
+      if (typeof caps[key] !== 'boolean') problems.push(`${at}.capabilities: 缺少 ${key}`);
+    }
+    // 能力矛盾：电动再储能必须安装储能电机附件
+    if (caps.electricRecharge === true) {
+      const motor = (b.attachments ?? []).find(a => a.id === 'chargeMotor');
+      if (!motor || motor.installed !== true) {
+        problems.push(`${at}: capabilities.electricRecharge=true 但未安装已启用的 chargeMotor 附件（能力矛盾）`);
+      }
+    }
+    // 旋转开关不应具备摇架能力
+    if (b.kind === 'SWITCH_FIXED_ROTARY' && (caps.rackIn === true || caps.rackOut === true)) {
+      problems.push(`${at}: 旋转开关不得声明 rackIn/rackOut 能力`);
+    }
+
+    const attachmentIds = new Set<string>();
+    for (const att of b.attachments ?? []) {
+      if (!att.id) { problems.push(`${at}.attachments: 缺少 id`); continue; }
+      if (attachmentIds.has(att.id)) problems.push(`${at}.attachments["${att.id}"]: 重复附件`);
+      attachmentIds.add(att.id);
+      if (typeof att.installed !== 'boolean') problems.push(`${at}.attachments["${att.id}"]: 缺少 installed`);
+    }
+
+    collectEvidenceProblems(`${at}.evidence`, b.evidence, problems);
+  }
+
+  const instanceIds = new Set<string>();
+  for (const inst of config.instances) {
+    const at = `instances[${inst.id ?? '(缺id)'}]`;
+    if (!inst.id) { problems.push(`${at}: 缺少 id`); continue; }
+    if (instanceIds.has(inst.id)) { problems.push(`${at}: 重复的设备实例 id`); continue; }
+    instanceIds.add(inst.id);
+    if (!inst.profileId) { problems.push(`${at}: 缺少 profileId`); continue; }
+    if (!behaviorIds.has(inst.profileId)) {
+      problems.push(`${at}: 引用了不存在的行为配置 "${inst.profileId}"`);
+    }
+    collectEvidenceProblems(`${at}.evidence`, inst.evidence, problems);
+  }
+
+  for (const [legacy, target] of Object.entries(config.legacyTypeMapping ?? {})) {
+    if (!behaviorIds.has(target)) {
+      problems.push(`legacyTypeMapping["${legacy}"]: 指向不存在的行为配置 "${target}"`);
+    }
+  }
+
+  return problems;
+}
+
+function collectEvidenceProblems(
+  at: string,
+  evidence: Record<string, FieldEvidence> | undefined,
+  problems: string[]
+): void {
+  for (const [field, ev] of Object.entries(evidence ?? {})) {
+    const eat = `${at}.${field}`;
+    if (!['document', 'site', 'teaching'].includes(ev.source)) {
+      problems.push(`${eat}: 未知依据来源 "${ev.source}"`);
+      continue;
+    }
+    if (ev.page !== undefined && ev.source !== 'document') {
+      problems.push(`${eat}: 非资料依据不得填写页码（禁止为摘要编造页码）`);
+    }
+    if (ev.range !== undefined && ev.source !== 'document') {
+      problems.push(`${eat}: 非资料依据不得填写原文字符范围`);
+    }
+    if ((ev.source === 'site' || ev.source === 'teaching') && !ev.quote) {
+      problems.push(`${eat}: site/teaching 依据必须提供摘要文字`);
+    }
+    if (typeof ev.verified !== 'boolean') {
+      problems.push(`${eat}: 缺少 verified 核验状态`);
+    }
+  }
+}
+
+/** 校验拓扑设备全部有显式配置覆盖（直接实例或 legacy 映射），返回缺失设备清单 */
+export function findUncoveredDevices(topology: TopologyConfig, config: DeviceProfilesConfig): string[] {
+  const mapped = new Set(config.instances.map(i => i.id));
+  return topology.devices
+    .filter(d => !mapped.has(d.id) && !config.legacyTypeMapping[d.type])
+    .map(d => d.id);
+}

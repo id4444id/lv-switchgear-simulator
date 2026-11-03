@@ -403,8 +403,8 @@
       {
         "id": "4AA6",
         "dx": 1.0,
-        "type": "switch",
-        "label": "母联柜(旋转)",
+        "type": "tie",
+        "label": "母联柜(抽出式)",
         "rating": "2500A",
         "busId": "BUS4"
       },

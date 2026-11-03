@@ -157,6 +157,7 @@ export function TrainingPage() {
                 id: `op-${operationIdRef.current}`,
                 deviceId: action.deviceId,
                 actionType: action.type,
+            requestedSource: action.payload?.source as string | undefined,
                 timestamp: Date.now(),
                 success: false,
                 message: '状态无变化（重复操作）',
@@ -170,6 +171,7 @@ export function TrainingPage() {
             id: `op-${operationIdRef.current}`,
             deviceId: action.deviceId,
             actionType: action.type,
+            requestedSource: action.payload?.source as string | undefined,
             timestamp: Date.now(),
             success: result.success && !result.blocked,
             message: result.blocked || result.errorCode ? result.message : undefined,
@@ -294,45 +296,15 @@ export function TrainingPage() {
         }
     }, [breakers, nodes]);
 
-    // 自动检测目标完成状态
+    // 目标由场景内核统一评估，包括来源、前置阶段和达成锁存。
     useEffect(() => {
-        objectives.forEach(obj => {
-            let isCompleted: boolean | undefined;
-
-            // 根据目标类型检测完成条件
-            if (obj.type === 'NODE_ENERGIZED' && obj.nodeId) {
-                const node = nodes[obj.nodeId];
-                if (node === undefined) return;
-                const energizedOk = node.energized === obj.mustBe;
-                // 带电类目标：可选来源校验（如转供后 BUS1 必须来自 T2）
-                const sourceOk = !obj.mustBe || !obj.source || node.source === obj.source;
-                isCompleted = energizedOk && sourceOk;
-            } else if (obj.type === 'DEVICE_STATE' && obj.deviceId) {
-                // 兼容历史配置：expect 为规范字段，state 为别名
-                const expected = obj.expect ?? (obj as { state?: Record<string, unknown> }).state;
-                if (!expected) return;
-                const device = (breakers[obj.deviceId] ?? switches[obj.deviceId] ?? ats[obj.deviceId]) as unknown as Record<string, unknown> | undefined;
-                if (!device) return;
-                isCompleted = Object.entries(expected).every(([key, value]) => device[key] === value);
-            } else if (obj.type === 'NO_RULE_VIOLATION') {
-                // 必须持续满足：不锁存，后续违规会撤销完成状态（含系统级规则配置错误）
-                const hasViolation = violations.some(v =>
-                    obj.ruleIds?.includes(v.ruleId) || v.ruleId === 'RULE_CONFIG_ERROR'
-                );
-                isCompleted = !hasViolation;
-            } else {
-                return;
-            }
-
-            // 带电/设备状态类目标"曾经达成"即锁存；无违规类目标双向更新
-            const isEverAchieved = obj.type !== 'NO_RULE_VIOLATION';
-            const shouldUpdate = isEverAchieved ? (isCompleted && !obj.completed) : (obj.completed !== isCompleted);
-
-            if (shouldUpdate) {
-                updateObjective(obj.id, isEverAchieved ? true : isCompleted);
-                if (isCompleted && !obj.completed) {
-                    toast.success(`目标完成: ${obj.note}`);
-                }
+        const results = getSimBridge().getObjectiveResults();
+        results.forEach(result => {
+            const obj = objectives.find(candidate => candidate.id === result.id);
+            if (!obj || obj.completed === result.passed) return;
+            updateObjective(obj.id, result.passed);
+            if (result.passed && obj.type !== 'NO_RULE_VIOLATION') {
+                toast.success(`目标完成: ${obj.note}`);
             }
         });
     }, [nodes, breakers, switches, ats, violations, objectives, updateObjective, toast]);
@@ -352,8 +324,28 @@ export function TrainingPage() {
         if (!hint) return;
         const subSteps = hint.subSteps ?? [];
 
+        const completeStep = () => {
+            const check = hint.verification;
+            const state = getSimBridge().getState();
+            let valid = true;
+            if (check?.type === 'NODE_ENERGIZED') valid = !!state.nodes[check.nodeId ?? '']?.energized;
+            if (check?.type === 'NODE_DE_ENERGIZED') valid = !state.nodes[check.nodeId ?? '']?.energized;
+            if (check?.type === 'DEVICE_STATE') {
+                const device = (state.breakers[check.deviceId ?? ''] ?? state.switches[check.deviceId ?? ''] ?? state.ats[check.deviceId ?? '']) as unknown as Record<string, unknown> | undefined;
+                valid = !!device && Object.entries(check.expect ?? check.expectedState ?? {}).every(([key, value]) => device[key] === value);
+            }
+            if (!valid) {
+                toast.error('演示验证未通过，请检查设备状态');
+                setAutoPlay(false);
+            } else if (currentStep >= scriptHints.length - 1) {
+                setAutoPlay(false);
+            } else {
+                advanceStep();
+            }
+        };
+
         if (subSteps.length === 0) {
-            autoPlayTimerRef.current = setTimeout(() => advanceStep(), speedMap[demoSpeed]);
+            autoPlayTimerRef.current = setTimeout(completeStep, speedMap[demoSpeed]);
             return () => {
                 if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
             };
@@ -367,7 +359,21 @@ export function TrainingPage() {
                 if (cancelled) return;
                 await new Promise(r => setTimeout(r, Math.max(400, speedMap[demoSpeed] / 4)));
                 if (cancelled) return;
-                const res = bridge.dispatch({ type: sub.action, deviceId: sub.device });
+                if (sub.action === 'START_GEN') {
+                    if (!bridge.getState().gen.ready) bridge.simulateGeneratorStart();
+                    while (!bridge.getState().gen.ready && !cancelled) {
+                        await new Promise(r => setTimeout(r, 200));
+                    }
+                    continue;
+                }
+                if (sub.action === 'TRIGGER_GRID_RESTORED') {
+                    bridge.simulateUtilityRestore('BOTH');
+                    continue;
+                }
+                const action: Action = sub.action === 'ATS_SET_EMERGENCY' || sub.action === 'ATS_SET_NORMAL'
+                    ? { type: 'ATS_SET_SOURCE', deviceId: sub.device, payload: { source: sub.action === 'ATS_SET_EMERGENCY' ? 'EMERGENCY' : 'NORMAL' } }
+                    : { type: sub.action, deviceId: sub.device, payload: sub.payload };
+                const res = handleAction(action, { fromDemo: true });
                 if (!res.success) {
                     toast.error(`演示步骤失败: ${sub.label ?? sub.device} — ${res.message ?? ''}`);
                     setAutoPlay(false);
@@ -376,11 +382,11 @@ export function TrainingPage() {
                 }
             }
             executingRef.current = false;
-            if (!cancelled) advanceStep();
+            if (!cancelled) completeStep();
         })();
 
         return () => { cancelled = true; executingRef.current = false; };
-    }, [mode, autoPlay, currentStep, scriptHints, demoSpeed, advanceStep, toast]);
+    }, [mode, autoPlay, currentStep, scriptHints, demoSpeed, advanceStep, toast, handleAction]);
 
     // 切换自动播放
     const toggleAutoPlay = useCallback(() => {
@@ -401,6 +407,10 @@ export function TrainingPage() {
         const bridge = getSimBridge();
         void bridge.resetScenario().then((scenario) => {
             if (scenario) {
+                operationIdRef.current = 0;
+                setOperationHistory([]);
+                setStateChanges([]);
+                setLastAction(null);
                 loadScenarioToStore(scenario);
                 syncFromEngine(bridge.getState());
                 setSources(bridge.getState().sources);

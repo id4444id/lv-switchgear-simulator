@@ -316,6 +316,8 @@ export interface Objective {
   /** DEVICE_STATE：期望的字段键值（规范字段；历史配置中的 state 字段按别名兼容读取） */
   expect?: Record<string, unknown>;
   note?: string;
+  /** 只有前置目标达成后才评估本目标，防止回切目标在初态提前锁存 */
+  requiresObjectiveIds?: string[];
 }
 
 export interface ScoringConfig {
@@ -487,4 +489,82 @@ export interface ObjectiveResult {
   id: string;
   passed: boolean;
   message?: string;
+}
+
+// ============ 设备行为配置与依据结构（I1-03 / I1-04） ============
+
+/** 依据来源：资料原文 / 现场证据 / 教学设定 */
+export type EvidenceSourceKind = 'document' | 'site' | 'teaching';
+
+/**
+ * 字段级依据。资料引用支持原文字符范围或文档页码；
+ * site/teaching 只允许摘要文字，禁止为摘要编造页码或范围。
+ */
+export interface FieldEvidence {
+  source: EvidenceSourceKind;
+  /** 引用文字：document 为原文摘句，site 为现场记录，teaching 为教学说明 */
+  quote?: string;
+  /** 仅 document：文档页码（确有出处时才允许填写） */
+  page?: number;
+  /** 仅 document：原文字符范围 [start, end) */
+  range?: [number, number];
+  /** 人工核验状态：true 表示已对照来源确认 */
+  verified: boolean;
+}
+
+/** 教学设备能力集（批次 A 只定义与映射；行为语义在批次 B 接入） */
+export interface DeviceCapabilities {
+  /** 可摇入/摇出（旋转开关恒为 false） */
+  rackIn: boolean;
+  rackOut: boolean;
+  /** 手动储能 */
+  manualCharge: boolean;
+  /** 电动再储能（必须安装 chargeMotor 附件） */
+  electricRecharge: boolean;
+  /** 试验位允许本体合闸（一次回路不送电） */
+  closeAtTest: boolean;
+  /** 支持挂牌（LOTO） */
+  loto: boolean;
+  /** 需要钥匙联锁 */
+  keyInterlock: boolean;
+}
+
+/** 可选附件：存在性与参数，未安装的附件不参与行为判断 */
+export interface DeviceAttachment {
+  id: string;
+  installed: boolean;
+  parameters?: Record<string, number | string | boolean>;
+  evidence?: FieldEvidence;
+}
+
+/** 一类设备的行为配置（教学抽出式断路器 / 教学旋转开关 / 教学 ATS 等） */
+export interface DeviceBehaviorProfile {
+  id: string;
+  kind: 'ACB_DRAWOUT' | 'SWITCH_FIXED_ROTARY' | 'ATS_ASCO_BYPASS';
+  version: string;
+  /** 对学员可见的配置名称，如"教学抽出式断路器（LOTO 型）" */
+  title: string;
+  /** true 表示教学虚拟配置；入口与设备详情据此展示教学身份 */
+  teaching: boolean;
+  capabilities: DeviceCapabilities;
+  attachments: DeviceAttachment[];
+  parameters: Record<string, number | string | boolean>;
+  /** 字段级依据登记 */
+  evidence?: Record<string, FieldEvidence>;
+}
+
+/** 设备实例：现场柜号 → 行为配置引用 + 实例级依据 */
+export interface DeviceInstanceConfig {
+  id: string;
+  profileId: string;
+  evidence?: Record<string, FieldEvidence>;
+}
+
+/** device-profiles.json 顶层结构 */
+export interface DeviceProfilesConfig {
+  version: string;
+  behaviors: DeviceBehaviorProfile[];
+  instances: DeviceInstanceConfig[];
+  /** 旧配置（topology.devices[].type）→ 行为配置 id 的显式迁移映射 */
+  legacyTypeMapping: Record<string, string>;
 }

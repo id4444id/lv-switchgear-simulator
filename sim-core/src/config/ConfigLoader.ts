@@ -11,8 +11,10 @@ import {
   LoadsConfig,
   RedundancyConfig,
   LoadSheddingConfig,
-  Scenario
+  Scenario,
+  DeviceProfilesConfig
 } from '../types';
+import { validateDeviceProfiles, findUncoveredDevices } from './validate';
 
 export interface ScenarioInfo {
   id: string;
@@ -53,6 +55,33 @@ export class ConfigLoader {
 
   loadSheddingProfiles(): LoadSheddingConfig {
     return this.loadJson<LoadSheddingConfig>('load_shedding_profiles.json');
+  }
+
+  /**
+   * 加载设备行为配置（I1-03/I1-04）。
+   * 文件缺失返回 null（旧配置兼容路径）；文件存在则先校验，
+   * 坏配置抛出可定位错误（fail-fast），不允许静默当作虚拟设备继续运行。
+   */
+  loadDeviceProfiles(topology?: TopologyConfig): DeviceProfilesConfig | null {
+    let config: DeviceProfilesConfig;
+    try {
+      config = this.loadJson<DeviceProfilesConfig>('device-profiles.json');
+    } catch (err: any) {
+      if (err?.code === 'ENOENT') return null;
+      throw new Error(`device-profiles.json 解析失败: ${err.message}`);
+    }
+
+    const problems = validateDeviceProfiles(config);
+    if (problems.length > 0) {
+      throw new Error(`device-profiles.json 配置无效:\n  - ${problems.join('\n  - ')}`);
+    }
+    if (topology) {
+      const uncovered = findUncoveredDevices(topology, config);
+      if (uncovered.length > 0) {
+        throw new Error(`device-profiles.json 未覆盖以下设备（既无实例也无 legacy 映射）: ${uncovered.join(', ')}`);
+      }
+    }
+    return config;
   }
 
   /**

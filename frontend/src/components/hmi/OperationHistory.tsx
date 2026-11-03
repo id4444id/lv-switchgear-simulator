@@ -24,6 +24,7 @@ export interface OperationRecord {
     id: string;
     deviceId: string;
     actionType: string;
+    requestedSource?: string;
     timestamp: number;
     success: boolean;
     message?: string;
@@ -42,6 +43,9 @@ const ACTION_LABELS: Record<string, { label: string; icon: ReactNode; color: str
     'RACK_OUT': { label: '摇出', icon: <ArrowDown size={16} />, color: '#f59e0b' },
     'LOTO_TAG_ON': { label: '挂牌', icon: <Lock size={16} />, color: '#dc2626' },
     'LOTO_TAG_OFF': { label: '摘牌', icon: <Unlock size={16} />, color: '#16a34a' },
+    'ATS_SET_SOURCE': { label: 'ATS选择源', icon: <Settings size={16} />, color: '#3b82f6' },
+    'ATS_CLOSE_OUTPUT': { label: 'ATS闭合输出', icon: <Circle size={16} />, color: '#22c55e' },
+    'ATS_OPEN_OUTPUT': { label: 'ATS断开输出', icon: <CircleDot size={16} />, color: '#ef4444' },
     'CHARGE': { label: '储能', icon: <Zap size={16} />, color: '#8b5cf6' },
 };
 
@@ -87,7 +91,7 @@ export function OperationHistory({ operations, maxItems = 10 }: OperationHistory
                                     <div className="item-content">
                                         <div className="item-main">
                                             <span className="item-device">{op.deviceId}</span>
-                                            <span className="item-action">{actionInfo.label}</span>
+                                            <span className="item-action">{actionInfo.label}{op.requestedSource ? ` (${op.requestedSource})` : ''}</span>
                                         </div>
                                         {!op.success && op.message && (
                                             <div className="item-error">{op.message}</div>

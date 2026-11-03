@@ -201,6 +201,10 @@ export class SimBridge {
         return sim.getState();
     }
 
+    getObjectiveResults() {
+        return this.runner?.checkObjectives() ?? [];
+    }
+
     /**
      * 获取拓扑配置
      */
@@ -270,7 +274,7 @@ export class SimBridge {
         }
 
         this.runner?.stop(); // 旧场景定时器立刻失效
-        this.runner = new ScenarioRunner({ topology: this.topology, rules: this.rules, scenario });
+        this.runner = new ScenarioRunner({ topology: this.topology, rules: this.rules, scenario, onStateChange: () => this.notifyListeners() });
         this.currentScenarioId = scenarioId;
         this.runner.start(); // T+0 事件立即生效，延时事件进入调度
 
@@ -382,6 +386,11 @@ export class SimBridge {
      * 并发冲突由内核冲突检测以告警形式呈现）
      */
     simulateUtilityRestore(utility: 'A' | 'B' | 'BOTH'): void {
+        if (this.runner && utility === 'BOTH' && this.currentScenarioId?.startsWith('S3_')) {
+            this.runner.trigger('GRID_RESTORED');
+            this.notifyListeners();
+            return;
+        }
         const sourceChange: Action = {
             type: 'SOURCE_CHANGE',
             payload: {

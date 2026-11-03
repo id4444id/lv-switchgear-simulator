@@ -1,6 +1,8 @@
 # 配电室倒闸仿真 - 模型总览
 
-> 此文档描述"倒闸/切电"在代码里如何实现，以及 S1/S2/S3 三个场景的详细操作流程。
+> 此文档描述"倒闸/切电"在代码里如何实现，以及 S1–S5 五个场景的操作流程。
+> 设备行为配置（教学身份、能力、依据）见 `sim-core/config-data/device-profiles.json`；
+> 场景目录以 `frontend/public/data/manifest.json` 为准。
 
 ## 1. 总体架构
 
@@ -17,10 +19,12 @@ Action → DeviceModelManager.validateAction()
 
 - **算法**: BFS 从所有"有效 SOURCE 节点"出发
 - **可达条件**: 存在一条由"可通边"组成的路径即带电
-- **SOURCE 有效性**:
-  - `SRC_T1`/`SRC_T2` → `utilityA_ok`
-  - `SRC_T3`/`SRC_T4` → `utilityB_ok`
+- **SOURCE 有效性**（交叉供电分组，与场景 S4/S5 及 3D 供电线一致）:
+  - `SRC_T1`/`SRC_T3` → `utilityA_ok`（市电 I：T1 + T3）
+  - `SRC_T2`/`SRC_T4` → `utilityB_ok`（市电 II：T2 + T4）
   - `GEN_BUS` → `gen.running && gen.ready`
+  - 现场柜号（1AA0 等）保留原编号，但设备行为均为教学配置（见 `device-profiles.json`），
+    面板仪表为教学示意值，不代表现场实测。
 
 ### 1.2 边可通条件
 
@@ -123,6 +127,20 @@ Action → DeviceModelManager.validateAction()
 > [!WARNING]
 > 以下情况可能需要补充规则或逻辑
 
-1. **G1/G2 漏洞**: 只拦截"合联络"动作；若联络已合着，再合进线不会阻止并列
-2. **ATS 不自动切换**: 油机就绪后需手动触发 `ATS_SET_SOURCE`
+1. ~~**G1/G2 漏洞**~~: ✅ 已修复——通用多源冲突闸门对"合联络/合进线/旋转开关/ATS 输出"
+   任一接通路径干跑求解，任意源组合（含 T3+GEN 反送）都在提交前被拒绝
+2. **ATS 不自动切换**: 油机就绪后需手动触发 `ATS_SET_SOURCE`（教学保留，真实 ATS 自动切换未建模）
 3. ~~**规则 ID 引用错误**~~: ✅ 已修复 (R3 ID 拼写)
+
+## 7. 场景总览（S1–S5）
+
+| 场景 | 课程 | 恢复段 |
+|------|------|--------|
+| S1 | T1 检修 → T2 转供 BUS1 | 恢复：断联络、1AA0 摇入合闸（含钥匙转移） |
+| S2 | T4 检修 → T3 转供 BUS4 | 恢复：断母联、4AA0 投入 |
+| S3 | 双路全失 → 油机 ATS 反送 BUS3 → 回切 | 完整：隔离→建链→反送→恢复→回切→验证 |
+| S4 | 市电 I 丢失（BUS1/BUS3）| 隔离挂牌 + 北侧/南侧联络转供 |
+| S5 | 市电 II 丢失（BUS2/BUS4）| 隔离挂牌 + 联络转供 |
+
+教学配置提示：所有设备行为为教学配置（教学抽出式断路器/教学旋转开关/教学 ATS），
+2AA5 旋转方向、ATS 旁路行为等假设登记在 `device-profiles.json` 的 evidence 字段。

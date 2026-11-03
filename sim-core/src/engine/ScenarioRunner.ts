@@ -35,9 +35,11 @@ export interface ScenarioRunnerConfig {
   topology: TopologyConfig;
   rules: RulesConfig;
   scenario: Scenario;
+  onStateChange?: (state: GlobalState) => void;
 }
 
 export class ScenarioRunner {
+  private readonly onStateChange?: (state: GlobalState) => void;
   private scenario: Scenario;
   private stateStore: StateStore;
   private ruleEngine: RuleEngine;
@@ -61,6 +63,7 @@ export class ScenarioRunner {
     // 装配期校验：目标类型、引用存在性、事件参数（fail-fast）
     validateScenario(config.scenario, config.topology);
 
+    this.onStateChange = config.onStateChange;
     this.scenario = config.scenario;
     this.configVersion = `topology@${config.topology.version}/scenario@${config.scenario.version ?? 'unknown'}`;
     this.stateStore = new StateStore();
@@ -252,6 +255,8 @@ export class ScenarioRunner {
 
       // Recalculate power flow
       this.recalculatePowerFlow();
+      this.checkObjectives();
+      this.onStateChange?.(this.stateStore.getState());
     }
   }
 
@@ -355,6 +360,7 @@ export class ScenarioRunner {
       }
 
       this.stateStore.setState(stateWithPower);
+      this.checkObjectives();
 
       // Calculate energized diff
       const diffChanges = this.powerFlowSolver.calculateDiff(oldState, stateWithPower);
@@ -479,6 +485,11 @@ export class ScenarioRunner {
           }
           break;
         }
+      }
+
+      if (objective.requiresObjectiveIds?.some(id => !this.objectiveAchieved.has(id))) {
+        passed = false;
+        message = '等待前置目标完成';
       }
 
       // 区分"曾经达成"与"必须持续满足"：

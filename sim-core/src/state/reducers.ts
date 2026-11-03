@@ -38,7 +38,7 @@ function cloneState(state: GlobalState): GlobalState {
  * 同步 MT32 真实建模字段
  * 根据当前位置更新 position_contacts, engagement
  */
-function syncMT32Fields(breaker: BreakerState): void {
+export function syncMT32Fields(breaker: BreakerState): void {
   // 更新位置触点 (CE/CT/CD) - 只有一个为 true
   breaker.position_contacts = {
     CE: breaker.pos === 'CONNECTED',

@@ -172,9 +172,12 @@ export interface RuleViolation {
 
 export type ScenarioMode = 'demo' | 'practice' | 'exam';
 
+export type ScriptActionType = ActionType | 'START_GEN' | 'TRIGGER_GRID_RESTORED' | 'ATS_SET_EMERGENCY' | 'ATS_SET_NORMAL';
+
 export interface ScriptSubStep {
     device: string;
-    action: ActionType;
+    action: ScriptActionType;
+    payload?: Record<string, unknown>;
     label: string;
 }
 
@@ -182,6 +185,7 @@ export interface ScriptVerification {
     type: 'NODE_ENERGIZED' | 'NODE_DE_ENERGIZED' | 'DEVICE_STATE';
     nodeId?: string;
     deviceId?: string;
+    expect?: Record<string, unknown>;
     expectedState?: Record<string, unknown>;
 }
 
@@ -189,7 +193,7 @@ export interface ScriptHint {
     step: number;
     text: string;
     device?: string | null;       // 该步骤需要操作的设备ID
-    action?: ActionType | null;   // 该步骤的操作类型
+    action?: ScriptActionType | null;   // 该步骤的操作类型
     subSteps?: ScriptSubStep[];   // 多步骤原子操作
     verification?: ScriptVerification; // 验证条件
 }
@@ -207,6 +211,8 @@ export interface Objective {
     /** DEVICE_STATE：期望的字段键值（历史配置的 state 字段按别名兼容） */
     expect?: Record<string, unknown>;
     note?: string;
+    /** 只有前置目标达成后才评估本目标，防止回切目标在初态提前锁存 */
+    requiresObjectiveIds?: string[];
 }
 
 export interface ObjectiveStatus extends Objective {

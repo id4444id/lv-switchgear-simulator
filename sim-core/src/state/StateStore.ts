@@ -15,6 +15,7 @@ import {
   TopologyConfig,
   TopologyDevice
 } from '../types';
+import { syncMT32Fields } from './reducers';
 
 export interface StateSnapshot {
   id: string;
@@ -202,13 +203,12 @@ export class StateStore {
           const merged = { ...state.breakers[id], ...override };
           // 初态触碰储能字段时做一致性收敛（charged 与 spring_energy 表达同一事实，
           // 以 override 意图为准，spring_energy 为规范字段），避免 UI 与校验各信一半
-          if (override.charged !== undefined || override.spring_energy !== undefined) {
-            if (merged.spring_energy !== undefined) {
-              merged.charged = merged.spring_energy === 'CHARGED';
-            } else {
-              merged.spring_energy = merged.charged ? 'CHARGED' : 'DISCHARGED';
-            }
+          if (override.spring_energy !== undefined) {
+            merged.charged = override.spring_energy === 'CHARGED';
+          } else if (override.charged !== undefined) {
+            merged.spring_energy = override.charged ? 'CHARGED' : 'DISCHARGED';
           }
+          syncMT32Fields(merged);
           state.breakers[id] = merged;
         } else if (state.switches[id]) {
           // Handle 2AA5 which is a switch

@@ -1,0 +1,178 @@
+{
+  "version": "1.0.0",
+  "behaviors": [
+    {
+      "id": "teaching-acb-drawout-basic",
+      "kind": "ACB_DRAWOUT",
+      "version": "1.0.0",
+      "title": "教学抽出式断路器（基础型）",
+      "teaching": true,
+      "capabilities": {
+        "rackIn": true,
+        "rackOut": true,
+        "manualCharge": true,
+        "electricRecharge": false,
+        "closeAtTest": false,
+        "loto": false,
+        "keyInterlock": false
+      },
+      "attachments": [],
+      "parameters": {},
+      "evidence": {
+        "rackIn": {
+          "source": "teaching",
+          "quote": "两段式摇进（DISCONNECTED→TEST→CONNECTED）为教学简化，现场机构行程未核验",
+          "verified": false
+        },
+        "manualCharge": {
+          "source": "teaching",
+          "quote": "手动储能一次到位，储能时间建模在批次 B 的延时事件中",
+          "verified": false
+        }
+      }
+    },
+    {
+      "id": "teaching-acb-drawout-loto",
+      "kind": "ACB_DRAWOUT",
+      "version": "1.0.0",
+      "title": "教学抽出式断路器（LOTO 型）",
+      "teaching": true,
+      "capabilities": {
+        "rackIn": true,
+        "rackOut": true,
+        "manualCharge": true,
+        "electricRecharge": false,
+        "closeAtTest": false,
+        "loto": true,
+        "keyInterlock": false
+      },
+      "attachments": [],
+      "parameters": {},
+      "evidence": {
+        "loto": {
+          "source": "teaching",
+          "quote": "挂牌/摘牌为教学动作；与真实挂牌闭锁回路的对应关系待现场确认",
+          "verified": false
+        }
+      }
+    },
+    {
+      "id": "teaching-rotary-switch",
+      "kind": "SWITCH_FIXED_ROTARY",
+      "version": "1.0.0",
+      "title": "教学旋转开关（固定式）",
+      "teaching": true,
+      "capabilities": {
+        "rackIn": false,
+        "rackOut": false,
+        "manualCharge": false,
+        "electricRecharge": false,
+        "closeAtTest": false,
+        "loto": false,
+        "keyInterlock": false
+      },
+      "attachments": [],
+      "parameters": {},
+      "evidence": {
+        "rackIn": {
+          "source": "teaching",
+          "quote": "旋转开关为固定安装，不提供摇入摇出动作",
+          "verified": true
+        }
+      }
+    },
+    {
+      "id": "teaching-ats",
+      "kind": "ATS_ASCO_BYPASS",
+      "version": "1.0.0",
+      "title": "教学 ATS（ASCO 旁路型）",
+      "teaching": true,
+      "capabilities": {
+        "rackIn": false,
+        "rackOut": false,
+        "manualCharge": false,
+        "electricRecharge": false,
+        "closeAtTest": false,
+        "loto": false,
+        "keyInterlock": false
+      },
+      "attachments": [],
+      "parameters": {
+        "transferDelayMs": 500
+      },
+      "evidence": {
+        "transferDelayMs": {
+          "source": "teaching",
+          "quote": "ATS 切换延时 500ms 为教学值（S3 场景参数 ats_transfer_ms 同值）",
+          "verified": false
+        }
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "1AA0",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "2AA0",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "3AA0",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "4AA0",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "1AA5",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "3AA6",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "4AA6",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "4AA4",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "3AA8",
+      "profileId": "teaching-acb-drawout-loto"
+    },
+    {
+      "id": "2AA5",
+      "profileId": "teaching-rotary-switch",
+      "evidence": {
+        "operation": {
+          "source": "teaching",
+          "quote": "2AA5 现场旋转方向与操作行程未确认；教学假设 OFF=逆时针、ON=顺时针，不宣称现场事实",
+          "verified": false
+        }
+      }
+    },
+    {
+      "id": "3AA7",
+      "profileId": "teaching-ats",
+      "evidence": {
+        "bypass": {
+          "source": "teaching",
+          "quote": "旁路手柄仅展示与模式记录，旁路供电行为未建模（本阶段范围外）",
+          "verified": false
+        }
+      }
+    }
+  ],
+  "legacyTypeMapping": {
+    "ACB_DRAWOUT": "teaching-acb-drawout-basic",
+    "ACB_DRAWOUT_WITH_LOTO": "teaching-acb-drawout-loto",
+    "SWITCH_FIXED_ROTARY": "teaching-rotary-switch",
+    "ATS_ASCO_BYPASS": "teaching-ats"
+  }
+}
