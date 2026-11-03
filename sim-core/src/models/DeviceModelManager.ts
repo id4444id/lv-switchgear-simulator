@@ -199,7 +199,7 @@ export class DeviceModelManager {
 
       case 'LOTO_REMOVE':
         if ('breakerId' in action) {
-          return this.validateLOTORemove(action.breakerId, state);
+          return this.validateLOTORemove(action.breakerId, state, action);
         }
         break;
 
@@ -403,7 +403,7 @@ export class DeviceModelManager {
     return model.canAttachLOTO(breakerState);
   }
 
-  private validateLOTORemove(breakerId: string, state: GlobalState): DeviceCheckResult {
+  private validateLOTORemove(breakerId: string, state: GlobalState, action?: Action): DeviceCheckResult {
     const model = this.breakers.get(breakerId);
     const breakerState = state.breakers[breakerId];
 
@@ -414,6 +414,18 @@ export class DeviceModelManager {
     // Check if device supports LOTO
     if (!(model instanceof ACB_DRAWOUT_WITH_LOTO)) {
       return reject('LOTO_NOT_SUPPORTED', `断路器 ${breakerId} 不支持挂牌操作`, 'mechanical');
+    }
+
+    // I4-03c：按作业归属解除（V20）。有作业记录的牌：作业 ID 不匹配则拒绝；
+    // 旧牌（LEGACY）允许无作业 ID 移除（兼容历史流程）
+    const record = state.lotoRecords?.[breakerId];
+    const payload = ((action as any)?.payload ?? {}) as { workId?: string };
+    if (record && record.workId !== 'LEGACY' && payload.workId !== record.workId) {
+      return reject(
+        'LOTO_WORK_MISMATCH',
+        `断路器 ${breakerId} 的挂牌属于作业 ${record.workId}，当前作业${payload.workId ? ` ${payload.workId}` : '（未提供作业 ID）'}不能解除`,
+        'interlock'
+      );
     }
 
     return model.canRemoveLOTO(breakerState);

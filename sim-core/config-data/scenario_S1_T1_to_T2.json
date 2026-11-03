@@ -306,5 +306,34 @@
   "scoring": {
     "startScore": 100,
     "violations": []
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "STEP_ISOLATE_CHECK",
+        "title": "确认 1AA0 已隔离（分离位、已分闸）",
+        "requiresEvidence": true,
+        "deviceId": "1AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        }
+      },
+      {
+        "id": "STEP_TRANSFER_CONFIRM",
+        "title": "确认 BUS1 已转供（提示性确认）",
+        "requiresEvidence": false
+      },
+      {
+        "id": "STEP_RESTORE_CHECK",
+        "title": "确认恢复后 1AA0 工作位合闸",
+        "requiresEvidence": true,
+        "deviceId": "1AA0",
+        "expect": {
+          "pos": "CONNECTED",
+          "contact": "CLOSED"
+        }
+      }
+    ]
   }
 }

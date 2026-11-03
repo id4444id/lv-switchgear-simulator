@@ -363,6 +363,15 @@ export function reduceLOTOAttach(state: GlobalState, action: LOTOAction): Global
   }
 
   breaker.tag_LOTO = 'ON';
+  // I4-03a：挂牌记录作业归属（workId/责任角色/原因），旧布尔挂牌迁移为教学作业记录
+  const payload = (action as any).payload ?? {};
+  newState.lotoRecords = newState.lotoRecords ?? {};
+  newState.lotoRecords[action.breakerId] = {
+    workId: (payload.workId as string) || `WORK_${action.breakerId}`,
+    ownerRole: (payload.role as string) || 'TRAINEE',
+    reason: (payload.reason as string) || '检修隔离',
+    createdAt: Date.now()
+  };
   newState.timestamp = Date.now();
   return newState;
 }
@@ -383,7 +392,22 @@ export function reduceLOTORemove(state: GlobalState, action: LOTOAction): Global
     return state;
   }
 
+  // I4-03c：按作业归属解除。旧牌（LEGACY）允许无作业 ID 移除（兼容历史流程）；
+  // 有作业记录的牌：作业 ID 不匹配则拒绝（其他作业不能由当前作业直接移除）
+  const record = newState.lotoRecords?.[action.breakerId];
+  const payload = (action as any).payload ?? {};
+  const requestedWork = payload.workId as string | undefined;
+  if (record && record.workId !== 'LEGACY' && requestedWork !== record.workId) {
+    console.warn(
+      `[Reducer] Cannot remove LOTO from ${action.breakerId}: 作业不匹配（牌属于 ${record.workId}，请求 ${requestedWork ?? '(未提供)'}）`
+    );
+    return state;
+  }
+
   breaker.tag_LOTO = 'OFF';
+  if (newState.lotoRecords) {
+    delete newState.lotoRecords[action.breakerId];
+  }
   newState.timestamp = Date.now();
   return newState;
 }

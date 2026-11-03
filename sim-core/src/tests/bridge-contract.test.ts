@@ -56,9 +56,15 @@ describe('SimBridge 契约（P1-11）', () => {
       ok: true,
       json: async () => JSON.parse(fs.readFileSync(path.join(ROOT, 'frontend/public', url.replace(/^\//, '')), 'utf-8'))
     });
-    const exports = loadBridge(fetchShim);
-    bridge = new exports.SimBridge();
-    await bridge.initialize();
+    try {
+      const exports = loadBridge(fetchShim);
+      bridge = new exports.SimBridge();
+      await bridge.initialize();
+    } catch (e: any) {
+      // eslint-disable-next-line no-console
+      console.log('[contract-debug] beforeAll failed:', JSON.stringify({ message: e?.message, stack: e?.stack?.split('\n').slice(0, 4) }));
+      throw e;
+    }
   });
 
   test('未知操作类型 → UNKNOWN_TYPE，不产生状态迁移', () => {

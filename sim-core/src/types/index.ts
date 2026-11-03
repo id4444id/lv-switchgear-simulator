@@ -124,6 +124,14 @@ export interface SourcesState {
 }
 
 // ============ Global State ============
+/** 作业挂牌记录（I4-03）：牌与作业/责任角色关联，解除需作业匹配 */
+export interface LotoRecord {
+  workId: string;
+  ownerRole: string;
+  reason?: string;
+  createdAt: number;
+}
+
 export interface GlobalState {
   nodes: Record<string, NodeState>;
   breakers: Record<string, BreakerState>;
@@ -132,6 +140,8 @@ export interface GlobalState {
   keys: Record<string, KeyState>;
   sources: SourcesState;
   gen: GeneratorState;
+  /** 挂牌归属：设备 ID → 作业记录（缺省无牌） */
+  lotoRecords?: Record<string, LotoRecord>;
   timestamp: number;
 }
 
@@ -186,6 +196,8 @@ export interface SwitchAction extends BaseAction {
 export interface LOTOAction extends BaseAction {
   type: 'LOTO_ATTACH' | 'LOTO_REMOVE';
   breakerId: string;
+  /** 挂牌归属（I4-03）：作业 ID / 责任角色 / 原因 */
+  payload?: { workId?: string; role?: string; reason?: string };
 }
 
 export interface ATSAction extends BaseAction {
@@ -359,6 +371,35 @@ export interface Scenario {
   scriptHints: ScriptHint[];
   objectives: Objective[];
   scoring: ScoringConfig;
+  /** 作业阶段与检查证据（I4-02）：初版支持一条完整倒闸课程 */
+  procedure?: ProcedureConfig;
+}
+
+export interface ProcedureStepConfig {
+  id: string;
+  title: string;
+  /** 是否需要提交检查证据（确认设备处于期望状态） */
+  requiresEvidence: boolean;
+  deviceId?: string;
+  expect?: Record<string, unknown>;
+}
+
+export interface ProcedureConfig {
+  steps: ProcedureStepConfig[];
+}
+
+/** 检查证据（I4-02b）：记录检查的设备、时间、当时状态版本 */
+export interface CheckEvidence {
+  stepId: string;
+  deviceId?: string;
+  /** 提交证据时的状态版本：关键供电变化后旧证据按配置失效 */
+  stateVersion: number;
+  timestamp: number;
+  value: Record<string, unknown>;
+  /** 供电变化导致失效、需要重新确认 */
+  invalidated?: boolean;
+  /** 该证据是否通过检查（I4-02c） */
+  accepted: boolean;
 }
 
 // ============ Load Types ============
@@ -603,4 +644,22 @@ export interface DeviceProfilesConfig {
   instances: DeviceInstanceConfig[];
   /** 旧配置（topology.devices[].type）→ 行为配置 id 的显式迁移映射 */
   legacyTypeMapping: Record<string, string>;
+}
+
+/** 会话快照（I4-04a）：版本固定于 sessionSchema.SESSION_SCHEMA_VERSION */
+export interface SessionSnapshot {
+  schemaVersion: number;
+  configVersion: string;
+  /** 保存时的仿真时间（时钟为 SessionClock 时用于校准） */
+  simNow: number;
+  state: GlobalState;
+  score: number;
+  violations: RuleViolation[];
+  /** 目标锁存记录（I4-02 过程证据） */
+  objectiveAchieved: string[];
+  /** 已触发事件 ID */
+  triggeredEventIds: string[];
+  /** 待执行事件：保存类型与剩余时间，而非函数 */
+  pendingEvents: Array<{ eventId: string; remainingMs: number }>;
+  operationLog?: OperationLogEntry[];
 }

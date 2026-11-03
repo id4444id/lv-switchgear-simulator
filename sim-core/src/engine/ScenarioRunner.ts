@@ -16,7 +16,8 @@ import {
   OperatorType,
   TopologyConfig,
   RulesConfig,
-  DeviceProfilesConfig
+  DeviceProfilesConfig,
+  SessionSnapshot
 } from '../types';
 import { StateStore } from '../state/StateStore';
 import { reduce } from '../state/reducers';
@@ -26,6 +27,8 @@ import { RealClock, SimulationClock, ClockHandle } from './SimulationClock';
 import { PowerFlowSolver } from './PowerFlowSolver';
 import { DeviceModelManager } from '../models';
 import { validateScenario } from '../config/validate';
+import { ProcedureEngine } from './ProcedureEngine';
+import { SESSION_SCHEMA_VERSION } from './sessionSchema';
 
 /** 状态指纹（忽略 timestamp）：用于无变化检测 */
 function stateFingerprint(s: GlobalState): string {
@@ -53,6 +56,10 @@ export class ScenarioRunner {
   private readonly mode: 'demo' | 'practice' | 'exam';
   private readonly executor: ActionExecutor;
   private readonly topologyEdges: TopologyConfig['edges'];
+  /** 作业过程引擎（I4-02）：场景配置 procedure 时创建 */
+  readonly procedure: ProcedureEngine | null = null;
+  /** 最近一次关键供电（带电状态）变化时的状态版本（I4-02b 证据失效依据） */
+  private lastPowerChangeVersion: number = 0;
   private scenario: Scenario;
   private stateStore: StateStore;
   private ruleEngine: RuleEngine;
@@ -94,6 +101,17 @@ export class ScenarioRunner {
       powerFlowSolver: this.powerFlowSolver
     });
     this.topologyEdges = config.topology.edges;
+    this.procedure = config.scenario.procedure
+      ? new ProcedureEngine(config.scenario.procedure.steps, {
+          getDeviceFields: (id) => {
+            const st = this.stateStore.getState();
+            return (st.breakers[id] ?? st.switches[id] ?? st.ats[id]) as unknown as Record<string, unknown> | undefined;
+          },
+          getVersion: () => this.stateStore.getVersion(),
+          getLastPowerChangeVersion: () => this.lastPowerChangeVersion
+        })
+      : null;
+    this.lastPowerChangeVersion = this.stateStore.getVersion();
 
     // Initialize device models from topology
     this.deviceModelManager.initFromTopology(config.topology);
@@ -364,6 +382,14 @@ export class ScenarioRunner {
         this.stateStore.setState(outcome.newState);
         this.checkObjectives();
 
+        // 关键供电变化记录（I4-02b）：证据失效依据
+        const powerChanged = outcome.newState.nodes && oldState.nodes
+          && Object.keys(outcome.newState.nodes).some(id =>
+            (outcome.newState.nodes[id]?.energized || false) !== (oldState.nodes[id]?.energized || false));
+        if (powerChanged) {
+          this.lastPowerChangeVersion = this.stateStore.getVersion();
+        }
+
         const diffChanges = this.powerFlowSolver.calculateDiff(oldState, outcome.newState);
         const energizedDiff: EnergizedDiff = {
           timestamp: Date.now(),
@@ -582,6 +608,99 @@ export class ScenarioRunner {
    */
   getViolations(): RuleViolation[] {
     return [...this.violations];
+  }
+
+  /**
+   * 导出会话快照（I4-04a）：设备、评分、违规、目标锁存、事件游标与剩余时间。
+   * 待执行事件保存类型和参数而非函数；schemaVersion 不匹配时恢复拒绝。
+   */
+  exportSession(): SessionSnapshot {
+    const pending: SessionSnapshot['pendingEvents'] = [];
+    for (const event of this.eventQueue) {
+      if (this.triggeredEvents.has(event.id)) continue;
+      if (event.type === 'EXTERNAL_TRIGGER') continue;
+      const handle = this.eventTimers.get(event.id);
+      const at = (handle as any)?.at;
+      const delayParam = event.afterParam ? (this.scenario.parameters[event.afterParam] ?? 0) : 0;
+      const scheduledDelay = event.startOnTrigger ? 0 : delayParam;
+      const remaining = typeof at === 'number'
+        ? Math.max(0, at - this.clock.now())
+        : scheduledDelay;
+      if (this.eventTimers.has(event.id)) {
+        pending.push({ eventId: event.id, remainingMs: remaining });
+      }
+    }
+    return {
+      schemaVersion: SESSION_SCHEMA_VERSION,
+      configVersion: this.configVersion,
+      simNow: this.clock.now(),
+      state: this.stateStore.getState(),
+      score: this.score,
+      violations: this.violations,
+      objectiveAchieved: [...this.objectiveAchieved],
+      triggeredEventIds: [...this.triggeredEvents],
+      pendingEvents: pending,
+      operationLog: this.operationLog
+    };
+  }
+
+  /**
+   * 恢复会话快照（I4-04b）：校验 schema 与配置兼容；失败抛错，
+   * 不改变当前运行器任何状态（调用方保证不覆盖有效会话）。
+   */
+  restoreSession(snapshot: SessionSnapshot): void {
+    if (!snapshot || snapshot.schemaVersion !== SESSION_SCHEMA_VERSION) {
+      throw new Error(`会话快照 schema 版本不兼容（期望 ${SESSION_SCHEMA_VERSION}，实际 ${(snapshot as any)?.schemaVersion ?? '缺失'}）`);
+    }
+    if (!snapshot.state || !snapshot.state.breakers || !snapshot.state.nodes) {
+      throw new Error('会话快照损坏：缺少设备状态');
+    }
+    if (snapshot.configVersion !== this.configVersion) {
+      throw new Error(`会话快照配置不兼容：快照 ${snapshot.configVersion}，当前 ${this.configVersion}`);
+    }
+
+    // 停掉现有计时，再重建
+    this.clearAllTimers();
+    this.stateStore.setState(snapshot.state);
+    this.score = snapshot.score;
+    this.violations = snapshot.violations;
+    this.objectiveAchieved = new Set(snapshot.objectiveAchieved);
+    this.triggeredEvents = new Set(snapshot.triggeredEventIds);
+    this.procedure?.restoreEvidence((snapshot as any).evidence ?? []);
+
+    // 重排未触发事件：按剩余仿真时间
+    for (const pending of snapshot.pendingEvents ?? []) {
+      const event = this.eventQueue.find(e => e.id === pending.eventId);
+      if (!event) continue;
+      const handle = this.clock.schedule(pending.remainingMs, () => {
+        if (this.isRunning && !this.triggeredEvents.has(event.id)) {
+          this.triggerEvent(event);
+        }
+      });
+      this.eventTimers.set(event.id, handle);
+    }
+  }
+
+  /**
+   * 提交作业检查证据（I4-02c）
+   */
+  submitCheck(stepId: string) {
+    if (!this.procedure) {
+      return { accepted: false, reasonCode: 'UNKNOWN_STEP' as const, message: '当前场景未定义作业过程' };
+    }
+    const result = this.procedure.submitCheck(stepId);
+    // 检查通过属于 SYSTEM 行为产生的记录型事件，不计分不入违规
+    return result;
+  }
+
+  /** 最近关键供电变化的状态版本（I4-02b） */
+  getLastPowerChangeVersion(): number {
+    return this.lastPowerChangeVersion;
+  }
+
+  /** 当前仿真时间（I4-01b：来自会话时钟） */
+  getSimTime(): number {
+    return this.clock.now();
   }
 
   /**
