@@ -292,6 +292,7 @@ export class RuleEngine {
         allowed: false,
         ruleId: `LOTO_DYNAMIC_BLOCK_${deviceId}`,
         severity: 'BLOCK',
+        category: 'interlock',
         denyMessage: `[LOTO] 安全闭锁：${deviceId} 已挂牌"禁止合闸 线路有人工作"，请先移除挂牌后再操作。`
       };
     }
@@ -372,6 +373,7 @@ export class RuleEngine {
         allowed: false,
         ruleId: 'KEY_INTERLOCK',
         severity: 'BLOCK',
+        category: 'interlock',
         denyMessage: `[KEY_INTERLOCK] 安全闭锁：断路器 ${deviceId} 合闸需要钥匙 ${keyId}（钥匙当前位置: ${keyState.location}）。请先按联锁路径转移钥匙。`
       };
     }
@@ -412,6 +414,7 @@ export class RuleEngine {
       allowed: false,
       ruleId,
       severity: 'BLOCK',
+      category: 'interlock',
       denyMessage: `[${ruleId}] 禁止并列/反送：操作 ${deviceId} 将导致 ${conflict.nodeId} 同时可达多个电源（${sources}）。请先断开并隔离另一电源路径。`
     };
   }
@@ -473,6 +476,7 @@ export class RuleEngine {
           configError: true,
           ruleId: 'RULE_CONFIG_ERROR',
           severity: 'BLOCK',
+          category: 'system',
           denyMessage: `[规则配置错误] 规则 ${rule.id} 求值失败：${error?.message || error}。操作已被拒绝（安全侧失效），请检查规则配置。`
         };
       }
@@ -482,6 +486,7 @@ export class RuleEngine {
           allowed: false,
           ruleId: rule.id,
           severity: rule.severity,
+          category: rule.category ?? 'interlock',
           denyMessage: rule.denyMessage
         };
       }

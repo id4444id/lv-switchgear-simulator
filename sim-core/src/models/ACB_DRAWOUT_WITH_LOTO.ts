@@ -5,6 +5,7 @@
 
 import {
   BreakerState,
+  DeviceCapabilities,
   LOTOAction
 } from '../types';
 import { ACB_DRAWOUT } from './ACB_DRAWOUT';
@@ -17,9 +18,9 @@ export class ACB_DRAWOUT_WITH_LOTO extends ACB_DRAWOUT {
   /**
    * Override canRackIn to check LOTO status
    */
-  canRackIn(state: BreakerState): { canDo: boolean; reason?: string } {
+  canRackIn(state: BreakerState, capabilities?: DeviceCapabilities): { canDo: boolean; reason?: string; reasonCode?: string; category?: import('../types').ConstraintCategory } {
     // First check parent class conditions
-    const parentResult = super.canRackIn(state);
+    const parentResult = super.canRackIn(state, capabilities);
     if (!parentResult.canDo) {
       return parentResult;
     }
@@ -28,7 +29,9 @@ export class ACB_DRAWOUT_WITH_LOTO extends ACB_DRAWOUT {
     if (state.tag_LOTO === 'ON') {
       return {
         canDo: false,
-        reason: `断路器 ${this.id} 已挂牌"禁止合闸"，请先移除挂牌`
+        reason: `断路器 ${this.id} 已挂牌"禁止合闸"，请先移除挂牌`,
+        reasonCode: 'LOTO_BLOCKED',
+        category: 'interlock' as const
       };
     }
 
@@ -38,9 +41,9 @@ export class ACB_DRAWOUT_WITH_LOTO extends ACB_DRAWOUT {
   /**
    * Override canClose to check LOTO status
    */
-  canClose(state: BreakerState): { canDo: boolean; reason?: string } {
-    // First check parent class conditions
-    const parentResult = super.canClose(state);
+  canClose(state: BreakerState, capabilities?: DeviceCapabilities): { canDo: boolean; reason?: string; reasonCode?: string; category?: import('../types').ConstraintCategory } {
+    // First check parent class conditions（含位置动作表与储能判断）
+    const parentResult = super.canClose(state, capabilities);
     if (!parentResult.canDo) {
       return parentResult;
     }
@@ -49,7 +52,9 @@ export class ACB_DRAWOUT_WITH_LOTO extends ACB_DRAWOUT {
     if (state.tag_LOTO === 'ON') {
       return {
         canDo: false,
-        reason: `断路器 ${this.id} 已挂牌"禁止合闸"，请先移除挂牌`
+        reason: `断路器 ${this.id} 已挂牌"禁止合闸"，请先移除挂牌`,
+        reasonCode: 'LOTO_BLOCKED',
+        category: 'interlock' as const
       };
     }
 

@@ -58,7 +58,9 @@ export interface BreakerState {
   pos: PositionState;
   tag_LOTO?: LOTOState;
   keySlot?: string | null;
-  charged?: boolean;  // 保留向后兼容
+  charged?: boolean;  // 兼容别名：权威字段为 spring_energy，仅在加载边界转换（I2-01a）
+  /** 保护指示（I2-02c）：与机械脱扣分离，RESET_PROTECTION 复位 */
+  protection_indication?: 'NORMAL' | 'TRIPPED';
 
   // MT32 真实建模扩展
   position_contacts?: PositionContacts;
@@ -159,15 +161,20 @@ export type ActionType =
   | 'CLOSE'    // Alias
   | 'OPEN'     // Alias
   | 'RESET_TRIP' // Alias
-  | 'CHARGE';    // Alias
+  | 'CHARGE'     // Alias
+  | 'RESET_PROTECTION'; // 保护指示复位（I2-02c：与机械复位分离）
 
 export interface BaseAction {
   type: ActionType;
   timestamp?: number;
+  /** 命令 ID（I2-05c）：同一 ID 不重复生效 */
+  commandId?: string;
+  /** 动作来源（I2-04a）：缺省 MANUAL；保护动作必须显式声明 PROTECTION */
+  source?: ActionSource;
 }
 
 export interface BreakerAction extends BaseAction {
-  type: 'BREAKER_OPEN' | 'BREAKER_CLOSE' | 'BREAKER_RACK_IN' | 'BREAKER_RACK_OUT' | 'BREAKER_CHARGE' | 'BREAKER_TRIP' | 'BREAKER_RESET' | 'RACK_IN' | 'RACK_OUT' | 'CLOSE' | 'OPEN' | 'RESET_TRIP' | 'CHARGE';
+  type: 'BREAKER_OPEN' | 'BREAKER_CLOSE' | 'BREAKER_RACK_IN' | 'BREAKER_RACK_OUT' | 'BREAKER_CHARGE' | 'BREAKER_TRIP' | 'BREAKER_RESET' | 'RACK_IN' | 'RACK_OUT' | 'CLOSE' | 'OPEN' | 'RESET_TRIP' | 'CHARGE' | 'RESET_PROTECTION';
   breakerId: string;
 }
 
@@ -216,6 +223,8 @@ export interface Rule {
   when: any; // JSON-Logic expression
   denyIf: any; // JSON-Logic expression
   denyMessage: string;
+  /** 约束类别（I2-06a）：缺省 interlock；设备配置文件中登记的规程类规则可声明 procedure */
+  category?: ConstraintCategory;
 }
 
 export interface RulesConfig {
@@ -441,6 +450,8 @@ export interface RuleViolation {
   message: string;
   attemptedAction: Action;
   attemptBlocked?: boolean; // true if the violation was blocked, false if it was a WARNING that was allowed through
+  /** 约束类别（I2-06c）：决定是否进入违规日志与评分 */
+  category?: ConstraintCategory;
 }
 
 export interface ActivePath {
@@ -470,6 +481,8 @@ export interface RuleEvalResult {
   denyMessage?: string;
   /** true 表示规则求值失败/配置损坏（系统故障），而非安全违规；此时操作必须被拒绝 */
   configError?: boolean;
+  /** 约束类别（I2-06a）：规则层默认 interlock，配置错误为 system */
+  category?: ConstraintCategory;
 }
 
 // ============ Action Result ============
@@ -482,6 +495,12 @@ export interface ActionResult {
   newState?: GlobalState;
   /** true 表示动作被识别但状态无变化（如重复合闸）；不是错误，但不应记为有效操作 */
   noChange?: boolean;
+  /** 稳定原因码（I2-04c）：机械/联锁/附件/控制电源等拒绝原因 */
+  reasonCode?: string;
+  /** 约束类别（I2-06a） */
+  category?: ConstraintCategory;
+  /** 提交后的状态版本（I2-05c） */
+  stateVersion?: number;
 }
 
 // ============ Objective Result ============
@@ -490,6 +509,18 @@ export interface ObjectiveResult {
   passed: boolean;
   message?: string;
 }
+
+// ============ 约束类别与动作来源（I2-04 / I2-06） ============
+
+/**
+ * 约束类别（I2-06a）：原因结构的一部分。
+ * mechanical=设备机械/机构限制；interlock=联锁（钥匙/挂牌/防并列）；
+ * procedure=规程约束；teaching=教学提示；system=系统故障。
+ */
+export type ConstraintCategory = 'mechanical' | 'interlock' | 'procedure' | 'teaching' | 'system';
+
+/** 动作来源（I2-04a）：手动 / 远方 / 保护。旧动作经兼容层映射为 MANUAL。 */
+export type ActionSource = 'MANUAL' | 'REMOTE' | 'PROTECTION';
 
 // ============ 设备行为配置与依据结构（I1-03 / I1-04） ============
 

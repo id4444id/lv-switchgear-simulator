@@ -125,10 +125,14 @@ describe('SimBridge 契约（P1-11）', () => {
     expect(bridge.getState().switches['2AA5'].contact).toBe('OPEN');
   });
 
-  test('预检查与实际执行使用同一规则引擎（S1 合 1AA5 预检即被拒）', async () => {
+  test('预检查与实际执行使用同一规则引擎（摇入到位后预检即被联锁拒绝）', async () => {
     await bridge.resetScenario();
+    // 摇入到位（分离位时设备层先拒绝——管线顺序正确）
+    bridge.dispatch({ type: 'RACK_IN', deviceId: '1AA5' });
+    bridge.dispatch({ type: 'RACK_IN', deviceId: '1AA5' });
+    bridge.dispatch({ type: 'CHARGE', deviceId: '1AA5' });
     const preview = bridge.checkActionAllowed({ type: 'CLOSE', deviceId: '1AA5' });
     expect(preview.allowed).toBe(false);
-    expect(preview.ruleId ?? '').toMatch(/KEY_INTERLOCK|G1/);
+    expect(preview.message ?? '').toMatch(/KEY_INTERLOCK|并列/);
   });
 });

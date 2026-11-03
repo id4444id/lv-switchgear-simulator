@@ -15,11 +15,14 @@ import {
   EnergizedDiff,
   OperatorType,
   TopologyConfig,
-  RulesConfig
+  RulesConfig,
+  DeviceProfilesConfig
 } from '../types';
 import { StateStore } from '../state/StateStore';
-import { reduce, isKnownActionType } from '../state/reducers';
+import { reduce } from '../state/reducers';
 import { RuleEngine } from './RuleEngine';
+import { ActionExecutor, scheduleElectricRecharge } from './ActionExecutor';
+import { RealClock, SimulationClock, ClockHandle } from './SimulationClock';
 import { PowerFlowSolver } from './PowerFlowSolver';
 import { DeviceModelManager } from '../models';
 import { validateScenario } from '../config/validate';
@@ -36,10 +39,20 @@ export interface ScenarioRunnerConfig {
   rules: RulesConfig;
   scenario: Scenario;
   onStateChange?: (state: GlobalState) => void;
+  /** 注入时钟（I2-05b）：测试用 ManualClock，生产用 RealClock */
+  clock?: SimulationClock;
+  /** 课程模式（I3-05，内核侧先实现考核权限的最小校验） */
+  mode?: 'demo' | 'practice' | 'exam';
+  /** 设备行为配置（I1-04）：电动再储能等行为按配置驱动 */
+  deviceProfiles?: DeviceProfilesConfig;
 }
 
 export class ScenarioRunner {
   private readonly onStateChange?: (state: GlobalState) => void;
+  private readonly clock: SimulationClock;
+  private readonly mode: 'demo' | 'practice' | 'exam';
+  private readonly executor: ActionExecutor;
+  private readonly topologyEdges: TopologyConfig['edges'];
   private scenario: Scenario;
   private stateStore: StateStore;
   private ruleEngine: RuleEngine;
@@ -53,7 +66,7 @@ export class ScenarioRunner {
   private startTime: number = 0;
   private score: number = 100;
   private isRunning: boolean = false;
-  private eventTimers: Map<string, ReturnType<typeof setTimeout>> = new Map();
+  private eventTimers: Map<string, ClockHandle> = new Map();
   /** "曾经达成"类目标（NODE_ENERGIZED/DEVICE_STATE）的锁存记录；NO_RULE_VIOLATION 不锁存、必须持续满足 */
   private objectiveAchieved: Set<string> = new Set();
   /** 回放元数据：本次演练对应的拓扑/场景配置版本 */
@@ -64,12 +77,23 @@ export class ScenarioRunner {
     validateScenario(config.scenario, config.topology);
 
     this.onStateChange = config.onStateChange;
+    this.clock = config.clock ?? new RealClock();
+    this.mode = config.mode ?? 'practice';
     this.scenario = config.scenario;
     this.configVersion = `topology@${config.topology.version}/scenario@${config.scenario.version ?? 'unknown'}`;
     this.stateStore = new StateStore();
     this.ruleEngine = new RuleEngine(config.rules, { topology: config.topology });
     this.powerFlowSolver = new PowerFlowSolver(config.topology);
     this.deviceModelManager = new DeviceModelManager();
+    if (config.deviceProfiles) {
+      this.deviceModelManager.initFromProfiles(config.deviceProfiles, config.topology);
+    }
+    this.executor = new ActionExecutor({
+      deviceModelManager: this.deviceModelManager,
+      ruleEngine: this.ruleEngine,
+      powerFlowSolver: this.powerFlowSolver
+    });
+    this.topologyEdges = config.topology.edges;
 
     // Initialize device models from topology
     this.deviceModelManager.initFromTopology(config.topology);
@@ -111,20 +135,11 @@ export class ScenarioRunner {
   }
 
   /**
-   * Stop the scenario and clear all timers
-   */
-  stop(): void {
-    this.isRunning = false;
-    this.clearAllTimers();
-    console.log(`[ScenarioRunner] Stopped scenario: ${this.scenario.name}`);
-  }
-
-  /**
    * Clear all event timers
    */
   private clearAllTimers(): void {
     for (const timer of this.eventTimers.values()) {
-      clearTimeout(timer);
+      timer.cancel();
     }
     this.eventTimers.clear();
   }
@@ -174,13 +189,13 @@ export class ScenarioRunner {
     if (event.afterParam && this.scenario.parameters[event.afterParam]) {
       const delay = this.scenario.parameters[event.afterParam];
 
-      const timer = setTimeout(() => {
+      const handle: ClockHandle = this.clock.schedule(delay, () => {
         if (this.isRunning && !this.triggeredEvents.has(event.id)) {
           this.triggerEvent(event);
         }
-      }, delay);
+      });
 
-      this.eventTimers.set(event.id, timer);
+      this.eventTimers.set(event.id, handle);
       console.log(`[ScenarioRunner] Scheduled event ${event.id} after ${delay}ms`);
     } else if (event.startOnTrigger) {
       // 以触发为起点但无延时参数：立即触发
@@ -263,114 +278,98 @@ export class ScenarioRunner {
   /**
    * Execute an action
    */
+  /**
+   * Execute an action（I2-05a：动作管线唯一实现在 ActionExecutor，本方法叠加
+   * 快照/操作日志/评分/事件通知等会话关注点）
+   */
   executeAction(action: Action, operator: OperatorType = 'TRAINEE'): ActionResult {
     const currentState = this.stateStore.getState();
 
-    // Step 0: 动作类型白名单
-    if (!isKnownActionType(action.type)) {
-      const logEntry: OperationLogEntry = {
+    // 考核模式权限（I3-05 内核侧最小实现）：学员不能注入教员/保护命令
+    if (this.mode === 'exam' && operator === 'TRAINEE' &&
+        (action.type === 'SOURCE_CHANGE' || action.source === 'PROTECTION')) {
+      const denied: ActionResult = {
+        success: false,
+        allowed: false,
+        error: '考核模式下学员不能注入教员/保护命令',
+        reasonCode: 'MODE_FORBIDDEN'
+      };
+      this.operationLog.push({
         timestamp: Date.now(),
         action,
         result: 'BLOCKED',
-        denyReason: `未知操作类型: ${action.type}`,
+        denyReason: denied.error,
         operator,
         configVersion: this.configVersion
-      };
-      this.operationLog.push(logEntry);
-      return {
-        success: false,
-        allowed: false,
-        error: `未知操作类型: ${action.type}`
-      };
+      });
+      return denied;
     }
 
     // Create snapshot before action
     const snapshotId = this.stateStore.createSnapshot(`Before ${action.type}`);
 
-    // Step 1: Device model validation (physical constraints)
-    const deviceCheck = this.deviceModelManager.validateAction(action, currentState);
-    if (!deviceCheck.canDo) {
-      // Log the operation as blocked by device constraints
-      const logEntry: OperationLogEntry = {
+    const outcome = this.executor.execute(action, currentState);
+    const result = outcome.result;
+
+    const pushLog = (blocked: boolean, reason?: string) => {
+      this.operationLog.push({
         timestamp: Date.now(),
         action,
-        result: 'BLOCKED',
-        denyReason: deviceCheck.reason,
+        result: blocked ? 'BLOCKED' : 'ALLOWED',
+        denyReason: reason,
         operator,
-        stateSnapshot: snapshotId
-      };
-      this.operationLog.push(logEntry);
-
-      console.log(`[ScenarioRunner] Action BLOCKED by device: ${deviceCheck.reason}`);
-
-      return {
-        success: false,
-        allowed: false,
-        error: deviceCheck.reason
-      };
-    }
-
-    // Step 2: Evaluate safety rules (JSON-Logic interlock rules)
-    const ruleResult = this.ruleEngine.evaluate(action, currentState);
-
-    // Log the operation
-    const logEntry: OperationLogEntry = {
-      timestamp: Date.now(),
-      action,
-      result: ruleResult.allowed ? 'ALLOWED' : 'BLOCKED',
-      denyReason: ruleResult.denyMessage,
-      operator,
-      stateSnapshot: snapshotId,
-      configVersion: this.configVersion
+        stateSnapshot: snapshotId,
+        configVersion: this.configVersion
+      });
     };
-    this.operationLog.push(logEntry);
 
-    // If blocked by rule, record violation and apply penalty (统一评分：安全违规按场景配置扣分)
-    if (!ruleResult.allowed) {
-      const violation = this.ruleEngine.createViolation(ruleResult, action);
-      if (violation) {
-        this.violations.push(violation);
-        this.applyViolationPenalty(violation);
+    switch (outcome.kind) {
+      case 'unknown-action':
+      case 'duplicate-command':
+        pushLog(true, result.error);
+        return result;
 
-        console.log(`[ScenarioRunner] Action BLOCKED by rule: ${ruleResult.denyMessage} (-penalty)`);
+      case 'device-rejected':
+        // 设备机械/机构/附件限制：记日志、不计分（I2-06c，课程可按类别调整）
+        pushLog(true, result.error);
+        console.log(`[ScenarioRunner] Action BLOCKED by device: ${result.error}`);
+        return result;
+
+      case 'rule-blocked': {
+        pushLog(true, result.error);
+        const violation = outcome.violation;
+        if (violation) {
+          this.violations.push(violation);
+          // 统一评分（I2-06c）：system 类（配置错误）只记诊断不扣分
+          if (violation.category !== 'system') {
+            this.applyViolationPenalty(violation);
+            console.log(`[ScenarioRunner] Action BLOCKED by rule: ${result.error} (-penalty)`);
+          } else {
+            console.error(`[ScenarioRunner] RULE CONFIG ERROR: ${result.error}`);
+          }
+        }
+        return result;
       }
 
-      return {
-        success: false,
-        allowed: false,
-        error: ruleResult.denyMessage,
-        ruleViolation: violation
-      };
-    }
+      case 'error':
+        pushLog(true, result.error);
+        return result;
 
-    // Step 3: 先在候选状态上完成迁移与潮流求解，全部成功后一次性提交，
-    // 避免"返回失败但设备状态已改变"的半成品状态
-    try {
-      const oldState = currentState;
-      const newState = reduce(currentState, action);
+      case 'no-change':
+        pushLog(false, '状态无变化（重复/无效操作）');
+        return result;
 
-      const powerFlowResult = this.powerFlowSolver.solve(newState);
-      const stateWithPower = this.powerFlowSolver.updateStateWithPowerFlow(newState, powerFlowResult);
+      case 'committed': {
+        const oldState = currentState;
+        this.stateStore.setState(outcome.newState);
+        this.checkObjectives();
 
-      // 无变化检测：动作被识别但状态未变（如重复合闸、重复储能），
-      // 不算有效操作（Step 2 已记录 ALLOWED 日志，此处仅标记返回）
-      const noChange = JSON.stringify(oldState) === JSON.stringify(stateWithPower);
-      if (noChange) {
-        return { success: true, allowed: true, noChange: true };
-      }
+        const diffChanges = this.powerFlowSolver.calculateDiff(oldState, outcome.newState);
+        const energizedDiff: EnergizedDiff = {
+          timestamp: Date.now(),
+          changes: diffChanges
+        };
 
-      this.stateStore.setState(stateWithPower);
-      this.checkObjectives();
-
-      // Calculate energized diff
-      const diffChanges = this.powerFlowSolver.calculateDiff(oldState, stateWithPower);
-      const energizedDiff: EnergizedDiff = {
-        timestamp: Date.now(),
-        changes: diffChanges
-      };
-
-      // Log power changes
-      if (diffChanges.length > 0) {
         for (const change of diffChanges) {
           console.log(
             `[ScenarioRunner] Power change: ${change.nodeId} - ` +
@@ -378,24 +377,65 @@ export class ScenarioRunner {
             `source: ${change.from.source} -> ${change.to.source}`
           );
         }
+        console.log(`[ScenarioRunner] Action executed: ${action.type}`);
+        pushLog(false);
+
+        // 合闸耗能后的电动再储能（I2-02b，走统一时钟）
+        if ((action.type === 'BREAKER_CLOSE' || action.type === 'CLOSE') && 'breakerId' in action) {
+          scheduleElectricRecharge(this.rechargeContext(), action.breakerId);
+        }
+
+        return {
+          success: true,
+          allowed: true,
+          energizedDiff,
+          newState: outcome.newState,
+          stateVersion: this.stateStore.getVersion()
+        };
       }
-
-      console.log(`[ScenarioRunner] Action executed: ${action.type}`);
-
-      return {
-        success: true,
-        allowed: true,
-        energizedDiff,
-        newState: stateWithPower
-      };
-    } catch (error: any) {
-      console.log(`[ScenarioRunner] Action failed: ${error.message}`);
-      return {
-        success: false,
-        allowed: false,
-        error: error.message
-      };
     }
+  }
+
+  /** 电动再储能上下文（I2-02b）：控制电源按附件参数 + 上级母线带电共同判断 */
+  private rechargeContext() {
+    return {
+      clock: this.clock,
+      getBreakerState: (id: string) => this.stateStore.getState().breakers[id],
+      getVersion: () => this.stateStore.getVersion(),
+      commitSpringCharged: (id: string) => {
+        const state = this.stateStore.getState();
+        const breaker = state.breakers[id];
+        if (!breaker || breaker.spring_energy === 'CHARGED') return;
+        breaker.charged = true;
+        breaker.spring_energy = 'CHARGED';
+        this.stateStore.setState(state);
+      },
+      getProfile: (id: string) => this.deviceModelManager.getProfileForDevice(id),
+      isControlPowerAvailable: (id: string) => {
+        if (!this.deviceModelManager.hasControlPower(id)) return false;
+        // 教学策略：控制电源随上级母线（经该断路器控制的 BUS 节点）
+        const busId = this.findControlBus(id);
+        return busId ? (this.stateStore.getState().nodes[busId]?.energized ?? false) : true;
+      }
+    };
+  }
+
+  /** 经断路器控制的相邻母线（拓扑边 control.id = 断路器 ID） */
+  private findControlBus(breakerId: string): string | null {
+    const edge = this.topologyEdges.find(e => e.control.id === breakerId);
+    if (!edge) return null;
+    for (const n of [edge.from, edge.to]) {
+      if (n.startsWith('BUS')) return n;
+    }
+    return null;
+  }
+
+  /** 停止场景并取消全部延时任务 */
+  stop(): void {
+    this.isRunning = false;
+    this.clearAllTimers();
+    if (this.clock instanceof RealClock) this.clock.cancelAll();
+    console.log(`[ScenarioRunner] Stopped scenario: ${this.scenario.name}`);
   }
 
   /**
@@ -547,11 +587,13 @@ export class ScenarioRunner {
    * Check rules without executing（与 executeAction 使用同一规则引擎，保证预览口径一致）
    */
   checkRules(action: Action): { allowed: boolean; ruleId?: string; message?: string } {
-    const result = this.ruleEngine.evaluate(action, this.stateStore.getState());
+    // 预检走统一执行器（I2-05c）：与提交同一管线，无副作用
+    const outcome = this.executor.check(action, this.stateStore.getState());
+    const r = outcome.result;
     return {
-      allowed: result.allowed,
-      ruleId: result.ruleId,
-      message: result.denyMessage
+      allowed: r.allowed,
+      ruleId: r.ruleViolation?.ruleId ?? (outcome.kind === 'rule-blocked' ? outcome.violation?.ruleId : undefined),
+      message: r.error
     };
   }
 

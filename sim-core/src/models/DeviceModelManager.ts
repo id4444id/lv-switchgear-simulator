@@ -23,6 +23,14 @@ import { KeyInterlockManager } from './KeyInterlock';
 export interface DeviceCheckResult {
   canDo: boolean;
   reason?: string;
+  /** 稳定原因码（I2-04c） */
+  reasonCode?: string;
+  /** 约束类别（I2-06a） */
+  category?: import('../types').ConstraintCategory;
+}
+
+function reject(reasonCode: string, reason: string, category: import('../types').ConstraintCategory = 'mechanical'): DeviceCheckResult {
+  return { canDo: false, reasonCode, reason, category };
 }
 
 export class DeviceModelManager {
@@ -126,14 +134,14 @@ export class DeviceModelManager {
       case 'BREAKER_OPEN':
       case 'OPEN':
         if ('breakerId' in action) {
-          return this.validateBreakerOpen(action.breakerId, state);
+          return this.validateBreakerOpen(action.breakerId, state, action.source);
         }
         break;
 
       case 'BREAKER_CLOSE':
       case 'CLOSE':
         if ('breakerId' in action) {
-          return this.validateBreakerClose(action.breakerId, state);
+          return this.validateBreakerClose(action.breakerId, state, action.source);
         } else if ('switchId' in action) {
           return this.validateSwitchClose(action.switchId, state);
         }
@@ -142,7 +150,7 @@ export class DeviceModelManager {
       case 'BREAKER_RACK_OUT':
       case 'RACK_OUT':
         if ('breakerId' in action) {
-          return this.validateBreakerRackOut(action.breakerId, state);
+          return this.validateBreakerRackOut(action.breakerId, state, action.source);
         }
         break;
 
@@ -156,6 +164,18 @@ export class DeviceModelManager {
       case 'BREAKER_CHARGE':
         if ('breakerId' in action) {
           return this.validateBreakerCharge(action.breakerId, state);
+        }
+        break;
+
+      case 'BREAKER_TRIP':
+        if ('breakerId' in action) {
+          return this.validateBreakerTrip(action as any, state);
+        }
+        break;
+
+      case 'RESET_PROTECTION':
+        if ('breakerId' in action) {
+          return this.validateProtectionReset(action.breakerId, state);
         }
         break;
 
@@ -220,27 +240,55 @@ export class DeviceModelManager {
 
   // ============ Breaker Validations ============
 
-  private validateBreakerOpen(breakerId: string, state: GlobalState): DeviceCheckResult {
+  private validateBreakerOpen(breakerId: string, state: GlobalState, source?: string): DeviceCheckResult {
     const model = this.breakers.get(breakerId);
     const breakerState = state.breakers[breakerId];
 
     if (!model || !breakerState) {
-      return { canDo: false, reason: `未知断路器: ${breakerId}` };
+      return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
     }
-
+    if (source === 'REMOTE' && !this.hasControlPower(breakerId)) {
+      return reject('REMOTE_CONTROL_UNAVAILABLE', `断路器 ${breakerId} 的远方操作控制电源不可用`, 'mechanical');
+    }
     return model.canOpen(breakerState);
   }
 
-  private validateBreakerClose(breakerId: string, state: GlobalState): DeviceCheckResult {
+  /**
+   * 保护脱扣只接受 PROTECTION 来源（I2-04a）：
+   * 学员按键与保护动作不会互相冒充。
+   */
+  private validateBreakerTrip(action: { source?: string }, state: GlobalState): DeviceCheckResult {
+    void state;
+    if (action.source !== 'PROTECTION') {
+      return reject('PROTECTION_ONLY', '脱扣是保护动作，学员不能手动触发', 'procedure');
+    }
+    return { canDo: true };
+  }
+
+  /** 保护指示复位（I2-02c）：与机械复位分离，不清除故障、不改变触点 */
+  private validateProtectionReset(breakerId: string, state: GlobalState): DeviceCheckResult {
+    if (!state.breakers[breakerId]) {
+      return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
+    }
+    return { canDo: true };
+  }
+
+  private validateBreakerClose(breakerId: string, state: GlobalState, source?: string): DeviceCheckResult {
     const model = this.breakers.get(breakerId);
     const breakerState = state.breakers[breakerId];
 
     if (!model || !breakerState) {
-      return { canDo: false, reason: `未知断路器: ${breakerId}` };
+      return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
     }
 
-    // 首先检查设备模型约束
-    const modelCheck = model.canClose(breakerState);
+    // 远方操作需要控制电源附件（I2-04b）：手动操作不受影响
+    if (source === 'REMOTE' && !this.hasControlPower(breakerId)) {
+      return reject('REMOTE_CONTROL_UNAVAILABLE', `断路器 ${breakerId} 的远方操作控制电源不可用`, 'mechanical');
+    }
+
+    // 首先检查设备模型约束（含位置动作表与就绪条件）
+    const caps = this.getProfileForDevice(breakerId)?.capabilities;
+    const modelCheck = model.canClose(breakerState, caps);
     if (!modelCheck.canDo) {
       return modelCheck;
     }
@@ -267,14 +315,16 @@ export class DeviceModelManager {
     return { canDo: true };
   }
 
-  private validateBreakerRackOut(breakerId: string, state: GlobalState): DeviceCheckResult {
+  private validateBreakerRackOut(breakerId: string, state: GlobalState, source?: string): DeviceCheckResult {
     const model = this.breakers.get(breakerId);
     const breakerState = state.breakers[breakerId];
 
     if (!model || !breakerState) {
-      return { canDo: false, reason: `未知断路器: ${breakerId}` };
+      return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
     }
-
+    if (source === 'REMOTE' && !this.hasControlPower(breakerId)) {
+      return reject('REMOTE_CONTROL_UNAVAILABLE', `断路器 ${breakerId} 的远方操作控制电源不可用`, 'mechanical');
+    }
     return model.canRackOut(breakerState);
   }
 
@@ -283,10 +333,21 @@ export class DeviceModelManager {
     const breakerState = state.breakers[breakerId];
 
     if (!model || !breakerState) {
-      return { canDo: false, reason: `未知断路器: ${breakerId}` };
+      return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
     }
 
     return model.canRackIn(breakerState);
+  }
+
+  /** 控制电源附件检查（I2-04b）：无附件 → 远方操作不可用，手动操作不受影响 */
+  hasControlPower(breakerId: string): boolean {
+    // 未接入设备配置 = 未提供控制电源（I2-04b：无附件/无配置不提供远方能力）；
+    // 手动操作不受影响（V10）
+    const caps = this.getProfileForDevice(breakerId);
+    if (!caps) return false;
+    const cp = caps.attachments.find(a => a.id === 'controlPower');
+    if (!cp || cp.installed !== true) return false;
+    return cp.parameters?.powered !== false;
   }
 
   private validateBreakerCharge(breakerId: string, state: GlobalState): DeviceCheckResult {
@@ -294,10 +355,10 @@ export class DeviceModelManager {
     const breakerState = state.breakers[breakerId];
 
     if (!model || !breakerState) {
-      return { canDo: false, reason: `未知断路器: ${breakerId}` };
+      return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
     }
 
-    return model.canCharge(breakerState);
+    return model.canCharge(breakerState, this.getProfileForDevice(breakerId)?.capabilities);
   }
 
   // ============ Switch Validations ============
@@ -307,7 +368,7 @@ export class DeviceModelManager {
     const switchState = state.switches[switchId];
 
     if (!model || !switchState) {
-      return { canDo: false, reason: `未知开关: ${switchId}` };
+      return reject('UNKNOWN_DEVICE', `未知开关: ${switchId}`);
     }
 
     return model.canOpen(switchState);
@@ -318,7 +379,7 @@ export class DeviceModelManager {
     const switchState = state.switches[switchId];
 
     if (!model || !switchState) {
-      return { canDo: false, reason: `未知开关: ${switchId}` };
+      return reject('UNKNOWN_DEVICE', `未知开关: ${switchId}`);
     }
 
     return model.canClose(switchState);
@@ -331,12 +392,12 @@ export class DeviceModelManager {
     const breakerState = state.breakers[breakerId];
 
     if (!model || !breakerState) {
-      return { canDo: false, reason: `未知断路器: ${breakerId}` };
+      return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
     }
 
-    // Check if device supports LOTO
+    // Check if device supports LOTO（能力来自设备配置）
     if (!(model instanceof ACB_DRAWOUT_WITH_LOTO)) {
-      return { canDo: false, reason: `断路器 ${breakerId} 不支持挂牌操作` };
+      return reject('LOTO_NOT_SUPPORTED', `断路器 ${breakerId} 不支持挂牌操作`, 'mechanical');
     }
 
     return model.canAttachLOTO(breakerState);
@@ -352,7 +413,7 @@ export class DeviceModelManager {
 
     // Check if device supports LOTO
     if (!(model instanceof ACB_DRAWOUT_WITH_LOTO)) {
-      return { canDo: false, reason: `断路器 ${breakerId} 不支持挂牌操作` };
+      return reject('LOTO_NOT_SUPPORTED', `断路器 ${breakerId} 不支持挂牌操作`, 'mechanical');
     }
 
     return model.canRemoveLOTO(breakerState);
@@ -365,7 +426,7 @@ export class DeviceModelManager {
     const atsState = state.ats[atsId];
 
     if (!model || !atsState) {
-      return { canDo: false, reason: `未知 ATS: ${atsId}` };
+      return reject('UNKNOWN_DEVICE', `未知 ATS: ${atsId}`);
     }
 
     return model.canSetSource(atsState, requestedSource);
@@ -376,7 +437,7 @@ export class DeviceModelManager {
     const atsState = state.ats[atsId];
 
     if (!model || !atsState) {
-      return { canDo: false, reason: `未知 ATS: ${atsId}` };
+      return reject('UNKNOWN_DEVICE', `未知 ATS: ${atsId}`);
     }
 
     return model.canCloseOutput(atsState);
@@ -387,7 +448,7 @@ export class DeviceModelManager {
     const atsState = state.ats[atsId];
 
     if (!model || !atsState) {
-      return { canDo: false, reason: `未知 ATS: ${atsId}` };
+      return reject('UNKNOWN_DEVICE', `未知 ATS: ${atsId}`);
     }
 
     return model.canOpenOutput(atsState);

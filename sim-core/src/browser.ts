@@ -35,6 +35,8 @@ function stateFingerprint(s: GlobalState): string {
 import { reduce, isKnownActionType } from './state/reducers';
 import { RuleEngine } from './engine/RuleEngine';
 import { PowerFlowSolver } from './engine/PowerFlowSolver';
+import { ActionExecutor, scheduleElectricRecharge } from './engine/ActionExecutor';
+import { RealClock, SimulationClock } from './engine/SimulationClock';
 import { ScenarioRunner } from './engine/ScenarioRunner';
 import { DeviceModelManager } from './models/DeviceModelManager';
 import {
@@ -43,7 +45,8 @@ import {
     Scenario,
     GlobalState,
     Action,
-    ActionResult
+    ActionResult,
+    DeviceProfilesConfig
 } from './types';
 
 /**
@@ -62,8 +65,10 @@ export class BrowserSimulation {
     private ruleEngine: RuleEngine;
     private powerFlowSolver: PowerFlowSolver;
     private deviceModelManager: DeviceModelManager;
+    private readonly clock: SimulationClock;
+    private readonly executor: ActionExecutor;
 
-    constructor(config: BrowserSimulationConfig) {
+    constructor(config: BrowserSimulationConfig, options?: { clock?: SimulationClock; deviceProfiles?: DeviceProfilesConfig }) {
         this.topology = config.topology;
         this.rules = config.rules;
 
@@ -80,6 +85,21 @@ export class BrowserSimulation {
         if (this.topology.keys?.length) {
             this.deviceModelManager.initKeyInterlocks(this.topology.keys);
         }
+        // 设备行为配置（I1-04）：显式映射优先，legacy 兜底
+        const profiles = options?.deviceProfiles;
+        if (profiles) {
+            this.deviceModelManager.initFromProfiles(profiles, this.topology);
+        } else if (typeof options !== 'undefined') {
+            // 未显式提供时尝试由约定路径加载由 ConfigLoader 负责；此处仅注册能力回退
+        }
+
+        // 统一执行器（I2-05a）：动作管线唯一实现
+        this.clock = options?.clock ?? new RealClock();
+        this.executor = new ActionExecutor({
+            deviceModelManager: this.deviceModelManager,
+            ruleEngine: this.ruleEngine,
+            powerFlowSolver: this.powerFlowSolver
+        });
 
         // Calculate initial power flow
         this.recalculatePowerFlow();
@@ -134,69 +154,55 @@ export class BrowserSimulation {
     }
 
     /**
-     * Execute an action with validation
+     * Execute an action with validation（I2-05a：管线唯一实现在 ActionExecutor）
      */
     executeAction(action: Action): ActionResult {
-        const currentState = this.stateStore.getState();
+        const outcome = this.executor.execute(action, this.stateStore.getState());
+        const result = outcome.result;
 
-        // Step 0: 动作类型白名单。未知动作必须报错，不允许"原状态返回=成功"
-        if (!isKnownActionType(action.type)) {
-            return {
-                success: false,
-                allowed: false,
-                error: `未知操作类型: ${action.type}`
-            };
-        }
-
-        // Step 1: Device model validation
-        const deviceCheck = this.deviceModelManager.validateAction(action, currentState);
-        if (!deviceCheck.canDo) {
-            return {
-                success: false,
-                allowed: false,
-                error: deviceCheck.reason
-            };
-        }
-
-        // Step 2: Rule engine validation（求值异常已由引擎转为 configError：allowed=false）
-        const ruleResult = this.ruleEngine.evaluate(action, currentState);
-        if (!ruleResult.allowed) {
-            return {
-                success: false,
-                allowed: false,
-                error: ruleResult.denyMessage,
-                ruleViolation: this.ruleEngine.createViolation(ruleResult, action, true)
-            };
-        }
-
-        // Step 3: 先在候选状态上完成迁移与潮流求解，全部成功后一次性提交，
-        // 保证"拒绝/异常的操作不改变状态"
-        try {
-            const newState = reduce(currentState, action);
-            const solved = this.powerFlowSolver.updateStateWithPowerFlow(
-                newState,
-                this.powerFlowSolver.solve(newState)
-            );
-
-            // 无变化检测（忽略时间戳）：重复/无效操作仅标记，不算有效动作
-            if (stateFingerprint(currentState) === stateFingerprint(solved)) {
-                return { success: true, allowed: true, noChange: true };
+        if (outcome.kind === 'committed') {
+            this.stateStore.setState(outcome.newState);
+            result.stateVersion = this.stateStore.getVersion();
+            // 合闸耗能后的电动再储能（I2-02b）
+            if (action.type === 'BREAKER_CLOSE' || action.type === 'CLOSE') {
+                if ('breakerId' in action) {
+                    scheduleElectricRecharge(this.rechargeContext(), action.breakerId);
+                }
             }
-
-            this.stateStore.setState(solved);
-
-            return {
-                success: true,
-                allowed: true,
-                newState: this.stateStore.getState()
-            };
-        } catch (error: any) {
-            return {
-                success: false,
-                allowed: false,
-                error: error.message
-            };
         }
+        return result;
+    }
+
+    /**
+     * 预检（I2-05c）：与提交同一管线，无副作用；
+     * 预检成功后状态若变化，提交仍按最新状态重新判断。
+     */
+    checkAction(action: Action): ActionResult {
+        return this.executor.check(action, this.stateStore.getState()).result;
+    }
+
+    /** 电动再储能上下文（I2-02b） */
+    private rechargeContext() {
+        return {
+            clock: this.clock,
+            getBreakerState: (id: string) => this.stateStore.getState().breakers[id],
+            getVersion: () => this.stateStore.getVersion(),
+            commitSpringCharged: (id: string) => {
+                const state = this.stateStore.getState();
+                const breaker = state.breakers[id];
+                if (!breaker || breaker.spring_energy === 'CHARGED') return;
+                breaker.charged = true;
+                breaker.spring_energy = 'CHARGED';
+                this.stateStore.setState(state);
+            },
+            getProfile: (id: string) => this.deviceModelManager.getProfileForDevice(id),
+            isControlPowerAvailable: (id: string) => this.deviceModelManager.hasControlPower(id)
+        };
+    }
+
+    /** 停止全部延时任务（自由模式一般不需要，会话层用） */
+    stop(): void {
+        if (this.clock instanceof RealClock) this.clock.cancelAll();
     }
 
     /**

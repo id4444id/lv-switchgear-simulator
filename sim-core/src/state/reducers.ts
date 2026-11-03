@@ -55,9 +55,12 @@ export function syncMT32Fields(breaker: BreakerState): void {
     secondary_control: breaker.pos === 'DISCONNECTED' ? 'DISENGAGED' : 'ENGAGED'
   };
 
-  // 初始化 trip_state (如果未设置)
+  // 初始化 trip_state / protection_indication (如果未设置)
   if (!breaker.trip_state) {
     breaker.trip_state = 'NOT_TRIPPED';
+  }
+  if (!breaker.protection_indication) {
+    breaker.protection_indication = 'NORMAL';
   }
 
   // 统一 charged 与 spring_energy（两个字段表达同一事实，禁止出现互相矛盾的组合）
@@ -81,8 +84,7 @@ export function reduceBreakerOpen(state: GlobalState, action: BreakerAction): Gl
   }
 
   breaker.contact = 'OPEN';
-  breaker.charged = false;
-  breaker.spring_energy = 'DISCHARGED'; // Opening releases stored energy
+  // I2-02a：分闸不无条件清除合闸弹簧储能（弹簧状态保留，由前态与配置决定）
   syncMT32Fields(breaker);
   newState.timestamp = Date.now();
   return newState;
@@ -99,9 +101,10 @@ export function reduceBreakerClose(state: GlobalState, action: BreakerAction): G
     return state;
   }
 
-  // Precondition: pos == CONNECTED
-  if (breaker.pos !== 'CONNECTED') {
-    console.warn(`[Reducer] Cannot close ${action.breakerId}: not in CONNECTED position`);
+  // Precondition: 分离位禁止合闸（试验位本体合闸是否允许由设备能力在模型层把关；
+  // 一次送电由潮流求解的 CONNECTED 条件保证，I2-03c）
+  if (breaker.pos === 'DISCONNECTED') {
+    console.warn(`[Reducer] Cannot close ${action.breakerId}: at DISCONNECTED position`);
     return state;
   }
 
@@ -204,8 +207,9 @@ export function reduceBreakerCharge(state: GlobalState, action: BreakerAction): 
     return state;
   }
 
-  if (breaker.pos !== 'CONNECTED') {
-    console.warn(`[Reducer] Cannot charge ${action.breakerId}: must be in CONNECTED position`);
+  // I2-03a：手动储能允许在工作位或试验位（分离位不可）
+  if (breaker.pos === 'DISCONNECTED') {
+    console.warn(`[Reducer] Cannot charge ${action.breakerId}: at DISCONNECTED position`);
     return state;
   }
 
@@ -240,16 +244,17 @@ export function reduceBreakerTrip(state: GlobalState, action: BreakerAction): Gl
 
   breaker.contact = 'OPEN';
   breaker.trip_state = 'TRIPPED';
-  breaker.charged = false;
-  breaker.spring_energy = 'DISCHARGED';
+  // I2-02c：保护脱扣记录指示；不无条件消耗合闸弹簧（是否保持由配置机制决定）
+  breaker.protection_indication = 'TRIPPED';
   syncMT32Fields(breaker);
   newState.timestamp = Date.now();
   return newState;
 }
 
 /**
- * Breaker RESET reducer
- * 复位脱扣状态 (需要重新储能才能再次合闸)
+ * Breaker RESET reducer（I2-02c：机械复位）
+ * - 只清除机械脱扣状态；不清除保护指示、不清除任何故障、不自动合闸；
+ * - 机械复位必须在分闸状态进行。
  */
 export function reduceBreakerReset(state: GlobalState, action: BreakerAction): GlobalState {
   const newState = cloneState(state);
@@ -259,13 +264,35 @@ export function reduceBreakerReset(state: GlobalState, action: BreakerAction): G
     return state;
   }
 
+  if (breaker.contact !== 'OPEN') {
+    console.warn(`[Reducer] Cannot reset ${action.breakerId}: mechanical reset requires contact OPEN`);
+    return state;
+  }
+
   if (breaker.trip_state !== 'TRIPPED') {
     console.warn(`[Reducer] Cannot reset ${action.breakerId}: not tripped`);
     return state;
   }
 
   breaker.trip_state = 'NOT_TRIPPED';
-  // 复位后储能状态保持不变，需要手动重新储能
+  syncMT32Fields(breaker);
+  newState.timestamp = Date.now();
+  return newState;
+}
+
+/**
+ * 保护指示复位（I2-02c）：RESET_PROTECTION 只复位保护指示，
+ * 与机械复位分离；不改变触点/位置/弹簧，也不是故障清除。
+ */
+export function reduceBreakerProtectionReset(state: GlobalState, action: BreakerAction): GlobalState {
+  const newState = cloneState(state);
+  const breaker = newState.breakers[action.breakerId];
+  if (!breaker) {
+    console.warn(`[Reducer] Unknown breaker: ${action.breakerId}`);
+    return state;
+  }
+
+  breaker.protection_indication = 'NORMAL';
   syncMT32Fields(breaker);
   newState.timestamp = Date.now();
   return newState;
@@ -649,6 +676,12 @@ export function reduce(state: GlobalState, action: Action): GlobalState {
       }
       break;
 
+    case 'RESET_PROTECTION':
+      if ('breakerId' in action) {
+        return reduceBreakerProtectionReset(state, action as BreakerAction);
+      }
+      break;
+
     case 'SWITCH_OPEN':
       if ('switchId' in action) {
         return reduceSwitchOpen(state, action as SwitchAction);
@@ -728,7 +761,7 @@ export function reduce(state: GlobalState, action: Action): GlobalState {
  */
 const KNOWN_ACTION_TYPES: ReadonlySet<string> = new Set([
   'BREAKER_OPEN', 'BREAKER_CLOSE', 'BREAKER_RACK_IN', 'BREAKER_RACK_OUT', 'BREAKER_CHARGE',
-  'BREAKER_TRIP', 'BREAKER_RESET',
+  'BREAKER_TRIP', 'BREAKER_RESET', 'RESET_PROTECTION',
   'SWITCH_OPEN', 'SWITCH_CLOSE',
   'LOTO_ATTACH', 'LOTO_REMOVE',
   'ATS_SET_SOURCE', 'ATS_CLOSE_OUTPUT', 'ATS_OPEN_OUTPUT', 'ATS_SET_MODE',

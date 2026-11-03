@@ -28,6 +28,8 @@ export class StateStore {
   private currentState: GlobalState;
   private snapshots: StateSnapshot[] = [];
   private snapshotCounter: number = 0;
+  /** 状态版本（I2-05c）：每次提交递增；延时任务凭版本判断状态是否已被其他命令改变 */
+  private stateVersion: number = 0;
 
   constructor(initialState?: GlobalState) {
     this.currentState = initialState || this.createEmptyState();
@@ -274,6 +276,12 @@ export class StateStore {
   setState(newState: GlobalState): void {
     this.currentState = this.cloneState(newState);
     this.currentState.timestamp = Date.now();
+    this.stateVersion += 1;
+  }
+
+  /** 当前状态版本（I2-05c） */
+  getVersion(): number {
+    return this.stateVersion;
   }
 
   /**

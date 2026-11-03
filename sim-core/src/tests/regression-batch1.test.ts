@@ -210,7 +210,7 @@ describe('Batch 1 Regression (P0 fixes)', () => {
     test('TRIP → CHARGE → CLOSE 必须被拒绝（原 P0 反例）', () => {
       const sim = new BrowserSimulation({ topology, rules });
       connect(sim, '1AA0');
-      execOK(sim, { type: 'BREAKER_TRIP', breakerId: '1AA0' });
+      execOK(sim, { type: 'BREAKER_TRIP', breakerId: '1AA0', source: 'PROTECTION' } as any);
       expect(sim.getState().breakers['1AA0'].trip_state).toBe('TRIPPED');
 
       execOK(sim, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
@@ -226,7 +226,7 @@ describe('Batch 1 Regression (P0 fixes)', () => {
     test('TRIP → RESET → CHARGE → CLOSE 全流程成功且状态一致', () => {
       const sim = new BrowserSimulation({ topology, rules });
       connect(sim, '1AA0');
-      execOK(sim, { type: 'BREAKER_TRIP', breakerId: '1AA0' });
+      execOK(sim, { type: 'BREAKER_TRIP', breakerId: '1AA0', source: 'PROTECTION' } as any);
       execOK(sim, { type: 'RESET_TRIP', breakerId: '1AA0' } as BreakerAction);
       expect(sim.getState().breakers['1AA0'].trip_state).toBe('NOT_TRIPPED');
 

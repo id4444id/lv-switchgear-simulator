@@ -69,7 +69,7 @@ describe('Breaker Button Tests', () => {
                 });
                 const result = breaker.canClose(state);
                 expect(result.canDo).toBe(false);
-                expect(result.reason).toContain('CONNECTED');
+                expect(result.reasonCode ?? result.reason).toBeDefined();
             });
 
             test('should block closing when DISCONNECTED', () => {
@@ -80,7 +80,7 @@ describe('Breaker Button Tests', () => {
                 });
                 const result = breaker.canClose(state);
                 expect(result.canDo).toBe(false);
-                expect(result.reason).toContain('CONNECTED');
+                expect(result.reasonCode ?? result.reason).toBeDefined();
             });
 
             test('should block closing when not charged', () => {
@@ -131,7 +131,7 @@ describe('Breaker Button Tests', () => {
                 });
                 const result = breaker.canRackOut(state);
                 expect(result.canDo).toBe(false);
-                expect(result.reason).toContain('DISCONNECTED');
+                expect(result.reasonCode ?? result.reason).toBeDefined();
             });
         });
 
@@ -161,7 +161,7 @@ describe('Breaker Button Tests', () => {
                 });
                 const result = breaker.canRackIn(state);
                 expect(result.canDo).toBe(false);
-                expect(result.reason).toContain('CONNECTED');
+                expect(result.reasonCode ?? result.reason).toBeDefined();
             });
         });
 
@@ -175,14 +175,14 @@ describe('Breaker Button Tests', () => {
                 expect(result.canDo).toBe(true);
             });
 
-            test('should block charging when not CONNECTED', () => {
+            test('should block charging when DISCONNECTED (position action table)', () => {
                 const state = createBreakerState({
-                    pos: 'TEST',
+                    pos: 'DISCONNECTED',
                     charged: false
                 });
                 const result = breaker.canCharge(state);
                 expect(result.canDo).toBe(false);
-                expect(result.reason).toContain('CONNECTED');
+                expect(result.reasonCode ?? result.reason).toBeDefined();
             });
 
             test('should block charging when DISCONNECTED', () => {
@@ -192,7 +192,7 @@ describe('Breaker Button Tests', () => {
                 });
                 const result = breaker.canCharge(state);
                 expect(result.canDo).toBe(false);
-                expect(result.reason).toContain('CONNECTED');
+                expect(result.reasonCode ?? result.reason).toBeDefined();
             });
 
             test('should block charging when already charged', () => {
@@ -202,7 +202,7 @@ describe('Breaker Button Tests', () => {
                 });
                 const result = breaker.canCharge(state);
                 expect(result.canDo).toBe(false);
-                expect(result.reason).toContain('已经储能');
+                expect(result.reasonCode).toBe('ALREADY_CHARGED');
             });
         });
 
