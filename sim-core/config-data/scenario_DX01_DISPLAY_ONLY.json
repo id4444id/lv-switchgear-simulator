@@ -1,0 +1,497 @@
+{
+  "version": "1.0",
+  "id": "DX01_DISPLAY_ONLY",
+  "name": "DX01 区域失电范围调查 · 情境05",
+  "description": "明确虚拟教学服务/显示边界；状态直接来自既有供电、服务恢复和面板机构，不是现场测试或硬件故障确诊。",
+  "difficulty": 2,
+  "source": "明确教学服务恢复策略",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "spring_energy": "CHARGED",
+        "trip_state": "NOT_TRIPPED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "OPEN",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "procedure": {
+    "steps": []
+  },
+  "course": {
+    "id": "DX01_DISPLAY_ONLY",
+    "version": 1,
+    "steps": [
+      {
+        "id": "DX01_DISPLAY_ONLY:0",
+        "title": "读取当前供电、服务或显示证据",
+        "hint": "读取当前供电、服务或显示证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:0:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:display-power",
+                "checkItem": "display-power"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:1",
+        "title": "读取当前供电、服务或显示证据",
+        "hint": "读取当前供电、服务或显示证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:1:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-region-1",
+                "checkItem": "scope-region-1"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:2",
+        "title": "读取当前供电、服务或显示证据",
+        "hint": "读取当前供电、服务或显示证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:2:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:actual-contact",
+                "checkItem": "actual-contact"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:3",
+        "title": "提交限定范围的正常前提/恢复判断",
+        "hint": "提交限定范围的正常前提/恢复判断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:3:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalDisplaySupply",
+                "conclusion": "NORMAL_INTERLOCK",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按本虚拟策略纠正前提或正常等待，不以反复倒电确认故障",
+                "scope": "本服务与显示教学窗口，不替代现场无电检查"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:5",
+        "title": "只恢复已声明教学显示辅助供电，不改变一次供电",
+        "hint": "只恢复已声明教学显示辅助供电，不改变一次供电",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:5:input",
+            "until": [
+              {
+                "target": "cabinet",
+                "id": "1AA0",
+                "expect": {
+                  "auxiliaryPower": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "RESTORE_DISPLAY_SUPPLY",
+                "deviceId": "1AA0"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:6",
+        "title": "读取当前供电、服务或显示证据",
+        "hint": "读取当前供电、服务或显示证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:6:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:display-power",
+                "checkItem": "display-power"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:7",
+        "title": "提交限定范围的正常前提/恢复判断",
+        "hint": "提交限定范围的正常前提/恢复判断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:7:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 2
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalDisplayAvailable",
+                "conclusion": "TRANSIENT_CLEARED",
+                "evidenceIds": [
+                  "evidence:4"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按本虚拟策略纠正前提或正常等待，不以反复倒电确认故障",
+                "scope": "本服务与显示教学窗口，不替代现场无电检查"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:8",
+        "title": "读取当前供电、服务或显示证据",
+        "hint": "读取当前供电、服务或显示证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:8:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:display-power",
+                "checkItem": "display-power"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      },
+      {
+        "id": "DX01_DISPLAY_ONLY:9",
+        "title": "用新证据复核原始服务与当前正常条件",
+        "hint": "用新证据复核原始服务与当前正常条件",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX01_DISPLAY_ONLY:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX01_DISPLAY_ONLY:9:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "NORMAL_OBSERVED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:5"
+              ],
+              "endpoint": "NORMAL_OBSERVED"
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "独立虚拟状态；显示/拓扑不能代替现场独立验电或送电许可。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX01_DISPLAY_ONLY",
+    "serviceBindings": [
+      {
+        "targetId": "1AA0",
+        "serviceId": "BR_LIGHT_1"
+      }
+    ],
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "NORMAL_OBSERVED"
+      }
+    ],
+    "virtualTeaching": true,
+    "virtualDeviceOverrides": [
+      {
+        "deviceId": "1AA0",
+        "attachments": [
+          {
+            "id": "controlPower",
+            "installed": true,
+            "parameters": {
+              "powered": true
+            }
+          },
+          {
+            "id": "displaySupplyControl",
+            "installed": true
+          }
+        ]
+      }
+    ]
+  }
+}

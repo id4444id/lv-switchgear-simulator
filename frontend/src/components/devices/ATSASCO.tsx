@@ -1,12 +1,13 @@
 /**
- * ATS_ASCO - ASCO 自动转换开关组件
+ * ATS_ASCO - 教学自动转换开关组件
  * 对应设备类型: ATS_ASCO_BYPASS
- * 外观: ASCO 7000系列控制器面板 + 蓝色旁路手柄
+ * 内部历史组件名保留；没有现场品牌/7000系列或旁路接线确认，不据此赋予真实品牌能力
  * 
  * 优化: 使用 SimBridge.dispatch 获取执行结果，确保动画与状态同步
  */
 
 import { useState, useCallback } from 'react';
+import { useActionOrchestrator } from '../../hooks/useActionOrchestrator';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useATSValidator } from '../../hooks/useActionValidator';
 import type { ATSState, Action, ActionResult } from '../../types';
@@ -20,6 +21,7 @@ interface ATSASCOProps {
     isSelected: boolean;
     onAction?: (action: Action) => ActionResult | void;  // 页面唯一命令入口
     onClick: () => void;
+    highlightAction?: string;
 }
 
 export function ATSASCO({
@@ -29,21 +31,18 @@ export function ATSASCO({
     isSelected,
     onAction,
     onClick,
+    highlightAction,
 }: ATSASCOProps) {
     // 规则预检查
     const validation = useATSValidator(deviceId, state);
 
     const { mode, selectedSource, contacts } = state;
+    const profile = getSimBridge().getDeviceProfile(deviceId);
     const isOutputClosed = contacts.OUTPUT_ISOLATOR === 'CLOSED';
     const isNormalActive = selectedSource === 'NORMAL';
     const isEmergActive = selectedSource === 'EMERGENCY';
 
-    // 动画状态
-    const [isSwitching, setIsSwitching] = useState(false);
-    const [pressedBtn, setPressedBtn] = useState<string | null>(null);
-    const [shakingBtn, setShakingBtn] = useState<string | null>(null);
-    const [lastError, setLastError] = useState<string | null>(null);
-
+    const [requestedSource, setRequestedSource] = useState<'NORMAL' | 'EMERGENCY' | 'output'>('NORMAL');
     /**
      * 执行 dispatch 并返回结果：有 onAction 时只走页面入口一次；
      * 没有时回退到 SimBridge。不再双重派发。
@@ -51,7 +50,7 @@ export function ATSASCO({
     const dispatchAction = useCallback((action: Action): ActionResult => {
         if (onAction) {
             const result = onAction(action);
-            return (result ?? { success: true, allowed: true }) as ActionResult;
+            return result ?? { success: false, message: '动作已提交，但调用入口未返回确认结果' };
         }
         return getSimBridge().dispatch({
             type: action.type,
@@ -60,88 +59,18 @@ export function ATSASCO({
         }) as ActionResult;
     }, [deviceId, onAction]);
 
-    /**
-     * 切换电源 - break-before-make 延迟 + 结果处理
-     */
-    const handleSetSource = useCallback(async (source: 'NORMAL' | 'EMERGENCY') => {
-        const canSet = source === 'NORMAL'
-            ? validation.canSetNormal.allowed
-            : validation.canSetEmergency.allowed;
-
-        if (!canSet) {
-            // 失败抖动
-            setShakingBtn(source);
-            setLastError((source === 'NORMAL'
-                ? validation.canSetNormal.message
-                : validation.canSetEmergency.message) ?? '操作被规则阻止');
-            setTimeout(() => setShakingBtn(null), 400);
-            return;
-        }
-
-        if (isSwitching) return;
-
-        setPressedBtn(source);
-        setIsSwitching(true);
-        setLastError(null);
-
-        // 按钮回弹
-        setTimeout(() => setPressedBtn(null), 150);
-
-        // break-before-make: 200ms 延迟
-        await new Promise(resolve => setTimeout(resolve, 200));
-
-        // 执行 dispatch 并获取结果
-        const result = dispatchAction({
-            type: 'ATS_SET_SOURCE',
-            deviceId,
-            payload: { source },
-        });
-
-        if (!result.success) {
-            setShakingBtn(source);
-            setLastError(result.message || '操作失败');
-            setTimeout(() => setShakingBtn(null), 400);
-        }
-
-        setIsSwitching(false);
-    }, [validation, isSwitching, deviceId, dispatchAction]);
-
-    /**
-     * 切换输出隔离器 - 结果处理
-     */
-    const handleToggleOutput = useCallback(async () => {
-        const actionType = isOutputClosed ? 'ATS_OPEN_OUTPUT' : 'ATS_CLOSE_OUTPUT';
-        const canOperate = isOutputClosed
-            ? validation.canOpenOutput.allowed
-            : validation.canCloseOutput.allowed;
-
-        if (!canOperate) {
-            setShakingBtn('output');
-            setLastError((isOutputClosed
-                ? validation.canOpenOutput.message
-                : validation.canCloseOutput.message) ?? '操作被规则阻止');
-            setTimeout(() => setShakingBtn(null), 400);
-            return;
-        }
-
-        setPressedBtn('output');
-        setLastError(null);
-
-        // 按钮回弹
-        setTimeout(() => setPressedBtn(null), 150);
-
-        // 延迟后执行
-        await new Promise(resolve => setTimeout(resolve, 150));
-
-        // 执行 dispatch 并获取结果
-        const result = dispatchAction({ type: actionType, deviceId });
-
-        if (!result.success) {
-            setShakingBtn('output');
-            setLastError(result.message || '操作失败');
-            setTimeout(() => setShakingBtn(null), 400);
-        }
-    }, [isOutputClosed, validation, deviceId, dispatchAction]);
+    const orchestrator = useActionOrchestrator({ deviceId, onAction: dispatchAction,
+        getValidation: () => ({ allowed: true }) });
+    const isSwitching = orchestrator.isBusy;
+    const pressedBtn = isSwitching ? orchestrator.currentAction === 'ATS_SET_SOURCE' ? requestedSource : 'output' : null;
+    const lastError = orchestrator.lastResult?.success === false ? orchestrator.lastResult.message ?? '操作未完成' : null;
+    const shakingBtn = orchestrator.phase === 'REJECTED' ? requestedSource : null;
+    const handleSetSource = (source: 'NORMAL' | 'EMERGENCY') => {
+        setRequestedSource(source);
+        void orchestrator.runAction('ATS_SET_SOURCE', { source });
+    };
+    const handleToggleOutput = () => { setRequestedSource('output'); void orchestrator.runAction(isOutputClosed ? 'ATS_OPEN_OUTPUT' : 'ATS_CLOSE_OUTPUT'); };
+    const handleToggleMode = () => { void orchestrator.runAction('ATS_SET_MODE', { mode: mode === 'AUTO' ? 'MANUAL' : 'AUTO' }); };
 
     return (
         <motion.div
@@ -156,7 +85,8 @@ export function ATSASCO({
                 <span className="device-label">{label}</span>
             </div>
 
-            {/* ASCO 控制器面板 */}
+            <p className="console-note">{profile?.title ?? '教学ATS'} · {String(profile?.parameters.identitySource ?? '现场型号与接线待核')}</p>
+            {/* 教学控制器面板 */}
             <div className="asco-panel">
                 {/* 模式显示 */}
                 <div className="asco-mode">
@@ -164,7 +94,8 @@ export function ATSASCO({
                     <span className={`mode-value ${mode.toLowerCase()}`}>{mode}</span>
                 </div>
 
-                {/* 电源状态指示灯 */}
+                <p className="console-note">选源指示（不代表源侧有电）</p>
+                {/* 当前选源；实际供电由统一带电投影判断 */}
                 <div className="asco-sources">
                     <div className={`source-indicator ${isNormalActive ? 'active' : ''}`}>
                         <div className={`led ${isNormalActive ? 'green' : 'off'}`} />
@@ -207,8 +138,14 @@ export function ATSASCO({
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
                     >
+                        <div className="control-row">
+                            <motion.button className="btn btn-sm btn-outline" onClick={(e) => { e.stopPropagation(); handleToggleMode(); }}
+                                disabled={isSwitching} title="自动/手动模式只改变控制方式，不改变 ATS 接点">
+                                模式：{mode}（切至 {mode === 'AUTO' ? 'MANUAL' : 'AUTO'}）
+                            </motion.button>
+                        </div>
                         {/* 电源选择 - 带动画 */}
-                        <div className="control-row source-select">
+                        <div className={`control-row source-select ${highlightAction === 'ATS_SET_SOURCE' ? 'highlight' : ''}`}>
                             <motion.button
                                 className={`btn btn-sm ${isNormalActive ? 'btn-primary' : 'btn-outline'} ${!validation.canSetNormal.allowed ? 'btn-disabled' : ''}`}
                                 onClick={(e) => { e.stopPropagation(); handleSetSource('NORMAL'); }}
@@ -238,10 +175,11 @@ export function ATSASCO({
                         </div>
 
                         {/* 输出隔离器 - 带动画 */}
-                        <div className="control-row">
+                        <div className={`control-row output-control ${highlightAction === 'ATS_CLOSE_OUTPUT' || highlightAction === 'ATS_OPEN_OUTPUT' ? 'highlight' : ''}`}>
                             <motion.button
                                 className={`btn btn-sm ${isOutputClosed ? 'btn-warning' : 'btn-success'} ${!(isOutputClosed ? validation.canOpenOutput.allowed : validation.canCloseOutput.allowed) ? 'btn-disabled' : ''}`}
                                 onClick={(e) => { e.stopPropagation(); handleToggleOutput(); }}
+                                disabled={orchestrator.isBusy}
                                 title={isOutputClosed ? validation.canOpenOutput.message : validation.canCloseOutput.message}
                                 animate={{
                                     scale: pressedBtn === 'output' ? 0.9 : 1,
@@ -252,6 +190,7 @@ export function ATSASCO({
                                 {isOutputClosed ? '断开输出隔离器' : '闭合输出隔离器'}
                             </motion.button>
                         </div>
+                        <p role="status" className="console-note">操作阶段：{orchestrator.phaseLabel}{orchestrator.committed ? ' · 已提交内核' : ''}</p>
                         {/* 错误提示 */}
                         {lastError && (
                             <motion.div

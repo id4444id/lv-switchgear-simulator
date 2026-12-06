@@ -1,0 +1,1830 @@
+{
+  "config": {
+    "configFile": "/mnt/windows/md/配电/frontend/playwright.config.ts",
+    "rootDir": "/mnt/windows/md/配电/frontend/tests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/mnt/windows/md/配电/frontend/test-results/operation-guide",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/windows/md/配电/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 2,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 5173 --strictPort",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": true,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "diagnostics-restored-view.spec.ts",
+      "file": "diagnostics-restored-view.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "已存诊断证据与复核投影可恢复，真实故障变化使旧证据禁用且复核失效",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23894,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:30:38.528Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/diagnostics-restored-view-已存诊断证据与复核投影可恢复，真实故障变化使旧证据禁用且复核失效-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d1ddc202c709cbf7e91-d5de1db72e89b3ce36fb",
+          "file": "diagnostics-restored-view.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "诊断课工作台在1440宽度保持完整横排文字与独立场景",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2616,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:30:38.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/diagnostics-restored-view-诊断课工作台在1440宽度保持完整横排文字与独立场景-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d1ddc202c709cbf7e91-5c9f1d02478cb43d06b3",
+          "file": "diagnostics-restored-view.spec.ts",
+          "line": 39,
+          "column": 5
+        },
+        {
+          "title": "诊断课工作台在1280宽度保持完整横排文字与独立场景",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2691,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:30:41.303Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/diagnostics-restored-view-诊断课工作台在1280宽度保持完整横排文字与独立场景-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d1ddc202c709cbf7e91-22661b3d3d0efd58964e",
+          "file": "diagnostics-restored-view.spec.ts",
+          "line": 39,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "first-person-racking.spec.ts",
+      "file": "first-person-racking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "柜前模式、部件定位和退出保持所选设备",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:30:44.011Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "key-static-current-facts",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/first-person-racking-柜前模式、部件定位和退出保持所选设备-chromium/attachments/key-static-current-facts-3a7a78e960d2e160aa513da4b7f8738406c23406.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/first-person-racking-柜前模式、部件定位和退出保持所选设备-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "445131c57d387d5bc39e-0ceb77078409ac45bbc1",
+          "file": "first-person-racking.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "锁鼠标成功路径必须真实获取并释放，失败环境不得算通过",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2275,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:30:53.033Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "pointer-lock-acquired",
+                      "contentType": "application/json",
+                      "body": "eyJ2aXNpYmlsaXR5IjoidmlzaWJsZSIsImxvY2tlZEVsZW1lbnQiOiJDQU5WQVMifQ=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/first-person-racking-锁鼠标成功路径必须真实获取并释放，失败环境不得算通过-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "445131c57d387d5bc39e-bcd70d5303b4eb43231f",
+          "file": "first-person-racking.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "未开启环顾仍可定位部件并切柜，不要求伪造锁定失败",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2311,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:30:55.321Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/first-person-racking-未开启环顾仍可定位部件并切柜，不要求伪造锁定失败-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "445131c57d387d5bc39e-cf90fb25ba63fc74405b",
+          "file": "first-person-racking.spec.ts",
+          "line": 71,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "inspection-focus.spec.ts",
+      "file": "inspection-focus.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "三维测点只定位同一区域，键盘与切柜、暂停恢复和切课清理不生成验电证据",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11324,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:30:57.651Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "focus-only-1280",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/inspection-focus-三维测点只定位同一区域，键盘与切柜、暂停恢复和切课清理不生成验电证据-chromium/attachments/focus-only-1280-964f5dac57e95a2e4fc2429bbe928c96d1a8c526.json"
+                    },
+                    {
+                      "name": "focus-only-1440",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/inspection-focus-三维测点只定位同一区域，键盘与切柜、暂停恢复和切课清理不生成验电证据-chromium/attachments/focus-only-1440-4d30a17dc64b9aea4587212cc86adca7f9687d6d.json"
+                    },
+                    {
+                      "name": "focus-only-1920",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/inspection-focus-三维测点只定位同一区域，键盘与切柜、暂停恢复和切课清理不生成验电证据-chromium/attachments/focus-only-1920-09df8bf2a2ea3f282ccaccfc23b37b14abf04ed9.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/inspection-focus-三维测点只定位同一区域，键盘与切柜、暂停恢复和切课清理不生成验电证据-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "576dcfc061ca366e7694-c698cc565b02f40d32f1",
+          "file": "inspection-focus.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "masterpact-panel.spec.ts",
+      "file": "masterpact-panel.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "断路器操作面板",
+          "file": "masterpact-panel.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "选择指定进线柜打开对应面板，切柜不误操作原设备",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2100,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:02.591Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "selected-breaker",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/masterpact-panel-断路器操作面板-选择指定进线柜打开对应面板，切柜不误操作原设备-chromium/attachments/selected-breaker-ab3419824e2325218865c7094929030f02370b37.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/masterpact-panel-断路器操作面板-选择指定进线柜打开对应面板，切柜不误操作原设备-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "391a8018bac49388714f-6032b85f72072a6ddf1c",
+              "file": "masterpact-panel.spec.ts",
+              "line": 6,
+              "column": 5
+            },
+            {
+              "title": "分闸后面板、母线指示与下载报告显示同一设备事实",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2126,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:04.699Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "panel-hmi-consistency",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/masterpact-panel-断路器操作面板-分闸后面板、母线指示与下载报告显示同一设备事实-chromium/attachments/panel-hmi-consistency-c25f56eb866c8d2c63f8649fdb9a467a6bb20dcc.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/masterpact-panel-断路器操作面板-分闸后面板、母线指示与下载报告显示同一设备事实-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "391a8018bac49388714f-36747685f7a1123d0cd7",
+              "file": "masterpact-panel.spec.ts",
+              "line": 22,
+              "column": 5
+            },
+            {
+              "title": "练习显示配置中的课程步骤和独立检查，不能因存在任意按钮判为通过",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1505,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:06.835Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/masterpact-panel-断路器操作面板-练习显示配置中的课程步骤和独立检查，不能因存在任意按钮判为通过-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "391a8018bac49388714f-79121a54897cbbbfdb83",
+              "file": "masterpact-panel.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "分闸、储能、合闸经可见控件实际提交并恢复供电",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2275,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:08.348Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "open-charge-close",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/masterpact-panel-断路器操作面板-分闸、储能、合闸经可见控件实际提交并恢复供电-chromium/attachments/open-charge-close-bc0e041674703da4af36eedaaee22520a7781911.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/masterpact-panel-断路器操作面板-分闸、储能、合闸经可见控件实际提交并恢复供电-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "391a8018bac49388714f-7fb65ef1ceea3a8c3cba",
+              "file": "masterpact-panel.spec.ts",
+              "line": 58,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "operation-guide.spec.ts",
+      "file": "operation-guide.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "练习定位只导航；实际分闸后引导转为钥匙，不再高亮旧按钮",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "timedOut",
+                  "duration": 30146,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/mnt/windows/md/配电/frontend/tests/operation-guide.spec.ts",
+                        "column": 52,
+                        "line": 14
+                      },
+                      "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('complementary', { name: '设备操作面板', exact: true }).getByRole('button', { name: /Push OFF/ })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"push-btn off-btn  highlight  \">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    53 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  12 |  await expect(panel.locator('.contact-status')).toHaveText('I');\n  13 |  await expect(panel.getByRole('button',{name:/Push OFF/})).toHaveClass(/highlight/);\n> 14 |  await panel.getByRole('button',{name:/Push OFF/}).click();\n     |                                                    ^\n  15 |  await expect(guide).toContainText('动作 2/6');await expect(guide).toContainText('拔出钥匙');\n  16 |  await expect(panel.getByRole('button',{name:/Push OFF/})).not.toHaveClass(/highlight/);\n  17 |  await page.screenshot({path:info.outputPath('after-open-next-key.png')});\n    at /mnt/windows/md/配电/frontend/tests/operation-guide.spec.ts:14:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:31:08.994Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/operation-guide-练习定位只导航；实际分闸后引导转为钥匙，不再高亮旧按钮-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/operation-guide-练习定位只导航；实际分闸后引导转为钥匙，不再高亮旧按钮-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-416c4eb4488ca8855f2c",
+          "file": "operation-guide.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "实际五个动作完成后明确引导独立检查，并导航到可提交控件",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1360,
+                  "error": {
+                    "message": "TypeError: Cannot read properties of undefined (reading 'steps')",
+                    "stack": "TypeError: Cannot read properties of undefined (reading 'steps')\n    at /mnt/windows/md/配电/frontend/tests/operation-guide.spec.ts:21:72",
+                    "location": {
+                      "file": "/mnt/windows/md/配电/frontend/tests/operation-guide.spec.ts",
+                      "column": 72,
+                      "line": 21
+                    },
+                    "snippet": "  19 | test('实际五个动作完成后明确引导独立检查，并导航到可提交控件',async({page},info)=>{\n  20 |  test.setTimeout(120000);await openTraining(page,id,'practice');\n> 21 |  const scenario=legacyCompleteScenario(id);const first=scenario.course.steps[0];\n     |                                                                        ^\n  22 |  for(const instruction of first.instructions.slice(0,5))if(instruction.input)await performLegacyCompleteInput(page,instruction.input,first.deviceId??'1AA0');\n  23 |  const guide=page.getByRole('region',{name:'当前操作引导'});await expect(guide).toContainText('提交独立检查');\n  24 |  await tab(page,'工具');await guide.getByRole('button',{name:'前往本项检查'}).click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/windows/md/配电/frontend/tests/operation-guide.spec.ts",
+                        "column": 72,
+                        "line": 21
+                      },
+                      "message": "TypeError: Cannot read properties of undefined (reading 'steps')\n\n  19 | test('实际五个动作完成后明确引导独立检查，并导航到可提交控件',async({page},info)=>{\n  20 |  test.setTimeout(120000);await openTraining(page,id,'practice');\n> 21 |  const scenario=legacyCompleteScenario(id);const first=scenario.course.steps[0];\n     |                                                                        ^\n  22 |  for(const instruction of first.instructions.slice(0,5))if(instruction.input)await performLegacyCompleteInput(page,instruction.input,first.deviceId??'1AA0');\n  23 |  const guide=page.getByRole('region',{name:'当前操作引导'});await expect(guide).toContainText('提交独立检查');\n  24 |  await tab(page,'工具');await guide.getByRole('button',{name:'前往本项检查'}).click();\n    at /mnt/windows/md/配电/frontend/tests/operation-guide.spec.ts:21:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:31:10.644Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/operation-guide-实际五个动作完成后明确引导独立检查，并导航到可提交控件-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/operation-guide-实际五个动作完成后明确引导独立检查，并导航到可提交控件-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/mnt/windows/md/配电/frontend/tests/operation-guide.spec.ts",
+                    "column": 72,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-e5406e37d3cc8bffd180",
+          "file": "operation-guide.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "示范自动定位正确面板，完成本步后暂停且保持当前新设备一致",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3465,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:31:12.795Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/operation-guide-示范自动定位正确面板，完成本步后暂停且保持当前新设备一致-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-454fac45386e83749413",
+          "file": "operation-guide.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "考试不暴露指令提示或定位答案，窄屏练习可达",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2657,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:31:16.393Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/operation-guide-考试不暴露指令提示或定位答案，窄屏练习可达-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-971e0a3f0bd0bbdfc09b",
+          "file": "operation-guide.spec.ts",
+          "line": 40,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "safety-3d-controls.spec.ts",
+      "file": "safety-3d-controls.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "三维现场操作展开后保持正式核验及禁用地刀原因，折叠不提交动作",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:31:19.068Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "3d-controls-expanded",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/safety-3d-controls-三维现场操作展开后保持正式核验及禁用地刀原因，折叠不提交动作-chromium/attachments/3d-controls-expanded-ff3db5b26d4864d4661b5a6499519ca910308d1c.png"
+                    },
+                    {
+                      "name": "3d-control-verification",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/safety-3d-controls-三维现场操作展开后保持正式核验及禁用地刀原因，折叠不提交动作-chromium/attachments/3d-control-verification-ad390239e4cc666172a8917f637efc886dc8c1ed.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/safety-3d-controls-三维现场操作展开后保持正式核验及禁用地刀原因，折叠不提交动作-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0cc95741b866d7c5b9e9-6fe8130449f242d0abc9",
+          "file": "safety-3d-controls.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "scenario-flow.spec.ts",
+      "file": "scenario-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "五课程演示完整页面流程",
+          "file": "scenario-flow.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S1_T1_MAINT_TO_T2 demo: 独立检查、服务恢复和结果报告一致",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8833,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:22.717Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "S1_T1_MAINT_TO_T2-completed",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--91627-TO-T2-demo-独立检查、服务恢复和结果报告一致-chromium/attachments/S1-T1-MAINT-TO-T2-completed-6ef59c25ecf552d0328251135447328f8b4f6fe6.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--91627-TO-T2-demo-独立检查、服务恢复和结果报告一致-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8757bd1d418cc7d0eff5-32242df942022a47a775",
+              "file": "scenario-flow.spec.ts",
+              "line": 7,
+              "column": 9
+            },
+            {
+              "title": "S2_T4_MAINT_TO_T3 demo: 独立检查、服务恢复和结果报告一致",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8834,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:31.562Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "S2_T4_MAINT_TO_T3-completed",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--715af-TO-T3-demo-独立检查、服务恢复和结果报告一致-chromium/attachments/S2-T4-MAINT-TO-T3-completed-475b0834ef52ca88cd4c8d709ba8778731ebb608.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--715af-TO-T3-demo-独立检查、服务恢复和结果报告一致-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8757bd1d418cc7d0eff5-0175b94c728e70387c8e",
+              "file": "scenario-flow.spec.ts",
+              "line": 7,
+              "column": 9
+            },
+            {
+              "title": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3 demo: 独立检查、服务恢复和结果报告一致",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 18999,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:39.846Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3-completed",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--e7f6a--BUS3-demo-独立检查、服务恢复和结果报告一致-chromium/attachments/S3-BLACKOUT-GEN-ATS-BACKFEED-BUS3-completed-61dcc933b0241079f519f498010b99d160bbcece.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--e7f6a--BUS3-demo-独立检查、服务恢复和结果报告一致-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8757bd1d418cc7d0eff5-6204bcf0936a22eb3b23",
+              "file": "scenario-flow.spec.ts",
+              "line": 7,
+              "column": 9
+            },
+            {
+              "title": "S4_UTILITY1_LOSS demo: 独立检查、服务恢复和结果报告一致",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19925,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:40.407Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "S4_UTILITY1_LOSS-completed",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--e6dd4--LOSS-demo-独立检查、服务恢复和结果报告一致-chromium/attachments/S4-UTILITY1-LOSS-completed-7d6e6d84596be6eeb4729bd142840114d50c6548.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--e6dd4--LOSS-demo-独立检查、服务恢复和结果报告一致-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8757bd1d418cc7d0eff5-d04c57948fdda79aae73",
+              "file": "scenario-flow.spec.ts",
+              "line": 7,
+              "column": 9
+            },
+            {
+              "title": "S5_UTILITY2_LOSS demo: 独立检查、服务恢复和结果报告一致",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 16957,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:31:58.978Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "S5_UTILITY2_LOSS-completed",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--e0f56--LOSS-demo-独立检查、服务恢复和结果报告一致-chromium/attachments/S5-UTILITY2-LOSS-completed-d23c0d7354e0209541edf8906cf2183f07c62f47.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程--e0f56--LOSS-demo-独立检查、服务恢复和结果报告一致-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8757bd1d418cc7d0eff5-79d173215ed8400ec5c8",
+              "file": "scenario-flow.spec.ts",
+              "line": 7,
+              "column": 9
+            },
+            {
+              "title": "单步执行不能只跳提示；暂停与重置有可见状态断言",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3945,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:00.343Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "one-step",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程-单步执行不能只跳提示；暂停与重置有可见状态断言-chromium/attachments/one-step-cf0b93533ca66f4df425f4b749fb2f621354c3c4.json"
+                        },
+                        {
+                          "name": "reset",
+                          "contentType": "application/json",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程-单步执行不能只跳提示；暂停与重置有可见状态断言-chromium/attachments/reset-11d3a1d7d06aef159ae15222575e66bea87ce25a.json"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/scenario-flow-五课程演示完整页面流程-单步执行不能只跳提示；暂停与重置有可见状态断言-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8757bd1d418cc7d0eff5-ebc81dcfff24162bc32f",
+              "file": "scenario-flow.spec.ts",
+              "line": 40,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui.spec.ts",
+      "file": "ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "工作区 1920x1080：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2871,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:32:08.186Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-工作区-1920x1080：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-def8bd7b321c394beca6",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 1440x900：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2919,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:32:11.067Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-工作区-1440x900：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-8cd93ac3e5f8928738ab",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 1280x720：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:32:13.996Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-工作区-1280x720：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-7a5f05c857e1c0644813",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 1024x768：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2857,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:32:15.962Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-工作区-1024x768：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-f615885b3ffdd486a1b1",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 390x844：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2822,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:32:16.634Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-工作区-390x844：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-e30355b5dcfdf9183544",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "配电室倒闸仿真系统 UI 测试",
+          "file": "ui.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "首页加载测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1173,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "✅ 首页标题: 配电室倒闸仿真系统\n"
+                        },
+                        {
+                          "text": "✅ 场景卡片数量: \u001b[33m28\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 练习按钮数量: \u001b[33m28\u001b[39m\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:04.311Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-配电室倒闸仿真系统-UI-测试-首页加载测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-7988fe19940886d7ec7d",
+              "file": "ui.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "3D 训练页面加载测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1874,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:05.495Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-配电室倒闸仿真系统-UI-测试-3D-训练页面加载测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-7c7131d9513c7a11e7d6",
+              "file": "ui.spec.ts",
+              "line": 36,
+              "column": 5
+            },
+            {
+              "title": "UI 参数记录测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 801,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📊 CSS 设计令牌:\n"
+                        },
+                        {
+                          "text": "  主色调: #2563eb\n"
+                        },
+                        {
+                          "text": "  背景色: #0f172a\n"
+                        },
+                        {
+                          "text": "  字体: 未定义\n"
+                        },
+                        {
+                          "text": "  间距 MD: 16px\n"
+                        },
+                        {
+                          "text": "\n📐 视口尺寸: { width: \u001b[33m1280\u001b[39m, height: \u001b[33m720\u001b[39m }\n"
+                        },
+                        {
+                          "text": "Hero Section 高度: \u001b[33m257\u001b[39m px\n"
+                        },
+                        {
+                          "text": "场景卡片尺寸: \u001b[33m378.65625\u001b[39m x \u001b[33m296.171875\u001b[39m px\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:07.379Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-配电室倒闸仿真系统-UI-测试-UI-参数记录测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-f9d57d632cf5c03585ba",
+              "file": "ui.spec.ts",
+              "line": 53,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "WF26 五防布局与文本放大",
+          "file": "ui.spec.ts",
+          "line": 136,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1920x1080：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3921,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:18.828Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-WF26-五防布局与文本放大-1920x1080：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-6098959a993f8d8623d4",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "1440x900：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3755,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:19.466Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-WF26-五防布局与文本放大-1440x900：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-d9461e3bff3465728a08",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "1366x768：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3681,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:22.761Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-WF26-五防布局与文本放大-1366x768：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-29eb217306d0b9e15fa0",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "1024x768：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3574,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:23.229Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-WF26-五防布局与文本放大-1024x768：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-a38e381929dd4996eaf5",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "390x844：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3581,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:26.455Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-WF26-五防布局与文本放大-390x844：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-0ae8ee0c21a856f16747",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "聚焦原生按钮或summary后F不切换柜前布局，Esc只中断准备而不伪造开关事实",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2292,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:26.809Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-WF26-五防布局与文本放大-聚焦原生按钮或summary后F不切换柜前布局，Esc只中断准备而不伪造开关事实-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-3ce9971e8da761094686",
+              "file": "ui.spec.ts",
+              "line": 195,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "WF26 触屏原生入口",
+          "file": "ui.spec.ts",
+          "line": 207,
+          "column": 6,
+          "specs": [
+            {
+              "title": "工具状态与完整原因可触达，真实tap只核对所选教学柜",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2147,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:32:29.109Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/operation-guide/ui-WF26-触屏原生入口-工具状态与完整原因可触达，真实tap只核对所选教学柜-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-f2dc257a89f30977af77",
+              "file": "ui.spec.ts",
+              "line": 209,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-05T02:30:37.657Z",
+    "duration": 113735.125,
+    "expected": 35,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

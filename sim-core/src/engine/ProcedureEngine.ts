@@ -8,10 +8,13 @@
  */
 
 import { CheckEvidence, ProcedureStepConfig } from '../types';
+import type { EvidenceDependency } from '../types/CourseStep';
+import { courseField } from './CourseRunner';
 
 export interface ProcedureDeps {
   /** 读目标设备当前字段（breakers/switches/ats 归一后的通用读取） */
   getDeviceFields(deviceId: string): Record<string, unknown> | undefined;
+  getDependencyFields?(dependency: EvidenceDependency): Record<string, unknown> | undefined;
   getVersion(): number;
   /** 最近一次关键供电（带电状态）变化发生时的状态版本 */
   getLastPowerChangeVersion(): number;
@@ -19,31 +22,51 @@ export interface ProcedureDeps {
 
 export interface SubmitCheckResult {
   accepted: boolean;
-  reasonCode?: 'EVIDENCE_MISMATCH' | 'UNKNOWN_STEP' | 'EVIDENCE_STALE_ACCEPTED_NOT_ALLOWED';
+  reasonCode?: 'STEP_ORDER' | 'EVIDENCE_MISMATCH' | 'UNKNOWN_STEP' | 'EVIDENCE_STALE_ACCEPTED_NOT_ALLOWED';
   message: string;
 }
 
 export class ProcedureEngine {
-  private readonly steps: ProcedureStepConfig[];
-  private readonly evidence = new Map<string, CheckEvidence>();
+  private readonly steps: Array<ProcedureStepConfig & { evidenceDependencies?: EvidenceDependency[] }>;
+  private readonly evidence = new Map<string, CheckEvidence & { dependencySnapshot?: Record<string, unknown>; invalidationReason?: string }>();
 
   constructor(steps: ProcedureStepConfig[], private readonly deps: ProcedureDeps) {
     this.steps = steps;
   }
 
   getSteps(): ProcedureStepConfig[] {
-    return [...this.steps];
+    return structuredClone(this.steps);
   }
 
   getEvidence(stepId: string): CheckEvidence | undefined {
-    return this.evidence.get(stepId);
+    const value = this.evidence.get(stepId); return value ? structuredClone(value) : undefined;
   }
 
-  /** 证据是否仍有效：未提交无效；提交后若期间发生关键供电变化则失效（V19） */
-  isEvidenceValid(stepId: string): boolean {
-    const ev = this.evidence.get(stepId);
-    if (!ev || !ev.accepted) return false;
-    return ev.stateVersion >= this.deps.getLastPowerChangeVersion();
+  /** Related dependency changes invalidate current checks; historical stage records remain. */
+  getEvidenceStatus(stepId: string): { state: 'UNSUBMITTED' | 'VALID' | 'STALE'; reason?: string } {
+    const step = this.steps.find(s => s.id === stepId);
+    const evidence = this.evidence.get(stepId);
+    if (!evidence?.accepted) return { state: 'UNSUBMITTED' };
+    if (step?.evidencePolicy === 'history') return { state: 'VALID' };
+    if (step?.evidenceDependencies?.length) {
+      if (!evidence.dependencySnapshot) return { state: 'STALE', reason: '旧证据缺少相关状态摘要，请重新核对' };
+      const current = this.dependencySnapshot(step.evidenceDependencies);
+      const changed = Object.keys(current).filter(key => JSON.stringify(current[key]) !== JSON.stringify(evidence.dependencySnapshot?.[key]));
+      return changed.length ? { state: 'STALE', reason: `相关状态已变化：${changed.join('、')}` } : { state: 'VALID' };
+    }
+    // Legacy courses without a dependency declaration keep their explicit version policy.
+    return evidence.stateVersion >= this.deps.getLastPowerChangeVersion() ? { state: 'VALID' }
+      : { state: 'STALE', reason: '关键供电状态已变化，请重新核对' };
+  }
+  isEvidenceValid(stepId: string): boolean { return this.getEvidenceStatus(stepId).state === 'VALID'; }
+
+  private dependencySnapshot(dependencies: EvidenceDependency[]): Record<string, unknown> {
+    const snapshot: Record<string, unknown> = {};
+    for (const dependency of dependencies) {
+      const fields = this.deps.getDependencyFields?.(dependency) ?? (dependency.id ? this.deps.getDeviceFields(dependency.id) : undefined);
+      for (const field of dependency.fields) snapshot[`${dependency.target}:${dependency.id ?? ''}.${field}`] = courseField(fields, field) ?? null;
+    }
+    return JSON.parse(JSON.stringify(snapshot));
   }
 
   /**
@@ -56,10 +79,13 @@ export class ProcedureEngine {
     if (!step) {
       return { accepted: false, reasonCode: 'UNKNOWN_STEP', message: `未知作业步骤: ${stepId}` };
     }
+    const missing = (step.requiresStepIds ?? []).filter(id => !this.isEvidenceValid(id));
+    if (missing.length) return { accepted: false, reasonCode: 'STEP_ORDER', message: '请先完成前置检查：' + missing.join('、') };
     if (!step.requiresEvidence || !step.deviceId || !step.expect) {
       // 非证据型步骤：提交即视为确认（无状态校验）
       this.evidence.set(stepId, {
-        stepId, stateVersion: this.deps.getVersion(), timestamp: Date.now(), value: {}, accepted: true
+        stepId, stateVersion: this.deps.getVersion(), timestamp: Date.now(), value: {}, accepted: true,
+        dependencySnapshot: step.evidenceDependencies?.length ? this.dependencySnapshot(step.evidenceDependencies) : undefined
       });
       return { accepted: true, message: `步骤 ${step.title} 已确认` };
     }
@@ -89,7 +115,8 @@ export class ProcedureEngine {
       stateVersion: this.deps.getVersion(),
       timestamp: Date.now(),
       value: { ...step.expect },
-      accepted: true
+      accepted: true,
+      dependencySnapshot: step.evidenceDependencies?.length ? this.dependencySnapshot(step.evidenceDependencies) : undefined
     });
     return { accepted: true, message: `检查通过：${step.title}` };
   }
@@ -103,12 +130,12 @@ export class ProcedureEngine {
 
   /** 序列化（I4-04）：证据随会话保存 */
   exportEvidence(): CheckEvidence[] {
-    return [...this.evidence.values()];
+    return structuredClone([...this.evidence.values()]);
   }
 
   restoreEvidence(list: CheckEvidence[]): void {
     this.evidence.clear();
-    for (const ev of list) this.evidence.set(ev.stepId, ev);
+    for (const ev of list) this.evidence.set(ev.stepId, structuredClone(ev));
   }
 }
 

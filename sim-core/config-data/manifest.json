@@ -3,12 +3,20 @@
   "generatedAt": "2026-01-12",
   "contents": [
     {
-      "file": "topology.v2.json",
-      "type": "topology"
+      "file": "device-operation-evidence.json",
+      "type": "operation_evidence"
     },
     {
-      "file": "rules.v2.json",
-      "type": "rules"
+      "file": "device-profiles.json",
+      "type": "device_profiles"
+    },
+    {
+      "file": "five-prevention.json",
+      "type": "five_prevention"
+    },
+    {
+      "file": "load_shedding_profiles.json",
+      "type": "optional_shedding"
     },
     {
       "file": "loads.v3.json",
@@ -19,11 +27,19 @@
       "type": "redundancy"
     },
     {
-      "file": "load_shedding_profiles.json",
-      "type": "optional_shedding"
+      "file": "rules.v2.json",
+      "type": "rules"
     },
     {
       "file": "scenario_S1_T1_to_T2.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S1B_T1_BusDead.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S1C_T1_FAULT_TRANSFER.json",
       "type": "scenario"
     },
     {
@@ -31,12 +47,558 @@
       "type": "scenario"
     },
     {
+      "file": "scenario_S2B_T4_ATS_CHECK.json",
+      "type": "scenario"
+    },
+    {
       "file": "scenario_S3_ATS_backfeed_BUS3.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S3B_GENERATOR_FAIL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S3C_ATS_MANUAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S4_Utility1_Loss.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S4B_PRIORITY_TRANSFER.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S5_Utility2_Loss.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_S5B_LOAD_SHED_TRANSFER.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_WF1_VIRTUAL_TRUCK.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_WF2_VIRTUAL_FIXED.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_WF3_VIRTUAL_RING.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_WF4_BACKFEED.json",
+      "type": "scenario"
+    },
+    {
+      "file": "service-map.json",
+      "type": "service_map"
+    },
+    {
+      "file": "topology.v2.json",
+      "type": "topology"
+    },
+    {
+      "file": "diagnostic-catalog.json",
+      "type": "diagnostic_catalog"
+    },
+    {
+      "file": "diagnostic-evidence.json",
+      "type": "diagnostic_evidence"
+    },
+    {
+      "file": "measurement-points.json",
+      "type": "measurement_points"
+    },
+    {
+      "file": "scenario_DX01.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX02.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX03.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX04.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX05.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX06.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX07.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX08.json",
+      "type": "scenario"
+    },
+    {
+      "file": "measurement-traces.json",
+      "type": "teaching_model"
+    },
+    {
+      "file": "transformer-training-profiles.json",
+      "type": "teaching_model"
+    },
+    {
+      "file": "three-phase-training-profiles.json",
+      "type": "teaching_model"
+    },
+    {
+      "file": "connection-training-profiles.json",
+      "type": "teaching_model"
+    },
+    {
+      "file": "scenario_DX04_AUTHORIZED.json",
+      "type": "scenario"
+    },
+    {
+      "file": "case_CA01_materials.json",
+      "type": "case_materials"
+    },
+    {
+      "file": "case_CA02_materials.json",
+      "type": "case_materials"
+    },
+    {
+      "file": "case_CA03_materials.json",
+      "type": "case_materials"
+    },
+    {
+      "file": "case_CA04_materials.json",
+      "type": "case_materials"
+    },
+    {
+      "file": "teaching-measurements.json",
+      "type": "teaching_model"
+    },
+    {
+      "file": "scenario_CA01.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA02.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA03.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA04.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX02_SERVICE_RECOVERY.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX05_SAFE_HANDOFF.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX_MODEL_LAB.json",
+      "type": "scenario"
+    },
+    {
+      "file": "case_DX09_materials.json",
+      "type": "case_materials"
+    },
+    {
+      "file": "case_DX13_materials.json",
+      "type": "case_materials"
+    },
+    {
+      "file": "scenario_DX09_POWER_QUALITY_EVENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_TRANSFORMER_TEMPERATURE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX03_RESET.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX01_BOUNDARY_A.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX01_BOUNDARY_B.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX02_PUMP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX04_COMBINED.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX04_MOTOR.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX05_TRANSIENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX06_RESPONSE_A.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX06_RESPONSE_B.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX07_FEEDBACK_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX07_MECHANISM_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX07_POSITION_A.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX07_POSITION_B.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_UNBALANCED_LOAD.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX08_REPLACE_TOOL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_INSUFFICIENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_NORMAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_SENSITIVE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_TOLERANT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_HIGH_SOURCE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_INSUFFICIENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_LOW_SOURCE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_NORMAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_INSUFFICIENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_NORMAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_OPEN_POLE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_HIGH_NEUTRAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_INSUFFICIENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_NORMAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_OPEN_NEUTRAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_FAN_FAILED.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_INSUFFICIENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_NORMAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_OVERLOAD.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_BULK_HEATING.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_HIGH_RESISTANCE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_INSUFFICIENT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_NORMAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA01_B.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA01_C.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA01_D.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA01_E.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA02_B.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA02_C.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA02_D.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA02_E.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA03_B.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA03_C.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA03_D.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA03_E.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA04_B.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA04_C.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA04_D.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_CA04_E.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX03_TAG_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX05_INDICATION_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX03_KEY_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX01_BRANCH_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_LOCAL_DEVICE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_LONG_SAG.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_SHORT_INTERRUPTION.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX09.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX10.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX12.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX14.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX04_MODE_LOCAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX06_ATS_RESTORE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX06_INTERLOCK_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX06_NORMAL_WAIT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX06_START_FAILURE_STOP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX07_INDICATOR_PARTIAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX10_EXT_BRANCH_DROP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX10_EXT_MEASUREMENT_FAULT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_EXT_LIGHT_IMBALANCE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_EXT_MEASUREMENT_FAULT.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_EXT_UPSTREAM_UNVERIFIED.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX12_EXT_MEASUREMENT_DISTORTION.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX12_EXT_PHASE_DROP.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX01_DISPLAY_ONLY.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX02_BRANCH_OPEN.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX02_DELAY_ONLY.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX03_KEY_ACTUAL.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX03_KEY_RELEASE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_EXT_AMBIENT_RISE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_EXT_SENSOR_BIAS.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX13_EXT_VENTILATION_RESTRICTED.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX14_EXT_LOCAL_REFERENCE.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX14_EXT_MEASUREMENT_CONDITIONS.json",
+      "type": "scenario"
+    },
+    {
+      "file": "scenario_DX11_EXT_IDEAL_BANK_OPEN_PHASE.json",
       "type": "scenario"
     }
   ],
   "notes": [
     "联络柜外观差异：2AA5为旋转手柄固定式；3AA6带挂牌LOTO；3AA7为ASCO ATS柜。",
-    "回路去向（受电端）可后续补录，不影响倒闸与闭锁训练。"
-  ]
+    "回路去向（受电端）可后续补录，不影响倒闸与闭锁训练。",
+    "源目录是唯一配置来源；frontend/public/data/manifest.json由同步脚本生成，不与本源清单双向编辑。operationEvidenceId是操作族前缀，须至少存在prefix+点号开头的operationId。"
+  ],
+  "schemaVersion": 1
 }

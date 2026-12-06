@@ -7,7 +7,6 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { COLORS } from '../../config';
 
 // ============ 象限标签 ============
 export interface QuadrantLabelProps {
@@ -19,8 +18,9 @@ export interface QuadrantLabelProps {
 export function QuadrantLabel({ position, text, color }: QuadrantLabelProps) {
     return (
         <Html position={position} center>
-            <div style={{
+            <div className="room-zone-label" style={{
                 color,
+                whiteSpace: 'nowrap',
                 fontSize: '14px',
                 fontWeight: 700,
                 textShadow: '0 2px 4px rgba(0,0,0,0.6)',
@@ -36,9 +36,10 @@ export function QuadrantLabel({ position, text, color }: QuadrantLabelProps) {
 export interface GuideArrowProps {
     targetPosition: [number, number, number];
     text: string;
+    showLabel?: boolean;
 }
 
-export function GuideArrow({ targetPosition, text }: GuideArrowProps) {
+export function GuideArrow({ targetPosition, text, showLabel = true }: GuideArrowProps) {
     const ref = useRef<THREE.Group>(null);
 
     useFrame((s) => {
@@ -53,7 +54,7 @@ export function GuideArrow({ targetPosition, text }: GuideArrowProps) {
                 <coneGeometry args={[0.08, 0.25, 8]} />
                 <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={1} />
             </mesh>
-            <Html position={[0, 0.6, 0]} center>
+            {showLabel && <Html position={[0, 0.6, 0]} center>
                 <div style={{
                     background: 'linear-gradient(135deg, #f59e0b, #d97706)',
                     color: '#000',
@@ -65,29 +66,29 @@ export function GuideArrow({ targetPosition, text }: GuideArrowProps) {
                 }}>
                     👆 {text}
                 </div>
-            </Html>
+            </Html>}
         </group>
     );
 }
 
 // ============ 地面 ============
-export function Floor() {
+export function Floor({ simple = false }: { simple?: boolean }) {
     return (
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
             <planeGeometry args={[50, 40]} />
-            <meshStandardMaterial color={COLORS.floor} metalness={0.1} roughness={0.7} />
+            {simple?<meshLambertMaterial color="#243447" />:<meshStandardMaterial color="#243447" metalness={0.1} roughness={0.7} />}
         </mesh>
     );
 }
 
 // ============ 灯光 ============
-export function Lighting() {
+export function Lighting({ shadows = true, simple = false }: { shadows?: boolean; simple?: boolean }) {
     return (
         <>
             <ambientLight intensity={0.7} />
-            <directionalLight position={[15, 25, 10]} intensity={0.8} castShadow />
-            <pointLight position={[-15, 8, -12]} intensity={0.2} color="#93c5fd" />
-            <pointLight position={[15, 8, 12]} intensity={0.2} color="#fef3c7" />
+            <directionalLight position={[15, 25, 10]} intensity={0.8} castShadow={shadows} />
+            {!simple&&<><pointLight position={[-15, 8, -12]} intensity={0.2} color="#93c5fd" />
+            <pointLight position={[15, 8, 12]} intensity={0.2} color="#fef3c7" /></>}
         </>
     );
 }

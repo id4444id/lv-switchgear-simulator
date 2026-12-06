@@ -4,14 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node ../scripts/sync-config.mjs",
+    "predev": "node ../scripts/sync-config.mjs && npm --prefix ../sim-core run build",
     "dev": "vite",
-    "prebuild": "node ../scripts/sync-config.mjs",
+    "prebuild": "node ../scripts/sync-config.mjs && npm --prefix ../sim-core run build",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "sync-config": "node ../scripts/sync-config.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:compiled": "tsc -b && vite build"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

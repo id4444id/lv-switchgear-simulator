@@ -1,150 +1,90 @@
-/**
- * 第一人称倒闸操作测试
- */
+/** Real UI acceptance. Missing Canvas/controls are failures, never skipped passes. */
 import { test, expect } from '@playwright/test';
+import { openTraining, selectDevice, downloadReport } from './helpers/training';
+async function enterCabinet(page: import('@playwright/test').Page, id = '1AA0', open = false) {
+    await openTraining(page, 'S1_T1_MAINT_TO_T2', 'practice');
+    const inspector = await selectDevice(page, id);
+    if (open) await inspector.getByRole('button', {name:/Push OFF/}).click();
+    await inspector.getByRole('button', { name: /进入第一视角操作/ }).click();
+    await expect(page.getByRole('button', { name: '退出柜前操作', exact: true })).toBeVisible();
+    await expect(page.getByRole('complementary', { name: '柜前参数与操作', exact: true })).toContainText(id);
+}
+test('柜前模式、部件定位和退出保持所选设备', async ({ page }, info) => {
+    await enterCabinet(page, '1AA0', true);
+    await expect(page.locator('.supply-observation-summary')).toHaveCount(5);
+    await expect(page.locator('.supply-observation-details')).toHaveCount(0);
+    const focus = page.getByRole('combobox', { name: '部件特写', exact: true });
+    for (const part of ['key', 'rack', 'spring', 'reset', 'lock', 'meter', 'contacts', 'ready', 'trip']) {
+        await focus.selectOption(part);
+        await expect(focus).toHaveValue(part);
+        await expect(page.getByRole('complementary', { name: '柜前参数与操作', exact: true })).toContainText('1AA0');
+    }
+    // 钥匙孔大号“竖向/横向”提示已取消；这里验证单行高亮状态文字仍在，
+    // 并随钥匙对位/转出/收管更新。No timing override or engine mutation.
+    await focus.selectOption('key');
+    const gestures=page.getByRole('region',{name:'柜门储能钥匙挂牌操作',exact:true});
+    await page.getByRole('button',{name:'展开教学柜门，开始操作',exact:true}).click();
+    const keyStatus = page.locator('.cabinet-key-status');
+    await expect(keyStatus).toBeVisible();
+    await expect(keyStatus).toHaveAttribute('data-key-status', '已插入');
+    await expect(keyStatus).toContainText('抽架 连接位');
+    await expect(page.locator('.console-key-legend')).toHaveCount(0);
+    // Let the selected-part camera settle before comparing actual key poses.
+    await page.waitForTimeout(900);
+    await page.screenshot({path:info.outputPath('key-static-before.png'),fullPage:true});
+    await gestures.getByRole('button',{name:'转动钥匙至拔出位置',exact:true}).click();
+    await expect(gestures.locator('p.console-note').first()).toContainText('钥匙实体移动中');
+    await expect(keyStatus).toHaveAttribute('data-key-status', '拔出位');
+    await page.screenshot({path:info.outputPath('key-static-during.png'),fullPage:true});
+    const remove=gestures.getByRole('button',{name:'拔出并收管钥匙',exact:true});
+    await expect(remove).toBeEnabled();
+    await page.screenshot({path:info.outputPath('key-static-release.png'),fullPage:true});
+    await remove.click();
+    await expect(gestures.locator('p.console-note').first()).toContainText('钥匙在收管区');
+    await expect(keyStatus).toHaveAttribute('data-key-status', '随身');
+    await page.screenshot({path:info.outputPath('key-static-after.png'),fullPage:true});
+    const keyReport=await downloadReport(page,info,'key-static-current-facts');
+    expect(keyReport.snapshot.state.breakers['1AA0'].contact).toBe('OPEN');
+    expect(keyReport.snapshot.operationLog?.filter(entry=>entry.status==='COMMITTED'&&entry.action.type==='KEY_REMOVE')).toHaveLength(1);
+    await page.screenshot({ path: info.outputPath('cabinet-focus.png'), fullPage: true });
+    await page.getByRole('button', { name: '退出柜前操作', exact: true }).click();
+    await expect(focus).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '开启鼠标环顾', exact: true })).toHaveCount(0);
+    await selectDevice(page, '2AA0');
+    await page.getByRole('button', { name: /进入第一视角操作/ }).click();
+    await expect(page.getByRole('complementary', { name: '柜前参数与操作', exact: true })).toContainText('2AA0');
+});
+test('柜前状态带显示位置触点与未就绪原因', async ({ page }) => {
+    await enterCabinet(page, '1AA0');
+    await expect(page.locator('.cabinet-position-contacts')).toContainText('CE');
+    await expect(page.locator('.cabinet-position-contacts .on')).toHaveText('CE');
+    await expect(page.locator('.cabinet-ready-reasons')).toContainText('主触头已合闸');
+    await expect(page.locator('.live-tool')).toHaveText('收管架');
+    await expect(page.locator('.cabinet-ownership')).toContainText('KEY_T1_LINK');
+    await expect(page.locator('.cabinet-key-row').filter({ hasText: 'KEY_T1_LINK' })).toContainText('在本机锁芯');
+    await expect(page.locator('.cabinet-trip-history')).toContainText('本会话无脱扣记录');
+});
 
-test.describe('第一人称视角操作测试', () => {
-
-    test.beforeEach(async ({ page }) => {
-        // 捕获页面错误
-        page.on('pageerror', error => {
-            console.log(`❌ 页面错误: ${error.message}`);
-        });
-    });
-
-    test('Masterpact 面板显示"进入第一视角"按钮', async ({ page }) => {
-        // 导航到训练页面
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        const canvas = page.locator('canvas');
-        const box = await canvas.boundingBox();
-        if (!box) {
-            console.log('❌ Canvas 未找到');
-            test.skip();
-            return;
-        }
-
-        // 点击场景中心区域（柜体区域）
-        const centerX = box.x + box.width / 2;
-        const centerY = box.y + box.height / 2;
-        await page.mouse.click(centerX + 50, centerY);
-        await page.waitForTimeout(800);
-
-        // 检查是否有"进入第一视角"按钮
-        const fpButton = page.locator('.enter-fp-btn, button:has-text("进入第一视角")');
-        const hasFpButton = await fpButton.count() > 0;
-        console.log(`🎮 进入第一视角按钮: ${hasFpButton ? '存在' : '不存在'}`);
-
-        await page.screenshot({ path: './test-results/first-person-button.png' });
-
-        // 如果按钮存在，验证文本
-        if (hasFpButton) {
-            const buttonText = await fpButton.first().textContent();
-            console.log(`📝 按钮文本: ${buttonText}`);
-            expect(buttonText).toContain('第一视角');
-        }
-    });
-
-    test('点击"进入第一视角"按钮触发视角切换', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        const canvas = page.locator('canvas');
-        const box = await canvas.boundingBox();
-        if (!box) {
-            test.skip();
-            return;
-        }
-
-        // 点击柜体打开面板
-        const centerX = box.x + box.width / 2;
-        const centerY = box.y + box.height / 2;
-        await page.mouse.click(centerX + 50, centerY);
-        await page.waitForTimeout(800);
-
-        // 查找并点击"进入第一视角"按钮
-        const fpButton = page.locator('.enter-fp-btn, button:has-text("进入第一视角")').first();
-        const hasFpButton = await fpButton.count() > 0;
-
-        if (hasFpButton) {
-            await fpButton.click();
-            await page.waitForTimeout(1500); // 等待摄像机飞行动画
-
-            // 检查是否显示 ESC 退出提示
-            const escHint = page.locator('text=ESC');
-            const hasEscHint = await escHint.count() > 0;
-            console.log(`🔙 ESC 退出提示: ${hasEscHint ? '存在' : '不存在'}`);
-
-            // 检查是否显示 WASD 操作提示
-            const wasdHint = page.locator('text=WASD');
-            const hasWasdHint = await wasdHint.count() > 0;
-            console.log(`🎮 WASD 操作提示: ${hasWasdHint ? '存在' : '不存在'}`);
-
-            await page.screenshot({ path: './test-results/first-person-view.png' });
-
-            // 按 ESC 退出
-            await page.keyboard.press('Escape');
-            await page.waitForTimeout(500);
-
-            await page.screenshot({ path: './test-results/first-person-exit.png' });
-        } else {
-            console.log('⚠️ 未找到进入第一视角按钮，跳过视角切换测试');
-        }
-    });
-
-    test('3D 场景正常渲染', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        // 验证 Canvas 存在
-        const canvas = page.locator('canvas');
-        await expect(canvas).toBeVisible();
-
-        // 验证场景容器存在
-        const sceneContainer = page.locator('.scene-container');
-        const hasSceneContainer = await sceneContainer.count() > 0;
-        console.log(`🏗️ 场景容器: ${hasSceneContainer ? '存在' : '不存在'}`);
-
-        await page.screenshot({ path: './test-results/3d-scene-render.png' });
-    });
-
-    test('Masterpact 面板状态显示正确', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        const canvas = page.locator('canvas');
-        const box = await canvas.boundingBox();
-        if (!box) {
-            test.skip();
-            return;
-        }
-
-        // 点击柜体
-        const centerX = box.x + box.width / 2;
-        const centerY = box.y + box.height / 2;
-        await page.mouse.click(centerX + 50, centerY);
-        await page.waitForTimeout(800);
-
-        // 检查面板元素
-        const panelElements = await page.evaluate(() => {
-            const panel = document.querySelector('.masterpact-panel');
-            if (!panel) return null;
-
-            return {
-                hasPanel: true,
-                hasCloseButton: !!panel.querySelector('.close-btn'),
-                hasControlButtons: !!panel.querySelector('.push-btn'),
-                hasPositionIndicator: !!panel.querySelector('.position-indicator, .pos-item'),
-                hasStatusBar: !!panel.querySelector('.status-bar'),
-            };
-        });
-
-        console.log('📋 面板元素检测:', panelElements);
-        await page.screenshot({ path: './test-results/masterpact-panel-status.png' });
-
-        if (panelElements) {
-            expect(panelElements.hasPanel).toBe(true);
-        }
-    });
+test('锁鼠标成功路径必须真实获取并释放，失败环境不得算通过', async ({ page }, info) => {
+    await enterCabinet(page);
+    const visibility = await page.evaluate(() => document.visibilityState);
+    expect(visibility, '锁鼠标验收必须在可见页面执行').toBe('visible');
+    await page.getByRole('button', { name: '开启鼠标环顾', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => document.pointerLockElement?.tagName ?? null), {
+        message: '未真实获取Canvas指针锁：本项未通过，其他降级操作不能替代', timeout: 5000,
+    }).toBe('CANVAS');
+    await info.attach('pointer-lock-acquired', { body: JSON.stringify({ visibility, lockedElement: 'CANVAS' }), contentType: 'application/json' });
+    await page.keyboard.press('Escape');
+    await expect.poll(() => page.evaluate(() => document.pointerLockElement === null)).toBe(true);
+    await expect(page.getByRole('combobox', { name: '部件特写', exact: true })).toBeVisible();
+});
+test('未开启环顾仍可定位部件并切柜，不要求伪造锁定失败', async ({ page }, info) => {
+    await enterCabinet(page);
+    expect(await page.evaluate(() => document.pointerLockElement === null)).toBe(true);
+    await page.getByRole('combobox', { name: '部件特写', exact: true }).selectOption('rack');
+    await expect(page.getByRole('combobox', { name: '部件特写', exact: true })).toHaveValue('rack');
+    await selectDevice(page, '2AA5');
+    await expect(page.getByRole('button', { name: '退出柜前操作', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('complementary', { name: '设备操作面板', exact: true })).toHaveAttribute('data-device-id', '2AA5');
+    await page.screenshot({ path: info.outputPath('without-pointer-lock.png'), fullPage: true });
 });

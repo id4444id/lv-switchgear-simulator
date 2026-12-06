@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=配电仿真
+Name[zh_CN]=配电仿真
+Comment=启动本机配电倒闸与五防教学工作台
+Exec=/usr/bin/python3 @LAUNCHER@
+Path=@ROOT@
+Icon=@ICON@
+Terminal=true
+Categories=Education;
+StartupNotify=false
+X-GNOME-UsesNotifications=false

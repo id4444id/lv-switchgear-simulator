@@ -1,115 +1,46 @@
-/**
- * Demo Mode Camera Controller
- * 演示模式相机控制器 - 初始自动定位到设备，之后完全由用户控制
- */
-
-import { useRef, useEffect, useState } from 'react';
-import { useThree, useFrame } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+/** Camera navigation only: smooth requests, with user orbit taking ownership. */
+import {useRef,useEffect,useMemo} from 'react';
+import {useThree,useFrame} from '@react-three/fiber';
+import {OrbitControls} from '@react-three/drei';
+import type {OrbitControls as OrbitControlsImpl} from 'three-stdlib';
 import * as THREE from 'three';
-
 interface DemoCameraControllerProps {
-    targetPosition: [number, number, number] | null;
-    demoMode: boolean;
-    zoomIn?: boolean;
+ targetPosition:[number,number,number]|null;demoMode:boolean;zoomIn?:boolean;rotationY?:number;
+ requestSequence?:number;onUserNavigation?:()=>void;
+ /** 示范子动作的世界坐标特写；为空时保持柜前宽景。 */
+ focusPoint?:[number,number,number]|null;focusDistance?:number;focusSide?:number;focusKey?:string;
 }
-
-// 线性插值
-const lerp = (start: number, end: number, alpha: number) => start + (end - start) * alpha;
-
-export function DemoCameraController({ targetPosition, demoMode, zoomIn = false }: DemoCameraControllerProps) {
-    const { camera } = useThree();
-    const controlsRef = useRef<OrbitControlsImpl | null>(null);
-
-    // 用户是否已交互过 - 一旦交互就永久禁用自动追踪
-    const [hasUserInteracted, setHasUserInteracted] = useState(false);
-
-    // 目标位置
-    const targetRef = useRef(new THREE.Vector3(0, 1, 0));
-    const cameraTargetRef = useRef(new THREE.Vector3(0, 25, 32));
-
-    // 默认视角参数
-    const defaultCameraPos = new THREE.Vector3(0, 25, 32);
-    const defaultTarget = new THREE.Vector3(0, 1, 0);
-
-    // 缩放视角参数 (近距离)
-    const zoomDistance = 8;
-    const zoomHeight = 4;
-
-    // 更新目标位置 - 只在用户未交互时生效
-    useEffect(() => {
-        if (hasUserInteracted) return; // 用户已交互，不再自动定位
-
-        if (demoMode && targetPosition) {
-            // 设置新的观察目标
-            targetRef.current.set(targetPosition[0], 1, targetPosition[2]);
-
-            if (zoomIn) {
-                // 缩放到设备附近
-                const angle = Math.PI / 4; // 45度观察角
-                cameraTargetRef.current.set(
-                    targetPosition[0] + Math.sin(angle) * zoomDistance,
-                    zoomHeight,
-                    targetPosition[2] + Math.cos(angle) * zoomDistance
-                );
-            } else {
-                // 中距离观察
-                cameraTargetRef.current.set(
-                    targetPosition[0] + 5,
-                    12,
-                    targetPosition[2] + 10
-                );
-            }
-        } else {
-            // 恢复默认视角
-            targetRef.current.copy(defaultTarget);
-            cameraTargetRef.current.copy(defaultCameraPos);
-        }
-    }, [targetPosition, demoMode, zoomIn, hasUserInteracted]);
-
-    // 平滑动画 - 只在用户未交互时执行自动追踪
-    useFrame(() => {
-        if (demoMode && controlsRef.current && !hasUserInteracted) {
-            const controls = controlsRef.current;
-            const alpha = 0.03; // 动画速度 (0-1, 越小越慢)
-
-            // 平滑移动相机位置（r3f 帧循环内相机姿态变更，块级豁免）
-            /* eslint-disable react-hooks/immutability */
-            camera.position.x = lerp(camera.position.x, cameraTargetRef.current.x, alpha);
-            camera.position.y = lerp(camera.position.y, cameraTargetRef.current.y, alpha);
-            camera.position.z = lerp(camera.position.z, cameraTargetRef.current.z, alpha);
-
-            // 平滑移动观察目标（r3f 帧循环内的对象变更，块级豁免）
-            /* eslint-disable react-hooks/immutability */
-            controls.target.x = lerp(controls.target.x, targetRef.current.x, alpha);
-            controls.target.y = lerp(controls.target.y, targetRef.current.y, alpha);
-            controls.target.z = lerp(controls.target.z, targetRef.current.z, alpha);
-            /* eslint-enable react-hooks/immutability */
-
-            controls.update();
-        }
-    });
-
-    // 用户开始拖拽 - 永久禁用自动追踪
-    const handleStart = () => {
-        setHasUserInteracted(true);
-    };
-
-    return (
-        <OrbitControls
-            ref={controlsRef}
-            enablePan={true}
-            enableZoom={true}
-            enableRotate={true}
-            rotateSpeed={0.8}
-            minDistance={12}
-            maxDistance={55}
-            minPolarAngle={Math.PI / 2.5}
-            maxPolarAngle={Math.PI / 2.5}
-            onStart={handleStart}
-        />
-    );
+const defaultTarget=new THREE.Vector3(0,1,0);
+export function DemoCameraController({targetPosition,demoMode,zoomIn=false,rotationY=0,requestSequence=0,onUserNavigation,focusPoint=null,focusDistance=1.6,focusSide=0,focusKey=''}:DemoCameraControllerProps){
+ const {camera,size,invalidate}=useThree();
+ const defaultCameraPos=useMemo(()=>new THREE.Vector3(0,28,36).multiplyScalar(Math.max(1,1.5/(size.width/Math.max(1,size.height)))),[size.width,size.height]);
+ const controlsRef=useRef<OrbitControlsImpl|null>(null),userOwned=useRef(false),lastRequest=useRef(requestSequence),moving=useRef(false);
+ const target=useRef(new THREE.Vector3()),destination=useRef(new THREE.Vector3());
+ const x=targetPosition?.[0]??null,z=targetPosition?.[2]??null;
+ const fx=focusPoint?.[0]??null,fy=focusPoint?.[1]??null,fz=focusPoint?.[2]??null;
+ useEffect(()=>{
+  const explicit=requestSequence!==lastRequest.current;lastRequest.current=requestSequence;
+  if(userOwned.current&&!explicit)return;
+  if(explicit)userOwned.current=false;
+  if(demoMode&&x!==null&&z!==null){
+   const closeup=fx!==null&&fy!==null&&fz!==null;
+   target.current.set(closeup?fx:x,closeup?fy:1,closeup?fz:z);
+   if(closeup){
+    const forwardX=Math.sin(rotationY),forwardZ=Math.cos(rotationY);
+    const rightX=Math.cos(rotationY),rightZ=-Math.sin(rotationY);
+    destination.current.set(fx+forwardX*focusDistance+rightX*focusSide,Math.max(.85,fy+.32),fz+forwardZ*focusDistance+rightZ*focusSide);
+   }else if(zoomIn)destination.current.set(x+Math.sin(rotationY)*8,4,z+Math.cos(rotationY)*8);
+   else destination.current.set(x,12*Math.max(1,size.height/Math.max(1,size.width)),z+Math.cos(rotationY)*23*Math.max(1,size.height/Math.max(1,size.width)));
+  }else{target.current.copy(defaultTarget);destination.current.copy(defaultCameraPos);}
+  moving.current=true;invalidate();
+ },[camera,x,z,fx,fy,fz,focusDistance,focusSide,focusKey,demoMode,zoomIn,rotationY,requestSequence,defaultCameraPos,size.width,size.height,invalidate]);
+ useFrame((_,delta)=>{
+  const controls=controlsRef.current;if(!controls||!moving.current)return;
+  const alpha=1-Math.exp(-7*Math.min(delta,.1));
+  camera.position.lerp(destination.current,alpha);controls.target.lerp(target.current,alpha);controls.update();
+  if(camera.position.distanceToSquared(destination.current)<.0001&&controls.target.distanceToSquared(target.current)<.0001){camera.position.copy(destination.current);controls.target.copy(target.current);controls.update();moving.current=false;}
+  else invalidate();
+ });
+ return <OrbitControls ref={controlsRef} enablePan enableZoom enableRotate rotateSpeed={.8} minDistance={focusPoint?0.8:5} maxDistance={130} minPolarAngle={Math.PI*.12} maxPolarAngle={Math.PI*.48} onStart={()=>{userOwned.current=true;moving.current=false;onUserNavigation?.();}}/>;
 }
-
 export default DemoCameraController;

@@ -1,0 +1,8 @@
+import {validateCourseAndScoring} from '../config/validate';
+import {safetyFixture} from './fixtures/fivePrevention';
+import type {Scenario} from '../types';
+function problems(condition:unknown){const f=safetyFixture();const scenario={id:'schema',scriptHints:[],objectives:[],course:{version:1,id:'schema',steps:[{id:'step',title:'schema',hint:'schema',requiresStepIds:[],source:{kind:'teaching',reference:'test',note:'schema boundary'},instructions:[{id:'input',until:[condition]}]}]}} as unknown as Scenario;return validateCourseAndScoring(scenario,f.topology);}
+test.each(['STOPPED','STARTING','RUNNING_NOT_READY','READY','FAILED'])('generator phase allows declared literal %s',phase=>{expect(problems({target:'generator',expect:{phase}})).toEqual([]);});
+test.each(['BOGUS',true,17,{gte:1},null])('generator phase refuses malformed literal %p',phase=>{expect(problems({target:'generator',expect:{phase}}).some(x=>x.includes('.expect.phase'))).toBe(true);});
+test.each([{invented:true},{readingQuality:'HEALTHY'},{withinTeachingRange:'true'},{observationCount:-1},{observationCount:1.5},{readingValue:{gte:'1'}},{readingValue:{gte:3,lte:2}},{readingValue:{gte:1,approx:2}},{selectedSetting:{}},{cooling:{gte:0}}])('teaching conditions refuse malformed schema %p',expectation=>{expect(problems({target:'teaching',id:'model',expect:expectation}).some(x=>x.includes('.expect.'))).toBe(true);});
+test('teaching finite numeric bounds and actual exposed fields validate',()=>{expect(problems({target:'teaching',id:'model',expect:{readingQuality:'VALID',observationCount:{gte:2},readingValue:{gte:207,lte:253},withinTeachingRange:true,selectedSetting:'baseline',cooling:false}})).toEqual([]);});

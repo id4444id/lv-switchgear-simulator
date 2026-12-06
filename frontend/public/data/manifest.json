@@ -1,47 +1,5256 @@
 {
-  "generatedAt": "2026-11-03T07:16:17.131Z",
+  "generatedAt": "2026-11-06T08:07:55.305Z",
   "kernelVersion": "1.0.0",
   "configVersion": "2.0",
   "files": [
     {
+      "file": "case_CA01_materials.json",
+      "sha256": "9823a4b3acbe"
+    },
+    {
+      "file": "case_CA02_materials.json",
+      "sha256": "763252c077ca"
+    },
+    {
+      "file": "case_CA03_materials.json",
+      "sha256": "b75d6a3be0af"
+    },
+    {
+      "file": "case_CA04_materials.json",
+      "sha256": "9034160bd715"
+    },
+    {
+      "file": "case_DX09_materials.json",
+      "sha256": "f13de9ce21c7"
+    },
+    {
+      "file": "case_DX13_materials.json",
+      "sha256": "be5daf4a94bc"
+    },
+    {
+      "file": "connection-training-profiles.json",
+      "sha256": "8076777a0532"
+    },
+    {
+      "file": "device-operation-evidence.json",
+      "sha256": "a95c27506fb1"
+    },
+    {
       "file": "device-profiles.json",
-      "sha256": "fafc4bdb77f7"
+      "sha256": "669e1a2df16e"
+    },
+    {
+      "file": "diagnostic-catalog.json",
+      "sha256": "6028c5f84960"
+    },
+    {
+      "file": "diagnostic-evidence.json",
+      "sha256": "1febfd6e13d8"
+    },
+    {
+      "file": "five-prevention.json",
+      "sha256": "4e3948929f1b"
+    },
+    {
+      "file": "load_shedding_profiles.json",
+      "sha256": "c19965cde948"
+    },
+    {
+      "file": "loads.v3.json",
+      "sha256": "4789044dd6b6"
+    },
+    {
+      "file": "measurement-points.json",
+      "sha256": "134203a8e726"
+    },
+    {
+      "file": "measurement-traces.json",
+      "sha256": "09455f7158b1"
+    },
+    {
+      "file": "redundancy_map.json",
+      "sha256": "e016b15485d0"
     },
     {
       "file": "rules.v2.json",
       "sha256": "67d7a87a7f9b"
     },
     {
+      "file": "scenario_CA01.json",
+      "sha256": "a9c2f6a5415d"
+    },
+    {
+      "file": "scenario_CA01_B.json",
+      "sha256": "ef0622035b29"
+    },
+    {
+      "file": "scenario_CA01_C.json",
+      "sha256": "90165694b198"
+    },
+    {
+      "file": "scenario_CA01_D.json",
+      "sha256": "23de7296342f"
+    },
+    {
+      "file": "scenario_CA01_E.json",
+      "sha256": "af18ee65f8c7"
+    },
+    {
+      "file": "scenario_CA02.json",
+      "sha256": "f86d69df7905"
+    },
+    {
+      "file": "scenario_CA02_B.json",
+      "sha256": "f4d92688a6b7"
+    },
+    {
+      "file": "scenario_CA02_C.json",
+      "sha256": "8f18c13995a9"
+    },
+    {
+      "file": "scenario_CA02_D.json",
+      "sha256": "ef86ca84f69d"
+    },
+    {
+      "file": "scenario_CA02_E.json",
+      "sha256": "4bb2b85f73c5"
+    },
+    {
+      "file": "scenario_CA03.json",
+      "sha256": "e7045dc9337f"
+    },
+    {
+      "file": "scenario_CA03_B.json",
+      "sha256": "f5ba8b2f0d69"
+    },
+    {
+      "file": "scenario_CA03_C.json",
+      "sha256": "fbf91833cc23"
+    },
+    {
+      "file": "scenario_CA03_D.json",
+      "sha256": "9d8cbe6d013b"
+    },
+    {
+      "file": "scenario_CA03_E.json",
+      "sha256": "d9997c7ace51"
+    },
+    {
+      "file": "scenario_CA04.json",
+      "sha256": "c202e88d3439"
+    },
+    {
+      "file": "scenario_CA04_B.json",
+      "sha256": "632d90944aa4"
+    },
+    {
+      "file": "scenario_CA04_C.json",
+      "sha256": "35926cb46a86"
+    },
+    {
+      "file": "scenario_CA04_D.json",
+      "sha256": "cfabb470bce5"
+    },
+    {
+      "file": "scenario_CA04_E.json",
+      "sha256": "2628a357791b"
+    },
+    {
+      "file": "scenario_DX01.json",
+      "sha256": "e3cb59cf5819"
+    },
+    {
+      "file": "scenario_DX01_BOUNDARY_A.json",
+      "sha256": "29ad0870f7f4"
+    },
+    {
+      "file": "scenario_DX01_BOUNDARY_B.json",
+      "sha256": "1282bfa26017"
+    },
+    {
+      "file": "scenario_DX01_BRANCH_STOP.json",
+      "sha256": "a74e02f976f1"
+    },
+    {
+      "file": "scenario_DX01_DISPLAY_ONLY.json",
+      "sha256": "53c69c108783"
+    },
+    {
+      "file": "scenario_DX02.json",
+      "sha256": "29106d576a8e"
+    },
+    {
+      "file": "scenario_DX02_BRANCH_OPEN.json",
+      "sha256": "d6f4539e3717"
+    },
+    {
+      "file": "scenario_DX02_DELAY_ONLY.json",
+      "sha256": "ad69267adcee"
+    },
+    {
+      "file": "scenario_DX02_PUMP.json",
+      "sha256": "982fe82d53d9"
+    },
+    {
+      "file": "scenario_DX02_SERVICE_RECOVERY.json",
+      "sha256": "ee0df996f100"
+    },
+    {
+      "file": "scenario_DX03.json",
+      "sha256": "bfc785dc76bf"
+    },
+    {
+      "file": "scenario_DX03_KEY_ACTUAL.json",
+      "sha256": "3241c5a82bbe"
+    },
+    {
+      "file": "scenario_DX03_KEY_RELEASE.json",
+      "sha256": "a661e8e4f135"
+    },
+    {
+      "file": "scenario_DX03_KEY_STOP.json",
+      "sha256": "a55d9292f575"
+    },
+    {
+      "file": "scenario_DX03_RESET.json",
+      "sha256": "9be5cd405a85"
+    },
+    {
+      "file": "scenario_DX03_TAG_STOP.json",
+      "sha256": "6663e9dc8eec"
+    },
+    {
+      "file": "scenario_DX04.json",
+      "sha256": "078b1cb607af"
+    },
+    {
+      "file": "scenario_DX04_AUTHORIZED.json",
+      "sha256": "b6e8cae164ec"
+    },
+    {
+      "file": "scenario_DX04_COMBINED.json",
+      "sha256": "f47794a38982"
+    },
+    {
+      "file": "scenario_DX04_MODE_LOCAL.json",
+      "sha256": "90fc8155b1e6"
+    },
+    {
+      "file": "scenario_DX04_MOTOR.json",
+      "sha256": "fa10b74c1254"
+    },
+    {
+      "file": "scenario_DX05.json",
+      "sha256": "0f3d94297a94"
+    },
+    {
+      "file": "scenario_DX05_INDICATION_STOP.json",
+      "sha256": "32b4ab97d092"
+    },
+    {
+      "file": "scenario_DX05_SAFE_HANDOFF.json",
+      "sha256": "f89dd5ddb9f5"
+    },
+    {
+      "file": "scenario_DX05_TRANSIENT.json",
+      "sha256": "af128a1a3945"
+    },
+    {
+      "file": "scenario_DX06.json",
+      "sha256": "053a34fe5bdc"
+    },
+    {
+      "file": "scenario_DX06_ATS_RESTORE.json",
+      "sha256": "56fe499900bc"
+    },
+    {
+      "file": "scenario_DX06_INTERLOCK_STOP.json",
+      "sha256": "5d2d200f2ce5"
+    },
+    {
+      "file": "scenario_DX06_NORMAL_WAIT.json",
+      "sha256": "df4e29be56fd"
+    },
+    {
+      "file": "scenario_DX06_RESPONSE_A.json",
+      "sha256": "9920a4d79fe8"
+    },
+    {
+      "file": "scenario_DX06_RESPONSE_B.json",
+      "sha256": "a30e112d4b42"
+    },
+    {
+      "file": "scenario_DX06_START_FAILURE_STOP.json",
+      "sha256": "1e4be35579fb"
+    },
+    {
+      "file": "scenario_DX07.json",
+      "sha256": "7cb2fd8c7873"
+    },
+    {
+      "file": "scenario_DX07_FEEDBACK_STOP.json",
+      "sha256": "1e5f962a46ad"
+    },
+    {
+      "file": "scenario_DX07_INDICATOR_PARTIAL.json",
+      "sha256": "ed5c0e7243cb"
+    },
+    {
+      "file": "scenario_DX07_MECHANISM_STOP.json",
+      "sha256": "a6173b9ae8f6"
+    },
+    {
+      "file": "scenario_DX07_POSITION_A.json",
+      "sha256": "191cd0e32d24"
+    },
+    {
+      "file": "scenario_DX07_POSITION_B.json",
+      "sha256": "b049062e88b6"
+    },
+    {
+      "file": "scenario_DX08.json",
+      "sha256": "6ac4aa74ae3a"
+    },
+    {
+      "file": "scenario_DX08_REPLACE_TOOL.json",
+      "sha256": "bf0c92a50ab0"
+    },
+    {
+      "file": "scenario_DX09.json",
+      "sha256": "b46665bb3a9f"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_INSUFFICIENT.json",
+      "sha256": "01d8ae9838e3"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_LOCAL_DEVICE.json",
+      "sha256": "2a32af14d410"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_LONG_SAG.json",
+      "sha256": "b104ba5cfddd"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_NORMAL.json",
+      "sha256": "43aa6707e498"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_SENSITIVE.json",
+      "sha256": "2653f62b9772"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_SHORT_INTERRUPTION.json",
+      "sha256": "2995fd25e41a"
+    },
+    {
+      "file": "scenario_DX09_DYNAMIC_TOLERANT.json",
+      "sha256": "7f3889640a76"
+    },
+    {
+      "file": "scenario_DX09_POWER_QUALITY_EVENT.json",
+      "sha256": "52f137d19994"
+    },
+    {
+      "file": "scenario_DX10.json",
+      "sha256": "e91db94c0064"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_HIGH_SOURCE.json",
+      "sha256": "cca81db5b66a"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_INSUFFICIENT.json",
+      "sha256": "8218c0c0ad52"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_LOW_SOURCE.json",
+      "sha256": "8dafbafb9eac"
+    },
+    {
+      "file": "scenario_DX10_DYNAMIC_NORMAL.json",
+      "sha256": "693a32ae6804"
+    },
+    {
+      "file": "scenario_DX10_EXT_BRANCH_DROP.json",
+      "sha256": "821352e8b4fc"
+    },
+    {
+      "file": "scenario_DX10_EXT_MEASUREMENT_FAULT.json",
+      "sha256": "b88bb5db99f0"
+    },
+    {
+      "file": "scenario_DX11.json",
+      "sha256": "4ff4091193fc"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_INSUFFICIENT.json",
+      "sha256": "b7165d54d59f"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_NORMAL.json",
+      "sha256": "4ba93a8c7534"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_OPEN_POLE.json",
+      "sha256": "df94608c8d7f"
+    },
+    {
+      "file": "scenario_DX11_DYNAMIC_UNBALANCED_LOAD.json",
+      "sha256": "d7054822b2d9"
+    },
+    {
+      "file": "scenario_DX11_EXT_IDEAL_BANK_OPEN_PHASE.json",
+      "sha256": "fcde148622c0"
+    },
+    {
+      "file": "scenario_DX11_EXT_LIGHT_IMBALANCE.json",
+      "sha256": "f62b350e92c2"
+    },
+    {
+      "file": "scenario_DX11_EXT_MEASUREMENT_FAULT.json",
+      "sha256": "4bb617937a65"
+    },
+    {
+      "file": "scenario_DX11_EXT_UPSTREAM_UNVERIFIED.json",
+      "sha256": "fe55b43a6783"
+    },
+    {
+      "file": "scenario_DX12.json",
+      "sha256": "7a4519f44051"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_HIGH_NEUTRAL.json",
+      "sha256": "4ec44c8f3201"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_INSUFFICIENT.json",
+      "sha256": "b5da162d2c00"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_NORMAL.json",
+      "sha256": "0747430af339"
+    },
+    {
+      "file": "scenario_DX12_DYNAMIC_OPEN_NEUTRAL.json",
+      "sha256": "108678ec8f76"
+    },
+    {
+      "file": "scenario_DX12_EXT_MEASUREMENT_DISTORTION.json",
+      "sha256": "7e191d009d32"
+    },
+    {
+      "file": "scenario_DX12_EXT_PHASE_DROP.json",
+      "sha256": "5312599d21c7"
+    },
+    {
+      "file": "scenario_DX13.json",
+      "sha256": "61ee32bfb0fb"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_FAN_FAILED.json",
+      "sha256": "0c51adb03f58"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_INSUFFICIENT.json",
+      "sha256": "4abb6b196d1f"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_NORMAL.json",
+      "sha256": "31148ae2f758"
+    },
+    {
+      "file": "scenario_DX13_DYNAMIC_OVERLOAD.json",
+      "sha256": "d6b325530ffd"
+    },
+    {
+      "file": "scenario_DX13_EXT_AMBIENT_RISE.json",
+      "sha256": "dfef782d8b2c"
+    },
+    {
+      "file": "scenario_DX13_EXT_SENSOR_BIAS.json",
+      "sha256": "8dff9100cd7f"
+    },
+    {
+      "file": "scenario_DX13_EXT_VENTILATION_RESTRICTED.json",
+      "sha256": "00889b8cca21"
+    },
+    {
+      "file": "scenario_DX13_TRANSFORMER_TEMPERATURE.json",
+      "sha256": "5def9d1d952f"
+    },
+    {
+      "file": "scenario_DX14.json",
+      "sha256": "9927cf593b73"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_BULK_HEATING.json",
+      "sha256": "0b9743c76769"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_HIGH_RESISTANCE.json",
+      "sha256": "b3958adeafc1"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_INSUFFICIENT.json",
+      "sha256": "9ee3d0e38e6d"
+    },
+    {
+      "file": "scenario_DX14_DYNAMIC_NORMAL.json",
+      "sha256": "d4c9c86ea9a7"
+    },
+    {
+      "file": "scenario_DX14_EXT_LOCAL_REFERENCE.json",
+      "sha256": "cc5ae78d75f5"
+    },
+    {
+      "file": "scenario_DX14_EXT_MEASUREMENT_CONDITIONS.json",
+      "sha256": "7bb5ee89b9a3"
+    },
+    {
+      "file": "scenario_DX_MODEL_LAB.json",
+      "sha256": "cb9e75cd8fb4"
+    },
+    {
+      "file": "scenario_S1B_T1_BusDead.json",
+      "sha256": "b7236b90cf58"
+    },
+    {
+      "file": "scenario_S1C_T1_FAULT_TRANSFER.json",
+      "sha256": "6d28838a2f64"
+    },
+    {
       "file": "scenario_S1_T1_to_T2.json",
-      "sha256": "d4b06900497c"
+      "sha256": "6dc8c18184c0"
+    },
+    {
+      "file": "scenario_S2B_T4_ATS_CHECK.json",
+      "sha256": "b792d967290f"
     },
     {
       "file": "scenario_S2_T4_to_T3.json",
-      "sha256": "811be1b9e20a"
+      "sha256": "66eb155ead4d"
+    },
+    {
+      "file": "scenario_S3B_GENERATOR_FAIL.json",
+      "sha256": "3c082e67be49"
+    },
+    {
+      "file": "scenario_S3C_ATS_MANUAL.json",
+      "sha256": "9eb028f87ca3"
     },
     {
       "file": "scenario_S3_ATS_backfeed_BUS3.json",
-      "sha256": "3f0baa7fa215"
+      "sha256": "3186a4fefbee"
+    },
+    {
+      "file": "scenario_S4B_PRIORITY_TRANSFER.json",
+      "sha256": "f2de706c364c"
     },
     {
       "file": "scenario_S4_Utility1_Loss.json",
-      "sha256": "3d4054089280"
+      "sha256": "e0dce16927ab"
+    },
+    {
+      "file": "scenario_S5B_LOAD_SHED_TRANSFER.json",
+      "sha256": "306231bdb1a0"
     },
     {
       "file": "scenario_S5_Utility2_Loss.json",
-      "sha256": "10bc44a7cafe"
+      "sha256": "79a5cc6a2f22"
+    },
+    {
+      "file": "scenario_WF1_VIRTUAL_TRUCK.json",
+      "sha256": "030dd3e4be9b"
+    },
+    {
+      "file": "scenario_WF2_VIRTUAL_FIXED.json",
+      "sha256": "8ccdc0b8d7c9"
+    },
+    {
+      "file": "scenario_WF3_VIRTUAL_RING.json",
+      "sha256": "c5b3f86d7069"
+    },
+    {
+      "file": "scenario_WF4_BACKFEED.json",
+      "sha256": "808908b8303c"
+    },
+    {
+      "file": "service-map.json",
+      "sha256": "1f740fbfb791"
+    },
+    {
+      "file": "teaching-measurements.json",
+      "sha256": "de2baff33892"
+    },
+    {
+      "file": "three-phase-training-profiles.json",
+      "sha256": "442852cfc866"
     },
     {
       "file": "topology.v2.json",
-      "sha256": "efbea49ce17b"
+      "sha256": "ff906c5d7681"
+    },
+    {
+      "file": "transformer-training-profiles.json",
+      "sha256": "8799a8f63d23"
     }
   ],
   "scenarios": [
     {
-      "id": "S1_T1_MAINT_TO_T2",
-      "name": "T1检修/退出 → T2转供BUS1 → 恢复",
+      "id": "CA01",
+      "name": "CA01 接地与绝缘资料研判",
       "version": "1.0",
-      "file": "scenario_S1_T1_to_T2.json",
+      "file": "scenario_CA01.json",
+      "aliases": [
+        "course-7b1dfa3a4bf7"
+      ],
+      "publicId": "course-7b1dfa3a4bf7",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA01_B",
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "file": "scenario_CA01_B.json",
+      "aliases": [
+        "course-5966580125cf"
+      ],
+      "publicId": "course-5966580125cf",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA01_C",
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "file": "scenario_CA01_C.json",
+      "aliases": [
+        "course-63ee195f5262"
+      ],
+      "publicId": "course-63ee195f5262",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA01_D",
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "file": "scenario_CA01_D.json",
+      "aliases": [
+        "course-68666c3c71d6"
+      ],
+      "publicId": "course-68666c3c71d6",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA01_E",
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "file": "scenario_CA01_E.json",
+      "aliases": [
+        "course-01f35655c191"
+      ],
+      "publicId": "course-01f35655c191",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA02",
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "file": "scenario_CA02.json",
+      "aliases": [
+        "course-041038fb40e4"
+      ],
+      "publicId": "course-041038fb40e4",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA02_B",
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "file": "scenario_CA02_B.json",
+      "aliases": [
+        "course-a2214834ef97"
+      ],
+      "publicId": "course-a2214834ef97",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA02_C",
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "file": "scenario_CA02_C.json",
+      "aliases": [
+        "course-8d2bfa4d2284"
+      ],
+      "publicId": "course-8d2bfa4d2284",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA02_D",
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "file": "scenario_CA02_D.json",
+      "aliases": [
+        "course-8ecbc9ee07e4"
+      ],
+      "publicId": "course-8ecbc9ee07e4",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA02_E",
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "file": "scenario_CA02_E.json",
+      "aliases": [
+        "course-d1b25223d7bb"
+      ],
+      "publicId": "course-d1b25223d7bb",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA03",
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "file": "scenario_CA03.json",
+      "aliases": [
+        "course-55d49312f450"
+      ],
+      "publicId": "course-55d49312f450",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA03_B",
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "file": "scenario_CA03_B.json",
+      "aliases": [
+        "course-4eac771c825c"
+      ],
+      "publicId": "course-4eac771c825c",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA03_C",
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "file": "scenario_CA03_C.json",
+      "aliases": [
+        "course-e270e7803106"
+      ],
+      "publicId": "course-e270e7803106",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA03_D",
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "file": "scenario_CA03_D.json",
+      "aliases": [
+        "course-967538c2b7d4"
+      ],
+      "publicId": "course-967538c2b7d4",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA03_E",
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "file": "scenario_CA03_E.json",
+      "aliases": [
+        "course-fe118fefbf31"
+      ],
+      "publicId": "course-fe118fefbf31",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA04",
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "file": "scenario_CA04.json",
+      "aliases": [
+        "course-7c6610f547c0"
+      ],
+      "publicId": "course-7c6610f547c0",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA04_B",
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "file": "scenario_CA04_B.json",
+      "aliases": [
+        "course-cf41f65e5d81"
+      ],
+      "publicId": "course-cf41f65e5d81",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA04_C",
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "file": "scenario_CA04_C.json",
+      "aliases": [
+        "course-b2a59b390b31"
+      ],
+      "publicId": "course-b2a59b390b31",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA04_D",
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "file": "scenario_CA04_D.json",
+      "aliases": [
+        "course-45755f813217"
+      ],
+      "publicId": "course-45755f813217",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "CA04_E",
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "file": "scenario_CA04_E.json",
+      "aliases": [
+        "course-a3e9f9d517e9"
+      ],
+      "publicId": "course-a3e9f9d517e9",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX01",
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.1",
+      "file": "scenario_DX01.json",
+      "aliases": [
+        "course-559a1c6a7895"
+      ],
+      "publicId": "course-559a1c6a7895",
+      "family": "DX01",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX01_BOUNDARY_A",
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "file": "scenario_DX01_BOUNDARY_A.json",
+      "aliases": [
+        "course-a4f8e03bf870"
+      ],
+      "publicId": "course-a4f8e03bf870",
+      "family": "DX01",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX01_BOUNDARY_B",
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "file": "scenario_DX01_BOUNDARY_B.json",
+      "aliases": [
+        "course-5a8a18a2b673"
+      ],
+      "publicId": "course-5a8a18a2b673",
+      "family": "DX01",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX01_BRANCH_STOP",
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "file": "scenario_DX01_BRANCH_STOP.json",
+      "aliases": [
+        "course-f8cb4844db78"
+      ],
+      "publicId": "course-f8cb4844db78",
+      "family": "DX01",
+      "courseStepCount": 8,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX01_DISPLAY_ONLY",
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "file": "scenario_DX01_DISPLAY_ONLY.json",
+      "aliases": [
+        "course-dd66d1faf9ce"
+      ],
+      "publicId": "course-dd66d1faf9ce",
+      "family": "DX01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX02",
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.1",
+      "file": "scenario_DX02.json",
+      "aliases": [
+        "course-387132bca14e"
+      ],
+      "publicId": "course-387132bca14e",
+      "family": "DX02",
+      "courseStepCount": 7,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 1,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX02_BRANCH_OPEN",
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "file": "scenario_DX02_BRANCH_OPEN.json",
+      "aliases": [
+        "course-07b113a15cac"
+      ],
+      "publicId": "course-07b113a15cac",
+      "family": "DX02",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX02_DELAY_ONLY",
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "file": "scenario_DX02_DELAY_ONLY.json",
+      "aliases": [
+        "course-b58d653b961f"
+      ],
+      "publicId": "course-b58d653b961f",
+      "family": "DX02",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX02_PUMP",
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "file": "scenario_DX02_PUMP.json",
+      "aliases": [
+        "course-c36ee25b3121"
+      ],
+      "publicId": "course-c36ee25b3121",
+      "family": "DX02",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 1,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX02_SERVICE_RECOVERY",
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "file": "scenario_DX02_SERVICE_RECOVERY.json",
+      "aliases": [
+        "course-5749cb48a54a"
+      ],
+      "publicId": "course-5749cb48a54a",
+      "family": "DX02",
+      "courseStepCount": 7,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 1,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX03",
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "file": "scenario_DX03.json",
+      "aliases": [
+        "course-8977739921c2"
+      ],
+      "publicId": "course-8977739921c2",
+      "family": "DX03",
+      "courseStepCount": 5,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX03_KEY_ACTUAL",
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "file": "scenario_DX03_KEY_ACTUAL.json",
+      "aliases": [
+        "course-e77a25719974"
+      ],
+      "publicId": "course-e77a25719974",
+      "family": "DX03",
+      "courseStepCount": 11,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX03_KEY_RELEASE",
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "file": "scenario_DX03_KEY_RELEASE.json",
+      "aliases": [
+        "course-8882c2be2fa8"
+      ],
+      "publicId": "course-8882c2be2fa8",
+      "family": "DX03",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX03_KEY_STOP",
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "file": "scenario_DX03_KEY_STOP.json",
+      "aliases": [
+        "course-4f94546b5a1c"
+      ],
+      "publicId": "course-4f94546b5a1c",
+      "family": "DX03",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX03_RESET",
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "file": "scenario_DX03_RESET.json",
+      "aliases": [
+        "course-490c4eee9626"
+      ],
+      "publicId": "course-490c4eee9626",
+      "family": "DX03",
+      "courseStepCount": 5,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX03_TAG_STOP",
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "file": "scenario_DX03_TAG_STOP.json",
+      "aliases": [
+        "course-8f428c43214a"
+      ],
+      "publicId": "course-8f428c43214a",
+      "family": "DX03",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX04",
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.1",
+      "file": "scenario_DX04.json",
+      "aliases": [
+        "course-2d2bd18981b5"
+      ],
+      "publicId": "course-2d2bd18981b5",
+      "family": "DX04",
+      "courseStepCount": 47,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX04_AUTHORIZED",
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "file": "scenario_DX04_AUTHORIZED.json",
+      "aliases": [
+        "course-61feaaf7ae5b"
+      ],
+      "publicId": "course-61feaaf7ae5b",
+      "family": "DX04",
+      "courseStepCount": 43,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX04_COMBINED",
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "file": "scenario_DX04_COMBINED.json",
+      "aliases": [
+        "course-1213d4bd42d5"
+      ],
+      "publicId": "course-1213d4bd42d5",
+      "family": "DX04",
+      "courseStepCount": 47,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX04_MODE_LOCAL",
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "file": "scenario_DX04_MODE_LOCAL.json",
+      "aliases": [
+        "course-124d4dc02633"
+      ],
+      "publicId": "course-124d4dc02633",
+      "family": "DX04",
+      "courseStepCount": 11,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX04_MOTOR",
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "file": "scenario_DX04_MOTOR.json",
+      "aliases": [
+        "course-5b5da118cb52"
+      ],
+      "publicId": "course-5b5da118cb52",
+      "family": "DX04",
+      "courseStepCount": 43,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX05",
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.1",
+      "file": "scenario_DX05.json",
+      "aliases": [
+        "course-6661b48f544b"
+      ],
+      "publicId": "course-6661b48f544b",
+      "family": "DX05",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX05_INDICATION_STOP",
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.0",
+      "file": "scenario_DX05_INDICATION_STOP.json",
+      "aliases": [
+        "course-0e6fafaf40b7"
+      ],
+      "publicId": "course-0e6fafaf40b7",
+      "family": "DX05",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX05_SAFE_HANDOFF",
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.0",
+      "file": "scenario_DX05_SAFE_HANDOFF.json",
+      "aliases": [
+        "course-101855a6a760"
+      ],
+      "publicId": "course-101855a6a760",
+      "family": "DX05",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX05_TRANSIENT",
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.0",
+      "file": "scenario_DX05_TRANSIENT.json",
+      "aliases": [
+        "course-e4e11744cab8"
+      ],
+      "publicId": "course-e4e11744cab8",
+      "family": "DX05",
+      "courseStepCount": 5,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX06",
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.1",
+      "file": "scenario_DX06.json",
+      "aliases": [
+        "course-7b96f0f66ea0"
+      ],
+      "publicId": "course-7b96f0f66ea0",
+      "family": "DX06",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX06_ATS_RESTORE",
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "file": "scenario_DX06_ATS_RESTORE.json",
+      "aliases": [
+        "course-46a85dcefe52"
+      ],
+      "publicId": "course-46a85dcefe52",
+      "family": "DX06",
+      "courseStepCount": 18,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX06_INTERLOCK_STOP",
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "file": "scenario_DX06_INTERLOCK_STOP.json",
+      "aliases": [
+        "course-ba5521d8f89a"
+      ],
+      "publicId": "course-ba5521d8f89a",
+      "family": "DX06",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX06_NORMAL_WAIT",
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "file": "scenario_DX06_NORMAL_WAIT.json",
+      "aliases": [
+        "course-3c03104e9c52"
+      ],
+      "publicId": "course-3c03104e9c52",
+      "family": "DX06",
+      "courseStepCount": 26,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX06_RESPONSE_A",
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "file": "scenario_DX06_RESPONSE_A.json",
+      "aliases": [
+        "course-43248ce6f5c8"
+      ],
+      "publicId": "course-43248ce6f5c8",
+      "family": "DX06",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX06_RESPONSE_B",
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "file": "scenario_DX06_RESPONSE_B.json",
+      "aliases": [
+        "course-095debcea248"
+      ],
+      "publicId": "course-095debcea248",
+      "family": "DX06",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX06_START_FAILURE_STOP",
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "file": "scenario_DX06_START_FAILURE_STOP.json",
+      "aliases": [
+        "course-506569156a85"
+      ],
+      "publicId": "course-506569156a85",
+      "family": "DX06",
+      "courseStepCount": 11,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX07",
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.1",
+      "file": "scenario_DX07.json",
+      "aliases": [
+        "course-fa2e96f9a2f9"
+      ],
+      "publicId": "course-fa2e96f9a2f9",
+      "family": "DX07",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX07_FEEDBACK_STOP",
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "file": "scenario_DX07_FEEDBACK_STOP.json",
+      "aliases": [
+        "course-5001b51c8e73"
+      ],
+      "publicId": "course-5001b51c8e73",
+      "family": "DX07",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX07_INDICATOR_PARTIAL",
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "file": "scenario_DX07_INDICATOR_PARTIAL.json",
+      "aliases": [
+        "course-e302cf29cd65"
+      ],
+      "publicId": "course-e302cf29cd65",
+      "family": "DX07",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX07_MECHANISM_STOP",
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "file": "scenario_DX07_MECHANISM_STOP.json",
+      "aliases": [
+        "course-195194fb827f"
+      ],
+      "publicId": "course-195194fb827f",
+      "family": "DX07",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX07_POSITION_A",
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "file": "scenario_DX07_POSITION_A.json",
+      "aliases": [
+        "course-68177bee067a"
+      ],
+      "publicId": "course-68177bee067a",
+      "family": "DX07",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX07_POSITION_B",
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "file": "scenario_DX07_POSITION_B.json",
+      "aliases": [
+        "course-c65be85e4431"
+      ],
+      "publicId": "course-c65be85e4431",
+      "family": "DX07",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX08",
+      "name": "DX08 指示与检测工具状态核对",
+      "version": "1.1",
+      "file": "scenario_DX08.json",
+      "aliases": [
+        "course-72a2b7bfe302"
+      ],
+      "publicId": "course-72a2b7bfe302",
+      "family": "DX08",
+      "courseStepCount": 30,
+      "prerequisites": [
+        "WF2"
+      ],
+      "objectiveCount": 3,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "检测结果的可信度需要核验。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX08_REPLACE_TOOL",
+      "name": "DX08 指示与检测工具状态核对",
+      "version": "1.0",
+      "file": "scenario_DX08_REPLACE_TOOL.json",
+      "aliases": [
+        "course-118d8769d94e"
+      ],
+      "publicId": "course-118d8769d94e",
+      "family": "DX08",
+      "courseStepCount": 30,
+      "prerequisites": [
+        "WF2"
+      ],
+      "objectiveCount": 3,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "检测结果的可信度需要核验。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.1",
+      "file": "scenario_DX09.json",
+      "aliases": [
+        "course-55a645a55aa5"
+      ],
+      "publicId": "course-55a645a55aa5",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_DYNAMIC_INSUFFICIENT",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_DYNAMIC_INSUFFICIENT.json",
+      "aliases": [
+        "course-88e8f9ea3b8a"
+      ],
+      "publicId": "course-88e8f9ea3b8a",
+      "family": "DX09",
+      "courseStepCount": 33,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_DYNAMIC_LOCAL_DEVICE",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_DYNAMIC_LOCAL_DEVICE.json",
+      "aliases": [
+        "course-bf356aa650cc"
+      ],
+      "publicId": "course-bf356aa650cc",
+      "family": "DX09",
+      "courseStepCount": 34,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_DYNAMIC_LONG_SAG",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_DYNAMIC_LONG_SAG.json",
+      "aliases": [
+        "course-43c92c06bb47"
+      ],
+      "publicId": "course-43c92c06bb47",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_DYNAMIC_NORMAL",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_DYNAMIC_NORMAL.json",
+      "aliases": [
+        "course-56172a248922"
+      ],
+      "publicId": "course-56172a248922",
+      "family": "DX09",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_DYNAMIC_SENSITIVE",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_DYNAMIC_SENSITIVE.json",
+      "aliases": [
+        "course-f4a87d42c06f"
+      ],
+      "publicId": "course-f4a87d42c06f",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_DYNAMIC_SHORT_INTERRUPTION",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_DYNAMIC_SHORT_INTERRUPTION.json",
+      "aliases": [
+        "course-4c1dd82a032a"
+      ],
+      "publicId": "course-4c1dd82a032a",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_DYNAMIC_TOLERANT",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_DYNAMIC_TOLERANT.json",
+      "aliases": [
+        "course-59cd97047416"
+      ],
+      "publicId": "course-59cd97047416",
+      "family": "DX09",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX09_RECORDS",
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "file": "scenario_DX09_POWER_QUALITY_EVENT.json",
+      "aliases": [
+        "course-98960aaf97ef"
+      ],
+      "publicId": "course-98960aaf97ef",
+      "family": "DX09",
+      "courseStepCount": 0,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": false
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX10",
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.1",
+      "file": "scenario_DX10.json",
+      "aliases": [
+        "course-5116d0317706"
+      ],
+      "publicId": "course-5116d0317706",
+      "family": "DX10",
+      "courseStepCount": 57,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX10_DYNAMIC_HIGH_SOURCE",
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "file": "scenario_DX10_DYNAMIC_HIGH_SOURCE.json",
+      "aliases": [
+        "course-b012fce00b86"
+      ],
+      "publicId": "course-b012fce00b86",
+      "family": "DX10",
+      "courseStepCount": 57,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX10_DYNAMIC_INSUFFICIENT",
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "file": "scenario_DX10_DYNAMIC_INSUFFICIENT.json",
+      "aliases": [
+        "course-91e898496bf7"
+      ],
+      "publicId": "course-91e898496bf7",
+      "family": "DX10",
+      "courseStepCount": 52,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX10_DYNAMIC_LOW_SOURCE",
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "file": "scenario_DX10_DYNAMIC_LOW_SOURCE.json",
+      "aliases": [
+        "course-0d663f503986"
+      ],
+      "publicId": "course-0d663f503986",
+      "family": "DX10",
+      "courseStepCount": 57,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX10_DYNAMIC_NORMAL",
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "file": "scenario_DX10_DYNAMIC_NORMAL.json",
+      "aliases": [
+        "course-0e2b75a5595c"
+      ],
+      "publicId": "course-0e2b75a5595c",
+      "family": "DX10",
+      "courseStepCount": 26,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX10_EXT_BRANCH_DROP",
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "file": "scenario_DX10_EXT_BRANCH_DROP.json",
+      "aliases": [
+        "course-c9ace7d8698f"
+      ],
+      "publicId": "course-c9ace7d8698f",
+      "family": "DX10",
+      "courseStepCount": 48,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX10_EXT_MEASUREMENT_FAULT",
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "file": "scenario_DX10_EXT_MEASUREMENT_FAULT.json",
+      "aliases": [
+        "course-d4d3c7184f8c"
+      ],
+      "publicId": "course-d4d3c7184f8c",
+      "family": "DX10",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.1",
+      "file": "scenario_DX11.json",
+      "aliases": [
+        "course-3c6e58531255"
+      ],
+      "publicId": "course-3c6e58531255",
+      "family": "DX11",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_DYNAMIC_INSUFFICIENT",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_DYNAMIC_INSUFFICIENT.json",
+      "aliases": [
+        "course-8e65f6326742"
+      ],
+      "publicId": "course-8e65f6326742",
+      "family": "DX11",
+      "courseStepCount": 51,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_DYNAMIC_NORMAL",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_DYNAMIC_NORMAL.json",
+      "aliases": [
+        "course-a90529937b08"
+      ],
+      "publicId": "course-a90529937b08",
+      "family": "DX11",
+      "courseStepCount": 25,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_DYNAMIC_OPEN_POLE",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_DYNAMIC_OPEN_POLE.json",
+      "aliases": [
+        "course-280f74cd8229"
+      ],
+      "publicId": "course-280f74cd8229",
+      "family": "DX11",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_DYNAMIC_UNBALANCED_LOAD",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_DYNAMIC_UNBALANCED_LOAD.json",
+      "aliases": [
+        "course-aeca16d07533"
+      ],
+      "publicId": "course-aeca16d07533",
+      "family": "DX11",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_EXT_IDEAL_BANK_OPEN_PHASE",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_EXT_IDEAL_BANK_OPEN_PHASE.json",
+      "aliases": [
+        "course-73701c7cffdd"
+      ],
+      "publicId": "course-73701c7cffdd",
+      "family": "DX11",
+      "courseStepCount": 53,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_EXT_LIGHT_IMBALANCE",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_EXT_LIGHT_IMBALANCE.json",
+      "aliases": [
+        "course-e82bbc176d59"
+      ],
+      "publicId": "course-e82bbc176d59",
+      "family": "DX11",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_EXT_MEASUREMENT_FAULT",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_EXT_MEASUREMENT_FAULT.json",
+      "aliases": [
+        "course-681ac968578f"
+      ],
+      "publicId": "course-681ac968578f",
+      "family": "DX11",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX11_EXT_UPSTREAM_UNVERIFIED",
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "file": "scenario_DX11_EXT_UPSTREAM_UNVERIFIED.json",
+      "aliases": [
+        "course-6ad0824acb0d"
+      ],
+      "publicId": "course-6ad0824acb0d",
+      "family": "DX11",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX12",
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.1",
+      "file": "scenario_DX12.json",
+      "aliases": [
+        "course-98ab7d8fdf3f"
+      ],
+      "publicId": "course-98ab7d8fdf3f",
+      "family": "DX12",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX12_DYNAMIC_HIGH_NEUTRAL",
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "file": "scenario_DX12_DYNAMIC_HIGH_NEUTRAL.json",
+      "aliases": [
+        "course-cd549edfd4ca"
+      ],
+      "publicId": "course-cd549edfd4ca",
+      "family": "DX12",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX12_DYNAMIC_INSUFFICIENT",
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "file": "scenario_DX12_DYNAMIC_INSUFFICIENT.json",
+      "aliases": [
+        "course-1cbbbc043696"
+      ],
+      "publicId": "course-1cbbbc043696",
+      "family": "DX12",
+      "courseStepCount": 51,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX12_DYNAMIC_NORMAL",
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "file": "scenario_DX12_DYNAMIC_NORMAL.json",
+      "aliases": [
+        "course-01c5ac28d91d"
+      ],
+      "publicId": "course-01c5ac28d91d",
+      "family": "DX12",
+      "courseStepCount": 25,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX12_DYNAMIC_OPEN_NEUTRAL",
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "file": "scenario_DX12_DYNAMIC_OPEN_NEUTRAL.json",
+      "aliases": [
+        "course-089f202ed7dc"
+      ],
+      "publicId": "course-089f202ed7dc",
+      "family": "DX12",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX12_EXT_MEASUREMENT_DISTORTION",
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "file": "scenario_DX12_EXT_MEASUREMENT_DISTORTION.json",
+      "aliases": [
+        "course-5179be17ef4a"
+      ],
+      "publicId": "course-5179be17ef4a",
+      "family": "DX12",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX12_EXT_PHASE_DROP",
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "file": "scenario_DX12_EXT_PHASE_DROP.json",
+      "aliases": [
+        "course-75f52d151d74"
+      ],
+      "publicId": "course-75f52d151d74",
+      "family": "DX12",
+      "courseStepCount": 48,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.1",
+      "file": "scenario_DX13.json",
+      "aliases": [
+        "course-12a7aad5630a"
+      ],
+      "publicId": "course-12a7aad5630a",
+      "family": "DX13",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_DYNAMIC_FAN_FAILED",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_DYNAMIC_FAN_FAILED.json",
+      "aliases": [
+        "course-65ac62c65019"
+      ],
+      "publicId": "course-65ac62c65019",
+      "family": "DX13",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_DYNAMIC_INSUFFICIENT",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_DYNAMIC_INSUFFICIENT.json",
+      "aliases": [
+        "course-991b8f6c0123"
+      ],
+      "publicId": "course-991b8f6c0123",
+      "family": "DX13",
+      "courseStepCount": 34,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_DYNAMIC_NORMAL",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_DYNAMIC_NORMAL.json",
+      "aliases": [
+        "course-b351ce7af163"
+      ],
+      "publicId": "course-b351ce7af163",
+      "family": "DX13",
+      "courseStepCount": 8,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_DYNAMIC_OVERLOAD",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_DYNAMIC_OVERLOAD.json",
+      "aliases": [
+        "course-b5b41f6df1f0"
+      ],
+      "publicId": "course-b5b41f6df1f0",
+      "family": "DX13",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_EXT_AMBIENT_RISE",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_EXT_AMBIENT_RISE.json",
+      "aliases": [
+        "course-dcbbb122cf10"
+      ],
+      "publicId": "course-dcbbb122cf10",
+      "family": "DX13",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_EXT_SENSOR_BIAS",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_EXT_SENSOR_BIAS.json",
+      "aliases": [
+        "course-71b954599115"
+      ],
+      "publicId": "course-71b954599115",
+      "family": "DX13",
+      "courseStepCount": 36,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_EXT_VENTILATION_RESTRICTED",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_EXT_VENTILATION_RESTRICTED.json",
+      "aliases": [
+        "course-a721cf08afd1"
+      ],
+      "publicId": "course-a721cf08afd1",
+      "family": "DX13",
+      "courseStepCount": 51,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX13_RECORDS",
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "file": "scenario_DX13_TRANSFORMER_TEMPERATURE.json",
+      "aliases": [
+        "course-8c4b570c697a"
+      ],
+      "publicId": "course-8c4b570c697a",
+      "family": "DX13",
+      "courseStepCount": 0,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": false
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX14",
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.1",
+      "file": "scenario_DX14.json",
+      "aliases": [
+        "course-c8d2e2ad7e2d"
+      ],
+      "publicId": "course-c8d2e2ad7e2d",
+      "family": "DX14",
+      "courseStepCount": 46,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX14_DYNAMIC_BULK_HEATING",
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "file": "scenario_DX14_DYNAMIC_BULK_HEATING.json",
+      "aliases": [
+        "course-9e80cab934bd"
+      ],
+      "publicId": "course-9e80cab934bd",
+      "family": "DX14",
+      "courseStepCount": 46,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX14_DYNAMIC_HIGH_RESISTANCE",
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "file": "scenario_DX14_DYNAMIC_HIGH_RESISTANCE.json",
+      "aliases": [
+        "course-ab8abbd0fece"
+      ],
+      "publicId": "course-ab8abbd0fece",
+      "family": "DX14",
+      "courseStepCount": 46,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX14_DYNAMIC_INSUFFICIENT",
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "file": "scenario_DX14_DYNAMIC_INSUFFICIENT.json",
+      "aliases": [
+        "course-9ad0d69272eb"
+      ],
+      "publicId": "course-9ad0d69272eb",
+      "family": "DX14",
+      "courseStepCount": 34,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX14_DYNAMIC_NORMAL",
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "file": "scenario_DX14_DYNAMIC_NORMAL.json",
+      "aliases": [
+        "course-00e7d32119c6"
+      ],
+      "publicId": "course-00e7d32119c6",
+      "family": "DX14",
+      "courseStepCount": 8,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX14_EXT_LOCAL_REFERENCE",
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "file": "scenario_DX14_EXT_LOCAL_REFERENCE.json",
+      "aliases": [
+        "course-6f8ff7c03ae4"
+      ],
+      "publicId": "course-6f8ff7c03ae4",
+      "family": "DX14",
+      "courseStepCount": 54,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX14_EXT_MEASUREMENT_CONDITIONS",
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "file": "scenario_DX14_EXT_MEASUREMENT_CONDITIONS.json",
+      "aliases": [
+        "course-5f4ffa76e778"
+      ],
+      "publicId": "course-5f4ffa76e778",
+      "family": "DX14",
+      "courseStepCount": 39,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明"
+    },
+    {
+      "id": "DX_MODEL_LAB",
+      "name": "虚拟测量实验室（模型边界演示）",
+      "version": "1.0",
+      "file": "scenario_DX_MODEL_LAB.json",
+      "aliases": [
+        "course-c8ddc636748f"
+      ],
+      "publicId": "course-c8ddc636748f",
+      "family": "DX_MODEL_LAB",
+      "courseStepCount": 0,
+      "prerequisites": [],
+      "objectiveCount": 0,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": false
+      },
+      "difficulty": 1,
+      "description": "用于观察虚拟录波、四区独立温度、理想电阻三相和局部连接温度的模型边界。全部数值均为VIRTUAL_TEACHING_SETTING，不代表现场设备读数、变压器原厂参数或完整寻障课程。可在监视面板操作真实断路器，观察对应母线失电后的教学温度变化。",
+      "source": "teaching"
+    },
+    {
+      "id": "S1B_T1_BUS_DEAD",
+      "name": "T1 检修 · 母线停电",
+      "version": "1.0",
+      "file": "scenario_S1B_T1_BusDead.json",
+      "aliases": [
+        "S1B_T1_MAINT_BUS_DEAD"
+      ],
+      "publicId": "S1B_T1_BUS_DEAD",
+      "family": "S1_T1_MAINT_TO_T2",
+      "courseStepCount": 9,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "单台变压器计划检修且 BUS1 母线停电：隔离 1AA0、退出电容柜、确认所有电源断开、母线双确认、切除 L2 大负荷、10kV 隔离接地、恢复 1AA0 与负荷。电容/抽屉为教学确认，不改变一次拓扑。",
+      "source": "teaching"
+    },
+    {
+      "id": "S1C_T1_FAULT_TRANSFER",
+      "name": "T1 故障跳闸 → T2 转供 BUS1（教学）",
+      "version": "1.0",
+      "file": "scenario_S1C_T1_FAULT_TRANSFER.json",
+      "aliases": [],
+      "publicId": "S1C_T1_FAULT_TRANSFER",
+      "family": "S1_T1_MAINT_TO_T2",
+      "courseStepCount": 4,
+      "prerequisites": [],
       "objectiveCount": 3,
       "deviceIds": [
         "1AA0",
@@ -55,13 +5264,135 @@
         "4AA0",
         "4AA4",
         "4AA6"
-      ]
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "保护脱扣后先确认故障、隔离 1AA0，再经 1AA5/2AA5 转供；不直接合闸，不伪造故障已清除。",
+      "source": "teaching"
+    },
+    {
+      "id": "S1_T1_MAINT_TO_T2",
+      "name": "T1 检修 → T2 转供",
+      "version": "1.0",
+      "file": "scenario_S1_T1_to_T2.json",
+      "aliases": [],
+      "publicId": "S1_T1_MAINT_TO_T2",
+      "family": "S1_T1_MAINT_TO_T2",
+      "courseStepCount": 7,
+      "prerequisites": [],
+      "objectiveCount": 5,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "模拟 T1 变压器计划检修场景，学习断路器隔离、联络投入和母线转供及恢复操作流程。",
+      "source": "teaching"
+    },
+    {
+      "id": "S2B_T4_ATS_CHECK",
+      "name": "T4 检修 + ATS 常用源核对 → T3 转供 BUS4（教学）",
+      "version": "1.0",
+      "file": "scenario_S2B_T4_ATS_CHECK.json",
+      "aliases": [],
+      "publicId": "S2B_T4_ATS_CHECK",
+      "family": "S2_T4_MAINT_TO_T3",
+      "courseStepCount": 5,
+      "prerequisites": [],
+      "objectiveCount": 3,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "转供前先核对 ATS 输出与 4AA4，避免母联与 ATS 双路径闭环；再隔离 4AA0 并合 3AA6/4AA6。",
+      "source": "teaching"
     },
     {
       "id": "S2_T4_MAINT_TO_T3",
-      "name": "T4检修/退出 → T3通过母联转供BUS4 → 恢复",
+      "name": "T4 检修 → T3 转供",
       "version": "1.0",
       "file": "scenario_S2_T4_to_T3.json",
+      "aliases": [],
+      "publicId": "S2_T4_MAINT_TO_T3",
+      "family": "S2_T4_MAINT_TO_T3",
+      "courseStepCount": 12,
+      "prerequisites": [],
+      "objectiveCount": 5,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "模拟 T4 变压器检修场景，包含 LOTO 挂牌/摘牌操作和南侧母联转供。",
+      "source": "teaching"
+    },
+    {
+      "id": "S3B_GENERATOR_FAIL",
+      "name": "两路市电全失 + 油机启动失败（教学）",
+      "version": "1.0",
+      "file": "scenario_S3B_GENERATOR_FAIL.json",
+      "aliases": [],
+      "publicId": "S3B_GENERATOR_FAIL",
+      "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "courseStepCount": 6,
+      "prerequisites": [],
       "objectiveCount": 3,
       "deviceIds": [
         "1AA0",
@@ -75,13 +5406,61 @@
         "4AA0",
         "4AA4",
         "4AA6"
-      ]
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "油机不就绪时不投 3AA8/ATS 输出；保 UPS/EPS 与 L0/L1，切 L2，记录续航并上报。",
+      "source": "teaching"
+    },
+    {
+      "id": "S3C_ATS_MANUAL",
+      "name": "两路失电 + ATS 手动/旁路核对（教学）",
+      "version": "1.0",
+      "file": "scenario_S3C_ATS_MANUAL.json",
+      "aliases": [],
+      "publicId": "S3C_ATS_MANUAL",
+      "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "courseStepCount": 7,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "按手动方式选源、确认 BBM、合输出；退出反送后再恢复 3AA0。",
+      "source": "teaching"
     },
     {
       "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
-      "name": "两路市电全失 → 油机启动 → ATS反送BUS3 → 市电恢复回切",
+      "name": "双路失电 → 油机 ATS 反送",
       "version": "1.0",
       "file": "scenario_S3_ATS_backfeed_BUS3.json",
+      "aliases": [
+        "S3_ATS_BACKFEED_BUS3"
+      ],
+      "publicId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "courseStepCount": 14,
+      "prerequisites": [],
       "objectiveCount": 4,
       "deviceIds": [
         "1AA0",
@@ -94,15 +5473,104 @@
         "3AA8",
         "4AA0",
         "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 5,
+      "description": "双路市电失压后，通过柴油发电机 ATS 反送恢复 BUS3 供电，市电恢复后回切。",
+      "source": "teaching"
+    },
+    {
+      "id": "S4B_PRIORITY_TRANSFER",
+      "name": "市电 I 失电：先保 BUS3 再转 BUS1（教学）",
+      "version": "1.0",
+      "file": "scenario_S4B_PRIORITY_TRANSFER.json",
+      "aliases": [],
+      "publicId": "S4B_PRIORITY_TRANSFER",
+      "family": "S4_UTILITY1_LOSS",
+      "courseStepCount": 5,
+      "prerequisites": [],
+      "objectiveCount": 5,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
         "4AA6"
-      ]
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "优先级转供：先隔离 3AA0 并保 BUS3（消防/高区/IT），再隔离 1AA0 转 BUS1。",
+      "source": "teaching"
     },
     {
       "id": "S4_UTILITY1_LOSS",
-      "name": "市电I停电处理（1#/3#变压器转供）",
-      "version": "1.0",
+      "name": "市电I停电处理",
+      "version": "2.0",
       "file": "scenario_S4_Utility1_Loss.json",
-      "objectiveCount": 4,
+      "aliases": [],
+      "publicId": "S4_UTILITY1_LOSS",
+      "family": "S4_UTILITY1_LOSS",
+      "courseStepCount": 26,
+      "prerequisites": [],
+      "objectiveCount": 13,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "市电 I 停电处理：隔离、南北联络转供、虚拟支路复电检查、来电通知与回切。",
+      "source": "teaching"
+    },
+    {
+      "id": "S5B_LOAD_SHED_TRANSFER",
+      "name": "市电 II 失电：先减载再双转供（教学）",
+      "version": "1.0",
+      "file": "scenario_S5B_LOAD_SHED_TRANSFER.json",
+      "aliases": [],
+      "publicId": "S5B_LOAD_SHED_TRANSFER",
+      "family": "S5_UTILITY2_LOSS",
+      "courseStepCount": 6,
+      "prerequisites": [],
+      "objectiveCount": 5,
       "deviceIds": [
         "1AA0",
         "1AA5",
@@ -115,13 +5583,64 @@
         "4AA0",
         "4AA4",
         "4AA6"
-      ]
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "T1 容量最小：先切 L2 保 L0/L1，再隔离 2AA0/4AA0 并分别转供 BUS2/BUS4；持续监视过载。",
+      "source": "teaching"
     },
     {
       "id": "S5_UTILITY2_LOSS",
-      "name": "市电II停电处理（2#/4#变压器转供）",
-      "version": "1.0",
+      "name": "市电II停电处理",
+      "version": "2.0",
       "file": "scenario_S5_Utility2_Loss.json",
+      "aliases": [],
+      "publicId": "S5_UTILITY2_LOSS",
+      "family": "S5_UTILITY2_LOSS",
+      "courseStepCount": 24,
+      "prerequisites": [],
+      "objectiveCount": 12,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "市电 II 停电处理：隔离、南北联络转供、虚拟支路复电检查、来电通知与回切。",
+      "source": "teaching"
+    },
+    {
+      "id": "WF1_VIRTUAL_TRUCK",
+      "name": "WF1 虚拟手车柜：授权隔离、验电接地与复电",
+      "version": "1.0",
+      "file": "scenario_WF1_VIRTUAL_TRUCK.json",
+      "aliases": [],
+      "publicId": "WF1_VIRTUAL_TRUCK",
+      "family": "WF1_VIRTUAL_TRUCK",
+      "courseStepCount": 36,
+      "prerequisites": [],
       "objectiveCount": 4,
       "deviceIds": [
         "1AA0",
@@ -134,8 +5653,135 @@
         "3AA8",
         "4AA0",
         "4AA4",
-        "4AA6"
-      ]
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "独立虚拟手车接点、教学地刀和隔室作业全流程；不把高压机构当作MT32抽架。逐动作授权、捕获钥匙、人员退出后撤地恢复。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验"
+    },
+    {
+      "id": "WF2_VIRTUAL_FIXED",
+      "name": "WF2 虚拟固定隔离柜：验电、便携接地与复电",
+      "version": "1.0",
+      "file": "scenario_WF2_VIRTUAL_FIXED.json",
+      "aliases": [],
+      "publicId": "WF2_VIRTUAL_FIXED",
+      "family": "WF2_VIRTUAL_FIXED",
+      "courseStepCount": 38,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "独立固定隔离及分相便携接地全流程；含逐动作授权、钥匙转移、隔室人员退出和恢复供电。全部为虚拟教学，不作为现场操作票。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验"
+    },
+    {
+      "id": "WF3_VIRTUAL_RING",
+      "name": "WF3 虚拟环网柜：负荷隔离、地刀与隔室",
+      "version": "1.0",
+      "file": "scenario_WF3_VIRTUAL_RING.json",
+      "aliases": [],
+      "publicId": "WF3_VIRTUAL_RING",
+      "family": "WF3_VIRTUAL_RING",
+      "courseStepCount": 28,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 4,
+      "description": "仅对明确具负荷开断能力的教学隔离开关允许带主开关合位分断；保留地刀/门/验电关系及完整恢复，不推广到普通固定开关。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验"
+    },
+    {
+      "id": "WF4_BACKFEED",
+      "name": "WF4 多路径反送与多点作业：限定目标复电",
+      "version": "1.0",
+      "file": "scenario_WF4_BACKFEED.json",
+      "aliases": [],
+      "publicId": "WF4_BACKFEED",
+      "family": "WF4_BACKFEED",
+      "courseStepCount": 135,
+      "prerequisites": [],
+      "objectiveCount": 8,
+      "deviceIds": [
+        "1AA0",
+        "1AA5",
+        "2AA0",
+        "2AA5",
+        "3AA0",
+        "3AA6",
+        "3AA7",
+        "3AA8",
+        "4AA0",
+        "4AA4",
+        "4AA6",
+        "VBR_1AA10",
+        "VBR_1AA4",
+        "VBR_2AA4",
+        "VBR_3AA4",
+        "VBR_4AA4"
+      ],
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 5,
+      "description": "母联T2、油机ATS及双向教学变压器多源路径；两区域验电/多点接地/不同隔室作业。终点仅恢复cart/fixed目标供电并退出ATS反送：3AA0保持已分闸分离，ATS保留应急选择但输出断开，BUS3水泵支路保留中断，不宣称现场全场原方式恢复。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验"
     }
   ]
 }

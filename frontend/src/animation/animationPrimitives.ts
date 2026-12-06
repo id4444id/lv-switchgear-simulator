@@ -4,6 +4,7 @@
  */
 
 import * as THREE from 'three';
+import { getSimBridge } from '../bridge';
 
 // ============ 类型定义 ============
 
@@ -11,6 +12,7 @@ export type EasingType = 'linear' | 'easeInOut' | 'easeOutBack' | 'easeInOutCubi
 
 export interface AnimateOptions {
     duration: number;
+    signal?: AbortSignal;
     easing?: EasingType;
     onUpdate?: () => void;
 }
@@ -44,11 +46,20 @@ export function tween(
     updater: (value: number) => void
 ): Promise<void> {
     return new Promise((resolve) => {
+        const bridge = getSimBridge();
+        const epoch = bridge.getOperationEpoch();
         const startTime = performance.now();
         const easing = easingFunctions[options.easing || 'easeInOut'];
         const duration = options.duration;
 
         function animate() {
+            // 未提交的按钮/机构演出在会话中断时取消，不能在后台继续运动。
+            if (options.signal?.aborted) { resolve(); return; }
+            if (bridge.isPaused() || bridge.getOperationEpoch() !== epoch) {
+                updater(from);
+                resolve();
+                return;
+            }
             const elapsed = performance.now() - startTime;
             const progress = Math.min(elapsed / duration, 1);
             const easedProgress = easing(progress);
@@ -71,8 +82,13 @@ export function tween(
 /**
  * 延迟函数
  */
-export function delay(ms: number): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, ms));
+export function delay(ms: number, signal?: AbortSignal): Promise<void> {
+    return new Promise(resolve => {
+        if (signal?.aborted) { resolve(); return; }
+        const complete = () => { clearTimeout(timer); signal?.removeEventListener('abort', complete); resolve(); };
+        const timer = setTimeout(complete, ms);
+        signal?.addEventListener('abort', complete, { once: true });
+    });
 }
 
 // ============ Three.js 特化动画 ============
@@ -170,7 +186,7 @@ export async function animateRotation(
         const segmentDuration = options.duration / (keyframes.length - 1);
 
         for (let i = 0; i < keyframes.length - 1; i++) {
-            await tween(keyframes[i], keyframes[i + 1], { duration: segmentDuration, easing: options.easing }, (v) => {
+            await tween(keyframes[i], keyframes[i + 1], { duration: segmentDuration, easing: options.easing, signal: options.signal }, (v) => {
                 object.rotation[axis] = v;
             });
         }
@@ -218,7 +234,7 @@ export async function playFailureFlash(
  */
 export async function playFailureShake(
     object: THREE.Object3D | null,
-    options?: { intensity?: number; duration?: number }
+    options?: { intensity?: number; duration?: number; signal?: AbortSignal }
 ): Promise<void> {
     if (!object) return;
 
@@ -230,12 +246,12 @@ export async function playFailureShake(
     const segmentDuration = duration / keyframes.length;
 
     for (let i = 0; i < keyframes.length - 1; i++) {
-        await tween(keyframes[i], keyframes[i + 1], { duration: segmentDuration, easing: 'linear' }, (v) => {
+        await tween(keyframes[i], keyframes[i + 1], { duration: segmentDuration, easing: 'linear', signal: options?.signal }, (v) => {
             object.position.x = originalX + v;
         });
     }
 
-    object.position.x = originalX;
+    if (!options?.signal?.aborted) object.position.x = originalX;
 }
 
 // ============ 音效播放 (委托给 SoundManager) ============

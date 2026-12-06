@@ -1,438 +1,69 @@
-/**
- * ActionRegistry - 动画映射注册表
- * 定义每种 ActionType 对应的动画序列
- */
-
-import * as THREE from 'three';
+import type * as THREE from 'three';
 import type { ActionType } from '../types';
-import {
-    animateScale,
-    animateEmissive,
-    animateOpacity,
-    animatePosition,
-    animateRotation,
-    playFailureFlash,
-    playFailureShake,
-    playSound,
-    delay,
-    SOUNDS,
-} from './animationPrimitives';
+import { animateScale, playFailureShake, playSound, SOUNDS } from './animationPrimitives';
 
-// ============ 类型定义 ============
-
-/**
- * 动画 Refs - 由组件提供，用于动画操作
- */
 export interface ActionRefs {
-    // 断路器相关
-    offButton?: THREE.Mesh | null;
-    onButton?: THREE.Mesh | null;
-    statusIndicator?: THREE.Mesh | null;
-    chargeHandle?: THREE.Mesh | null;
-
-    // LOTO 相关
-    lotoTag?: THREE.Mesh | null;
-    lockMesh?: THREE.Mesh | null;
-
-    // 旋转开关相关
-    rotaryHandle?: THREE.Object3D | null;
-
-    // 柜体相关
-    cabinet?: THREE.Object3D | null;
-    drawer?: THREE.Object3D | null;
-
-    // ATS 相关
-    atsSwitch?: THREE.Object3D | null;
-    outputIndicator?: THREE.Mesh | null;
-
-    // 通用
-    root?: THREE.Object3D | null;
+    offButton?: THREE.Mesh | null; onButton?: THREE.Mesh | null; statusIndicator?: THREE.Mesh | null;
+    chargeHandle?: THREE.Mesh | null; lotoTag?: THREE.Mesh | null; lockMesh?: THREE.Mesh | null;
+    rotaryHandle?: THREE.Object3D | null; cabinet?: THREE.Object3D | null; drawer?: THREE.Object3D | null;
+    atsSwitch?: THREE.Object3D | null; outputIndicator?: THREE.Mesh | null; root?: THREE.Object3D | null;
+    signal?: AbortSignal;
 }
-
-/**
- * 动画序列定义
- */
 export interface ActionSequence {
-    /** 动画开始阶段 - 立即给用户机械反馈 */
-    animateStart: (refs: ActionRefs) => Promise<void>;
-
-    /** 提交延迟 (ms) - 在动画进行到此时触发 dispatch */
+    /** 所有延时都是显式教学节奏，不是厂家实机时间。 */
+    commitPoint: string;
     commitDelayMs: number;
-
-    /** 动画结束阶段 - 成功则补完动画，失败则播放失败动画 */
+    animateStart: (refs: ActionRefs) => Promise<void>;
     animateEnd: (refs: ActionRefs, success: boolean) => Promise<void>;
-
-    /** 可选: 失败时的特殊动画 */
     animateFail?: (refs: ActionRefs, message?: string) => Promise<void>;
 }
-
-// ============ 断路器动画序列 ============
-
-/**
- * 断路器分闸 (OPEN) - 红色按钮
- */
-const BREAKER_OPEN: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.offButton) {
-            await animateScale(refs.offButton, { to: 0.85, duration: 100, easing: 'easeInOut' });
-            playSound(SOUNDS.BUTTON_CLICK, 0.3);
-        }
-    },
-
-    commitDelayMs: 150,
-
-    animateEnd: async (refs, success) => {
-        if (refs.offButton) {
-            await animateScale(refs.offButton, { to: 1, duration: 100, easing: 'spring' });
-        }
-        if (success && refs.statusIndicator) {
-            const material = refs.statusIndicator.material as THREE.MeshStandardMaterial;
-            if (material) {
-                await animateEmissive(material, { to: '#ef4444', toIntensity: 0.7, duration: 200 });
-            }
-        }
-    },
-
-    animateFail: async (refs) => {
-        if (refs.offButton) {
-            await playFailureFlash(refs.offButton);
-            await playFailureShake(refs.offButton);
-        }
-        playSound(SOUNDS.FAILURE_BUZZ, 0.4);
-    },
-};
-
-/**
- * 断路器合闸 (CLOSE) - 绿色按钮
- */
-const BREAKER_CLOSE: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.onButton) {
-            await animateScale(refs.onButton, { to: 0.85, duration: 100, easing: 'easeInOut' });
-            playSound(SOUNDS.BUTTON_CLICK, 0.3);
-        }
-    },
-
-    commitDelayMs: 150,
-
-    animateEnd: async (refs, success) => {
-        if (refs.onButton) {
-            await animateScale(refs.onButton, { to: 1, duration: 100, easing: 'spring' });
-        }
-        if (success && refs.statusIndicator) {
-            const material = refs.statusIndicator.material as THREE.MeshStandardMaterial;
-            if (material) {
-                await animateEmissive(material, { to: '#22c55e', toIntensity: 0.7, duration: 200 });
-            }
-        }
-    },
-
-    animateFail: async (refs) => {
-        if (refs.onButton) {
-            await playFailureFlash(refs.onButton);
-            await playFailureShake(refs.onButton);
-        }
-        playSound(SOUNDS.FAILURE_BUZZ, 0.4);
-    },
-};
-
-/**
- * 储能 (CHARGE)
- */
-const BREAKER_CHARGE: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.chargeHandle) {
-            playSound(SOUNDS.CHARGE_COMPLETE, 0.2);
-        }
-    },
-
-    commitDelayMs: 2000,
-
-    animateEnd: async (_refs, success) => {
-        if (success) {
-            playSound(SOUNDS.CHARGE_COMPLETE, 0.5);
-        }
-    },
-};
-
-// ============ LOTO 动画序列 ============
-
-/**
- * 挂牌 (LOTO_TAG_ON)
- */
-const LOTO_TAG_ON: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.lotoTag) {
-            await animateOpacity(refs.lotoTag, { from: 0, to: 1, duration: 150 });
-            await animatePosition(refs.lotoTag, {
-                from: [0, 0.5, 0],
-                to: [0, 0.35, 0.2],
-                duration: 300,
-                easing: 'easeOutBack',
-            });
-            playSound(SOUNDS.LOTO_ATTACH, 0.4);
-        }
-    },
-
-    commitDelayMs: 300,
-
-    animateEnd: async (refs, success) => {
-        if (success && refs.lotoTag) {
-            await animateRotation(refs.lotoTag, {
-                axis: 'z',
-                keyframes: [0, 0.05, -0.03, 0.02, 0],
-                duration: 400,
-            });
-        }
-    },
-
-    animateFail: async (refs) => {
-        if (refs.lotoTag) {
-            await playFailureFlash(refs.lotoTag);
-            await animateOpacity(refs.lotoTag, { to: 0, duration: 150 });
-        }
-        playSound(SOUNDS.FAILURE_BUZZ, 0.4);
-    },
-};
-
-/**
- * 摘牌 (LOTO_TAG_OFF)
- */
-const LOTO_TAG_OFF: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.lotoTag) {
-            await animatePosition(refs.lotoTag, {
-                to: [0, 0.5, 0.1],
-                duration: 200,
-                easing: 'easeInOut',
-            });
-        }
-    },
-
-    commitDelayMs: 200,
-
-    animateEnd: async (refs, success) => {
-        if (success && refs.lotoTag) {
-            await animateOpacity(refs.lotoTag, { to: 0, duration: 150 });
-        }
-    },
-};
-
-// ============ 摇柄动画序列 (外部柜体) ============
-
-/**
- * 摇入 (RACK_IN) - 外部柜体阻尼滑轨
- */
-const RACK_IN_EXTERNAL: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.drawer) {
-            await animatePosition(refs.drawer, {
-                to: [0, 0, 0],
-                duration: 800,
-                easing: 'easeInOutCubic',
-            });
-        }
-    },
-
-    commitDelayMs: 600,
-
-    animateEnd: async (refs, success) => {
-        if (success) {
-            playSound(SOUNDS.RACK_CLICK, 0.5);
-            if (refs.drawer) {
-                await playFailureShake(refs.drawer, { intensity: 0.005, duration: 100 });
-            }
-        }
-    },
-};
-
-/**
- * 摇出 (RACK_OUT) - 外部柜体阻尼滑轨
- */
-const RACK_OUT_EXTERNAL: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.drawer) {
-            await animatePosition(refs.drawer, {
-                to: [0, 0, 0.3],
-                duration: 800,
-                easing: 'easeInOutCubic',
-            });
-        }
-    },
-
-    commitDelayMs: 600,
-
-    animateEnd: async (_refs, success) => {
-        if (success) {
-            playSound(SOUNDS.RACK_CLICK, 0.5);
-        }
-    },
-};
-
-// ============ 旋转开关动画序列 ============
-
-/**
- * 开关合 (SWITCH_ON) - 旋转手柄 0→90°
- */
-const SWITCH_ROTATE_ON: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.rotaryHandle) {
-            playSound(SOUNDS.SWITCH_ROTATE, 0.4);
-            await animateRotation(refs.rotaryHandle, {
-                axis: 'z',
-                from: 0,
-                to: Math.PI / 2,
-                duration: 400,
-                easing: 'easeInOutCubic',
-            });
-        }
-    },
-
-    commitDelayMs: 350,
-
-    animateEnd: async () => {
-        // 旋转完成，无额外动画
-    },
-};
-
-/**
- * 开关分 (SWITCH_OFF) - 旋转手柄 90→0°
- */
-const SWITCH_ROTATE_OFF: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.rotaryHandle) {
-            playSound(SOUNDS.SWITCH_ROTATE, 0.4);
-            await animateRotation(refs.rotaryHandle, {
-                axis: 'z',
-                from: Math.PI / 2,
-                to: 0,
-                duration: 400,
-                easing: 'easeInOutCubic',
-            });
-        }
-    },
-
-    commitDelayMs: 350,
-
-    animateEnd: async () => {
-        // 旋转完成，无额外动画
-    },
-};
-
-// ============ ATS 动画序列 ============
-
-/**
- * ATS 设置电源 - break-before-make
- */
-const ATS_SET_SOURCE: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.atsSwitch) {
-            await delay(100);
-            playSound(SOUNDS.SWITCH_ROTATE, 0.3);
-        }
-    },
-
-    commitDelayMs: 200,
-
-    animateEnd: async (refs, success) => {
-        if (success && refs.atsSwitch) {
-            await delay(100);
-            playSound(SOUNDS.SWITCH_ROTATE, 0.4);
-        }
-    },
-};
-
-/**
- * ATS 闭合输出
- */
-const ATS_CLOSE_OUTPUT: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.outputIndicator) {
-            await animateScale(refs.outputIndicator, { to: 0.9, duration: 100 });
-            playSound(SOUNDS.BUTTON_CLICK, 0.3);
-        }
-    },
-
-    commitDelayMs: 150,
-
-    animateEnd: async (refs, success) => {
-        if (refs.outputIndicator) {
-            await animateScale(refs.outputIndicator, { to: 1, duration: 100, easing: 'spring' });
-        }
-        if (success && refs.outputIndicator) {
-            const material = refs.outputIndicator.material as THREE.MeshStandardMaterial;
-            if (material) {
-                await animateEmissive(material, { to: '#22c55e', toIntensity: 0.6, duration: 200 });
-            }
-        }
-    },
-};
-
-/**
- * ATS 断开输出
- */
-const ATS_OPEN_OUTPUT: ActionSequence = {
-    animateStart: async (refs) => {
-        if (refs.outputIndicator) {
-            await animateScale(refs.outputIndicator, { to: 0.9, duration: 100 });
-            playSound(SOUNDS.BUTTON_CLICK, 0.3);
-        }
-    },
-
-    commitDelayMs: 150,
-
-    animateEnd: async (refs, success) => {
-        if (refs.outputIndicator) {
-            await animateScale(refs.outputIndicator, { to: 1, duration: 100, easing: 'spring' });
-        }
-        if (success && refs.outputIndicator) {
-            const material = refs.outputIndicator.material as THREE.MeshStandardMaterial;
-            if (material) {
-                await animateEmissive(material, { to: '#64748b', toIntensity: 0.3, duration: 200 });
-            }
-        }
-    },
-};
-
-// ============ 注册表 ============
-
-/**
- * 动画注册表 - ActionType -> ActionSequence 映射
- */
+function buttonSequence(button: 'offButton' | 'onButton' | 'outputIndicator', commitPoint: string): ActionSequence {
+    return { commitPoint, commitDelayMs: 150,
+        animateStart: async refs => {
+            await animateScale(refs[button] ?? null, { to: .85, duration: 100, signal: refs.signal });
+            if (!refs.signal?.aborted) playSound(SOUNDS.BUTTON_CLICK, .3);
+        },
+        animateEnd: async refs => { await animateScale(refs[button] ?? null, { to: 1, duration: 100, signal: refs.signal }); },
+        animateFail: async refs => { await playFailureShake(refs[button] ?? null, { duration: 160, signal: refs.signal }); },
+    };
+}
+function confirmedSequence(commitDelayMs: number, commitPoint: string, sound: string): ActionSequence {
+    return { commitDelayMs, commitPoint,
+        // 行进、钥匙归属、挂牌和状态窗只追随内核确认，提交前不演出最终事实。
+        animateStart: async refs => { if (!refs.signal?.aborted) playSound(SOUNDS.BUTTON_CLICK, .2); },
+        animateEnd: async (refs, success) => { if (success && !refs.signal?.aborted) playSound(sound, .4); },
+        animateFail: playGenericFailure,
+    };
+}
 export const ActionRegistry = new Map<ActionType, ActionSequence>([
-    ['OPEN', BREAKER_OPEN],
-    ['CLOSE', BREAKER_CLOSE],
-    ['CHARGE', BREAKER_CHARGE],
-    ['LOTO_TAG_ON', LOTO_TAG_ON],
-    ['LOTO_TAG_OFF', LOTO_TAG_OFF],
-    ['RACK_IN', RACK_IN_EXTERNAL],
-    ['RACK_OUT', RACK_OUT_EXTERNAL],
-    ['SWITCH_ON', SWITCH_ROTATE_ON],
-    ['SWITCH_OFF', SWITCH_ROTATE_OFF],
-    ['ATS_SET_SOURCE', ATS_SET_SOURCE],
-    ['ATS_CLOSE_OUTPUT', ATS_CLOSE_OUTPUT],
-    ['ATS_OPEN_OUTPUT', ATS_OPEN_OUTPUT],
+    ['OPEN', buttonSequence('offButton', '按钮按压后提交分闸，窗口读取内核')],
+    ['CLOSE', buttonSequence('onButton', '按钮按压后重新核验并提交合闸')],
+    ['CHARGE', confirmedSequence(2000, '快捷储能教学延时后提交；完整手柄行程由机构命令计数', SOUNDS.CHARGE_COMPLETE)],
+    ['RACK_IN', confirmedSequence(600, '逐档摇入命令获内核确认后本体跟随位置', SOUNDS.RACK_CLICK)],
+    ['RACK_OUT', confirmedSequence(600, '逐档摇出命令获内核确认后本体跟随位置', SOUNDS.RACK_CLICK)],
+    ['KEY_INSERT', confirmedSequence(0, '钥匙就位命令确认时改变归属，随后实体跟随', SOUNDS.SWITCH_ROTATE)],
+    ['KEY_REMOVE', confirmedSequence(0, '拔匙命令确认时改变归属，随后实体跟随', SOUNDS.SWITCH_ROTATE)],
+    ['LOTO_TAG_ON', confirmedSequence(300, '提交挂牌并核验作业归属后显示已上锁', SOUNDS.LOTO_ATTACH)],
+    ['LOTO_TAG_OFF', confirmedSequence(200, '内核允许同作业解除后锁牌返回收管区', SOUNDS.LOTO_ATTACH)],
+    ['SWITCH_ON', confirmedSequence(350, '内核确认闭合后手柄转至ON', SOUNDS.SWITCH_ROTATE)],
+    ['SWITCH_OFF', confirmedSequence(350, '内核确认断开后手柄转至OFF', SOUNDS.SWITCH_ROTATE)],
+    ['ATS_SET_SOURCE', confirmedSequence(200, '提交选源请求，先断后合时序由内核执行', SOUNDS.SWITCH_ROTATE)],
+    ['ATS_CLOSE_OUTPUT', buttonSequence('outputIndicator', '按压后提交输出隔离器闭合')],
+    ['ATS_OPEN_OUTPUT', buttonSequence('outputIndicator', '按压后提交输出隔离器分闸')],
+    ['RESET_TRIP', confirmedSequence(0, '机械复位确认，不清故障或保护指示', SOUNDS.BUTTON_CLICK)],
+    ['RESET_PROTECTION', confirmedSequence(0, '仅保护指示复位确认，不清故障或历史', SOUNDS.BUTTON_CLICK)],
 ]);
-
-/**
- * 获取动画序列
- */
-export function getActionSequence(actionType: ActionType): ActionSequence | undefined {
-    return ActionRegistry.get(actionType);
-}
-
-/**
- * 通用失败动画
- */
+export function getActionSequence(actionType: ActionType) { return ActionRegistry.get(actionType); }
 export async function playGenericFailure(refs: ActionRefs): Promise<void> {
-    if (refs.root) {
-        await playFailureShake(refs.root, { intensity: 0.01, duration: 200 });
+    if (!refs.signal?.aborted) {
+        await playFailureShake(refs.root ?? null, { intensity: .01, duration: 160, signal: refs.signal });
+        if (!refs.signal?.aborted) playSound(SOUNDS.FAILURE_BUZZ, .4);
     }
-    playSound(SOUNDS.FAILURE_BUZZ, 0.4);
 }
-
-export default {
-    ActionRegistry,
-    getActionSequence,
-    playGenericFailure,
-};
+/** 只回收未提交动作的视觉；已提交设备事实绝不由动画回退。 */
+export function captureActionPose(refs: ActionRefs): () => void {
+    const objects = [...new Set(Object.values(refs).filter((value): value is THREE.Object3D => !!value && 'position' in value && 'rotation' in value && 'scale' in value))];
+    const poses = objects.map(object => ({ object, position: object.position.clone(), rotation: object.rotation.clone(), scale: object.scale.clone() }));
+    return () => { for (const pose of poses) { pose.object.position.copy(pose.position); pose.object.rotation.copy(pose.rotation); pose.object.scale.copy(pose.scale); } };
+}
+export default { ActionRegistry, getActionSequence, playGenericFailure };

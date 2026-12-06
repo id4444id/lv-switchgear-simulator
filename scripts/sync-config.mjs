@@ -33,14 +33,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_DIR = path.join(ROOT, 'sim-core', 'config-data');
 const TARGET_DIR = path.join(ROOT, 'frontend', 'public', 'data');
 const TOPOLOGY_FILE = 'topology.v2.json';
+const PUBLIC_FAMILIES=JSON.parse(readFileSync(path.join(ROOT,'scripts','diagnostic-public-families.json'),'utf8'));
+
 
 // 不参与前端同步的文件: manifest.json 是源侧场景目录(I1-05 另行处理);
-// 其余三个仅内核 CLI 使用, 前端不消费。
+// 负荷、备用和减载目录由内核与前端共同消费。
 const NON_SYNC = new Set([
   'manifest.json',
-  'loads.v3.json',
-  'redundancy_map.json',
-  'load_shedding_profiles.json',
 ]);
 
 const args = process.argv.slice(2);
@@ -166,14 +165,49 @@ function runCheck() {
     );
     process.exit(1);
   }
+  const manifestPath = path.join(TARGET_DIR, 'manifest.json');
+  let actual;
+  try {
+    const { generatedAt: _generatedAt, ...content } = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    actual = content;
+  } catch {
+    die('manifest 缺失或损坏，请运行 "node scripts/sync-config.mjs"');
+  }
+  const expected=buildManifest();
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    die('manifest 场景元数据或摘要已过期，请运行 "node scripts/sync-config.mjs"');
+  }
+  if(!existsSync(path.join(TARGET_DIR,'course-catalog.json')) || readFileSync(path.join(TARGET_DIR,'course-catalog.json'),'utf8')!==`${JSON.stringify(buildPublicCatalog(expected),null,2)}\n`)die('公开课程目录已过期，请同步配置');
   console.log(`sync-config --check: 配置一致(${whitelist.length} 个受管文件), 退出 0`);
+}
+
+function validateSourceCatalog() {
+  const sourceManifest = JSON.parse(readFileSync(path.join(SOURCE_DIR, 'manifest.json'), 'utf8'));
+  if (sourceManifest.schemaVersion !== 1 || !Array.isArray(sourceManifest.contents)) die('manifest.json.schemaVersion/contents 非法');
+  const catalog = new Map();
+  const allowedTypes = new Set(['topology','rules','loads','redundancy','optional_shedding','scenario','device_profiles','operation_evidence','service_map','five_prevention','diagnostic_catalog','diagnostic_evidence','measurement_points','teaching_model','case_materials']);
+  for (const [index, item] of sourceManifest.contents.entries()) {
+    if (!item || typeof item.file !== 'string' || path.basename(item.file) !== item.file || !allowedTypes.has(item.type)) die(`manifest.json.contents[${index}] 非法目录项`);
+    if (catalog.has(item.file)) die(`manifest.json.contents[${index}].file 重复 ${item.file}`);
+    if (!existsSync(path.join(SOURCE_DIR, item.file))) die(`manifest.json.contents[${index}].file 缺失资源 ${item.file}`);
+    if (item.file.startsWith('scenario_') !== (item.type === 'scenario')) die(`manifest.json.contents[${index}].type 与场景文件不符`);
+    // Every source must parse before synchronization can overwrite generated data.
+    JSON.parse(readFileSync(path.join(SOURCE_DIR, item.file), 'utf8'));
+    catalog.set(item.file, item.type);
+  }
+  for (const name of readdirSync(SOURCE_DIR).filter(name => name.endsWith('.json') && name !== 'manifest.json')) if (!catalog.has(name)) die(`manifest.json.contents 未登记配置 ${name}`);
+  return catalog;
 }
 
 function buildScenarios(whitelist) {
   const scenarios = [];
+  const ids = new Set();
   for (const name of whitelist) {
     if (!/^scenario_.+\.json$/.test(name)) continue;
     const data = JSON.parse(readFileSync(path.join(SOURCE_DIR, name), 'utf8'));
+    if (typeof data.id !== 'string' || !data.id.trim() || ids.has(data.id)) die(`${name}.id 缺失或重复: ${data.id}`);
+    ids.add(data.id);
+    if (typeof data.name !== 'string' || !data.name.trim()) die(`${name}.name 缺失`);
     const initState = data.initState ?? {};
     const deviceIds = new Set();
     for (const group of ['breakers', 'switches', 'ats']) {
@@ -182,19 +216,42 @@ function buildScenarios(whitelist) {
         for (const id of Object.keys(entries)) deviceIds.add(id);
       }
     }
+    const familyId=data.id?.match(/^(DX[0-9]+|CA[0-9]+)(?:_|$)/)?.[1],publicFamily=PUBLIC_FAMILIES[familyId];
     scenarios.push({
       id: data.id ?? name.replace(/\.json$/, ''),
-      name: data.name ?? '',
+      name: publicFamily ? `${familyId} ${publicFamily.title}` : data.displayName ?? data.name ?? '',
       version: data.version ?? '',
       file: name,
+      aliases: [...(data.aliases ?? []), ...(/^(DX|CA)/.test(data.id??'') ? [`course-${sha12(Buffer.from(data.id))}`] : [])],
+      publicId: /^(DX|CA)/.test(data.id??'') ? `course-${sha12(Buffer.from(data.id))}` : data.id,
+      family: data.family ?? data.id?.match(/^(DX[0-9]+|CA[0-9]+)/)?.[1] ?? data.id,
+      courseStepCount: data.course?.steps?.length ?? 0,
+      prerequisites: publicFamily?.prerequisites ?? [],
       objectiveCount: Array.isArray(data.objectives) ? data.objectives.length : 0,
       deviceIds: [...deviceIds].sort(),
+      modeOptions: data.modeOptions ?? { demo: true, practice: true, exam: true },
+      difficulty: publicFamily?.level ?? data.difficulty ?? null,
+      description: publicFamily?.symptom ?? data.description ?? '',
+      source: publicFamily ? '明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明' : data.source ?? 'teaching',
+
     });
+  }
+  const names = new Set(scenarios.map(scenario => scenario.id));
+  for (const scenario of scenarios) {
+    if (!Array.isArray(scenario.aliases)) die(`${scenario.file}.aliases 必须是数组`);
+    for (const alias of scenario.aliases) {
+      if (typeof alias !== 'string' || !alias.trim() || names.has(alias)) die(`${scenario.file}.aliases 重复或非法别名 ${alias}`);
+      names.add(alias);
+    }
+    if (!Number.isInteger(scenario.difficulty) || scenario.difficulty < 1 || scenario.difficulty > 5) die(`${scenario.file}.difficulty 必须是1至5整数`);
+    if (typeof scenario.description !== 'string' || !scenario.description.trim()) die(`${scenario.file}.description 缺少课程说明`);
+    if (!scenario.modeOptions || ['demo','practice','exam'].some(mode => typeof scenario.modeOptions[mode] !== 'boolean')) die(`${scenario.file}.modeOptions 非法模式能力`);
   }
   return scenarios;
 }
 
-function runManifest() {
+function buildManifest() {
+  validateSourceCatalog();
   const whitelist = getWhitelist();
   const kernelPkg = JSON.parse(readFileSync(path.join(ROOT, 'sim-core', 'package.json'), 'utf8'));
 
@@ -205,35 +262,65 @@ function runManifest() {
     console.error(`[manifest] 警告: 源中缺少 ${TOPOLOGY_FILE}, configVersion 置空`);
   }
 
-  // files 摘要描述前端实际载荷: public 侧已有则按 public 内容, 否则按源内容。
-  ensureTargetDir();
+  // 摘要固定来自权威源；--check 另行确认前端载荷与源一致。
   const files = whitelist.map((name) => {
-    const targetPath = path.join(TARGET_DIR, name);
-    const buf = existsSync(targetPath) ? readFileSync(targetPath) : readFileSync(path.join(SOURCE_DIR, name));
+    const buf = readFileSync(path.join(SOURCE_DIR, name));
     return { file: name, sha256: sha12(buf) };
   });
 
   const scenarios = buildScenarios(whitelist);
-  const manifest = {
-    generatedAt: new Date().toISOString(),
+  // Public catalog carries symptom names and mode availability; root-cause definitions remain separate local-engine files.
+  // All top-level JSON is downloaded locally; this separation is a consumption boundary, not confidentiality.
+  for (const entry of scenarios) {
+    const scenario = JSON.parse(readFileSync(path.join(SOURCE_DIR, entry.file), 'utf8'));
+    if (scenario.diagnostics?.enabled !== true) continue;
+    for (const file of ['diagnostic-catalog.json','diagnostic-evidence.json','measurement-points.json']) if (!whitelist.includes(file)) die(`${entry.file}.diagnostics: 缺少配置 ${file}`);
+    const catalog = JSON.parse(readFileSync(path.join(SOURCE_DIR, 'diagnostic-catalog.json'), 'utf8'));
+    const template = catalog.templates?.find(item => item.id === scenario.diagnostics.templateId);
+    if (!template || template.scenarioId !== scenario.id) die(`${entry.file}.diagnostics.templateId: 未知或场景不匹配`);
+    if (template.assessmentReady !== true && entry.modeOptions.exam) die(`${entry.file}.modeOptions.exam: 未验诊断课程不能开放考试`);
+  }
+  return {
     kernelVersion: kernelPkg.version ?? null,
     configVersion,
     files,
     scenarios,
   };
+}
 
+function buildPublicCatalog(manifest){
+  return {kind:'PUBLIC_COURSE_CATALOG',schemaVersion:1,kernelVersion:manifest.kernelVersion,configVersion:manifest.configVersion,
+    scenarios:manifest.scenarios.map(({id,file,aliases,deviceIds,...metadata})=>({...metadata,id:metadata.publicId??id}))};
+}
+
+function runManifest() {
+  ensureTargetDir();
+  const content = buildManifest();
+  const publicPath=path.join(TARGET_DIR,'course-catalog.json'),publicContent=`${JSON.stringify(buildPublicCatalog(content),null,2)}\n`;
+  if(!existsSync(publicPath)||readFileSync(publicPath,'utf8')!==publicContent)writeFileSync(publicPath,publicContent);
   const manifestPath = path.join(TARGET_DIR, 'manifest.json');
+  if (existsSync(manifestPath)) {
+    try {
+      const { generatedAt: _generatedAt, ...previous } = JSON.parse(readFileSync(manifestPath, 'utf8'));
+      if (JSON.stringify(previous) === JSON.stringify(content)) {
+        console.log('[manifest] unchanged');
+        return;
+      }
+    } catch { /* 损坏清单从权威源重建 */ }
+  }
+  const manifest = { generatedAt: new Date().toISOString(), ...content };
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(
-    `[manifest] 写入 ${path.relative(ROOT, manifestPath)} — scenarios=${scenarios.length}, files=${files.length}, ` +
+    `[manifest] 写入 ${path.relative(ROOT, manifestPath)} — scenarios=${manifest.scenarios.length}, files=${manifest.files.length}, ` +
       `kernelVersion=${manifest.kernelVersion}, configVersion=${manifest.configVersion}`,
   );
 }
 
 try {
-  if (MODE === 'sync') runSync();
-  else if (MODE === 'check') runCheck();
-  else runManifest();
+  validateSourceCatalog();
+  buildScenarios(getWhitelist());
+  if (MODE === 'check') runCheck();
+  else { runSync(); runManifest(); }
 } catch (err) {
   die(`${err?.message ?? err}`);
 }

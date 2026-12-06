@@ -83,18 +83,19 @@ export class ManualClock implements SimulationClock {
 
   /** 推进仿真时间，执行全部到期任务（按到期时刻与调度顺序稳定排序） */
   advance(ms: number): void {
+    if(!Number.isFinite(ms)||ms<0)throw new Error('INVALID_CLOCK_ADVANCE');
     const target = this.current + ms;
     for (;;) {
       const due = this.tasks
-        .filter(t => !t.cancelled && t.at <= target)
+        .filter(t => !t.cancelled && t.at <= Math.max(target,this.current))
         .sort((a, b) => a.at - b.at || a.seq - b.seq)[0];
       if (!due) break;
       this.current = Math.max(this.current, due.at);
       due.cancelled = true; // 防止任务内再次 advance 造成重入
       due.fn();
     }
-    this.current = target;
-    this.tasks = this.tasks.filter(t => !t.cancelled && t.at > target);
+    this.current = Math.max(this.current,target);
+    this.tasks = this.tasks.filter(t => !t.cancelled);
   }
 
   /** 待执行任务数（测试断言用） */
@@ -118,6 +119,7 @@ export class SessionClock implements SimulationClock {
   private tasks: ScheduledTask[] = [];
   private pumpTimer: ReturnType<typeof setInterval> | null = null;
   private readonly pumpIntervalMs: number;
+  private ticking = false;
 
   constructor(startAt: number = 0, options?: { speed?: number; pumpIntervalMs?: number }) {
     this.simNow = startAt;
@@ -133,7 +135,7 @@ export class SessionClock implements SimulationClock {
 
   schedule(delayMs: number, task: () => void): ClockHandle {
     const t: ScheduledTask = {
-      at: this.now() + delayMs / this.speed,
+      at: this.now() + delayMs,
       seq: ++this.seq,
       fn: task,
       cancelled: false,
@@ -196,21 +198,39 @@ export class SessionClock implements SimulationClock {
     this.paused = true;
   }
 
+  /** Explicit recorded teaching wait; same clock and task queue, no second timer. */
+  advance(ms:number):void {
+    if(!Number.isFinite(ms)||ms<0)throw new Error('INVALID_CLOCK_ADVANCE');
+    this.tick();const target=this.simNow+ms,wasTicking=this.ticking;this.ticking=true;
+    try {
+      for(;;){const due=this.tasks.filter(task=>!task.cancelled&&task.at<=Math.max(target,this.simNow)).sort((a,b)=>a.at-b.at||a.seq-b.seq)[0];if(!due)break;this.simNow=Math.max(this.simNow,due.at);due.cancelled=true;due.fn();}
+      this.simNow=Math.max(this.simNow,target);
+    } finally {this.ticking=wasTicking;this.tasks=this.tasks.filter(task=>!task.cancelled);this.wallLast=this.paused?null:Date.now();}
+  }
+
   /** 按墙钟换算并推进仿真时间，执行到期任务（稳定排序） */
   private tick(): void {
-    if (this.paused || this.wallLast === null) return;
+    if (this.paused || this.wallLast === null || this.ticking) return;
     const wall = Date.now();
-    this.simNow += (wall - this.wallLast) * this.speed;
+    const target = this.simNow + Math.max(0, wall - this.wallLast) * this.speed;
     this.wallLast = wall;
-
-    const due = this.tasks
-      .filter(t => !t.cancelled && t.at <= this.simNow)
-      .sort((a, b) => a.at - b.at || a.seq - b.seq);
-    for (const t of due) {
-      if (t.cancelled) continue;
-      t.cancelled = true;
-      t.fn();
+    this.ticking = true;
+    try {
+      // 与 ManualClock 相同：回调观察计划截止时刻，不能观察泵轮询的迟到时刻。
+      // 回调产生的同一时间窗内新任务也按截止时刻/序号执行；now() 不重入推进。
+      for (;;) {
+        const due = this.tasks.filter(task => !task.cancelled && task.at <= target)
+          .sort((a, b) => a.at - b.at || a.seq - b.seq)[0];
+        if (!due) break;
+        this.simNow = Math.max(this.simNow, due.at);
+        due.cancelled = true;
+        due.fn();
+        if (this.paused) return;
+      }
+      this.simNow = Math.max(this.simNow,target);
+    } finally {
+      this.ticking = false;
+      this.tasks = this.tasks.filter(task => !task.cancelled);
     }
-    this.tasks = this.tasks.filter(t => !t.cancelled);
   }
 }

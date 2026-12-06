@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';import base from './playwright.supply.production.config';
+export default defineConfig({...base,testMatch:['ui.spec.ts','supply-observations-3d.spec.ts','safety-3d-controls.spec.ts'],outputDir:'../docs/diagnostic-evidence/batch-g-final/layout-disclosure/results',reporter:[['list'],['json',{outputFile:'../docs/diagnostic-evidence/batch-g-final/layout-disclosure/results.json'}]]});

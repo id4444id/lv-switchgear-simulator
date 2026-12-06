@@ -1,0 +1,597 @@
+{
+  "version": "1.0",
+  "id": "DX09_DYNAMIC_TOLERANT",
+  "name": "DX09 设备停机与供电历史调查 · 情境08",
+  "description": "明确虚拟受限模型；三相为理想源纯电阻星形TN-S，不外推真实高压或现场定值；连接处理禁止带电紧固。",
+  "difficulty": 2,
+  "source": "明确虚拟教学记录；非现场录波或实机试验；数值仅用于课程比较，不构成标准限值或操作定值。",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX09_DYNAMIC_TOLERANT",
+    "serviceBindings": [
+      {
+        "targetId": "1AA0",
+        "serviceId": "BR_ELEV_1"
+      }
+    ],
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "NORMAL_OBSERVED"
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "DX09_DYNAMIC_TOLERANT:course",
+    "steps": [
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:step:0",
+        "title": "读取当前新证据 DX09:voltage",
+        "hint": "读取当前新证据 DX09:voltage",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:step:0:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX09:voltage",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX09-voltage",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:step:1",
+        "title": "推进经过事件并读取恢复电压",
+        "hint": "推进经过事件并读取恢复电压",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:step:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:step:1:action",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 2000
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX09-voltage",
+                "expect": {
+                  "simTime": {
+                    "gte": 2000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:step:2",
+        "title": "读取当前新证据 DX09:voltage",
+        "hint": "读取当前新证据 DX09:voltage",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:step:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:step:2:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX09:voltage",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX09-voltage",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:response-observe",
+        "title": "记录同事件下声明负荷实际响应及恢复电压",
+        "hint": "记录同事件下声明负荷实际响应及恢复电压",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:step:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:response-observe:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX09:load-response",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:diag:1",
+        "title": "提交根因、范围与反证判断；不足则保持安全交接",
+        "hint": "提交根因、范围与反证判断；不足则保持安全交接",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:response-observe"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:diag:1:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "supplyEvent",
+                "conclusion": "DEVICE_FAULT",
+                "evidenceIds": [
+                  "evidence:2",
+                  "evidence:3"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按声明授权纠正后以新证据复核",
+                "scope": "明确虚拟模型；参数遥测与现场实测不可互换"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:service:5",
+        "title": "确认正常或耐受负荷无需错误停机维修",
+        "hint": "确认正常或耐受负荷无需错误停机维修",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:diag:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:service:5:action",
+            "input": {
+              "kind": "SERVICE_CONFIRM",
+              "serviceId": "BR_ELEV_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "powerAvailable": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:service:6",
+        "title": "按正式恢复延时等待服务AVAILABLE",
+        "hint": "按正式恢复延时等待服务AVAILABLE",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:service:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:service:6:action",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 1500
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "status": "AVAILABLE"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:service:7",
+        "title": "服务动作后重新读取正式服务证据",
+        "hint": "服务动作后重新读取正式服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:service:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:service:7:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:service-status",
+                "checkItem": "service-status"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:service:8",
+        "title": "正常或耐受对照：提交负荷保持运行与服务可用的新证据，不虚构恢复",
+        "hint": "正常或耐受对照：提交负荷保持运行与服务可用的新证据，不虚构恢复",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:service:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:service:8:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalObservation",
+                "conclusion": "TRANSIENT_CLEARED",
+                "evidenceIds": [
+                  "evidence:3",
+                  "evidence:4"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "服务保持可用，无需错误维修或重启",
+                "scope": "同一声明事件下耐受或正常对照，不构成实际停机恢复"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 2,
+                  "supportedDiagnosis": true
+                }
+              },
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "status": "AVAILABLE"
+                }
+              },
+              {
+                "target": "teaching",
+                "id": "DX09-voltage",
+                "expect": {
+                  "loadResponseStatus": "HOLDING"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:normal:9",
+        "title": "正常对照判断后等待新的正式时钟观测窗口",
+        "hint": "正常对照判断后等待新的正式时钟观测窗口",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:service:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:normal:9:action",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 1000
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX09-voltage",
+                "expect": {
+                  "observationAgeMs": {
+                    "gte": 1000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:normal:10",
+        "title": "正常判断后重新读取 DX09:voltage",
+        "hint": "正常判断后重新读取 DX09:voltage",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:normal:9"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:normal:10:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX09:voltage",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX09_DYNAMIC_TOLERANT:normal:11",
+        "title": "新观测与实际模型及原始服务正常复核，不写维修或恢复记录",
+        "hint": "新观测与实际模型及原始服务正常复核，不写维修或恢复记录",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX09_DYNAMIC_TOLERANT:normal:10"
+        ],
+        "instructions": [
+          {
+            "id": "DX09_DYNAMIC_TOLERANT:normal:11:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:5"
+              ],
+              "endpoint": "NORMAL_OBSERVED"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "NORMAL_OBSERVED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      }
+    ]
+  },
+  "teachingMeasurements": {
+    "enabled": true,
+    "controls": [],
+    "serviceBindings": [
+      {
+        "modelId": "DX09-voltage",
+        "serviceId": "BR_ELEV_1"
+      }
+    ]
+  },
+  "procedure": {
+    "steps": []
+  }
+}

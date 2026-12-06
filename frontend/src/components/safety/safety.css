@@ -1,0 +1,96 @@
+.safety-panel { min-width: 0; overflow-wrap: anywhere; }
+.safety-panel h2 { font-size: 1rem; }
+.safety-panel h3 { margin-top: 1rem; font-size: .9rem; }
+.safety-panel ul { padding-inline-start: 1.25rem; }
+.safety-panel li { margin-block: .4rem; }
+.safety-boundary { border-inline-start: 3px solid #fbbf24; padding-inline-start: .6rem; }
+.safety-actions { list-style: none; padding: 0; }
+.safety-actions li { display: flex; align-items: start; flex-wrap: wrap; gap: .5rem; }
+.safety-actions button { min-height: 44px; padding: .45rem .7rem; cursor: pointer; }
+.safety-actions button:disabled { cursor: not-allowed; opacity: .65; }
+.safety-actions button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+.safety-reasons li { border-inline-start: 2px solid currentColor; padding-inline-start: .5rem; }
+/* WF26: keep long device/point/reason text reachable without shrinking text. */
+.training-page.enhanced .safety-panel, .safety-report { font-size: 1rem; line-height: 1.6; min-width: 0; overflow-wrap: anywhere; }
+.training-page.enhanced .safety-panel h2, .training-page.enhanced .safety-panel h3 { font-size: 1.05rem; }
+.safety-panel *, .safety-report * { min-width: 0; max-width: 100%; }
+.safety-panel button, .safety-panel select { font: inherit; white-space: normal; min-height: 44px; }
+.safety-panel select { width: 100%; }
+.training-page.enhanced .safety-panel summary { font-size: 1rem; }
+.safety-panel code { overflow-wrap: anywhere; white-space: normal; }
+.safety-actions > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+.safety-actions > li > button { justify-self: start; text-align: start; touch-action: manipulation; }
+.safety-actions details { width: 100%; }
+.safety-actions summary { padding-block: .5rem; }
+.safety-actions ul, .safety-actions ol { padding-inline-start: 1.1rem; }
+.safety-report { padding-block: .75rem; border-block: 1px solid #60738a; }
+@media (max-width: 720px) {
+    .safety-panel, .safety-topology-panel, .safety-report { width: 100%; }
+    .safety-actions > li > button { width: 100%; }
+}
+.training-page.enhanced [aria-label="五防教学工作区"] > label { display: grid; gap: .4rem; font-size: 1rem; }
+.training-page.enhanced [aria-label="五防教学工作区"] > label select { width: 100%; max-width: 100%; min-width: 0; min-height: 44px; font: inherit; }
+
+/* Bounded scene controls keep the authoritative reason beside its action. */
+.safety-controls-3d {
+    position: relative;
+    box-sizing: border-box; width: 160px; color: #e4edf7; background: #142334f5;
+    border: 1px solid #526d86; border-radius: 6px; font: 12px/1.5 system-ui, sans-serif;
+    white-space: normal; overflow-wrap: anywhere;
+}
+.safety-controls-3d > summary { padding: 7px 10px; cursor: pointer; font-weight: 600; }
+.safety-controls-3d-list {
+    position: absolute; top: 0; left: calc(100% + 12px);
+    box-sizing: border-box; width: 236px;
+    max-height: min(260px, 45vh); overflow: auto; overscroll-behavior: contain;
+    padding: 0 8px 8px; background: #142334; border: 1px solid #66839e;
+    border-radius: 6px; box-shadow: 0 6px 20px #0009;
+}
+.safety-controls-3d[open] > summary { background: #284158; border-radius: 5px; }
+.safety-controls-3d-option { padding-top: 8px; border-top: 1px solid #41566e; }
+.safety-controls-3d-option button {
+    box-sizing: border-box; width: 100%; min-height: 44px; padding: 7px 9px;
+    background: #284158; color: #edf6ff; border: 1px solid #66839e; border-radius: 4px;
+    font: inherit; text-align: start; white-space: normal; cursor: pointer;
+}
+.safety-controls-3d-option button:disabled { color: #b8c7d8; background: #1d2c3d; cursor: not-allowed; }
+.safety-controls-3d-option p { margin: 5px 0 9px; color: #d2deec; }
+.safety-controls-3d summary:focus-visible, .safety-controls-3d button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.safety-plate-3d {
+    box-sizing: border-box; width: 180px; padding: 4px 6px; border-radius: 4px;
+    color: #fff; background: #172536ed; font: 11px/1.45 system-ui, sans-serif;
+    white-space: pre-line; overflow-wrap: anywhere; text-align: center;
+}
+.scene-viewport button[aria-label^="选择虚拟"] {
+    width: 96px; padding: 5px 7px; border: 1px solid #6385a2; border-radius: 4px;
+    background: #20374a; color: #e2f2ff; font: 11px/1.4 system-ui, sans-serif; white-space: normal;
+}
+.safety-cabinet-heading {
+    display: grid; justify-items: center; gap: 8px; width: 210px;
+    color: #e4edf7; font: 12px/1.5 system-ui, sans-serif; text-align: center;
+}
+.safety-cabinet-heading p {
+    pointer-events: none; margin: 0; padding: 6px 8px; border-radius: 5px;
+    background: #142334f5; border: 1px solid #66839e; overflow-wrap: anywhere;
+}
+.safety-cabinet-heading [aria-pressed="true"] { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.training-page.enhanced [aria-label="五防教学工作区"] { width: 100%; min-width: 0; }
+.training-page.enhanced [aria-label="五防教学工作区"] select,
+.safety-panel select, .safety-panel button {
+    box-sizing: border-box; background: #243c52; color: #e2edf8; border: 1px solid #56718b;
+    border-radius: 5px; padding: 8px 10px;
+}
+.safety-panel { width: 100%; color: #d8e4f1; }
+.safety-panel > ul { padding: 0; list-style: none; }
+.safety-panel > ul > li {
+    padding: 9px 10px; border: 1px solid #32475f; border-radius: 5px;
+    background: #162638; line-height: 1.65; overflow-wrap: anywhere;
+}
+.safety-panel .safety-actions > li { padding: 10px; }
+.safety-panel .safety-actions > li > button { width: 100%; }
+
+.safety-cabinet-boundary { color: #fcd38c; background: #142334f5; padding: 3px 6px; border-radius: 4px; font-size: 11px; }
+
+.inspect-point-button{font-size:12px;min-width:64px;min-height:28px;white-space:nowrap;padding:4px 6px;border:1px solid #6589a7;border-radius:4px;background:#163247;color:#edf6ff}.inspect-point-button[aria-pressed=true]{border-color:#38bdf8;background:#0e5774}
+
+.diagnostic-point-menu{position:relative;color:#e7f4ff;font-size:12px;white-space:nowrap;background:#163247;border:1px solid #628da5;border-radius:6px}.diagnostic-point-menu summary{cursor:pointer;padding:7px 9px}.diagnostic-point-list{position:absolute;box-sizing:border-box;overflow:auto;white-space:normal;border:1px solid #628da5;border-radius:6px;background:#142435;padding:10px}.diagnostic-point-list p{font-size:12px;line-height:1.6}.diagnostic-point-list button{display:block;text-align:left;width:100%;min-height:32px;white-space:normal;margin:5px 0;padding:6px;background:#1e3e55;color:#e7f4ff;border:1px solid #688fa6;border-radius:4px}.diagnostic-point-list button[aria-pressed=true],.check-actions button[aria-pressed=true]{outline:2px solid #62c8ee}

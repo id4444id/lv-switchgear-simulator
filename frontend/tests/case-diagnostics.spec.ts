@@ -1,0 +1,52 @@
+import { evidencePath } from './helpers/evidencePath';
+import { test, expect } from '@playwright/test';
+import path from 'node:path';
+import fs from 'node:fs';
+const evidenceDir=evidencePath('../docs/diagnostic-evidence/batch-d-ui/cases');
+
+test('CA01报告接受后仍需实体终点，保存恢复不越过安全作业', async ({ page }) => {
+ await page.goto('/training/CA01?mode=practice');
+ const workspace = page.getByRole('region', { name: '资料解读诊断' });
+ await expect(workspace).toBeVisible();
+ await expect(workspace).toContainText('虚拟教学');
+ await expect(workspace).toContainText('适用边界');
+ await workspace.getByText('报告 R2 · 展开阅读', { exact: true }).click();
+ await workspace.getByText('报告 R1 · 展开阅读', { exact: true }).click();
+ await expect(workspace).toContainText('已读 2/2');
+ await workspace.getByLabel('绝缘异常', { exact: true }).check();
+ await workspace.getByRole('group', { name: '支持证据', exact: true }).getByRole('checkbox', { name: 'R1（已读）' }).check();
+ await workspace.getByRole('group', { name: '反证与排除比较', exact: true }).getByRole('checkbox', { name: 'R2（已读）' }).check();
+ await workspace.getByLabel('结论覆盖范围').fill('仅当前报告覆盖设备及时间窗');
+ await workspace.getByLabel('缺失信息与待核查资料').fill('待专业人员复核原始检测记录');
+ for (const control of ['禁止试送验证', '按授权保持安全边界', '专业复核']) await workspace.getByLabel(control, { exact: true }).check();
+ await workspace.getByLabel('交接内容与接收角色').fill('交接专业电气人员，保持安全边界并复核报告');
+ await workspace.getByRole('button', { name: '提交结构化结论' }).click();
+ await expect(workspace).toContainText('核心判定：报告已接受，实体终点待完成');
+ await expect(workspace.getByRole('button', { name: /维修|修复/ })).toHaveCount(0);
+ fs.mkdirSync(evidenceDir,{recursive:true});
+ await page.screenshot({path:path.join(evidenceDir,'CA01-complete.png'),fullPage:true});
+ await page.getByRole('tab',{name:'工具',exact:true}).click();
+ await page.getByRole('button',{name:'保存会话',exact:true}).click();
+ await page.getByRole('button',{name:'恢复存档',exact:true}).click();
+ await expect(workspace).toContainText('核心判定：报告已接受，实体终点待完成');
+ await expect(workspace).toContainText('已读 2/2');
+ await page.getByRole('button',{name:'继续会话',exact:true}).click();
+ await expect(page.getByText('会话已暂停，动作和计时已停止。',{exact:true})).toHaveCount(0);
+ await page.getByRole('tab',{name:'任务',exact:true}).click();
+ await expect(workspace.getByLabel('绝缘异常',{exact:true})).toBeChecked();
+ await expect(workspace.getByLabel('缺失信息与待核查资料')).toHaveValue('待专业人员复核原始检测记录');
+ await workspace.getByRole('button',{name:'提交结构化结论'}).click();
+ await expect(workspace).toContainText('核心判定：报告已接受，实体终点待完成');
+ await workspace.getByRole('heading').scrollIntoViewIfNeeded();
+ await page.screenshot({path:path.join(evidenceDir,'CA01-restored.png'),fullPage:true});
+});
+
+for(const id of ['CA02','CA03','CA04']) test(id+'启动与资料边界',async({page})=>{
+ await page.goto('/training/'+id+'?mode=practice');
+ const workspace=page.getByRole('region',{name:'资料解读诊断'});
+ await expect(workspace).toBeVisible(); await expect(workspace).toContainText('适用边界');
+ await expect(page.locator('canvas')).toHaveCount(0);
+ await workspace.getByText('报告 R1 · 展开阅读',{exact:true}).click();
+ await expect(workspace).toContainText('已读 1/2');
+ fs.mkdirSync(evidenceDir,{recursive:true});await page.screenshot({path:path.join(evidenceDir,id+'-report.png'),fullPage:true});
+});

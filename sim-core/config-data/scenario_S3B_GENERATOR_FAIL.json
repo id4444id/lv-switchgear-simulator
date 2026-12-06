@@ -1,0 +1,611 @@
+{
+  "version": "1.0",
+  "id": "S3B_GENERATOR_FAIL",
+  "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+  "name": "两路市电全失 + 油机启动失败（教学）",
+  "displayName": "两路市电全失 + 油机启动失败（教学）",
+  "difficulty": 2,
+  "description": "油机不就绪时不投 3AA8/ATS 输出；保 UPS/EPS 与 L0/L1，切 L2，记录续航并上报。",
+  "source": "teaching",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": false,
+      "utilityB_ok": false,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "确认两路市电全失、T3/T4 与 BUS3/BUS4 状态",
+      "device": "3AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:01",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3B_BLACKOUT_CHECK"
+          },
+          "label": "S3B_BLACKOUT_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "分闸、逐档摇出、挂牌，并独立确认隔离",
+      "device": "3AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:02",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "3AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_3AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3B_ISO_CHECK"
+          },
+          "label": "S3B_ISO_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "按课程策略启动；油机失败时不得投 3AA8",
+      "device": "3AA8",
+      "action": "START_GEN",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:03",
+      "subSteps": [
+        {
+          "device": "3AA8",
+          "action": "START_GEN",
+          "label": "START_GENERATOR"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "核对失败原因，不重复合 3AA8/ATS 输出",
+      "device": "3AA8",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:04",
+      "subSteps": [
+        {
+          "device": "3AA8",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3B_GEN_FAIL_CHECK"
+          },
+          "label": "S3B_GEN_FAIL_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "text": "记录 UPS/EPS 续航，停非关键负荷",
+      "device": "3AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:05",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3B_LOAD_CHECK"
+          },
+          "label": "S3B_LOAD_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "text": "通知工程负责人/油机维保，记录故障码、时间、续航",
+      "device": "3AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:06",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3B_REPORT_CHECK"
+          },
+          "label": "S3B_REPORT_CHECK"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "DEVICE_STATE",
+      "deviceId": "3AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "3AA0 隔离",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:02"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS3",
+      "mustBe": false,
+      "note": "油机失败时 BUS3 不应带电",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:03"
+    },
+    {
+      "id": "OBJ3",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "R2_ATS_MUTUAL_EXCLUSION_BBM"
+      ],
+      "note": "不得并列/反送",
+      "courseStepId": "S3B_GENERATOR_FAIL:phase:06"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "S3B_BLACKOUT_CHECK",
+      "S3B_ISO_CHECK",
+      "S3B_GEN_FAIL_CHECK",
+      "S3B_LOAD_CHECK",
+      "S3B_REPORT_CHECK"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ1",
+      "OBJ2",
+      "OBJ3"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "S3B_BLACKOUT_CHECK",
+        "title": "确认两路市电全失、四段母线状态",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S3B_ISO_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 3AA0 已隔离（分离位、已分闸）",
+        "requiresEvidence": true,
+        "deviceId": "3AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "3AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS3",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S3B_GEN_FAIL_CHECK",
+        "title": "确认油机启动失败/不就绪，未投 3AA8",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S3B_LOAD_CHECK",
+        "title": "确认已切 L2、保留 L0/L1 并记录 UPS/EPS 续航",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S3B_REPORT_CHECK",
+        "title": "确认已上报并记录故障码/时间",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "S3B_GENERATOR_FAIL",
+    "steps": [
+      {
+        "id": "S3B_GENERATOR_FAIL:phase:01",
+        "title": "确认全黑与范围",
+        "hint": "确认两路市电全失、T3/T4 与 BUS3/BUS4 状态",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:01:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3B_BLACKOUT_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3B_BLACKOUT_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S3B_GENERATOR_FAIL:phase:02",
+        "title": "隔离 3AA0",
+        "hint": "分闸、逐档摇出、挂牌，并独立确认隔离",
+        "requiresStepIds": [
+          "S3B_GENERATOR_FAIL:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:02:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:02:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:02:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:02:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "3AA0",
+                "payload": {
+                  "workId": "WORK_3AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:02:input:05",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3B_ISO_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3B_ISO_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S3B_GENERATOR_FAIL:phase:03",
+        "title": "启动油机并等待失败",
+        "hint": "按课程策略启动；油机失败时不得投 3AA8",
+        "requiresStepIds": [
+          "S3B_GENERATOR_FAIL:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:03:input:01",
+            "input": {
+              "kind": "START_GENERATOR"
+            },
+            "until": [
+              {
+                "target": "generator",
+                "expect": {
+                  "phase": "FAILED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA8",
+        "actionHint": "START_GEN"
+      },
+      {
+        "id": "S3B_GENERATOR_FAIL:phase:04",
+        "title": "确认油机不就绪",
+        "hint": "核对失败原因，不重复合 3AA8/ATS 输出",
+        "requiresStepIds": [
+          "S3B_GENERATOR_FAIL:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:04:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3B_GEN_FAIL_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3B_GEN_FAIL_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA8",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S3B_GENERATOR_FAIL:phase:05",
+        "title": "切 L2、保 L0/L1",
+        "hint": "记录 UPS/EPS 续航，停非关键负荷",
+        "requiresStepIds": [
+          "S3B_GENERATOR_FAIL:phase:04"
+        ],
+        "instructions": [
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:05:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3B_LOAD_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3B_LOAD_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S3B_GENERATOR_FAIL:phase:06",
+        "title": "上报与记录",
+        "hint": "通知工程负责人/油机维保，记录故障码、时间、续航",
+        "requiresStepIds": [
+          "S3B_GENERATOR_FAIL:phase:05"
+        ],
+        "instructions": [
+          {
+            "id": "S3B_GENERATOR_FAIL:phase:06:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3B_REPORT_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3B_REPORT_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "SUBMIT_CHECK"
+      }
+    ]
+  },
+  "generatorPolicy": {
+    "startDelayMs": 0,
+    "readyDelayMs": 0,
+    "failStartAttempts": 1,
+    "failReadyAttempts": 0,
+    "failureReason": "教学启动失败"
+  }
+}

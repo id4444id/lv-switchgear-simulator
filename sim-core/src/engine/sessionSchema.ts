@@ -1,7 +1,12 @@
 /**
  * 会话快照 schema（I4-04a）：版本固定，恢复时校验。
  * schema 变更必须迁移说明与版本号一起更新。
+ * v4：增加正式诊断观测、证据、判断和处置状态；v3仅迁移明确未启用诊断的课程。
+ * v3：五防状态与验电、接地、授权证据。
+ * v2：保留柜内机构中间态、工具占用；后续补齐既有运行字段的类型与可选元数据，
+ * 不改变 v2 设备结构。codec 对缺省元数据使用明确默认值。
+ * v1：缺少机构/工具事实，无法无损迁移，明确拒绝；禁止猜测为已收管/已储能。
  */
-export const SESSION_SCHEMA_VERSION = 1;
+export const SESSION_SCHEMA_VERSION = 4;
 
 export default SESSION_SCHEMA_VERSION;

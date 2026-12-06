@@ -17,6 +17,8 @@ describe('Batch E Acceptance（I5-01 ~ I5-04）', () => {
   beforeAll(() => {
     loader = new ConfigLoader('./config-data');
     serviceMap = loader.loadServiceMap();
+    // 此旧专项专门验证延时取消，显式使用2000ms夹具；产品照明策略已改为来电即恢复。
+    serviceMap.branches.find((branch: { id: string }) => branch.id === 'BR_LIGHT_1').recovery = { delayMs: 2000 };
   });
 
   function execOK(sim: ScenarioRunner, action: any): any {

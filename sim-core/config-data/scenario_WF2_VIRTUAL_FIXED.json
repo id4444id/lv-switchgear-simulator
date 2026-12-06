@@ -1,0 +1,3354 @@
+{
+  "version": "1.0",
+  "id": "WF2_VIRTUAL_FIXED",
+  "name": "WF2 虚拟固定隔离柜：验电、便携接地与复电",
+  "description": "独立固定隔离及分相便携接地全流程；含逐动作授权、钥匙转移、隔室人员退出和恢复供电。全部为虚拟教学，不作为现场操作票。",
+  "difficulty": 3,
+  "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "显式核对虚拟固定柜身份",
+      "device": "cabinet-fixed",
+      "action": "VERIFY_DEVICE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:01"
+    },
+    {
+      "step": 2,
+      "text": "分闸示意主开关2AA0",
+      "device": "cabinet-fixed",
+      "action": "BREAKER_OPEN",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:02"
+    },
+    {
+      "step": 3,
+      "text": "打开独立固定隔离器并确认到位",
+      "device": "cabinet-fixed",
+      "action": "ISOLATION_OPEN",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:03"
+    },
+    {
+      "step": 4,
+      "text": "释放已可靠隔离/关锁后的教学钥匙",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_TURN",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:04"
+    },
+    {
+      "step": 5,
+      "text": "取出并持有本作业钥匙",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_REMOVE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:05"
+    },
+    {
+      "step": 6,
+      "text": "将钥匙插入下一指定锁位",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_INSERT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:06"
+    },
+    {
+      "step": 7,
+      "text": "转动钥匙至捕获工作挡",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_TURN",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:07"
+    },
+    {
+      "step": 8,
+      "text": "验电前独立完成工具自检",
+      "device": "cabinet-fixed",
+      "action": "VOLTAGE_TOOL_PRECHECK",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:08"
+    },
+    {
+      "step": 9,
+      "text": "在本区域检测L1",
+      "device": "cabinet-fixed",
+      "action": "VOLTAGE_TEST",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:09"
+    },
+    {
+      "step": 10,
+      "text": "在本区域检测L2",
+      "device": "cabinet-fixed",
+      "action": "VOLTAGE_TEST",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:10"
+    },
+    {
+      "step": 11,
+      "text": "在本区域检测L3",
+      "device": "cabinet-fixed",
+      "action": "VOLTAGE_TEST",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:11"
+    },
+    {
+      "step": 12,
+      "text": "验电后复查工具并确认完整无电证据",
+      "device": "cabinet-fixed",
+      "action": "VOLTAGE_TOOL_POSTCHECK",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:12"
+    },
+    {
+      "step": 13,
+      "text": "先连接本套地线接地端",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_GROUND_CONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:13"
+    },
+    {
+      "step": 14,
+      "text": "连接L1导体端并保留阶段事实",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_PHASE_CONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:14"
+    },
+    {
+      "step": 15,
+      "text": "连接L2导体端并保留阶段事实",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_PHASE_CONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:15"
+    },
+    {
+      "step": 16,
+      "text": "连接L3导体端并保留阶段事实",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_PHASE_CONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:16"
+    },
+    {
+      "step": 17,
+      "text": "解除隔室门锁",
+      "device": "cabinet-fixed",
+      "action": "COMPARTMENT_UNLOCK",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:17"
+    },
+    {
+      "step": 18,
+      "text": "打开已可靠隔离接地的隔室",
+      "device": "cabinet-fixed",
+      "action": "COMPARTMENT_OPEN",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:18"
+    },
+    {
+      "step": 19,
+      "text": "人员进入本作业隔室",
+      "device": "cabinet-fixed",
+      "action": "COMPARTMENT_ENTER",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:19"
+    },
+    {
+      "step": 20,
+      "text": "人员退出作业隔室",
+      "device": "cabinet-fixed",
+      "action": "COMPARTMENT_EXIT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:20"
+    },
+    {
+      "step": 21,
+      "text": "确认无人后关闭隔室",
+      "device": "cabinet-fixed",
+      "action": "COMPARTMENT_CLOSE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:21"
+    },
+    {
+      "step": 22,
+      "text": "锁闭并核对隔室终态",
+      "device": "cabinet-fixed",
+      "action": "COMPARTMENT_LOCK",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:22"
+    },
+    {
+      "step": 23,
+      "text": "先拆除L1导体端",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_PHASE_DISCONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:23"
+    },
+    {
+      "step": 24,
+      "text": "先拆除L2导体端",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_PHASE_DISCONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:24"
+    },
+    {
+      "step": 25,
+      "text": "先拆除L3导体端",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_PHASE_DISCONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:25"
+    },
+    {
+      "step": 26,
+      "text": "导体端全部拆除后再拆接地端",
+      "device": "cabinet-fixed",
+      "action": "PORTABLE_EARTH_GROUND_DISCONNECT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:26"
+    },
+    {
+      "step": 27,
+      "text": "释放已可靠隔离/关锁后的教学钥匙",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_TURN",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:27"
+    },
+    {
+      "step": 28,
+      "text": "取出并持有本作业钥匙",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_REMOVE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:28"
+    },
+    {
+      "step": 29,
+      "text": "将钥匙插入下一指定锁位",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_INSERT",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:29"
+    },
+    {
+      "step": 30,
+      "text": "转动钥匙至捕获工作挡",
+      "device": "cabinet-fixed",
+      "action": "SAFETY_KEY_TURN",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:30"
+    },
+    {
+      "step": 31,
+      "text": "关闭独立固定隔离器，钥匙保持捕获",
+      "device": "cabinet-fixed",
+      "action": "ISOLATION_CLOSE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:31"
+    },
+    {
+      "step": 32,
+      "text": "为主开关手动储能",
+      "device": "cabinet-fixed",
+      "action": "BREAKER_CHARGE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:32"
+    },
+    {
+      "step": 33,
+      "text": "复核无人无接地后恢复主开关",
+      "device": "cabinet-fixed",
+      "action": "BREAKER_CLOSE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:33"
+    },
+    {
+      "step": 34,
+      "text": "按实际策略确认电梯恢复条件",
+      "device": "cabinet-fixed",
+      "action": "VERIFY_TERMINAL_STATE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:34"
+    },
+    {
+      "step": 35,
+      "text": "按实际策略重启电梯",
+      "device": "cabinet-fixed",
+      "action": "VERIFY_TERMINAL_STATE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:35"
+    },
+    {
+      "step": 36,
+      "text": "按实际策略重启水泵",
+      "device": "cabinet-fixed",
+      "action": "VERIFY_TERMINAL_STATE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:36"
+    },
+    {
+      "step": 37,
+      "text": "等待四类服务全部按策略恢复",
+      "device": "cabinet-fixed",
+      "action": "VERIFY_TERMINAL_STATE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:37"
+    },
+    {
+      "step": 38,
+      "text": "核对撤地、无人、关门锁闭、工具收管及目标供电",
+      "device": "cabinet-fixed",
+      "action": "VERIFY_TERMINAL_STATE",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:38"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "WF_OUTAGE",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS2",
+      "mustBe": false,
+      "note": "本作业主开关负荷侧曾按配置停电",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:02"
+    },
+    {
+      "id": "WF_RESTORED_MAIN",
+      "type": "DEVICE_STATE",
+      "deviceId": "2AA0",
+      "expect": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "requiresObjectiveIds": [
+        "WF_OUTAGE"
+      ],
+      "finalState": true,
+      "note": "目标主开关恢复工作位合闸",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:38"
+    },
+    {
+      "id": "WF_RESTORED_SUPPLY",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS2",
+      "mustBe": true,
+      "source": "T2",
+      "requiresObjectiveIds": [
+        "WF_OUTAGE"
+      ],
+      "finalState": true,
+      "note": "负荷母线由规定电源恢复",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:38"
+    },
+    {
+      "id": "WF_NO_VIOLATION",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "teaching-prevention-1",
+        "teaching-prevention-2",
+        "teaching-prevention-3",
+        "teaching-prevention-4",
+        "teaching-prevention-5",
+        "teaching-prevention-2-cart",
+        "WF_NO_PARALLEL_T1_T2",
+        "WF_NO_PARALLEL_T1_T3",
+        "WF_NO_PARALLEL_T1_T4",
+        "WF_NO_PARALLEL_T1_GEN",
+        "WF_NO_PARALLEL_T2_T3",
+        "WF_NO_PARALLEL_T2_T4",
+        "WF_NO_PARALLEL_T2_GEN",
+        "WF_NO_PARALLEL_T3_T4",
+        "WF_NO_PARALLEL_T3_GEN",
+        "WF_NO_PARALLEL_T4_GEN",
+        "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34",
+        "G1_REV_NO_PARALLEL_T12",
+        "G2_REV_NO_PARALLEL_T34",
+        "G_MULTI_SOURCE"
+      ],
+      "note": "五防违规不能靠高分覆盖",
+      "courseStepId": "WF2_VIRTUAL_FIXED:step:38"
+    }
+  ],
+  "procedure": {
+    "steps": []
+  },
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [
+      {
+        "ruleId": "teaching-prevention-1",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-5",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2-cart",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T4_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_REV_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_REV_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G_MULTI_SOURCE",
+        "penalty": 20
+      }
+    ],
+    "criticalRuleIds": [
+      "teaching-prevention-3",
+      "teaching-prevention-4",
+      "teaching-prevention-5",
+      "WF_NO_PARALLEL_T1_T2",
+      "WF_NO_PARALLEL_T1_T3",
+      "WF_NO_PARALLEL_T1_T4",
+      "WF_NO_PARALLEL_T1_GEN",
+      "WF_NO_PARALLEL_T2_T3",
+      "WF_NO_PARALLEL_T2_T4",
+      "WF_NO_PARALLEL_T2_GEN",
+      "WF_NO_PARALLEL_T3_T4",
+      "WF_NO_PARALLEL_T3_GEN",
+      "WF_NO_PARALLEL_T4_GEN",
+      "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34",
+      "G1_REV_NO_PARALLEL_T12",
+      "G2_REV_NO_PARALLEL_T34",
+      "G_MULTI_SOURCE"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 100,
+      "mechanical": 40,
+      "procedure": 40,
+      "teaching": 40,
+      "system": 0
+    },
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": [
+      "WF_OUTAGE",
+      "WF_RESTORED_MAIN",
+      "WF_RESTORED_SUPPLY",
+      "WF_NO_VIOLATION"
+    ]
+  },
+  "fivePrevention": {
+    "enabled": true,
+    "deviceIds": [
+      "cabinet-cart",
+      "cabinet-fixed",
+      "cabinet-ring"
+    ],
+    "regionIds": [
+      "region-cart-line",
+      "region-cart-work",
+      "region-fixed-line",
+      "region-fixed-work",
+      "region-ring-line",
+      "region-ring-work",
+      "region-cart-main-output",
+      "region-fixed-main-output",
+      "region-ring-main-output"
+    ],
+    "permitMode": "TICKET_PRACTICE",
+    "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+    "initialState": {
+      "isolationDevices": {
+        "isolation-cart": {
+          "id": "isolation-cart",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-fixed": {
+          "id": "isolation-fixed",
+          "position": "CLOSED",
+          "auxiliaryPosition": "CLOSED",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-ring": {
+          "id": "isolation-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "earthingDevices": {
+        "earthing-cart": {
+          "id": "earthing-cart",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        },
+        "earthing-ring": {
+          "id": "earthing-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "compartments": {
+        "compartment-cart": {
+          "id": "compartment-cart",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-fixed": {
+          "id": "compartment-fixed",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-ring": {
+          "id": "compartment-ring",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        }
+      },
+      "keys": {
+        "key-cart": {
+          "id": "key-cart",
+          "location": "exchange-cart-fixed",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        },
+        "key-fixed": {
+          "id": "key-fixed",
+          "location": "isolation-fixed",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        }
+      },
+      "voltageTools": {
+        "voltage-tool-shared": {
+          "id": "voltage-tool-shared",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        },
+        "voltage-tool-spare": {
+          "id": "voltage-tool-spare",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        }
+      },
+      "portableEarths": {
+        "portable-earth-shared": {
+          "id": "portable-earth-shared",
+          "groundEnd": "DISCONNECTED",
+          "conductors": {
+            "L1": {
+              "state": "DISCONNECTED"
+            },
+            "L2": {
+              "state": "DISCONNECTED"
+            },
+            "L3": {
+              "state": "DISCONNECTED"
+            }
+          },
+          "ownerId": null,
+          "workId": null,
+          "revision": 0
+        }
+      }
+    }
+  },
+  "course": {
+    "version": 1,
+    "id": "WF2_VIRTUAL_FIXED:course",
+    "steps": [
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:01",
+        "title": "显式核对虚拟固定柜身份",
+        "hint": "显式核对虚拟固定柜身份；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VERIFY_DEVICE",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:01:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "verification",
+              "id": "cabinet-fixed",
+              "expect": {
+                "verified": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:02",
+        "title": "分闸示意主开关2AA0",
+        "hint": "分闸示意主开关2AA0；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "BREAKER_OPEN",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:01"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:02:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:02",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_02",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:02:action",
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "2AA0"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "device",
+              "id": "2AA0",
+              "expect": {
+                "contact": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:03",
+        "title": "打开独立固定隔离器并确认到位",
+        "hint": "打开独立固定隔离器并确认到位；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "ISOLATION_OPEN",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:02"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:03:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:03",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_03",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:03:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "isolation",
+                "id": "isolation-fixed",
+                "expect": {
+                  "position": "OPEN",
+                  "auxiliaryPosition": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ISOLATION_OPEN",
+                "isolationDeviceId": "isolation-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "isolation",
+              "id": "isolation-fixed",
+              "expect": {
+                "position": "OPEN",
+                "auxiliaryPosition": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:04",
+        "title": "释放已可靠隔离/关锁后的教学钥匙",
+        "hint": "释放已可靠隔离/关锁后的教学钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:03"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:04:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:04",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_04",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:04:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "position": "RELEASED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-fixed",
+                "lockId": "isolation-fixed",
+                "target": "RELEASED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "position": "RELEASED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:05",
+        "title": "取出并持有本作业钥匙",
+        "hint": "取出并持有本作业钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_REMOVE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:04"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:05:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:05",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_05",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:05:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "held": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_REMOVE",
+                "keyId": "key-fixed",
+                "lockId": "isolation-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "held": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:06",
+        "title": "将钥匙插入下一指定锁位",
+        "hint": "将钥匙插入下一指定锁位；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_INSERT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:05"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:06:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:06",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_06",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:06:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "location": "door-fixed"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_INSERT",
+                "keyId": "key-fixed",
+                "lockId": "door-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "location": "door-fixed"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:07",
+        "title": "转动钥匙至捕获工作挡",
+        "hint": "转动钥匙至捕获工作挡；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:06"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:07:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:07",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_07",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:07:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "position": "LOCKED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-fixed",
+                "lockId": "door-fixed",
+                "target": "LOCKED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "position": "LOCKED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:08",
+        "title": "验电前独立完成工具自检",
+        "hint": "验电前独立完成工具自检；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VOLTAGE_TOOL_PRECHECK",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:07"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:08:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:08",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_08",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:08:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "tool",
+                "id": "voltage-tool-shared",
+                "expect": {
+                  "preCheck": "PASSED",
+                  "postCheck": "NOT_DONE",
+                  "regionId": "region-fixed-work"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TOOL_PRECHECK",
+                "toolId": "voltage-tool-shared",
+                "regionId": "region-fixed-work"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "tool",
+              "id": "voltage-tool-shared",
+              "expect": {
+                "preCheck": "PASSED",
+                "postCheck": "NOT_DONE",
+                "regionId": "region-fixed-work"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:09",
+        "title": "在本区域检测L1",
+        "hint": "在本区域检测L1；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:08"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:09:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:09",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_09",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:09:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-fixed-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L1": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-fixed",
+                "phase": "L1"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-fixed-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L1": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:10",
+        "title": "在本区域检测L2",
+        "hint": "在本区域检测L2；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:09"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:10:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:10",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_10",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:10:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-fixed-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L2": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-fixed",
+                "phase": "L2"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-fixed-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L2": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:11",
+        "title": "在本区域检测L3",
+        "hint": "在本区域检测L3；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:10"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:11:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:11",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_11",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:11:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-fixed-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L3": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-fixed",
+                "phase": "L3"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-fixed-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L3": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:12",
+        "title": "验电后复查工具并确认完整无电证据",
+        "hint": "验电后复查工具并确认完整无电证据；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VOLTAGE_TOOL_POSTCHECK",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:11"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:12:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:12",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_12",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:12:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-fixed-work",
+                "expect": {
+                  "valid": true
+                }
+              },
+              {
+                "target": "safety",
+                "kind": "tool",
+                "id": "voltage-tool-shared",
+                "expect": {
+                  "postCheck": "PASSED",
+                  "ownerId": null,
+                  "regionId": null
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TOOL_POSTCHECK",
+                "toolId": "voltage-tool-shared",
+                "regionId": "region-fixed-work"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-fixed-work",
+              "expect": {
+                "valid": true
+              }
+            },
+            {
+              "target": "safety",
+              "kind": "tool",
+              "id": "voltage-tool-shared",
+              "expect": {
+                "postCheck": "PASSED",
+                "ownerId": null,
+                "regionId": null
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:13",
+        "title": "先连接本套地线接地端",
+        "hint": "先连接本套地线接地端；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_GROUND_CONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:12"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:13:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:13",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_13",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:13:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "groundEnd": "CONNECTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_GROUND_CONNECT",
+                "kitId": "portable-earth-shared",
+                "earthingPointId": "earth-point-fixed",
+                "workId": "WORK_WF2_FIXED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "groundEnd": "CONNECTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:14",
+        "title": "连接L1导体端并保留阶段事实",
+        "hint": "连接L1导体端并保留阶段事实；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_PHASE_CONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:13"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:14:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:14",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_14",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:14:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "L1": "CONNECTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_PHASE_CONNECT",
+                "kitId": "portable-earth-shared",
+                "earthingPointId": "earth-point-fixed",
+                "workId": "WORK_WF2_FIXED",
+                "phase": "L1"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "L1": "CONNECTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:15",
+        "title": "连接L2导体端并保留阶段事实",
+        "hint": "连接L2导体端并保留阶段事实；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_PHASE_CONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:14"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:15:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:15",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_15",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:15:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "L2": "CONNECTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_PHASE_CONNECT",
+                "kitId": "portable-earth-shared",
+                "earthingPointId": "earth-point-fixed",
+                "workId": "WORK_WF2_FIXED",
+                "phase": "L2"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "L2": "CONNECTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:16",
+        "title": "连接L3导体端并保留阶段事实",
+        "hint": "连接L3导体端并保留阶段事实；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_PHASE_CONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:15"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:16:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:16",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_16",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:16:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "L3": "CONNECTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_PHASE_CONNECT",
+                "kitId": "portable-earth-shared",
+                "earthingPointId": "earth-point-fixed",
+                "workId": "WORK_WF2_FIXED",
+                "phase": "L3"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "L3": "CONNECTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:17",
+        "title": "解除隔室门锁",
+        "hint": "解除隔室门锁；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "COMPARTMENT_UNLOCK",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:16"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:17:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:17",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_17",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:17:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-fixed",
+                "expect": {
+                  "locked": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_UNLOCK",
+                "compartmentId": "compartment-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-fixed",
+              "expect": {
+                "locked": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:18",
+        "title": "打开已可靠隔离接地的隔室",
+        "hint": "打开已可靠隔离接地的隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "COMPARTMENT_OPEN",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:17"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:18:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:18",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_18",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:18:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-fixed",
+                "expect": {
+                  "door": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_OPEN",
+                "compartmentId": "compartment-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-fixed",
+              "expect": {
+                "door": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:19",
+        "title": "人员进入本作业隔室",
+        "hint": "人员进入本作业隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "COMPARTMENT_ENTER",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:18"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:19:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:19",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_19",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:19:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-fixed",
+                "expect": {
+                  "inside": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_ENTER",
+                "compartmentId": "compartment-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-fixed",
+              "expect": {
+                "inside": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:20",
+        "title": "人员退出作业隔室",
+        "hint": "人员退出作业隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "COMPARTMENT_EXIT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:19"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:20:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-fixed",
+                "expect": {
+                  "inside": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_EXIT",
+                "compartmentId": "compartment-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-fixed",
+              "expect": {
+                "inside": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:21",
+        "title": "确认无人后关闭隔室",
+        "hint": "确认无人后关闭隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "COMPARTMENT_CLOSE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:20"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:21:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:21",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_21",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:21:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-fixed",
+                "expect": {
+                  "door": "CLOSED",
+                  "occupancyCount": 0
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_CLOSE",
+                "compartmentId": "compartment-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-fixed",
+              "expect": {
+                "door": "CLOSED",
+                "occupancyCount": 0
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:22",
+        "title": "锁闭并核对隔室终态",
+        "hint": "锁闭并核对隔室终态；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "COMPARTMENT_LOCK",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:21"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:22:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:22",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_22",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:22:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-fixed",
+                "expect": {
+                  "locked": true,
+                  "door": "CLOSED",
+                  "occupancyCount": 0
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_LOCK",
+                "compartmentId": "compartment-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-fixed",
+              "expect": {
+                "locked": true,
+                "door": "CLOSED",
+                "occupancyCount": 0
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:23",
+        "title": "先拆除L1导体端",
+        "hint": "先拆除L1导体端；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_PHASE_DISCONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:22"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:23:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "L1": "DISCONNECTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_PHASE_DISCONNECT",
+                "kitId": "portable-earth-shared",
+                "phase": "L1"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "L1": "DISCONNECTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:24",
+        "title": "先拆除L2导体端",
+        "hint": "先拆除L2导体端；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_PHASE_DISCONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:23"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:24:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "L2": "DISCONNECTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_PHASE_DISCONNECT",
+                "kitId": "portable-earth-shared",
+                "phase": "L2"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "L2": "DISCONNECTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:25",
+        "title": "先拆除L3导体端",
+        "hint": "先拆除L3导体端；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_PHASE_DISCONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:24"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:25:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "L3": "DISCONNECTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_PHASE_DISCONNECT",
+                "kitId": "portable-earth-shared",
+                "phase": "L3"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "L3": "DISCONNECTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:26",
+        "title": "导体端全部拆除后再拆接地端",
+        "hint": "导体端全部拆除后再拆接地端；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "PORTABLE_EARTH_GROUND_DISCONNECT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:25"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:26:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "allDisconnected": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "PORTABLE_EARTH_GROUND_DISCONNECT",
+                "kitId": "portable-earth-shared"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "allDisconnected": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:27",
+        "title": "释放已可靠隔离/关锁后的教学钥匙",
+        "hint": "释放已可靠隔离/关锁后的教学钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:26"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:27:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:27",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_27",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:27:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "position": "RELEASED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-fixed",
+                "lockId": "door-fixed",
+                "target": "RELEASED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "position": "RELEASED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:28",
+        "title": "取出并持有本作业钥匙",
+        "hint": "取出并持有本作业钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_REMOVE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:27"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:28:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:28",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_28",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:28:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "held": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_REMOVE",
+                "keyId": "key-fixed",
+                "lockId": "door-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "held": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:29",
+        "title": "将钥匙插入下一指定锁位",
+        "hint": "将钥匙插入下一指定锁位；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_INSERT",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:28"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:29:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:29",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_29",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:29:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "location": "isolation-fixed"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_INSERT",
+                "keyId": "key-fixed",
+                "lockId": "isolation-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "location": "isolation-fixed"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:30",
+        "title": "转动钥匙至捕获工作挡",
+        "hint": "转动钥匙至捕获工作挡；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:29"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:30:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:30",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_30",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:30:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-fixed",
+                "expect": {
+                  "position": "LOCKED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-fixed",
+                "lockId": "isolation-fixed",
+                "target": "LOCKED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-fixed",
+              "expect": {
+                "position": "LOCKED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:31",
+        "title": "关闭独立固定隔离器，钥匙保持捕获",
+        "hint": "关闭独立固定隔离器，钥匙保持捕获；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "ISOLATION_CLOSE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:30"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:31:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:31",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_31",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:31:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "isolation",
+                "id": "isolation-fixed",
+                "expect": {
+                  "position": "CLOSED",
+                  "auxiliaryPosition": "CLOSED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ISOLATION_CLOSE",
+                "isolationDeviceId": "isolation-fixed"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "isolation",
+              "id": "isolation-fixed",
+              "expect": {
+                "position": "CLOSED",
+                "auxiliaryPosition": "CLOSED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:32",
+        "title": "为主开关手动储能",
+        "hint": "为主开关手动储能；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "BREAKER_CHARGE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:31"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:32:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:32",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_32",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:32:action",
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "charged": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "2AA0"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "device",
+              "id": "2AA0",
+              "expect": {
+                "charged": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:33",
+        "title": "复核无人无接地后恢复主开关",
+        "hint": "复核无人无接地后恢复主开关；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "BREAKER_CLOSE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:32"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:33:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "WF2_VIRTUAL_FIXED:permit:33",
+                "ticketId": "ticket-WF2_VIRTUAL_FIXED",
+                "stepId": "WF2_VIRTUAL_FIXED_ACTION_33",
+                "deviceId": "cabinet-fixed"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-fixed",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:33:action",
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "2AA0"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "device",
+              "id": "2AA0",
+              "expect": {
+                "contact": "CLOSED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:34",
+        "title": "按实际策略确认电梯恢复条件",
+        "hint": "按实际策略确认电梯恢复条件；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VERIFY_TERMINAL_STATE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:33"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:34:action",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "canConfirm": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "SERVICE_CONFIRM",
+              "serviceId": "BR_ELEV_1"
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "service",
+              "id": "BR_ELEV_1",
+              "expect": {
+                "canConfirm": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:35",
+        "title": "按实际策略重启电梯",
+        "hint": "按实际策略重启电梯；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VERIFY_TERMINAL_STATE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:34"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:35:action",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "canRestart": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_ELEV_1"
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "service",
+              "id": "BR_ELEV_1",
+              "expect": {
+                "canRestart": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:36",
+        "title": "按实际策略重启水泵",
+        "hint": "按实际策略重启水泵；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VERIFY_TERMINAL_STATE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:35"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:36:action",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_PUMP_1",
+                "expect": {
+                  "canRestart": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_PUMP_1"
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "service",
+              "id": "BR_PUMP_1",
+              "expect": {
+                "canRestart": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:37",
+        "title": "等待四类服务全部按策略恢复",
+        "hint": "等待四类服务全部按策略恢复；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VERIFY_TERMINAL_STATE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:36"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:37:action",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_LIGHT_1",
+                "expect": {
+                  "status": "AVAILABLE"
+                }
+              },
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "status": "AVAILABLE"
+                }
+              },
+              {
+                "target": "service",
+                "id": "BR_PUMP_1",
+                "expect": {
+                  "status": "AVAILABLE"
+                }
+              },
+              {
+                "target": "service",
+                "id": "BR_IT_1",
+                "expect": {
+                  "status": "AVAILABLE"
+                }
+              }
+            ]
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "service",
+              "id": "BR_LIGHT_1",
+              "expect": {
+                "status": "AVAILABLE"
+              }
+            },
+            {
+              "target": "service",
+              "id": "BR_ELEV_1",
+              "expect": {
+                "status": "AVAILABLE"
+              }
+            },
+            {
+              "target": "service",
+              "id": "BR_PUMP_1",
+              "expect": {
+                "status": "AVAILABLE"
+              }
+            },
+            {
+              "target": "service",
+              "id": "BR_IT_1",
+              "expect": {
+                "status": "AVAILABLE"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "WF2_VIRTUAL_FIXED:step:38",
+        "title": "核对撤地、无人、关门锁闭、工具收管及目标供电",
+        "hint": "核对撤地、无人、关门锁闭、工具收管及目标供电；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-fixed",
+        "actionHint": "VERIFY_TERMINAL_STATE",
+        "requiresStepIds": [
+          "WF2_VIRTUAL_FIXED:step:37"
+        ],
+        "instructions": [
+          {
+            "id": "WF2_VIRTUAL_FIXED:step:38:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "region",
+                "id": "region-fixed-work",
+                "expect": {
+                  "voltage": "LIVE",
+                  "grounded": false
+                }
+              },
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-fixed",
+                "expect": {
+                  "door": "CLOSED",
+                  "locked": true,
+                  "occupancyCount": 0
+                }
+              },
+              {
+                "target": "safety",
+                "kind": "portableEarth",
+                "id": "portable-earth-shared",
+                "expect": {
+                  "allDisconnected": true,
+                  "ownerId": null,
+                  "workId": null
+                }
+              },
+              {
+                "target": "safety",
+                "kind": "tool",
+                "id": "voltage-tool-shared",
+                "expect": {
+                  "ownerId": null,
+                  "regionId": null
+                }
+              },
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "region",
+              "id": "region-fixed-work",
+              "expect": {
+                "voltage": "LIVE",
+                "grounded": false
+              }
+            },
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-fixed",
+              "expect": {
+                "door": "CLOSED",
+                "locked": true,
+                "occupancyCount": 0
+              }
+            },
+            {
+              "target": "safety",
+              "kind": "portableEarth",
+              "id": "portable-earth-shared",
+              "expect": {
+                "allDisconnected": true,
+                "ownerId": null,
+                "workId": null
+              }
+            },
+            {
+              "target": "safety",
+              "kind": "tool",
+              "id": "voltage-tool-shared",
+              "expect": {
+                "ownerId": null,
+                "regionId": null
+              }
+            },
+            {
+              "target": "device",
+              "id": "2AA0",
+              "expect": {
+                "contact": "CLOSED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      }
+    ]
+  }
+}

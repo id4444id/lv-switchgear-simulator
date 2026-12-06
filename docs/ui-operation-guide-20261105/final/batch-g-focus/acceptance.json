@@ -1,0 +1,35 @@
+{
+  "samples": [
+    {
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "pointId": "test-point-cart",
+      "keyboard": true,
+      "noPhysicalEvidence": true
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "pointId": "test-point-cart",
+      "keyboard": true,
+      "noPhysicalEvidence": true
+    },
+    {
+      "size": {
+        "width": 1920,
+        "height": 1080
+      },
+      "pointId": "test-point-cart",
+      "keyboard": true,
+      "noPhysicalEvidence": true
+    }
+  ],
+  "pauseCleared": true,
+  "restoreCleared": true,
+  "lessonCleared": true,
+  "method": "visible controls and exported audit only"
+}

@@ -1,0 +1,2451 @@
+{
+  "publicEntries": 118,
+  "homeRequests": [
+    "/data/course-catalog.json"
+  ],
+  "opaqueUrl": "http://127.0.0.1:5173/training/course-1213d4bd42d5?mode=exam",
+  "summary": {
+    "scenarioId": "course-1213d4bd42d5",
+    "complete": false,
+    "objectives": [],
+    "checks": [],
+    "services": [
+      {
+        "branchId": "BR_LIGHT_1",
+        "loadId": "LOAD_LIGHT_1",
+        "busId": "BUS1",
+        "service": "lighting",
+        "label": "公共照明（教学）",
+        "status": "AVAILABLE",
+        "fedBy": "primary",
+        "powerAvailable": true,
+        "running": true,
+        "canConfirm": false,
+        "canRestart": false
+      },
+      {
+        "branchId": "BR_ELEV_1",
+        "loadId": "LOAD_ELEV_1",
+        "busId": "BUS1",
+        "service": "elevator",
+        "label": "客梯（教学）",
+        "status": "AVAILABLE",
+        "fedBy": "primary",
+        "powerAvailable": true,
+        "running": true,
+        "canConfirm": false,
+        "canRestart": false
+      },
+      {
+        "branchId": "BR_PUMP_1",
+        "loadId": "LOAD_PUMP_1",
+        "busId": "BUS3",
+        "service": "water",
+        "label": "生活水泵（教学）",
+        "status": "AVAILABLE",
+        "fedBy": "primary",
+        "powerAvailable": true,
+        "running": true,
+        "canConfirm": false,
+        "canRestart": false
+      },
+      {
+        "branchId": "BR_IT_1",
+        "loadId": "LOAD_IT_1",
+        "busId": "BUS3",
+        "service": "it",
+        "label": "IT 机房 UPS（教学）",
+        "status": "AVAILABLE",
+        "fedBy": "primary",
+        "powerAvailable": true,
+        "running": true,
+        "canConfirm": false,
+        "canRestart": false
+      }
+    ],
+    "safety": {
+      "enabled": true,
+      "coverage": "WITHHELD_DURING_EXAM",
+      "statement": "考核结束前不提供完整五防复盘、诊断轨迹和规则依据。",
+      "targets": [
+        {
+          "target": "FP1",
+          "coverage": "WITHHELD_DURING_EXAM"
+        },
+        {
+          "target": "FP2",
+          "coverage": "WITHHELD_DURING_EXAM"
+        },
+        {
+          "target": "FP3",
+          "coverage": "WITHHELD_DURING_EXAM"
+        },
+        {
+          "target": "FP4",
+          "coverage": "WITHHELD_DURING_EXAM"
+        },
+        {
+          "target": "FP5",
+          "coverage": "WITHHELD_DURING_EXAM"
+        }
+      ]
+    },
+    "deviceEvidence": {
+      "scope": "teaching-simulation",
+      "profilePackageVersion": "1.2.0",
+      "devices": [
+        {
+          "deviceId": "1AA0",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "2AA0",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "3AA0",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "4AA0",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "1AA5",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "2AA5",
+          "definitionId": "teaching-rotary-switch",
+          "definitionVersion": "1.0.0",
+          "kind": "SWITCH_FIXED_ROTARY",
+          "title": "教学旋转开关（固定式）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学旋转开关（固定式） · 教学配置",
+          "nameplateLabel": "教学定义 · 现场型号待核",
+          "parameters": [],
+          "mechanism": null,
+          "visualMotion": null
+        },
+        {
+          "deviceId": "3AA6",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "4AA6",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "4AA4",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "3AA8",
+          "definitionId": "teaching-acb-drawout-loto",
+          "definitionVersion": "1.0.0",
+          "kind": "ACB_DRAWOUT",
+          "title": "教学抽出式断路器（LOTO 型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学抽出式断路器（LOTO 型） · 教学配置",
+          "nameplateLabel": "参考铭牌 · 实例待核",
+          "parameters": [
+            {
+              "key": "Manufacturer",
+              "label": "制造商",
+              "value": "Schneider Electric",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Family",
+              "label": "系列",
+              "value": "Masterpact",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Model",
+              "label": "型号",
+              "value": "MT32 H1",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "TripUnit",
+              "label": "脱扣单元",
+              "value": "Micrologic 5.0 E",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Ui",
+              "label": "Ui",
+              "value": "1000 V",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ui为额定绝缘电压，不等同运行电压"
+              ]
+            },
+            {
+              "key": "Uimp",
+              "label": "Uimp",
+              "value": "12 kV",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "In",
+              "label": "In",
+              "value": "3200 A",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "额定电流/传感器配置与框架参考须逐台核对"
+              ]
+            },
+            {
+              "key": "Icu",
+              "label": "Icu",
+              "value": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Ics",
+              "label": "Ics",
+              "value": "100% Icu（同一铭牌Ue/Icu条件）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+              ]
+            },
+            {
+              "key": "Icw",
+              "label": "Icw",
+              "value": "65 kA / 1 s（照片参考）",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核",
+                "65 kA / 1 s；时间条件不可省略"
+              ]
+            },
+            {
+              "key": "Category",
+              "label": "Cat.",
+              "value": "B",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Standard",
+              "label": "标准",
+              "value": "IEC 60947-2 / GB 14048.2",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            },
+            {
+              "key": "Frequency",
+              "label": "频率",
+              "value": "50/60 Hz",
+              "siteConfirmed": false,
+              "status": "参考值 · 实例待核",
+              "source": "本地照片参考",
+              "documentId": "site-photo",
+              "documentNumber": null,
+              "revision": null,
+              "page": null,
+              "conditions": [
+                "本地照片参考对象，未建立柜号对应",
+                "安装方式及实例铭牌逐台待核"
+              ]
+            }
+          ],
+          "mechanism": {
+            "scope": "teaching-parameters-not-site-calibrated",
+            "values": {
+              "chargeStrokes": 4,
+              "rackStageDegrees": 180,
+              "engageThreshold": 6
+            }
+          },
+          "visualMotion": {
+            "scope": "teaching-visual-scale",
+            "values": {
+              "keyTurnRadians": 1.5707963267948966,
+              "chargeAngleRadians": 0.85,
+              "chargeDragPixels": 100,
+              "rackPullPixels": 60,
+              "rotationDegreesPerPixel": 0.8,
+              "bodyDepth": {
+                "CONNECTED": 0,
+                "TEST": 0.1,
+                "DISCONNECTED": 0.24
+              }
+            }
+          }
+        },
+        {
+          "deviceId": "3AA7",
+          "definitionId": "teaching-ats",
+          "definitionVersion": "1.0.0",
+          "kind": "ATS_ASCO_BYPASS",
+          "title": "教学ATS（原子切换型）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学ATS（原子切换型） · 教学配置",
+          "nameplateLabel": "教学定义 · 现场型号待核",
+          "parameters": [],
+          "mechanism": null,
+          "visualMotion": null
+        },
+        {
+          "deviceId": "VBR_1AA4",
+          "definitionId": "teaching-rotary-switch",
+          "definitionVersion": "1.0.0",
+          "kind": "SWITCH_FIXED_ROTARY",
+          "title": "教学旋转开关（固定式）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学旋转开关（固定式） · 教学配置",
+          "nameplateLabel": "教学定义 · 现场型号待核",
+          "parameters": [],
+          "mechanism": null,
+          "visualMotion": null
+        },
+        {
+          "deviceId": "VBR_1AA10",
+          "definitionId": "teaching-rotary-switch",
+          "definitionVersion": "1.0.0",
+          "kind": "SWITCH_FIXED_ROTARY",
+          "title": "教学旋转开关（固定式）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学旋转开关（固定式） · 教学配置",
+          "nameplateLabel": "教学定义 · 现场型号待核",
+          "parameters": [],
+          "mechanism": null,
+          "visualMotion": null
+        },
+        {
+          "deviceId": "VBR_3AA4",
+          "definitionId": "teaching-rotary-switch",
+          "definitionVersion": "1.0.0",
+          "kind": "SWITCH_FIXED_ROTARY",
+          "title": "教学旋转开关（固定式）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学旋转开关（固定式） · 教学配置",
+          "nameplateLabel": "教学定义 · 现场型号待核",
+          "parameters": [],
+          "mechanism": null,
+          "visualMotion": null
+        },
+        {
+          "deviceId": "VBR_2AA4",
+          "definitionId": "teaching-rotary-switch",
+          "definitionVersion": "1.0.0",
+          "kind": "SWITCH_FIXED_ROTARY",
+          "title": "教学旋转开关（固定式）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学旋转开关（固定式） · 教学配置",
+          "nameplateLabel": "教学定义 · 现场型号待核",
+          "parameters": [],
+          "mechanism": null,
+          "visualMotion": null
+        },
+        {
+          "deviceId": "VBR_4AA4",
+          "definitionId": "teaching-rotary-switch",
+          "definitionVersion": "1.0.0",
+          "kind": "SWITCH_FIXED_ROTARY",
+          "title": "教学旋转开关（固定式）",
+          "definitionScope": "teaching",
+          "identityLabel": "教学旋转开关（固定式） · 教学配置",
+          "nameplateLabel": "教学定义 · 现场型号待核",
+          "parameters": [],
+          "mechanism": null,
+          "visualMotion": null
+        }
+      ]
+    },
+    "operations": [],
+    "purpose": "LEARNER_SUMMARY",
+    "containsEngineTruth": false,
+    "mode": "exam",
+    "boundary": "已记录的检查与本人判断；未知不代表正常，教员清场不等于学员维修。完整恢复档含引擎真值，应单独保管。",
+    "timeline": [],
+    "provenance": {
+      "scope": "VIRTUAL_TEACHING_SETTING",
+      "siteVerified": false,
+      "reference": "docs/寻障课程资料与能力矩阵-20261104.md"
+    },
+    "teaching": {
+      "demonstration": false,
+      "teacherCleanupCount": 0,
+      "cleanupCountsAsLearnerRepair": false
+    },
+    "replay": {
+      "status": "NOT_VERIFIED",
+      "note": "导出摘要没有执行重放核对；须另行运行录制重放检查"
+    },
+    "history": {
+      "policy": "REJECT_NEW_KEEP_EVIDENCE",
+      "recordingStatus": "COMPLETE",
+      "eventCount": 1,
+      "observationCount": 0,
+      "diagnosisCount": 0
+    }
+  },
+  "claim": "public home catalog separated; full local runtime bundles remain inspectable after entry, not secure exam anti-cheat"
+}

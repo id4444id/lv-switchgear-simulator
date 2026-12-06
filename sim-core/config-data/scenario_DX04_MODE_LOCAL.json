@@ -1,0 +1,565 @@
+{
+  "version": "1.0",
+  "id": "DX04_MODE_LOCAL",
+  "name": "DX04 操作后未达到预期状态 · 情境04",
+  "description": "明确虚拟教学操作前提；正常闭锁不是附件损坏，不清任何故障。合法纠正已证实的前提后，使用新证据与当前真实准备合闸条件复核，不强制解锁、不试送电。",
+  "difficulty": 2,
+  "source": "本地资料与明确教学状态；完整寻障闭环待验",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "CONNECTED",
+        "spring_energy": "CHARGED",
+        "trip_state": "NOT_TRIPPED",
+        "protection_indication": "NORMAL",
+        "control_mode": "REMOTE"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "procedure": {
+    "steps": []
+  },
+  "course": {
+    "id": "DX04_MODE_LOCAL",
+    "version": 1,
+    "steps": [
+      {
+        "id": "DX04_MODE_LOCAL:0",
+        "title": "读取操作前提与独立反证",
+        "hint": "读取操作前提与独立反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:0:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:control-mode",
+                "checkItem": "control-mode"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:1",
+        "title": "读取操作前提与独立反证",
+        "hint": "读取操作前提与独立反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:1:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:control-power",
+                "checkItem": "control-power"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:2",
+        "title": "读取操作前提与独立反证",
+        "hint": "读取操作前提与独立反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:2:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:spring-energy",
+                "checkItem": "spring-energy"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:3",
+        "title": "读取操作前提与独立反证",
+        "hint": "读取操作前提与独立反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:3:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:trip-state",
+                "checkItem": "trip-state"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:4",
+        "title": "读取操作前提与独立反证",
+        "hint": "读取操作前提与独立反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:4:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:protection",
+                "checkItem": "protection"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:5",
+        "title": "读取操作前提与独立反证",
+        "hint": "读取操作前提与独立反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:5:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:actual-position",
+                "checkItem": "actual-position"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 6
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:6",
+        "title": "提交限定范围的正常操作前提判断",
+        "hint": "提交限定范围的正常操作前提判断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:6:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalModeCondition",
+                "conclusion": "NORMAL_INTERLOCK",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3",
+                  "evidence:4",
+                  "evidence:5",
+                  "evidence:6"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "仅合法恢复已经证实的操作前提，不维修或强制解锁",
+                "scope": "明确虚拟教学附件及本机前提"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:7",
+        "title": "选择与已批准就地命令一致的控制位置",
+        "hint": "选择与已批准就地命令一致的控制位置",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:7:input",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SET_CONTROL_MODE",
+                "deviceId": "1AA0",
+                "mode": "LOCAL"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "control_mode": "LOCAL"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:8",
+        "title": "纠正前提后重新读取当前证据",
+        "hint": "纠正前提后重新读取当前证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:8:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:control-mode",
+                "checkItem": "control-mode"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 7
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:9",
+        "title": "纠正前提后重新读取当前证据",
+        "hint": "纠正前提后重新读取当前证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:9:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:spring-energy",
+                "checkItem": "spring-energy"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 8
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      },
+      {
+        "id": "DX04_MODE_LOCAL:10",
+        "title": "使用新证据和实际合闸准备条件复核，不试送电",
+        "hint": "使用新证据和实际合闸准备条件复核，不试送电",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_MODE_LOCAL:9"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_MODE_LOCAL:10:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:7",
+                "evidence:8"
+              ],
+              "endpoint": "DEVICE_READY"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "DEVICE_READY"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟选择器/钥匙前提；不改变现场配置或锁的实际适用性。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX04_MODE_LOCAL",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "DEVICE_READY"
+      }
+    ],
+    "virtualTeaching": true,
+    "virtualDeviceOverrides": [
+      {
+        "deviceId": "1AA0",
+        "attachments": [
+          {
+            "id": "controlPower",
+            "installed": true,
+            "parameters": {
+              "powered": true
+            }
+          },
+          {
+            "id": "controlSelector",
+            "installed": true
+          }
+        ]
+      }
+    ]
+  }
+}

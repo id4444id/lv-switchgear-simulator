@@ -1,0 +1,2507 @@
+{
+  "kind": "PUBLIC_COURSE_CATALOG",
+  "schemaVersion": 1,
+  "kernelVersion": "1.0.0",
+  "configVersion": "2.0",
+  "scenarios": [
+    {
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "publicId": "course-7b1dfa3a4bf7",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-7b1dfa3a4bf7"
+    },
+    {
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "publicId": "course-5966580125cf",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5966580125cf"
+    },
+    {
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "publicId": "course-63ee195f5262",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-63ee195f5262"
+    },
+    {
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "publicId": "course-68666c3c71d6",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-68666c3c71d6"
+    },
+    {
+      "name": "CA01 接地与绝缘资料研判",
+      "version": "1.0",
+      "publicId": "course-01f35655c191",
+      "family": "CA01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "WF3"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请阅读适用资料并确定有证据支持的安全处置范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-01f35655c191"
+    },
+    {
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "publicId": "course-041038fb40e4",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-041038fb40e4"
+    },
+    {
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "publicId": "course-a2214834ef97",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-a2214834ef97"
+    },
+    {
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "publicId": "course-8d2bfa4d2284",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-8d2bfa4d2284"
+    },
+    {
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "publicId": "course-8ecbc9ee07e4",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-8ecbc9ee07e4"
+    },
+    {
+      "name": "CA02 保护与试验资料研判",
+      "version": "1.0",
+      "publicId": "course-d1b25223d7bb",
+      "family": "CA02",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX05",
+        "DX13"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请关联报告时间、支持证据和未决事项。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-d1b25223d7bb"
+    },
+    {
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "publicId": "course-55d49312f450",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-55d49312f450"
+    },
+    {
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "publicId": "course-4eac771c825c",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-4eac771c825c"
+    },
+    {
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "publicId": "course-e270e7803106",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-e270e7803106"
+    },
+    {
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "publicId": "course-967538c2b7d4",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-967538c2b7d4"
+    },
+    {
+      "name": "CA03 电能质量与补偿资料研判",
+      "version": "1.0",
+      "publicId": "course-fe118fefbf31",
+      "family": "CA03",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请区分已有报告支持的结论和需要补充的测量。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-fe118fefbf31"
+    },
+    {
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "publicId": "course-7c6610f547c0",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-7c6610f547c0"
+    },
+    {
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "publicId": "course-cf41f65e5d81",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-cf41f65e5d81"
+    },
+    {
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "publicId": "course-b2a59b390b31",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-b2a59b390b31"
+    },
+    {
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "publicId": "course-45755f813217",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-45755f813217"
+    },
+    {
+      "name": "CA04 事件与巡检资料研判",
+      "version": "1.0",
+      "publicId": "course-a3e9f9d517e9",
+      "family": "CA04",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较事件记录、巡检范围和服务状态。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-a3e9f9d517e9"
+    },
+    {
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.1",
+      "publicId": "course-559a1c6a7895",
+      "family": "DX01",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-559a1c6a7895"
+    },
+    {
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "publicId": "course-a4f8e03bf870",
+      "family": "DX01",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-a4f8e03bf870"
+    },
+    {
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "publicId": "course-5a8a18a2b673",
+      "family": "DX01",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5a8a18a2b673"
+    },
+    {
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "publicId": "course-f8cb4844db78",
+      "family": "DX01",
+      "courseStepCount": 8,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-f8cb4844db78"
+    },
+    {
+      "name": "DX01 失电范围与故障边界",
+      "version": "1.0",
+      "publicId": "course-dd66d1faf9ce",
+      "family": "DX01",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "S1",
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "部分设备或区域供电出现异常，请先确定影响范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-dd66d1faf9ce"
+    },
+    {
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.1",
+      "publicId": "course-387132bca14e",
+      "family": "DX02",
+      "courseStepCount": 7,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 1,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-387132bca14e"
+    },
+    {
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "publicId": "course-07b113a15cac",
+      "family": "DX02",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-07b113a15cac"
+    },
+    {
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "publicId": "course-b58d653b961f",
+      "family": "DX02",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-b58d653b961f"
+    },
+    {
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "publicId": "course-c36ee25b3121",
+      "family": "DX02",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 1,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-c36ee25b3121"
+    },
+    {
+      "name": "DX02 复电后的服务状态核对",
+      "version": "1.0",
+      "publicId": "course-5749cb48a54a",
+      "family": "DX02",
+      "courseStepCount": 7,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 1,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 1,
+      "description": "供电与设备服务状态需要分别核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5749cb48a54a"
+    },
+    {
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "publicId": "course-8977739921c2",
+      "family": "DX03",
+      "courseStepCount": 5,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-8977739921c2"
+    },
+    {
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "publicId": "course-e77a25719974",
+      "family": "DX03",
+      "courseStepCount": 11,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-e77a25719974"
+    },
+    {
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "publicId": "course-8882c2be2fa8",
+      "family": "DX03",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-8882c2be2fa8"
+    },
+    {
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "publicId": "course-4f94546b5a1c",
+      "family": "DX03",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-4f94546b5a1c"
+    },
+    {
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "publicId": "course-490c4eee9626",
+      "family": "DX03",
+      "courseStepCount": 5,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-490c4eee9626"
+    },
+    {
+      "name": "DX03 断路器操作未达预期",
+      "version": "1.0",
+      "publicId": "course-8f428c43214a",
+      "family": "DX03",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "断路器操作未出现预期变化，请核对实际前提和证据。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-8f428c43214a"
+    },
+    {
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.1",
+      "publicId": "course-2d2bd18981b5",
+      "family": "DX04",
+      "courseStepCount": 47,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-2d2bd18981b5"
+    },
+    {
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "publicId": "course-61feaaf7ae5b",
+      "family": "DX04",
+      "courseStepCount": 43,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-61feaaf7ae5b"
+    },
+    {
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "publicId": "course-1213d4bd42d5",
+      "family": "DX04",
+      "courseStepCount": 47,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-1213d4bd42d5"
+    },
+    {
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "publicId": "course-124d4dc02633",
+      "family": "DX04",
+      "courseStepCount": 11,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-124d4dc02633"
+    },
+    {
+      "name": "DX04 控制与储能状态核对",
+      "version": "1.0",
+      "publicId": "course-5b5da118cb52",
+      "family": "DX04",
+      "courseStepCount": 43,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "储能或操作响应需要进一步检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5b5da118cb52"
+    },
+    {
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.1",
+      "publicId": "course-6661b48f544b",
+      "family": "DX05",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-6661b48f544b"
+    },
+    {
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.0",
+      "publicId": "course-0e6fafaf40b7",
+      "family": "DX05",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-0e6fafaf40b7"
+    },
+    {
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.0",
+      "publicId": "course-101855a6a760",
+      "family": "DX05",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-101855a6a760"
+    },
+    {
+      "name": "DX05 保护动作后的状态判断",
+      "version": "1.0",
+      "publicId": "course-e4e11744cab8",
+      "family": "DX05",
+      "courseStepCount": 5,
+      "prerequisites": [
+        "DX03"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "设备存在动作记录，请区分当前状态和历史事件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-e4e11744cab8"
+    },
+    {
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.1",
+      "publicId": "course-7b96f0f66ea0",
+      "family": "DX06",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-7b96f0f66ea0"
+    },
+    {
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "publicId": "course-46a85dcefe52",
+      "family": "DX06",
+      "courseStepCount": 18,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-46a85dcefe52"
+    },
+    {
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "publicId": "course-ba5521d8f89a",
+      "family": "DX06",
+      "courseStepCount": 9,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-ba5521d8f89a"
+    },
+    {
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "publicId": "course-3c03104e9c52",
+      "family": "DX06",
+      "courseStepCount": 26,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-3c03104e9c52"
+    },
+    {
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "publicId": "course-43248ce6f5c8",
+      "family": "DX06",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-43248ce6f5c8"
+    },
+    {
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "publicId": "course-095debcea248",
+      "family": "DX06",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-095debcea248"
+    },
+    {
+      "name": "DX06 备用电源与负荷供电核对",
+      "version": "1.0",
+      "publicId": "course-506569156a85",
+      "family": "DX06",
+      "courseStepCount": 11,
+      "prerequisites": [
+        "DX01",
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "备用供电未达到预期，请沿供电路径检查。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-506569156a85"
+    },
+    {
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.1",
+      "publicId": "course-fa2e96f9a2f9",
+      "family": "DX07",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-fa2e96f9a2f9"
+    },
+    {
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "publicId": "course-5001b51c8e73",
+      "family": "DX07",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5001b51c8e73"
+    },
+    {
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "publicId": "course-e302cf29cd65",
+      "family": "DX07",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-e302cf29cd65"
+    },
+    {
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "publicId": "course-195194fb827f",
+      "family": "DX07",
+      "courseStepCount": 6,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-195194fb827f"
+    },
+    {
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "publicId": "course-68177bee067a",
+      "family": "DX07",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-68177bee067a"
+    },
+    {
+      "name": "DX07 位置与反馈状态核对",
+      "version": "1.0",
+      "publicId": "course-c65be85e4431",
+      "family": "DX07",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "WF1"
+      ],
+      "objectiveCount": 2,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "机构和指示状态需要独立核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-c65be85e4431"
+    },
+    {
+      "name": "DX08 指示与检测工具状态核对",
+      "version": "1.1",
+      "publicId": "course-72a2b7bfe302",
+      "family": "DX08",
+      "courseStepCount": 30,
+      "prerequisites": [
+        "WF2"
+      ],
+      "objectiveCount": 3,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "检测结果的可信度需要核验。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-72a2b7bfe302"
+    },
+    {
+      "name": "DX08 指示与检测工具状态核对",
+      "version": "1.0",
+      "publicId": "course-118d8769d94e",
+      "family": "DX08",
+      "courseStepCount": 30,
+      "prerequisites": [
+        "WF2"
+      ],
+      "objectiveCount": 3,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "检测结果的可信度需要核验。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-118d8769d94e"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.1",
+      "publicId": "course-55a645a55aa5",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-55a645a55aa5"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-88e8f9ea3b8a",
+      "family": "DX09",
+      "courseStepCount": 33,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-88e8f9ea3b8a"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-bf356aa650cc",
+      "family": "DX09",
+      "courseStepCount": 34,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-bf356aa650cc"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-43c92c06bb47",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-43c92c06bb47"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-56172a248922",
+      "family": "DX09",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-56172a248922"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-f4a87d42c06f",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-f4a87d42c06f"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-4c1dd82a032a",
+      "family": "DX09",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-4c1dd82a032a"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-59cd97047416",
+      "family": "DX09",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-59cd97047416"
+    },
+    {
+      "name": "DX09 电压事件后的设备状态",
+      "version": "1.0",
+      "publicId": "course-98960aaf97ef",
+      "family": "DX09",
+      "courseStepCount": 0,
+      "prerequisites": [
+        "DX02"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": false
+      },
+      "difficulty": 3,
+      "description": "设备状态异常，需要比较电压记录、事件时间和实际响应。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-98960aaf97ef"
+    },
+    {
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.1",
+      "publicId": "course-5116d0317706",
+      "family": "DX10",
+      "courseStepCount": 57,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5116d0317706"
+    },
+    {
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "publicId": "course-b012fce00b86",
+      "family": "DX10",
+      "courseStepCount": 57,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-b012fce00b86"
+    },
+    {
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "publicId": "course-91e898496bf7",
+      "family": "DX10",
+      "courseStepCount": 52,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-91e898496bf7"
+    },
+    {
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "publicId": "course-0d663f503986",
+      "family": "DX10",
+      "courseStepCount": 57,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-0d663f503986"
+    },
+    {
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "publicId": "course-0e2b75a5595c",
+      "family": "DX10",
+      "courseStepCount": 26,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-0e2b75a5595c"
+    },
+    {
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "publicId": "course-c9ace7d8698f",
+      "family": "DX10",
+      "courseStepCount": 48,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-c9ace7d8698f"
+    },
+    {
+      "name": "DX10 多测点电压状态比较",
+      "version": "1.0",
+      "publicId": "course-d4d3c7184f8c",
+      "family": "DX10",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX01"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较相同时段的供电和测量条件。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-d4d3c7184f8c"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.1",
+      "publicId": "course-3c6e58531255",
+      "family": "DX11",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-3c6e58531255"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-8e65f6326742",
+      "family": "DX11",
+      "courseStepCount": 51,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-8e65f6326742"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-a90529937b08",
+      "family": "DX11",
+      "courseStepCount": 25,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-a90529937b08"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-280f74cd8229",
+      "family": "DX11",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-280f74cd8229"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-aeca16d07533",
+      "family": "DX11",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-aeca16d07533"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-73701c7cffdd",
+      "family": "DX11",
+      "courseStepCount": 53,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-73701c7cffdd"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-e82bbc176d59",
+      "family": "DX11",
+      "courseStepCount": 27,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-e82bbc176d59"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-681ac968578f",
+      "family": "DX11",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-681ac968578f"
+    },
+    {
+      "name": "DX11 三相状态与测量可信度",
+      "version": "1.0",
+      "publicId": "course-6ad0824acb0d",
+      "family": "DX11",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX10"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较各相证据及测量适用范围。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-6ad0824acb0d"
+    },
+    {
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.1",
+      "publicId": "course-98ab7d8fdf3f",
+      "family": "DX12",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-98ab7d8fdf3f"
+    },
+    {
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "publicId": "course-cd549edfd4ca",
+      "family": "DX12",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-cd549edfd4ca"
+    },
+    {
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "publicId": "course-1cbbbc043696",
+      "family": "DX12",
+      "courseStepCount": 51,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-1cbbbc043696"
+    },
+    {
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "publicId": "course-01c5ac28d91d",
+      "family": "DX12",
+      "courseStepCount": 25,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-01c5ac28d91d"
+    },
+    {
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "publicId": "course-089f202ed7dc",
+      "family": "DX12",
+      "courseStepCount": 60,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-089f202ed7dc"
+    },
+    {
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "publicId": "course-5179be17ef4a",
+      "family": "DX12",
+      "courseStepCount": 45,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5179be17ef4a"
+    },
+    {
+      "name": "DX12 相线与中性点状态鉴别",
+      "version": "1.0",
+      "publicId": "course-75f52d151d74",
+      "family": "DX12",
+      "courseStepCount": 48,
+      "prerequisites": [
+        "DX11"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "各测点表现需要结合接线及负荷条件判断。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-75f52d151d74"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.1",
+      "publicId": "course-12a7aad5630a",
+      "family": "DX13",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-12a7aad5630a"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-65ac62c65019",
+      "family": "DX13",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-65ac62c65019"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-991b8f6c0123",
+      "family": "DX13",
+      "courseStepCount": 34,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-991b8f6c0123"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-b351ce7af163",
+      "family": "DX13",
+      "courseStepCount": 8,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-b351ce7af163"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-b5b41f6df1f0",
+      "family": "DX13",
+      "courseStepCount": 10,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-b5b41f6df1f0"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-dcbbb122cf10",
+      "family": "DX13",
+      "courseStepCount": 12,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-dcbbb122cf10"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-71b954599115",
+      "family": "DX13",
+      "courseStepCount": 36,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-71b954599115"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-a721cf08afd1",
+      "family": "DX13",
+      "courseStepCount": 51,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-a721cf08afd1"
+    },
+    {
+      "name": "DX13 温度趋势与运行条件",
+      "version": "1.0",
+      "publicId": "course-8c4b570c697a",
+      "family": "DX13",
+      "courseStepCount": 0,
+      "prerequisites": [
+        "DX01",
+        "DX08"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": false
+      },
+      "difficulty": 3,
+      "description": "温度读数需要与运行、环境和测量质量交叉核对。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-8c4b570c697a"
+    },
+    {
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.1",
+      "publicId": "course-c8d2e2ad7e2d",
+      "family": "DX14",
+      "courseStepCount": 46,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-c8d2e2ad7e2d"
+    },
+    {
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "publicId": "course-9e80cab934bd",
+      "family": "DX14",
+      "courseStepCount": 46,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-9e80cab934bd"
+    },
+    {
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "publicId": "course-ab8abbd0fece",
+      "family": "DX14",
+      "courseStepCount": 46,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-ab8abbd0fece"
+    },
+    {
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "publicId": "course-9ad0d69272eb",
+      "family": "DX14",
+      "courseStepCount": 34,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-9ad0d69272eb"
+    },
+    {
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "publicId": "course-00e7d32119c6",
+      "family": "DX14",
+      "courseStepCount": 8,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-00e7d32119c6"
+    },
+    {
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "publicId": "course-6f8ff7c03ae4",
+      "family": "DX14",
+      "courseStepCount": 54,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-6f8ff7c03ae4"
+    },
+    {
+      "name": "DX14 局部温度与负荷条件",
+      "version": "1.0",
+      "publicId": "course-5f4ffa76e778",
+      "family": "DX14",
+      "courseStepCount": 39,
+      "prerequisites": [
+        "DX08",
+        "DX13"
+      ],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "请比较测点范围、负荷与时间趋势。",
+      "source": "明确虚拟教学课程；资料依据与现场待核条件在课程内分别说明",
+      "id": "course-5f4ffa76e778"
+    },
+    {
+      "name": "虚拟测量实验室（模型边界演示）",
+      "version": "1.0",
+      "publicId": "course-c8ddc636748f",
+      "family": "DX_MODEL_LAB",
+      "courseStepCount": 0,
+      "prerequisites": [],
+      "objectiveCount": 0,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": false
+      },
+      "difficulty": 1,
+      "description": "用于观察虚拟录波、四区独立温度、理想电阻三相和局部连接温度的模型边界。全部数值均为VIRTUAL_TEACHING_SETTING，不代表现场设备读数、变压器原厂参数或完整寻障课程。可在监视面板操作真实断路器，观察对应母线失电后的教学温度变化。",
+      "source": "teaching",
+      "id": "course-c8ddc636748f"
+    },
+    {
+      "name": "T1 检修 · 母线停电",
+      "version": "1.0",
+      "publicId": "S1B_T1_BUS_DEAD",
+      "family": "S1_T1_MAINT_TO_T2",
+      "courseStepCount": 9,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "单台变压器计划检修且 BUS1 母线停电：隔离 1AA0、退出电容柜、确认所有电源断开、母线双确认、切除 L2 大负荷、10kV 隔离接地、恢复 1AA0 与负荷。电容/抽屉为教学确认，不改变一次拓扑。",
+      "source": "teaching",
+      "id": "S1B_T1_BUS_DEAD"
+    },
+    {
+      "name": "T1 故障跳闸 → T2 转供 BUS1（教学）",
+      "version": "1.0",
+      "publicId": "S1C_T1_FAULT_TRANSFER",
+      "family": "S1_T1_MAINT_TO_T2",
+      "courseStepCount": 4,
+      "prerequisites": [],
+      "objectiveCount": 3,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "保护脱扣后先确认故障、隔离 1AA0，再经 1AA5/2AA5 转供；不直接合闸，不伪造故障已清除。",
+      "source": "teaching",
+      "id": "S1C_T1_FAULT_TRANSFER"
+    },
+    {
+      "name": "T1 检修 → T2 转供",
+      "version": "1.0",
+      "publicId": "S1_T1_MAINT_TO_T2",
+      "family": "S1_T1_MAINT_TO_T2",
+      "courseStepCount": 7,
+      "prerequisites": [],
+      "objectiveCount": 5,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "模拟 T1 变压器计划检修场景，学习断路器隔离、联络投入和母线转供及恢复操作流程。",
+      "source": "teaching",
+      "id": "S1_T1_MAINT_TO_T2"
+    },
+    {
+      "name": "T4 检修 + ATS 常用源核对 → T3 转供 BUS4（教学）",
+      "version": "1.0",
+      "publicId": "S2B_T4_ATS_CHECK",
+      "family": "S2_T4_MAINT_TO_T3",
+      "courseStepCount": 5,
+      "prerequisites": [],
+      "objectiveCount": 3,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "转供前先核对 ATS 输出与 4AA4，避免母联与 ATS 双路径闭环；再隔离 4AA0 并合 3AA6/4AA6。",
+      "source": "teaching",
+      "id": "S2B_T4_ATS_CHECK"
+    },
+    {
+      "name": "T4 检修 → T3 转供",
+      "version": "1.0",
+      "publicId": "S2_T4_MAINT_TO_T3",
+      "family": "S2_T4_MAINT_TO_T3",
+      "courseStepCount": 12,
+      "prerequisites": [],
+      "objectiveCount": 5,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "模拟 T4 变压器检修场景，包含 LOTO 挂牌/摘牌操作和南侧母联转供。",
+      "source": "teaching",
+      "id": "S2_T4_MAINT_TO_T3"
+    },
+    {
+      "name": "两路市电全失 + 油机启动失败（教学）",
+      "version": "1.0",
+      "publicId": "S3B_GENERATOR_FAIL",
+      "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "courseStepCount": 6,
+      "prerequisites": [],
+      "objectiveCount": 3,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "油机不就绪时不投 3AA8/ATS 输出；保 UPS/EPS 与 L0/L1，切 L2，记录续航并上报。",
+      "source": "teaching",
+      "id": "S3B_GENERATOR_FAIL"
+    },
+    {
+      "name": "两路失电 + ATS 手动/旁路核对（教学）",
+      "version": "1.0",
+      "publicId": "S3C_ATS_MANUAL",
+      "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "courseStepCount": 7,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "按手动方式选源、确认 BBM、合输出；退出反送后再恢复 3AA0。",
+      "source": "teaching",
+      "id": "S3C_ATS_MANUAL"
+    },
+    {
+      "name": "双路失电 → 油机 ATS 反送",
+      "version": "1.0",
+      "publicId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+      "courseStepCount": 14,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 5,
+      "description": "双路市电失压后，通过柴油发电机 ATS 反送恢复 BUS3 供电，市电恢复后回切。",
+      "source": "teaching",
+      "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3"
+    },
+    {
+      "name": "市电 I 失电：先保 BUS3 再转 BUS1（教学）",
+      "version": "1.0",
+      "publicId": "S4B_PRIORITY_TRANSFER",
+      "family": "S4_UTILITY1_LOSS",
+      "courseStepCount": 5,
+      "prerequisites": [],
+      "objectiveCount": 5,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "优先级转供：先隔离 3AA0 并保 BUS3（消防/高区/IT），再隔离 1AA0 转 BUS1。",
+      "source": "teaching",
+      "id": "S4B_PRIORITY_TRANSFER"
+    },
+    {
+      "name": "市电I停电处理",
+      "version": "2.0",
+      "publicId": "S4_UTILITY1_LOSS",
+      "family": "S4_UTILITY1_LOSS",
+      "courseStepCount": 26,
+      "prerequisites": [],
+      "objectiveCount": 13,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "市电 I 停电处理：隔离、南北联络转供、虚拟支路复电检查、来电通知与回切。",
+      "source": "teaching",
+      "id": "S4_UTILITY1_LOSS"
+    },
+    {
+      "name": "市电 II 失电：先减载再双转供（教学）",
+      "version": "1.0",
+      "publicId": "S5B_LOAD_SHED_TRANSFER",
+      "family": "S5_UTILITY2_LOSS",
+      "courseStepCount": 6,
+      "prerequisites": [],
+      "objectiveCount": 5,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 2,
+      "description": "T1 容量最小：先切 L2 保 L0/L1，再隔离 2AA0/4AA0 并分别转供 BUS2/BUS4；持续监视过载。",
+      "source": "teaching",
+      "id": "S5B_LOAD_SHED_TRANSFER"
+    },
+    {
+      "name": "市电II停电处理",
+      "version": "2.0",
+      "publicId": "S5_UTILITY2_LOSS",
+      "family": "S5_UTILITY2_LOSS",
+      "courseStepCount": 24,
+      "prerequisites": [],
+      "objectiveCount": 12,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "市电 II 停电处理：隔离、南北联络转供、虚拟支路复电检查、来电通知与回切。",
+      "source": "teaching",
+      "id": "S5_UTILITY2_LOSS"
+    },
+    {
+      "name": "WF1 虚拟手车柜：授权隔离、验电接地与复电",
+      "version": "1.0",
+      "publicId": "WF1_VIRTUAL_TRUCK",
+      "family": "WF1_VIRTUAL_TRUCK",
+      "courseStepCount": 36,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "独立虚拟手车接点、教学地刀和隔室作业全流程；不把高压机构当作MT32抽架。逐动作授权、捕获钥匙、人员退出后撤地恢复。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+      "id": "WF1_VIRTUAL_TRUCK"
+    },
+    {
+      "name": "WF2 虚拟固定隔离柜：验电、便携接地与复电",
+      "version": "1.0",
+      "publicId": "WF2_VIRTUAL_FIXED",
+      "family": "WF2_VIRTUAL_FIXED",
+      "courseStepCount": 38,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 3,
+      "description": "独立固定隔离及分相便携接地全流程；含逐动作授权、钥匙转移、隔室人员退出和恢复供电。全部为虚拟教学，不作为现场操作票。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+      "id": "WF2_VIRTUAL_FIXED"
+    },
+    {
+      "name": "WF3 虚拟环网柜：负荷隔离、地刀与隔室",
+      "version": "1.0",
+      "publicId": "WF3_VIRTUAL_RING",
+      "family": "WF3_VIRTUAL_RING",
+      "courseStepCount": 28,
+      "prerequisites": [],
+      "objectiveCount": 4,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 4,
+      "description": "仅对明确具负荷开断能力的教学隔离开关允许带主开关合位分断；保留地刀/门/验电关系及完整恢复，不推广到普通固定开关。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+      "id": "WF3_VIRTUAL_RING"
+    },
+    {
+      "name": "WF4 多路径反送与多点作业：限定目标复电",
+      "version": "1.0",
+      "publicId": "WF4_BACKFEED",
+      "family": "WF4_BACKFEED",
+      "courseStepCount": 135,
+      "prerequisites": [],
+      "objectiveCount": 8,
+      "modeOptions": {
+        "demo": true,
+        "practice": true,
+        "exam": true
+      },
+      "difficulty": 5,
+      "description": "母联T2、油机ATS及双向教学变压器多源路径；两区域验电/多点接地/不同隔室作业。终点仅恢复cart/fixed目标供电并退出ATS反送：3AA0保持已分闸分离，ATS保留应急选择但输出断开，BUS3水泵支路保留中断，不宣称现场全场原方式恢复。",
+      "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+      "id": "WF4_BACKFEED"
+    }
+  ]
+}

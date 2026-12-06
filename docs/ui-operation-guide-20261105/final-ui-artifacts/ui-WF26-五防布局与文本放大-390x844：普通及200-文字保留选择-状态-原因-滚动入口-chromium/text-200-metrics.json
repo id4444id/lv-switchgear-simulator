@@ -1,0 +1,233 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fontSnapshot": {
+    "elements": 2670,
+    "method": "All HTMLElement computed px sizes snapshotted first, then inline important original-size x2; no DPR/Canvas zoom"
+  },
+  "command": "{\"type\":\"VERIFY_DEVICE\",\"deviceId\":\"cabinet-fixed\"}",
+  "normalFont": 16,
+  "enlargedFont": 32,
+  "normalSelectFont": 16,
+  "enlargedSelectFont": 32,
+  "normal": {
+    "x": 23,
+    "y": 354.390625,
+    "width": 344,
+    "height": 44.390625
+  },
+  "enlarged": {
+    "x": 23,
+    "y": 478.515625,
+    "width": 344,
+    "height": 70.796875
+  },
+  "overflow": {
+    "viewport": 390,
+    "scroll": 390,
+    "candidates": [
+      {
+        "tag": "DIV",
+        "classes": "hmi-panel horizontal",
+        "text": "电源:市电 I 正常市电 II 正常发电待命母线:BUS1BUS2BUS3BUS4断路器:1AA0●2AA0●3AA0●4AA0●1AA5○",
+        "left": 12,
+        "right": 1397.953125,
+        "width": 1385.953125,
+        "height": 41,
+        "font": "32px"
+      },
+      {
+        "tag": "DIV",
+        "classes": "hmi-compact-section",
+        "text": "电源:市电 I 正常市电 II 正常发电待命",
+        "left": 12,
+        "right": 436.1875,
+        "width": 424.1875,
+        "height": 41,
+        "font": "32px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-status standby",
+        "text": "发电待命",
+        "left": 334.15625,
+        "right": 436.1875,
+        "width": 102.03125,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "DIV",
+        "classes": "hmi-compact-section",
+        "text": "母线:BUS1BUS2BUS3BUS4",
+        "left": 456.1875,
+        "right": 863.453125,
+        "width": 407.265625,
+        "height": 41,
+        "font": "32px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "section-label",
+        "text": "母线:",
+        "left": 456.1875,
+        "right": 507.515625,
+        "width": 51.328125,
+        "height": 33,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-bus on",
+        "text": "BUS1",
+        "left": 515.515625,
+        "right": 596.5,
+        "width": 80.984375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-bus on",
+        "text": "BUS2",
+        "left": 604.5,
+        "right": 685.484375,
+        "width": 80.984375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-bus on",
+        "text": "BUS3",
+        "left": 693.484375,
+        "right": 774.46875,
+        "width": 80.984375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-bus on",
+        "text": "BUS4",
+        "left": 782.46875,
+        "right": 863.453125,
+        "width": 80.984375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "DIV",
+        "classes": "hmi-compact-section",
+        "text": "断路器:1AA0●2AA0●3AA0●4AA0●1AA5○",
+        "left": 883.453125,
+        "right": 1397.953125,
+        "width": 514.5,
+        "height": 41,
+        "font": "32px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "section-label",
+        "text": "断路器:",
+        "left": 883.453125,
+        "right": 956.78125,
+        "width": 73.328125,
+        "height": 33,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-breaker closed",
+        "text": "1AA0●",
+        "left": 964.78125,
+        "right": 1045.015625,
+        "width": 80.234375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-breaker closed",
+        "text": "2AA0●",
+        "left": 1053.015625,
+        "right": 1133.25,
+        "width": 80.234375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-breaker closed",
+        "text": "3AA0●",
+        "left": 1141.25,
+        "right": 1221.484375,
+        "width": 80.234375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-breaker closed",
+        "text": "4AA0●",
+        "left": 1229.484375,
+        "right": 1309.71875,
+        "width": 80.234375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "SPAN",
+        "classes": "compact-breaker open",
+        "text": "1AA5○",
+        "left": 1317.71875,
+        "right": 1397.953125,
+        "width": 80.234375,
+        "height": 41,
+        "font": "22px"
+      },
+      {
+        "tag": "DIV",
+        "classes": "",
+        "text": "市电 I",
+        "left": 340.7568054199219,
+        "right": 407.2099304199219,
+        "width": 66.453125,
+        "height": 28.59375,
+        "font": "32px"
+      },
+      {
+        "tag": "DIV",
+        "classes": "scene-label scene-label-lg  ",
+        "text": "市电 I",
+        "left": 340.7568054199219,
+        "right": 407.2099304199219,
+        "width": 66.453125,
+        "height": 28.59375,
+        "font": "26px"
+      },
+      {
+        "tag": "DIV",
+        "classes": "",
+        "text": "市电 II",
+        "left": -24.887123107910156,
+        "right": 48.784751892089844,
+        "width": 73.671875,
+        "height": 28.59375,
+        "font": "32px"
+      },
+      {
+        "tag": "DIV",
+        "classes": "scene-label scene-label-lg  ",
+        "text": "市电 II",
+        "left": -24.887123107910156,
+        "right": 48.784751892089844,
+        "width": 73.671875,
+        "height": 28.59375,
+        "font": "26px"
+      }
+    ]
+  }
+}

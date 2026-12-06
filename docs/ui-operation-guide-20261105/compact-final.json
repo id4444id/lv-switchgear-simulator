@@ -1,0 +1,909 @@
+{
+  "config": {
+    "configFile": "/mnt/windows/md/配电/frontend/playwright.config.ts",
+    "rootDir": "/mnt/windows/md/配电/frontend/tests",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/windows/md/配电/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 2,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 5173 --strictPort",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": true,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "operation-guide.spec.ts",
+      "file": "operation-guide.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "练习定位只导航；实际分闸后引导转为钥匙，不再高亮旧按钮",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1925,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:34.273Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/operation-guide-练习定位只导航；实际分闸后引导转为钥匙，不再高亮旧按钮-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-416c4eb4488ca8855f2c",
+          "file": "operation-guide.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "实际五个动作完成后明确引导独立检查，并导航到可提交控件",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8639,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:34.287Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/operation-guide-实际五个动作完成后明确引导独立检查，并导航到可提交控件-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-e5406e37d3cc8bffd180",
+          "file": "operation-guide.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "示范自动定位正确面板，完成本步后暂停且保持当前新设备一致",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3761,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:36.339Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/operation-guide-示范自动定位正确面板，完成本步后暂停且保持当前新设备一致-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-454fac45386e83749413",
+          "file": "operation-guide.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "考试不暴露指令提示或定位答案，窄屏练习可达",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:40.111Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/operation-guide-考试不暴露指令提示或定位答案，窄屏练习可达-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c203bf1017ca4579f14-971e0a3f0bd0bbdfc09b",
+          "file": "operation-guide.spec.ts",
+          "line": 45,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ui.spec.ts",
+      "file": "ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "工作区 1920x1080：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3164,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:44.774Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-工作区-1920x1080：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-def8bd7b321c394beca6",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 1440x900：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3106,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:44.938Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-工作区-1440x900：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-8cd93ac3e5f8928738ab",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 1280x720：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2894,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:47.948Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-工作区-1280x720：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-7a5f05c857e1c0644813",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 1024x768：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2783,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:48.056Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-工作区-1024x768：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-f615885b3ffdd486a1b1",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        },
+        {
+          "title": "工作区 390x844：控件可达、上下文保留且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:37:50.849Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-工作区-390x844：控件可达、上下文保留且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d425444c687fa36b5882-e30355b5dcfdf9183544",
+          "file": "ui.spec.ts",
+          "line": 96,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "配电室倒闸仿真系统 UI 测试",
+          "file": "ui.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "首页加载测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1123,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "✅ 首页标题: 配电室倒闸仿真系统\n"
+                        },
+                        {
+                          "text": "✅ 场景卡片数量: \u001b[33m28\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 练习按钮数量: \u001b[33m28\u001b[39m\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:42.858Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-配电室倒闸仿真系统-UI-测试-首页加载测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-7988fe19940886d7ec7d",
+              "file": "ui.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "3D 训练页面加载测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:43.086Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-配电室倒闸仿真系统-UI-测试-3D-训练页面加载测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-7c7131d9513c7a11e7d6",
+              "file": "ui.spec.ts",
+              "line": 36,
+              "column": 5
+            },
+            {
+              "title": "UI 参数记录测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 775,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📊 CSS 设计令牌:\n"
+                        },
+                        {
+                          "text": "  主色调: #2563eb\n"
+                        },
+                        {
+                          "text": "  背景色: #0f172a\n"
+                        },
+                        {
+                          "text": "  字体: 未定义\n"
+                        },
+                        {
+                          "text": "  间距 MD: 16px\n"
+                        },
+                        {
+                          "text": "\n📐 视口尺寸: { width: \u001b[33m1280\u001b[39m, height: \u001b[33m720\u001b[39m }\n"
+                        },
+                        {
+                          "text": "Hero Section 高度: \u001b[33m257\u001b[39m px\n"
+                        },
+                        {
+                          "text": "场景卡片尺寸: \u001b[33m378.65625\u001b[39m x \u001b[33m296.171875\u001b[39m px\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:43.989Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-配电室倒闸仿真系统-UI-测试-UI-参数记录测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-f9d57d632cf5c03585ba",
+              "file": "ui.spec.ts",
+              "line": 53,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "WF26 五防布局与文本放大",
+          "file": "ui.spec.ts",
+          "line": 136,
+          "column": 6,
+          "specs": [
+            {
+              "title": "1920x1080：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4034,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:50.850Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-WF26-五防布局与文本放大-1920x1080：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-6098959a993f8d8623d4",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "1440x900：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3554,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:53.553Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-WF26-五防布局与文本放大-1440x900：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-d9461e3bff3465728a08",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "1366x768：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3645,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:54.895Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-WF26-五防布局与文本放大-1366x768：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-29eb217306d0b9e15fa0",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "1024x768：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3486,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:57.116Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-WF26-五防布局与文本放大-1024x768：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-a38e381929dd4996eaf5",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "390x844：普通及200%文字保留选择/状态/原因/滚动入口",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3676,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:37:58.549Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-WF26-五防布局与文本放大-390x844：普通及200-文字保留选择-状态-原因-滚动入口-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-0ae8ee0c21a856f16747",
+              "file": "ui.spec.ts",
+              "line": 137,
+              "column": 44
+            },
+            {
+              "title": "聚焦原生按钮或summary后F不切换柜前布局，Esc只中断准备而不伪造开关事实",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2310,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:38:00.609Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-WF26-五防布局与文本放大-聚焦原生按钮或summary后F不切换柜前布局，Esc只中断准备而不伪造开关事实-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-3ce9971e8da761094686",
+              "file": "ui.spec.ts",
+              "line": 195,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "WF26 触屏原生入口",
+          "file": "ui.spec.ts",
+          "line": 207,
+          "column": 6,
+          "specs": [
+            {
+              "title": "工具状态与完整原因可触达，真实tap只核对所选教学柜",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:38:02.235Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/guide-compact-final/ui-WF26-触屏原生入口-工具状态与完整原因可触达，真实tap只核对所选教学柜-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-f2dc257a89f30977af77",
+              "file": "ui.spec.ts",
+              "line": 209,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-05T02:37:33.589Z",
+    "duration": 31091.679,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

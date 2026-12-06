@@ -1,0 +1,5242 @@
+{
+  "version": 1,
+  "points": [
+    {
+      "id": "1AA0:confirm-position",
+      "deviceId": "1AA0",
+      "checkId": "confirm-position",
+      "field": "pos",
+      "regionId": "BUS1",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "1AA0",
+      "checkItems": [
+        "confirm-position"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "1AA0:observe-contact",
+      "deviceId": "1AA0",
+      "checkId": "observe-contact",
+      "field": "contact",
+      "regionId": "BUS1",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "1AA0",
+      "checkItems": [
+        "observe-contact"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "1AA0:observe-spring",
+      "deviceId": "1AA0",
+      "checkId": "observe-spring",
+      "field": "spring_energy",
+      "regionId": "BUS1",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "1AA0",
+      "checkItems": [
+        "observe-spring"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "2AA0:confirm-position",
+      "deviceId": "2AA0",
+      "checkId": "confirm-position",
+      "field": "pos",
+      "regionId": "BUS2",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "2AA0",
+      "checkItems": [
+        "confirm-position"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "2AA0:observe-contact",
+      "deviceId": "2AA0",
+      "checkId": "observe-contact",
+      "field": "contact",
+      "regionId": "BUS2",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "2AA0",
+      "checkItems": [
+        "observe-contact"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "2AA0:observe-spring",
+      "deviceId": "2AA0",
+      "checkId": "observe-spring",
+      "field": "spring_energy",
+      "regionId": "BUS2",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "2AA0",
+      "checkItems": [
+        "observe-spring"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "3AA0:confirm-position",
+      "deviceId": "3AA0",
+      "checkId": "confirm-position",
+      "field": "pos",
+      "regionId": "BUS3",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "3AA0",
+      "checkItems": [
+        "confirm-position"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "3AA0:observe-contact",
+      "deviceId": "3AA0",
+      "checkId": "observe-contact",
+      "field": "contact",
+      "regionId": "BUS3",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "3AA0",
+      "checkItems": [
+        "observe-contact"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "3AA0:observe-spring",
+      "deviceId": "3AA0",
+      "checkId": "observe-spring",
+      "field": "spring_energy",
+      "regionId": "BUS3",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "3AA0",
+      "checkItems": [
+        "observe-spring"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "4AA0:confirm-position",
+      "deviceId": "4AA0",
+      "checkId": "confirm-position",
+      "field": "pos",
+      "regionId": "BUS4",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "4AA0",
+      "checkItems": [
+        "confirm-position"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "4AA0:observe-contact",
+      "deviceId": "4AA0",
+      "checkId": "observe-contact",
+      "field": "contact",
+      "regionId": "BUS4",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "4AA0",
+      "checkItems": [
+        "observe-contact"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "4AA0:observe-spring",
+      "deviceId": "4AA0",
+      "checkId": "observe-spring",
+      "field": "spring_energy",
+      "regionId": "BUS4",
+      "terminal": "设备状态面板（教学）",
+      "phase": null,
+      "unit": null,
+      "quantity": "categorical-state",
+      "capability": "SUPPORTED",
+      "support": "SUPPORTED",
+      "toolIds": [
+        "visual"
+      ],
+      "accessConditions": [
+        "不打开带电隔室；只读既有状态"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "limitations": "状态模型读取；不是独立实机传感器或数值测量",
+      "targetId": "4AA0",
+      "checkItems": [
+        "observe-spring"
+      ],
+      "sourceId": "teaching-topology",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "1AA0:control-power",
+      "targetId": "1AA0",
+      "field": "control-power",
+      "checkItems": [
+        "control-power"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "1AA0:charge-motor",
+      "targetId": "1AA0",
+      "field": "charge-motor",
+      "checkItems": [
+        "charge-motor"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "1AA0:protection",
+      "targetId": "1AA0",
+      "field": "protection",
+      "checkItems": [
+        "protection"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "1AA0:position",
+      "targetId": "1AA0",
+      "field": "pos",
+      "checkItems": [
+        "position"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "1AA0:spring-energy",
+      "targetId": "1AA0",
+      "field": "spring_energy",
+      "checkItems": [
+        "spring-energy"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0"
+      ]
+    },
+    {
+      "id": "2AA0:control-power",
+      "targetId": "2AA0",
+      "field": "control-power",
+      "checkItems": [
+        "control-power"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "2AA0:charge-motor",
+      "targetId": "2AA0",
+      "field": "charge-motor",
+      "checkItems": [
+        "charge-motor"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "2AA0:protection",
+      "targetId": "2AA0",
+      "field": "protection",
+      "checkItems": [
+        "protection"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "2AA0:position",
+      "targetId": "2AA0",
+      "field": "pos",
+      "checkItems": [
+        "position"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "2AA0:spring-energy",
+      "targetId": "2AA0",
+      "field": "spring_energy",
+      "checkItems": [
+        "spring-energy"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "3AA0:control-power",
+      "targetId": "3AA0",
+      "field": "control-power",
+      "checkItems": [
+        "control-power"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "3AA0:charge-motor",
+      "targetId": "3AA0",
+      "field": "charge-motor",
+      "checkItems": [
+        "charge-motor"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "3AA0:protection",
+      "targetId": "3AA0",
+      "field": "protection",
+      "checkItems": [
+        "protection"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "3AA0:position",
+      "targetId": "3AA0",
+      "field": "pos",
+      "checkItems": [
+        "position"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "3AA0:spring-energy",
+      "targetId": "3AA0",
+      "field": "spring_energy",
+      "checkItems": [
+        "spring-energy"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:3AA0"
+      ]
+    },
+    {
+      "id": "4AA0:control-power",
+      "targetId": "4AA0",
+      "field": "control-power",
+      "checkItems": [
+        "control-power"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "4AA0:charge-motor",
+      "targetId": "4AA0",
+      "field": "charge-motor",
+      "checkItems": [
+        "charge-motor"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "4AA0:protection",
+      "targetId": "4AA0",
+      "field": "protection",
+      "checkItems": [
+        "protection"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "4AA0:position",
+      "targetId": "4AA0",
+      "field": "pos",
+      "checkItems": [
+        "position"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "4AA0:spring-energy",
+      "targetId": "4AA0",
+      "field": "spring_energy",
+      "checkItems": [
+        "spring-energy"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:4AA0"
+      ]
+    },
+    {
+      "id": "1AA0:service-status",
+      "targetId": "1AA0",
+      "field": "service-status",
+      "checkItems": [
+        "service-status"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "service:1AA0"
+      ]
+    },
+    {
+      "id": "1AA0:trip-state",
+      "targetId": "1AA0",
+      "checkItems": [
+        "trip-state"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0"
+      ],
+      "field": "trip_state",
+      "validityMs": 60000
+    },
+    {
+      "id": "1AA0:voltage-tool-condition",
+      "targetId": "1AA0",
+      "field": "voltage-tool-condition",
+      "safetyToolId": "voltage-tool-shared",
+      "safetyRegionId": "region-cart-work",
+      "checkItems": [
+        "voltage-tool-condition"
+      ],
+      "toolIds": [
+        "voltage-tool-shared"
+      ],
+      "unit": null,
+      "sourceId": "safety-local",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [],
+      "limitations": "只读真实五防教学事实；观察不会生成验电证书或授予操作许可",
+      "label": "原工具状态（voltage-tool-shared）"
+    },
+    {
+      "id": "1AA0:voltage-test-status",
+      "targetId": "1AA0",
+      "field": "voltage-test-status",
+      "safetyToolId": "voltage-tool-shared",
+      "safetyRegionId": "region-cart-work",
+      "checkItems": [
+        "voltage-test-status"
+      ],
+      "toolIds": [
+        "voltage-tool-shared"
+      ],
+      "unit": null,
+      "sourceId": "safety-local",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [],
+      "limitations": "只读真实五防教学事实；观察不会生成验电证书或授予操作许可",
+      "label": "原工具正式验电结论（voltage-tool-shared）"
+    },
+    {
+      "id": "BUS1:basic:energized",
+      "targetId": "BUS1",
+      "checkItems": [
+        "energized"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS1:energized"
+      ]
+    },
+    {
+      "id": "BUS1:basic:source",
+      "targetId": "BUS1",
+      "checkItems": [
+        "source"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS1:source"
+      ]
+    },
+    {
+      "id": "BUS1:basic:conflict",
+      "targetId": "BUS1",
+      "checkItems": [
+        "conflict"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS1:conflict"
+      ]
+    },
+    {
+      "id": "BUS1:basic:active-path",
+      "targetId": "BUS1",
+      "checkItems": [
+        "active-path"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS1:active-path"
+      ]
+    },
+    {
+      "id": "BUS2:basic:energized",
+      "targetId": "BUS2",
+      "checkItems": [
+        "energized"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS2:energized"
+      ]
+    },
+    {
+      "id": "BUS2:basic:source",
+      "targetId": "BUS2",
+      "checkItems": [
+        "source"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS2:source"
+      ]
+    },
+    {
+      "id": "BUS2:basic:conflict",
+      "targetId": "BUS2",
+      "checkItems": [
+        "conflict"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS2:conflict"
+      ]
+    },
+    {
+      "id": "BUS2:basic:active-path",
+      "targetId": "BUS2",
+      "checkItems": [
+        "active-path"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS2:active-path"
+      ]
+    },
+    {
+      "id": "BUS3:basic:energized",
+      "targetId": "BUS3",
+      "checkItems": [
+        "energized"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS3:energized"
+      ]
+    },
+    {
+      "id": "BUS3:basic:source",
+      "targetId": "BUS3",
+      "checkItems": [
+        "source"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS3:source"
+      ]
+    },
+    {
+      "id": "BUS3:basic:conflict",
+      "targetId": "BUS3",
+      "checkItems": [
+        "conflict"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS3:conflict"
+      ]
+    },
+    {
+      "id": "BUS3:basic:active-path",
+      "targetId": "BUS3",
+      "checkItems": [
+        "active-path"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS3:active-path"
+      ]
+    },
+    {
+      "id": "BUS4:basic:energized",
+      "targetId": "BUS4",
+      "checkItems": [
+        "energized"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS4:energized"
+      ]
+    },
+    {
+      "id": "BUS4:basic:source",
+      "targetId": "BUS4",
+      "checkItems": [
+        "source"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS4:source"
+      ]
+    },
+    {
+      "id": "BUS4:basic:conflict",
+      "targetId": "BUS4",
+      "checkItems": [
+        "conflict"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS4:conflict"
+      ]
+    },
+    {
+      "id": "BUS4:basic:active-path",
+      "targetId": "BUS4",
+      "checkItems": [
+        "active-path"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:BUS4:active-path"
+      ]
+    },
+    {
+      "id": "GEN:basic:running",
+      "targetId": "GEN",
+      "checkItems": [
+        "running"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:GEN:running"
+      ]
+    },
+    {
+      "id": "GEN:basic:ready",
+      "targetId": "GEN",
+      "checkItems": [
+        "ready"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:GEN:ready"
+      ]
+    },
+    {
+      "id": "GEN:basic:phase",
+      "targetId": "GEN",
+      "checkItems": [
+        "phase"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:GEN:phase"
+      ]
+    },
+    {
+      "id": "UTILITY_A:basic:available",
+      "targetId": "UTILITY_A",
+      "checkItems": [
+        "available"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:UTILITY_A:available"
+      ]
+    },
+    {
+      "id": "UTILITY_B:basic:available",
+      "targetId": "UTILITY_B",
+      "checkItems": [
+        "available"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:UTILITY_B:available"
+      ]
+    },
+    {
+      "id": "3AA7:basic:mode",
+      "targetId": "3AA7",
+      "checkItems": [
+        "mode"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:3AA7:mode"
+      ]
+    },
+    {
+      "id": "3AA7:basic:selected-source",
+      "targetId": "3AA7",
+      "checkItems": [
+        "selected-source"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:3AA7:selected-source"
+      ]
+    },
+    {
+      "id": "3AA7:basic:bypass-handle",
+      "targetId": "3AA7",
+      "checkItems": [
+        "bypass-handle"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:3AA7:bypass-handle"
+      ]
+    },
+    {
+      "id": "3AA7:basic:transfer-phase",
+      "targetId": "3AA7",
+      "checkItems": [
+        "transfer-phase"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:3AA7:transfer-phase"
+      ]
+    },
+    {
+      "id": "3AA7:basic:normal-contact",
+      "targetId": "3AA7",
+      "checkItems": [
+        "normal-contact"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:3AA7:normal-contact"
+      ]
+    },
+    {
+      "id": "3AA7:basic:emergency-contact",
+      "targetId": "3AA7",
+      "checkItems": [
+        "emergency-contact"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:3AA7:emergency-contact"
+      ]
+    },
+    {
+      "id": "3AA7:basic:output-isolator",
+      "targetId": "3AA7",
+      "checkItems": [
+        "output-isolator"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:3AA7:output-isolator"
+      ]
+    },
+    {
+      "id": "1AA0:basic:loto",
+      "targetId": "1AA0",
+      "checkItems": [
+        "loto"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:loto"
+      ]
+    },
+    {
+      "id": "1AA0:basic:actual-position",
+      "targetId": "1AA0",
+      "checkItems": [
+        "actual-position"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:actual-position"
+      ]
+    },
+    {
+      "id": "1AA0:basic:position-feedback",
+      "targetId": "1AA0",
+      "checkItems": [
+        "position-feedback"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:position-feedback"
+      ]
+    },
+    {
+      "id": "1AA0:basic:position-agreement",
+      "targetId": "1AA0",
+      "checkItems": [
+        "position-agreement"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:position-agreement"
+      ]
+    },
+    {
+      "id": "1AA0:basic:key-slot",
+      "targetId": "1AA0",
+      "checkItems": [
+        "key-slot"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:key-slot"
+      ]
+    },
+    {
+      "id": "1AA0:basic:protection-indication",
+      "targetId": "1AA0",
+      "checkItems": [
+        "protection-indication"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:protection-indication"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-source-a",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-source-a"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-source-a"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-source-b",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-source-b"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-source-b"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-region-2",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-region-2"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-region-2"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-generator-running",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-generator-running"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-generator-running"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-generator-ready",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-generator-ready"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-generator-ready"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-ats-output",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-ats-output"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-ats-output"
+      ]
+    },
+    {
+      "id": "1AA0:basic:actual-contact",
+      "targetId": "1AA0",
+      "checkItems": [
+        "actual-contact"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:actual-contact"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-isolation-position",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-isolation-position"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-isolation-position"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-isolation-agreement",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-isolation-agreement"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-isolation-agreement"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-isolation-blocked",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-isolation-blocked"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-isolation-blocked"
+      ]
+    },
+    {
+      "id": "DX09:voltage",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:pq-dip-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX09"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX13:temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX13"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX14:temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX14"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX10:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX10"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:input:poleClosed.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX11:input:loadResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX11"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX12:input:loadResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX12"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX13:input:loadPu",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "pu",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX13"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX13:input:fanRunning",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX13"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX13:input:ambientC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX13"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX14:input:contactResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX14"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX14:input:bulkRiseC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX14"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "DX14:input:currentA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:1AA0",
+        "teaching:DX14"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "1AA0:basic:scope-region-1",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-region-1"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-region-1"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-region-3",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-region-3"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-region-3"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-region-4",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-region-4"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-region-4"
+      ]
+    },
+    {
+      "id": "DX09:load-response",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:pq-dip-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "teaching:DX09-response"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "1AA0:basic:scope-branch-contact",
+      "targetId": "1AA0",
+      "checkItems": [
+        "scope-branch-contact"
+      ],
+      "field": "basic-state",
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-branch-contact"
+      ]
+    },
+    {
+      "id": "DX09:local-device-fault",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:pq-dip-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "teaching:DX09-device"
+      ],
+      "validityMs": 600000
+    },
+    {
+      "id": "2AA0:basic:key-slot",
+      "targetId": "2AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "key-slot"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:2AA0:key-slot"
+      ]
+    },
+    {
+      "id": "2AA0:trip-state",
+      "targetId": "2AA0",
+      "field": "trip_state",
+      "checkItems": [
+        "trip-state"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "device:2AA0"
+      ]
+    },
+    {
+      "id": "2AA0:basic:actual-position",
+      "targetId": "2AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "actual-position"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:2AA0:actual-position"
+      ]
+    },
+    {
+      "id": "1AA0:basic:control-mode",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "control-mode"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:control-mode"
+      ]
+    },
+    {
+      "id": "1AA0:basic:display-power",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "display-power"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:display-power"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-ats-selected-source",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "scope-ats-selected-source"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-ats-selected-source"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-ats-emergency",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "scope-ats-emergency"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-ats-emergency"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-main3-position",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "scope-main3-position"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-main3-position"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-main3-contact",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "scope-main3-contact"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-main3-contact"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-main3-loto",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "scope-main3-loto"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-main3-loto"
+      ]
+    },
+    {
+      "id": "1AA0:basic:scope-generator-phase",
+      "targetId": "1AA0",
+      "field": "basic-state",
+      "checkItems": [
+        "scope-generator-phase"
+      ],
+      "unit": null,
+      "sourceId": "teaching-topology",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "basic:1AA0:scope-generator-phase"
+      ]
+    },
+    {
+      "id": "point-a721cf08afd1:temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-a721cf08afd1:temperature"
+      ],
+      "validityMs": 600000,
+      "label": "被测温度"
+    },
+    {
+      "id": "point-a721cf08afd1:input:loadPu",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "pu",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-a721cf08afd1:input:loadPu"
+      ],
+      "validityMs": 600000,
+      "label": "声明负荷倍率"
+    },
+    {
+      "id": "point-a721cf08afd1:input:fanRunning",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-a721cf08afd1:input:fanRunning"
+      ],
+      "validityMs": 600000,
+      "label": "声明风机运行状态"
+    },
+    {
+      "id": "point-a721cf08afd1:input:ambientC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-a721cf08afd1:input:ambientC"
+      ],
+      "validityMs": 600000,
+      "label": "声明环境温度"
+    },
+    {
+      "id": "point-a721cf08afd1:input:ventilationFactor",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "pu",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-a721cf08afd1:input:ventilationFactor"
+      ],
+      "validityMs": 600000,
+      "label": "声明通风系数"
+    },
+    {
+      "id": "point-a721cf08afd1:input:sensor.biasC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-a721cf08afd1:input:sensor.biasC"
+      ],
+      "validityMs": 600000,
+      "label": "测量偏差校验记录"
+    },
+    {
+      "id": "point-a721cf08afd1:input:sensor.quality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-a721cf08afd1:input:sensor.quality"
+      ],
+      "validityMs": 600000,
+      "label": "测量质量校验记录"
+    },
+    {
+      "id": "point-dcbbb122cf10:temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-dcbbb122cf10:temperature"
+      ],
+      "validityMs": 600000,
+      "label": "被测温度"
+    },
+    {
+      "id": "point-dcbbb122cf10:input:loadPu",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "pu",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-dcbbb122cf10:input:loadPu"
+      ],
+      "validityMs": 600000,
+      "label": "声明负荷倍率"
+    },
+    {
+      "id": "point-dcbbb122cf10:input:fanRunning",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-dcbbb122cf10:input:fanRunning"
+      ],
+      "validityMs": 600000,
+      "label": "声明风机运行状态"
+    },
+    {
+      "id": "point-dcbbb122cf10:input:ambientC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-dcbbb122cf10:input:ambientC"
+      ],
+      "validityMs": 600000,
+      "label": "声明环境温度"
+    },
+    {
+      "id": "point-dcbbb122cf10:input:ventilationFactor",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "pu",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-dcbbb122cf10:input:ventilationFactor"
+      ],
+      "validityMs": 600000,
+      "label": "声明通风系数"
+    },
+    {
+      "id": "point-dcbbb122cf10:input:sensor.biasC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-dcbbb122cf10:input:sensor.biasC"
+      ],
+      "validityMs": 600000,
+      "label": "测量偏差校验记录"
+    },
+    {
+      "id": "point-dcbbb122cf10:input:sensor.quality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-dcbbb122cf10:input:sensor.quality"
+      ],
+      "validityMs": 600000,
+      "label": "测量质量校验记录"
+    },
+    {
+      "id": "point-71b954599115:temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:temperature"
+      ],
+      "validityMs": 600000,
+      "label": "被测温度"
+    },
+    {
+      "id": "point-71b954599115:reference-temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:reference-temperature"
+      ],
+      "validityMs": 600000,
+      "label": "独立参考温度"
+    },
+    {
+      "id": "point-71b954599115:input:loadPu",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "pu",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:input:loadPu"
+      ],
+      "validityMs": 600000,
+      "label": "声明负荷倍率"
+    },
+    {
+      "id": "point-71b954599115:input:fanRunning",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:input:fanRunning"
+      ],
+      "validityMs": 600000,
+      "label": "声明风机运行状态"
+    },
+    {
+      "id": "point-71b954599115:input:ambientC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:input:ambientC"
+      ],
+      "validityMs": 600000,
+      "label": "声明环境温度"
+    },
+    {
+      "id": "point-71b954599115:input:ventilationFactor",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "pu",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:input:ventilationFactor"
+      ],
+      "validityMs": 600000,
+      "label": "声明通风系数"
+    },
+    {
+      "id": "point-71b954599115:input:sensor.biasC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:input:sensor.biasC"
+      ],
+      "validityMs": 600000,
+      "label": "测量偏差校验记录"
+    },
+    {
+      "id": "point-71b954599115:input:sensor.quality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:transformer-thermal-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-71b954599115:input:sensor.quality"
+      ],
+      "validityMs": 600000,
+      "label": "测量质量校验记录"
+    },
+    {
+      "id": "point-c9ace7d8698f:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-c9ace7d8698f:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-c9ace7d8698f:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-c9ace7d8698f:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-c9ace7d8698f:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-c9ace7d8698f:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-c9ace7d8698f:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-c9ace7d8698f:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-c9ace7d8698f:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-c9ace7d8698f:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-c9ace7d8698f:A:upstream",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:A:upstream"
+      ],
+      "validityMs": 600000,
+      "label": "源端相电压 0"
+    },
+    {
+      "id": "point-c9ace7d8698f:B:upstream",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:B:upstream"
+      ],
+      "validityMs": 600000,
+      "label": "源端相电压 1"
+    },
+    {
+      "id": "point-c9ace7d8698f:C:upstream",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:C:upstream"
+      ],
+      "validityMs": 600000,
+      "label": "源端相电压 2"
+    },
+    {
+      "id": "point-c9ace7d8698f:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:input:sourcePhaseV.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.0"
+    },
+    {
+      "id": "point-c9ace7d8698f:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:input:sourcePhaseV.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.1"
+    },
+    {
+      "id": "point-c9ace7d8698f:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:input:sourcePhaseV.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.2"
+    },
+    {
+      "id": "point-c9ace7d8698f:input:phaseSeriesResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:input:phaseSeriesResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明phaseSeriesResistanceOhm.0"
+    },
+    {
+      "id": "point-c9ace7d8698f:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:input:neutralResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明中性线参数"
+    },
+    {
+      "id": "point-c9ace7d8698f:input:measurementQuality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:input:measurementQuality"
+      ],
+      "validityMs": 600000,
+      "label": "测量通道质量"
+    },
+    {
+      "id": "point-c9ace7d8698f:input:sourceMappingVerified",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-c9ace7d8698f:input:sourceMappingVerified"
+      ],
+      "validityMs": 600000,
+      "label": "上游组别核验状态"
+    },
+    {
+      "id": "point-d4d3c7184f8c:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-d4d3c7184f8c:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-d4d3c7184f8c:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-d4d3c7184f8c:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-d4d3c7184f8c:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-d4d3c7184f8c:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-d4d3c7184f8c:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-d4d3c7184f8c:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-d4d3c7184f8c:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-d4d3c7184f8c:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-d4d3c7184f8c:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:input:sourcePhaseV.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.0"
+    },
+    {
+      "id": "point-d4d3c7184f8c:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:input:sourcePhaseV.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.1"
+    },
+    {
+      "id": "point-d4d3c7184f8c:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:input:sourcePhaseV.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.2"
+    },
+    {
+      "id": "point-d4d3c7184f8c:input:phaseSeriesResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:input:phaseSeriesResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明phaseSeriesResistanceOhm.0"
+    },
+    {
+      "id": "point-d4d3c7184f8c:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:input:neutralResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明中性线参数"
+    },
+    {
+      "id": "point-d4d3c7184f8c:input:measurementQuality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:input:measurementQuality"
+      ],
+      "validityMs": 600000,
+      "label": "测量通道质量"
+    },
+    {
+      "id": "point-d4d3c7184f8c:input:sourceMappingVerified",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-d4d3c7184f8c:input:sourceMappingVerified"
+      ],
+      "validityMs": 600000,
+      "label": "上游组别核验状态"
+    },
+    {
+      "id": "point-681ac968578f:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-681ac968578f:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-681ac968578f:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-681ac968578f:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-681ac968578f:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-681ac968578f:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-681ac968578f:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-681ac968578f:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-681ac968578f:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-681ac968578f:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-681ac968578f:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:input:sourcePhaseV.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.0"
+    },
+    {
+      "id": "point-681ac968578f:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:input:sourcePhaseV.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.1"
+    },
+    {
+      "id": "point-681ac968578f:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:input:sourcePhaseV.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.2"
+    },
+    {
+      "id": "point-681ac968578f:input:phaseSeriesResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:input:phaseSeriesResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明phaseSeriesResistanceOhm.0"
+    },
+    {
+      "id": "point-681ac968578f:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:input:neutralResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明中性线参数"
+    },
+    {
+      "id": "point-681ac968578f:input:measurementQuality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:input:measurementQuality"
+      ],
+      "validityMs": 600000,
+      "label": "测量通道质量"
+    },
+    {
+      "id": "point-681ac968578f:input:sourceMappingVerified",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-681ac968578f:input:sourceMappingVerified"
+      ],
+      "validityMs": 600000,
+      "label": "上游组别核验状态"
+    },
+    {
+      "id": "point-6ad0824acb0d:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-6ad0824acb0d:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-6ad0824acb0d:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-6ad0824acb0d:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-6ad0824acb0d:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-6ad0824acb0d:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-6ad0824acb0d:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-6ad0824acb0d:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-6ad0824acb0d:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-6ad0824acb0d:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-6ad0824acb0d:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:input:sourcePhaseV.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.0"
+    },
+    {
+      "id": "point-6ad0824acb0d:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:input:sourcePhaseV.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.1"
+    },
+    {
+      "id": "point-6ad0824acb0d:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:input:sourcePhaseV.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.2"
+    },
+    {
+      "id": "point-6ad0824acb0d:input:phaseSeriesResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:input:phaseSeriesResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明phaseSeriesResistanceOhm.0"
+    },
+    {
+      "id": "point-6ad0824acb0d:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:input:neutralResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明中性线参数"
+    },
+    {
+      "id": "point-6ad0824acb0d:input:measurementQuality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:input:measurementQuality"
+      ],
+      "validityMs": 600000,
+      "label": "测量通道质量"
+    },
+    {
+      "id": "point-6ad0824acb0d:input:sourceMappingVerified",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6ad0824acb0d:input:sourceMappingVerified"
+      ],
+      "validityMs": 600000,
+      "label": "上游组别核验状态"
+    },
+    {
+      "id": "point-75f52d151d74:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-75f52d151d74:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-75f52d151d74:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-75f52d151d74:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-75f52d151d74:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-75f52d151d74:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-75f52d151d74:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-75f52d151d74:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-75f52d151d74:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-75f52d151d74:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-75f52d151d74:A:upstream",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:A:upstream"
+      ],
+      "validityMs": 600000,
+      "label": "源端相电压 0"
+    },
+    {
+      "id": "point-75f52d151d74:B:upstream",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:B:upstream"
+      ],
+      "validityMs": 600000,
+      "label": "源端相电压 1"
+    },
+    {
+      "id": "point-75f52d151d74:C:upstream",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:C:upstream"
+      ],
+      "validityMs": 600000,
+      "label": "源端相电压 2"
+    },
+    {
+      "id": "point-75f52d151d74:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:input:sourcePhaseV.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.0"
+    },
+    {
+      "id": "point-75f52d151d74:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:input:sourcePhaseV.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.1"
+    },
+    {
+      "id": "point-75f52d151d74:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:input:sourcePhaseV.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.2"
+    },
+    {
+      "id": "point-75f52d151d74:input:phaseSeriesResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:input:phaseSeriesResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明phaseSeriesResistanceOhm.0"
+    },
+    {
+      "id": "point-75f52d151d74:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:input:neutralResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明中性线参数"
+    },
+    {
+      "id": "point-75f52d151d74:input:measurementQuality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:input:measurementQuality"
+      ],
+      "validityMs": 600000,
+      "label": "测量通道质量"
+    },
+    {
+      "id": "point-75f52d151d74:input:sourceMappingVerified",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-75f52d151d74:input:sourceMappingVerified"
+      ],
+      "validityMs": 600000,
+      "label": "上游组别核验状态"
+    },
+    {
+      "id": "point-5179be17ef4a:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-5179be17ef4a:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-5179be17ef4a:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-5179be17ef4a:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-5179be17ef4a:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-5179be17ef4a:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-5179be17ef4a:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-5179be17ef4a:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-5179be17ef4a:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-5179be17ef4a:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-5179be17ef4a:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:input:sourcePhaseV.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.0"
+    },
+    {
+      "id": "point-5179be17ef4a:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:input:sourcePhaseV.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.1"
+    },
+    {
+      "id": "point-5179be17ef4a:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:input:sourcePhaseV.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.2"
+    },
+    {
+      "id": "point-5179be17ef4a:input:phaseSeriesResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:input:phaseSeriesResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明phaseSeriesResistanceOhm.0"
+    },
+    {
+      "id": "point-5179be17ef4a:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:input:neutralResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明中性线参数"
+    },
+    {
+      "id": "point-5179be17ef4a:input:measurementQuality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:input:measurementQuality"
+      ],
+      "validityMs": 600000,
+      "label": "测量通道质量"
+    },
+    {
+      "id": "point-5179be17ef4a:input:sourceMappingVerified",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5179be17ef4a:input:sourceMappingVerified"
+      ],
+      "validityMs": 600000,
+      "label": "上游组别核验状态"
+    },
+    {
+      "id": "point-e82bbc176d59:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-e82bbc176d59:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-e82bbc176d59:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-e82bbc176d59:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-e82bbc176d59:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-e82bbc176d59:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-e82bbc176d59:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-e82bbc176d59:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-e82bbc176d59:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-e82bbc176d59:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-e82bbc176d59:input:poleClosed.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:input:poleClosed.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明poleClosed.1"
+    },
+    {
+      "id": "point-e82bbc176d59:input:loadResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:input:loadResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明loadResistanceOhm.0"
+    },
+    {
+      "id": "point-e82bbc176d59:input:loadResistanceOhm.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:input:loadResistanceOhm.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明loadResistanceOhm.1"
+    },
+    {
+      "id": "point-e82bbc176d59:input:loadResistanceOhm.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:resistive-star-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-e82bbc176d59:input:loadResistanceOhm.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明loadResistanceOhm.2"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:temperature"
+      ],
+      "validityMs": 600000,
+      "label": "被测温度"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:adjacent-temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:adjacent-temperature"
+      ],
+      "validityMs": 600000,
+      "label": "独立参考温度"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:input:ambientC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:input:ambientC"
+      ],
+      "validityMs": 600000,
+      "label": "声明环境温度"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:input:currentA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:input:currentA"
+      ],
+      "validityMs": 600000,
+      "label": "声明currentA"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:input:bulkRiseC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:input:bulkRiseC"
+      ],
+      "validityMs": 600000,
+      "label": "声明bulkRiseC"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:input:contactResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:input:contactResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明contactResistanceOhm"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:input:sensor.measurementConditionsValid",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:input:sensor.measurementConditionsValid"
+      ],
+      "validityMs": 600000,
+      "label": "声明sensor.measurementConditionsValid"
+    },
+    {
+      "id": "point-6f8ff7c03ae4:input:sensor.quality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-6f8ff7c03ae4:input:sensor.quality"
+      ],
+      "validityMs": 600000,
+      "label": "测量质量校验记录"
+    },
+    {
+      "id": "point-5f4ffa76e778:temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:temperature"
+      ],
+      "validityMs": 600000,
+      "label": "被测温度"
+    },
+    {
+      "id": "point-5f4ffa76e778:adjacent-temperature",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:adjacent-temperature"
+      ],
+      "validityMs": 600000,
+      "label": "独立参考温度"
+    },
+    {
+      "id": "point-5f4ffa76e778:input:ambientC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:input:ambientC"
+      ],
+      "validityMs": 600000,
+      "label": "声明环境温度"
+    },
+    {
+      "id": "point-5f4ffa76e778:input:currentA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:input:currentA"
+      ],
+      "validityMs": 600000,
+      "label": "声明currentA"
+    },
+    {
+      "id": "point-5f4ffa76e778:input:bulkRiseC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "°C",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:input:bulkRiseC"
+      ],
+      "validityMs": 600000,
+      "label": "声明bulkRiseC"
+    },
+    {
+      "id": "point-5f4ffa76e778:input:contactResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:input:contactResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明contactResistanceOhm"
+    },
+    {
+      "id": "point-5f4ffa76e778:input:sensor.measurementConditionsValid",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:input:sensor.measurementConditionsValid"
+      ],
+      "validityMs": 600000,
+      "label": "声明sensor.measurementConditionsValid"
+    },
+    {
+      "id": "point-5f4ffa76e778:input:sensor.quality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:local-connection-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-5f4ffa76e778:input:sensor.quality"
+      ],
+      "validityMs": 600000,
+      "label": "测量质量校验记录"
+    },
+    {
+      "id": "1AA0:voltage-tool-spare-condition",
+      "targetId": "1AA0",
+      "field": "voltage-tool-condition",
+      "safetyToolId": "voltage-tool-spare",
+      "safetyRegionId": "region-cart-work",
+      "checkItems": [
+        "voltage-tool-spare-condition"
+      ],
+      "toolIds": [
+        "voltage-tool-spare"
+      ],
+      "unit": null,
+      "sourceId": "safety-local",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [],
+      "limitations": "只读真实五防教学事实；观察不会生成验电证书或授予操作许可",
+      "label": "库存备用验电工具状态（voltage-tool-spare）"
+    },
+    {
+      "id": "1AA0:voltage-test-spare-status",
+      "targetId": "1AA0",
+      "field": "voltage-test-status",
+      "safetyToolId": "voltage-tool-spare",
+      "safetyRegionId": "region-cart-work",
+      "checkItems": [
+        "voltage-test-spare-status"
+      ],
+      "toolIds": [
+        "voltage-tool-spare"
+      ],
+      "unit": null,
+      "sourceId": "safety-local",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [],
+      "limitations": "只读真实五防教学事实；观察不会生成验电证书或授予操作许可",
+      "label": "库存备用工具正式验电结论（voltage-tool-spare）"
+    },
+    {
+      "id": "point-b87f35e946a0:A",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:A"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 0"
+    },
+    {
+      "id": "point-b87f35e946a0:B",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:B"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 1"
+    },
+    {
+      "id": "point-b87f35e946a0:C",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:C"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电压 2"
+    },
+    {
+      "id": "point-b87f35e946a0:AB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:AB"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 0"
+    },
+    {
+      "id": "point-b87f35e946a0:BC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:BC"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 1"
+    },
+    {
+      "id": "point-b87f35e946a0:CA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:CA"
+      ],
+      "validityMs": 600000,
+      "label": "末端线电压 2"
+    },
+    {
+      "id": "point-b87f35e946a0:IA",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:IA"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 0"
+    },
+    {
+      "id": "point-b87f35e946a0:IB",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:IB"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 1"
+    },
+    {
+      "id": "point-b87f35e946a0:IC",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:IC"
+      ],
+      "validityMs": 600000,
+      "label": "末端相电流 2"
+    },
+    {
+      "id": "point-b87f35e946a0:IN",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "A",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:IN"
+      ],
+      "validityMs": 600000,
+      "label": "末端中性线电流 "
+    },
+    {
+      "id": "point-b87f35e946a0:input:sourcePhaseV.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:input:sourcePhaseV.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.0"
+    },
+    {
+      "id": "point-b87f35e946a0:input:sourcePhaseV.1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:input:sourcePhaseV.1"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.1"
+    },
+    {
+      "id": "point-b87f35e946a0:input:sourcePhaseV.2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:input:sourcePhaseV.2"
+      ],
+      "validityMs": 600000,
+      "label": "声明sourcePhaseV.2"
+    },
+    {
+      "id": "point-b87f35e946a0:input:phaseSeriesResistanceOhm.0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:input:phaseSeriesResistanceOhm.0"
+      ],
+      "validityMs": 600000,
+      "label": "声明phaseSeriesResistanceOhm.0"
+    },
+    {
+      "id": "point-b87f35e946a0:input:neutralResistanceOhm",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "Ω",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:input:neutralResistanceOhm"
+      ],
+      "validityMs": 600000,
+      "label": "声明中性线参数"
+    },
+    {
+      "id": "point-b87f35e946a0:input:measurementQuality",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:input:measurementQuality"
+      ],
+      "validityMs": 600000,
+      "label": "测量通道质量"
+    },
+    {
+      "id": "point-b87f35e946a0:input:sourceMappingVerified",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": null,
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:input:sourceMappingVerified"
+      ],
+      "validityMs": 600000,
+      "label": "上游组别核验状态"
+    },
+    {
+      "id": "point-b87f35e946a0:HV0",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:HV0"
+      ],
+      "validityMs": 600000,
+      "label": "虚拟独立bank高压侧相电压 1"
+    },
+    {
+      "id": "point-b87f35e946a0:HV1",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:HV1"
+      ],
+      "validityMs": 600000,
+      "label": "虚拟独立bank高压侧相电压 2"
+    },
+    {
+      "id": "point-b87f35e946a0:HV2",
+      "targetId": "1AA0",
+      "field": "teaching-model",
+      "checkItems": [
+        "dynamic-observe"
+      ],
+      "unit": "V",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "capability": "SUPPORTED",
+      "dependencyKeys": [
+        "external:point-b87f35e946a0:HV2"
+      ],
+      "validityMs": 600000,
+      "label": "虚拟独立bank高压侧相电压 3"
+    }
+  ],
+  "unsupportedCapabilities": [
+    "three-phase",
+    "thermal",
+    "voltage-history",
+    "fuel",
+    "generator-battery"
+  ],
+  "note": "只声明既有设备状态；不预填三相电压、温度或未知数值。正常对象同样保留检查点。"
+}

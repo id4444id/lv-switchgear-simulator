@@ -1,0 +1,618 @@
+{
+  "config": {
+    "configFile": "/mnt/windows/md/配电/frontend/playwright.config.ts",
+    "rootDir": "/mnt/windows/md/配电/frontend/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/mnt/windows/md/配电/frontend/test-results/guide-performance",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/windows/md/配电/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 5173 --strictPort",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": true,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "architecture-continuous-performance.spec.ts",
+      "file": "architecture-continuous-performance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "H04真实连续60秒前台交互：12次正式核验的新增提交反馈与完整帧P95",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 62456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:39:05.017Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "architecture-continuous-60s",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/architecture-continuous-pe-a6213-秒前台交互：12次正式核验的新增提交反馈与完整帧P95-chromium/attachments/architecture-continuous-60s-3288ef759593dac90aa643eeb4da5edb60f10ed6.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/architecture-continuous-pe-a6213-秒前台交互：12次正式核验的新增提交反馈与完整帧P95-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "783fe22a4907143de318-a97fd7300f2473a9d5e6",
+          "file": "architecture-continuous-performance.spec.ts",
+          "line": 41,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "large-session-budget.spec.ts",
+      "file": "large-session-budget.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "固定浏览器与视口的小档/35MB长档成对交互预算",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6526,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:40:07.609Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/large-session-budget-固定浏览器与视口的小档-35MB长档成对交互预算-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b970113a8c00984ebdb1-fb3fefae02baea3fcb6e",
+          "file": "large-session-budget.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "leak-check.spec.ts",
+      "file": "leak-check.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "WF30: 20轮SPA进入/换柜/保存恢复/重置/退出，保留前台帧时间与资源原始样本",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 54082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:40:14.157Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "wf30-spa-resources",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30-20轮SPA进入-换柜-保存恢复-重置-退出，保留前台帧时间与资源原始样本-chromium/attachments/wf30-spa-resources-1118312616abe94a4faf39d008fdcd722edf77e5.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30-20轮SPA进入-换柜-保存恢复-重置-退出，保留前台帧时间与资源原始样本-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2c609f43c58301e9f9e-e547ed589d34fc5d6849",
+          "file": "leak-check.spec.ts",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "WF30稳定浏览以外：可见分区控制引起镜头旋转的前台帧时间",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3240,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:41:08.246Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "camera-preset-rotation",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30稳定浏览以外：可见分区控制引起镜头旋转的前台帧时间-chromium/attachments/camera-preset-rotation-444cd64fe8fe501d4c0d8cde8ae8ae5014320cc7.json"
+                    },
+                    {
+                      "name": "rotation-scope",
+                      "contentType": "text/plain",
+                      "body": "Q2FtZXJhIHlhdyBjaGFuZ2VzIHRocm91Z2ggdGhlIHZpc2libGUgem9uZSBzZWxlY3Rvcjsgbm8gYmxpbmQgQ2FudmFzIGRyYWcgYW5kIG5vIGNsYWltIG9mIGNvbnRpbnVvdXMgbWFudWFsIG9yYml0IGNvdmVyYWdlLg=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30稳定浏览以外：可见分区控制引起镜头旋转的前台帧时间-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2c609f43c58301e9f9e-512e6a41f31cb403cf16",
+          "file": "leak-check.spec.ts",
+          "line": 187,
+          "column": 1
+        },
+        {
+          "title": "WF30机构操作：正式地刀动作期间前台帧时间和可见提交反馈",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19233,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. 显式核对虚拟手车柜身份",
+                      "duration": 914
+                    },
+                    {
+                      "title": "2. 分闸示意主开关1AA0",
+                      "duration": 1201
+                    },
+                    {
+                      "title": "3. 分离独立虚拟手车一次接点",
+                      "duration": 1384
+                    },
+                    {
+                      "title": "4. 释放已可靠隔离/关锁后的教学钥匙",
+                      "duration": 1047
+                    },
+                    {
+                      "title": "5. 取出并持有本作业钥匙",
+                      "duration": 1019
+                    },
+                    {
+                      "title": "6. 将钥匙插入下一指定锁位",
+                      "duration": 1000
+                    },
+                    {
+                      "title": "7. 转动钥匙至捕获工作挡",
+                      "duration": 995
+                    },
+                    {
+                      "title": "8. 验电前独立完成工具自检",
+                      "duration": 1037
+                    },
+                    {
+                      "title": "9. 在本区域检测L1",
+                      "duration": 1379
+                    },
+                    {
+                      "title": "10. 在本区域检测L2",
+                      "duration": 1549
+                    },
+                    {
+                      "title": "11. 在本区域检测L3",
+                      "duration": 1553
+                    },
+                    {
+                      "title": "12. 验电后复查工具并确认完整无电证据",
+                      "duration": 1081
+                    },
+                    {
+                      "title": "13. 插入本柜教学地刀操作柄",
+                      "duration": 721
+                    }
+                  ],
+                  "startTime": "2026-11-05T02:41:11.494Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "earthing-mechanism",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30机构操作：正式地刀动作期间前台帧时间和可见提交反馈-chromium/attachments/earthing-mechanism-768da950f0e47ead8a70c51101429d2816fa7e1f.json"
+                    },
+                    {
+                      "name": "earthing-feedback",
+                      "contentType": "application/json",
+                      "body": "eyJmZWVkYmFja01zIjo2Mi41OTk5OTk5NjQyMzcyMSwiYnVkZ2V0TXMiOjIwMCwibWVhbmluZyI6ImNsaWNrIHRvIGNvbW1hbmQgYWNrbm93bGVkZ2VtZW50OyBwaHlzaWNhbCB0ZWFjaGluZyBtb3Rpb24gZHVyYXRpb24gaXMgc2VwYXJhdGUifQ=="
+                    },
+                    {
+                      "name": "earthing-mechanism-final",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30机构操作：正式地刀动作期间前台帧时间和可见提交反馈-chromium/attachments/earthing-mechanism-final-f0364608753de6051359d6bb6be69a7d3d1ba6b6.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30机构操作：正式地刀动作期间前台帧时间和可见提交反馈-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2c609f43c58301e9f9e-f09a304d0acaab05f119",
+          "file": "leak-check.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "WF30区域供电切换：实际母联断开与BUS1失压的前台帧/反馈",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 62265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. 显式核对cabinet-cart及其本次授权目标",
+                      "duration": 985
+                    },
+                    {
+                      "title": "2. 分闸失压进线1AA0并保留可靠断开",
+                      "duration": 4388
+                    },
+                    {
+                      "title": "3. 分离手车教学一次接点",
+                      "duration": 1395
+                    },
+                    {
+                      "title": "4. 按隔离/门锁/交换库存条件释放钥匙",
+                      "duration": 1085
+                    },
+                    {
+                      "title": "5. 取出本作业钥匙并核对持有人",
+                      "duration": 1083
+                    },
+                    {
+                      "title": "6. 将钥匙插入指定交换箱锁位",
+                      "duration": 880
+                    },
+                    {
+                      "title": "7. 将钥匙锁定并保持捕获",
+                      "duration": 868
+                    },
+                    {
+                      "title": "8. 按库存互斥条件交换并取得固定柜钥匙",
+                      "duration": 716
+                    },
+                    {
+                      "title": "9. 显式核对cabinet-fixed及其本次授权目标",
+                      "duration": 902
+                    },
+                    {
+                      "title": "10. 将钥匙插入指定机构/门锁位",
+                      "duration": 1114
+                    },
+                    {
+                      "title": "11. 将钥匙锁定并保持捕获",
+                      "duration": 904
+                    },
+                    {
+                      "title": "12. 复核本课初始已分离的固定隔离边界",
+                      "duration": 194
+                    },
+                    {
+                      "title": "13. 显式核对cabinet-cart及其本次授权目标",
+                      "duration": 884
+                    },
+                    {
+                      "title": "14. 从已分闸旧低压进线拔出联络钥匙",
+                      "duration": 4399
+                    },
+                    {
+                      "title": "15. 将旧低压联络钥匙插入1AA5",
+                      "duration": 1283
+                    },
+                    {
+                      "title": "16. 将旧低压联络1AA5移至TEST",
+                      "duration": 1449
+                    },
+                    {
+                      "title": "17. 将旧低压联络1AA5移至CONNECTED",
+                      "duration": 1549
+                    },
+                    {
+                      "title": "18. 为旧低压联络1AA5储能",
+                      "duration": 1603
+                    },
+                    {
+                      "title": "19. 投入旧低压联络端1AA5",
+                      "duration": 4284
+                    },
+                    {
+                      "title": "20. 闭合2AA5，证明BUS1由T2转供但作业区仍隔离",
+                      "duration": 1912
+                    },
+                    {
+                      "title": "21. 显式核对cabinet-ring及其本次授权目标",
+                      "duration": 916
+                    },
+                    {
+                      "title": "22. 等待课程自动油机到位，不借用教员启动权限",
+                      "duration": 286
+                    },
+                    {
+                      "title": "23. 复核初始3AA0已分离且3AA8已就位（不考核本课外摇架）",
+                      "duration": 197
+                    },
+                    {
+                      "title": "24. 为已就位油机馈线3AA8储能",
+                      "duration": 1167
+                    },
+                    {
+                      "title": "25. 投入油机馈线3AA8",
+                      "duration": 2866
+                    },
+                    {
+                      "title": "26. ATS按教学模式选应急源",
+                      "duration": 1285
+                    },
+                    {
+                      "title": "27. 闭合ATS输出并证明BUS3由GEN供电",
+                      "duration": 1301
+                    },
+                    {
+                      "title": "28. 在无接地无人条件下验证GEN可经环网及双向教学变压器反送",
+                      "duration": 1262
+                    },
+                    {
+                      "title": "29. 断开有负荷开断能力的环网边界并消除反送路径",
+                      "duration": 1001
+                    },
+                    {
+                      "title": "30. 显式核对cabinet-fixed及其本次授权目标",
+                      "duration": 935
+                    },
+                    {
+                      "title": "31. 按隔离/门锁/交换库存条件释放钥匙",
+                      "duration": 1115
+                    },
+                    {
+                      "title": "32. 取出本作业钥匙并核对持有人",
+                      "duration": 1048
+                    },
+                    {
+                      "title": "33. 将钥匙插入指定交换箱锁位",
+                      "duration": 769
+                    },
+                    {
+                      "title": "34. 将钥匙锁定并保持捕获",
+                      "duration": 711
+                    },
+                    {
+                      "title": "35. 显式核对cabinet-cart及其本次授权目标",
+                      "duration": 802
+                    },
+                    {
+                      "title": "36. 按隔离/门锁/交换库存条件释放钥匙",
+                      "duration": 783
+                    },
+                    {
+                      "title": "37. 取出本作业钥匙并核对持有人",
+                      "duration": 716
+                    },
+                    {
+                      "title": "38. 将钥匙插入指定机构/门锁位",
+                      "duration": 1169
+                    },
+                    {
+                      "title": "39. 将钥匙锁定并保持捕获",
+                      "duration": 1050
+                    },
+                    {
+                      "title": "40. 验电前独立完成工具自检",
+                      "duration": 1079
+                    },
+                    {
+                      "title": "41. 在本区域检测L1",
+                      "duration": 1502
+                    },
+                    {
+                      "title": "42. 在本区域检测L2",
+                      "duration": 1514
+                    },
+                    {
+                      "title": "43. 在本区域检测L3",
+                      "duration": 1412
+                    },
+                    {
+                      "title": "44. 验电后复查工具并确认完整无电证据",
+                      "duration": 903
+                    }
+                  ],
+                  "startTime": "2026-11-05T02:41:30.736Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "tie-supply-switch",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30区域供电切换：实际母联断开与BUS1失压的前台帧-反馈-chromium/attachments/tie-supply-switch-a8269b3615beac57994b1c6af09a9bbc7908ab40.json"
+                    },
+                    {
+                      "name": "supply-feedback",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30区域供电切换：实际母联断开与BUS1失压的前台帧-反馈-chromium/attachments/supply-feedback-e59cc92454ffcbe6c7dbf22e57aec0b65accad75.json"
+                    },
+                    {
+                      "name": "supply-switch-final",
+                      "contentType": "application/json",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30区域供电切换：实际母联断开与BUS1失压的前台帧-反馈-chromium/attachments/supply-switch-final-c35f46e053a9cb6d933d583d9df7e527b5391627.json"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/guide-performance/leak-check-WF30区域供电切换：实际母联断开与BUS1失压的前台帧-反馈-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b2c609f43c58301e9f9e-8ba33e48a4e1109d105f",
+          "file": "leak-check.spec.ts",
+          "line": 214,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-05T02:39:04.288Z",
+    "duration": 208802.564,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

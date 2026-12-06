@@ -7,6 +7,8 @@
 
 import { ConfigLoader } from '../config';
 import { ScenarioRunner } from '../engine/ScenarioRunner';
+import { ManualClock } from '../engine/SimulationClock';
+import { recoverServices } from './helpers/serviceRecovery';
 import { Action, Scenario, TopologyConfig, RulesConfig, SourceType } from '../types';
 
 describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
@@ -41,9 +43,11 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
     execOK(sim, { type: 'KEY_REMOVE', keyId: 'KEY_T1_LINK', deviceId: '1AA0' });
     execOK(sim, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
     execOK(sim, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
+    expect(sim.submitCheck('STEP_ISOLATE_CHECK').accepted).toBe(true);
     execOK(sim, { type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' });
     connect(sim, '1AA5');
     execOK(sim, { type: 'SWITCH_CLOSE', switchId: '2AA5' });
+    expect(sim.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'STEP_TRANSFER_CONFIRM' }).accepted).toBe(true);
 
     // 恢复
     execOK(sim, { type: 'SWITCH_OPEN', switchId: '2AA5' });
@@ -54,13 +58,15 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
     execOK(sim, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
     execOK(sim, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
     execOK(sim, { type: 'BREAKER_CLOSE', breakerId: '1AA0' });
+    expect(sim.submitCheck('STEP_RESTORE_CHECK').accepted).toBe(true);
+    recoverServices(sim);
   }
 
   // ============ V14 ============
 
   test('V14a：S1 零操作不得通过（终态目标按现态检查）', () => {
     const scenario = loader.loadScenario('S1_T1_MAINT_TO_T2');
-    const runner = new ScenarioRunner({ topology, rules, scenario });
+    const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: loader.loadServiceMap() });
     expect(runner.isComplete()).toBe(false);
     const byId = Object.fromEntries(runner.checkObjectives().map(o => [o.id, o.passed]));
     expect(byId['OBJ4']).toBe(false); // 终态：1AA0 应恢复 CONNECTED+CLOSED
@@ -69,7 +75,7 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
 
   test('V14b：转供完成后未恢复不得通过（瞬时达标不保留成功）', () => {
     const scenario = loader.loadScenario('S1_T1_MAINT_TO_T2');
-    const runner = new ScenarioRunner({ topology, rules, scenario });
+    const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: loader.loadServiceMap() });
     runner.start();
 
     execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA0' });
@@ -77,8 +83,10 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
     execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
     execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
     execOK(runner, { type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' });
+    expect(runner.submitCheck('STEP_ISOLATE_CHECK').accepted).toBe(true);
     connect(runner, '1AA5');
     execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' });
+    expect(runner.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'STEP_TRANSFER_CONFIRM' }).accepted).toBe(true);
     expect(runner.getState().nodes['BUS1'].source).toBe(SourceType.T2);
 
     // 转供证据目标已达成（锁存），但恢复终态未达成
@@ -94,7 +102,7 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
 
   test('V14c：恢复完成后通过；随后破坏终态立即失败', () => {
     const scenario = loader.loadScenario('S1_T1_MAINT_TO_T2');
-    const runner = new ScenarioRunner({ topology, rules, scenario });
+    const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: loader.loadServiceMap() });
     runner.start();
     s1FullFlow(runner);
 
@@ -113,15 +121,17 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
 
   test('V14d：合法替代路径（转供不经钥匙/挂牌步骤）同样可完成', () => {
     const scenario = loader.loadScenario('S1_T1_MAINT_TO_T2');
-    const runner = new ScenarioRunner({ topology, rules, scenario });
+    const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: loader.loadServiceMap() });
     runner.start();
 
     // 替代路径：KEY_T1_LINK 为 warn 档，跳过钥匙步骤（教学上提示但不阻断）
     execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA0' });
     execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
     execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
+    expect(runner.submitCheck('STEP_ISOLATE_CHECK').accepted).toBe(true);
     connect(runner, '1AA5');
     execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' });
+    expect(runner.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'STEP_TRANSFER_CONFIRM' }).accepted).toBe(true);
 
     execOK(runner, { type: 'SWITCH_OPEN', switchId: '2AA5' });
     execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA5' });
@@ -130,6 +140,8 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
     execOK(runner, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
     execOK(runner, { type: 'BREAKER_CLOSE', breakerId: '1AA0' });
 
+    expect(runner.submitCheck('STEP_RESTORE_CHECK').accepted).toBe(true);
+    recoverServices(runner);
     expect(runner.isComplete()).toBe(true);
     runner.stop();
   });
@@ -138,7 +150,7 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
 
   test('V15：S1 全流程完整验收（阶段来源、隔离点、终态）', () => {
     const scenario = loader.loadScenario('S1_T1_MAINT_TO_T2');
-    const runner = new ScenarioRunner({ topology, rules, scenario });
+    const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: loader.loadServiceMap() });
     runner.start();
 
     // 阶段1 初始：BUS1 ← T1
@@ -148,6 +160,8 @@ describe('Batch C Acceptance（I3-01 / I3-02 / I3-05）', () => {
     // 阶段3 恢复后：BUS1 ← T1，1AA0 恢复
     expect(runner.getState().nodes['BUS1'].source).toBe(SourceType.T1);
     expect(runner.getState().breakers['1AA0'].pos).toBe('CONNECTED');
+    expect(runner.submitCheck('STEP_RESTORE_CHECK').accepted).toBe(true);
+    recoverServices(runner);
     expect(runner.isComplete()).toBe(true);
     runner.stop();
   });

@@ -1,7 +1,7 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "id": "S5_UTILITY2_LOSS",
-  "name": "市电II停电处理（2#/4#变压器转供）",
+  "name": "市电II停电处理（2#/4#变压器转供） → 检查与回切（教学）",
   "modeOptions": {
     "demo": true,
     "practice": true,
@@ -12,32 +12,38 @@
     "breakers": {
       "1AA0": {
         "contact": "CLOSED",
-        "pos": "CONNECTED"
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
       },
       "2AA0": {
-        "contact": "OPEN",
-        "pos": "DISCONNECTED"
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
       },
       "1AA5": {
         "contact": "OPEN",
-        "pos": "DISCONNECTED"
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
       },
       "3AA0": {
         "contact": "CLOSED",
-        "pos": "CONNECTED"
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
       },
       "4AA0": {
-        "contact": "OPEN",
-        "pos": "DISCONNECTED"
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
       },
       "3AA6": {
         "contact": "OPEN",
         "pos": "DISCONNECTED",
-        "tag_LOTO": "ON"
+        "tag_LOTO": "OFF"
       },
       "4AA6": {
         "contact": "OPEN",
-        "pos": "DISCONNECTED"
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
       },
       "4AA4": {
         "contact": "OPEN",
@@ -71,186 +77,2598 @@
     "switches": {
       "2AA5": {
         "contact": "OPEN"
+      },
+      "VBR_2AA4": {
+        "contact": "OPEN"
+      },
+      "VBR_4AA4": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
       }
     }
   },
-  "events": [],
+  "events": [
+    {
+      "id": "COURSE_GRID_RESTORED",
+      "type": "EXTERNAL_TRIGGER",
+      "triggerName": "GRID_RESTORED",
+      "payload": {
+        "utilityA_ok": true,
+        "utilityB_ok": true
+      },
+      "note": "教学来电通知：完成转供与支路检查后由课程触发"
+    }
+  ],
   "scriptHints": [
     {
       "step": 1,
-      "text": "2号变：分闸并摇出 2AA0",
+      "text": "隔离 2AA0：分闸、拔匙、逐档摇出、挂牌",
       "device": "2AA0",
       "action": "OPEN",
       "subSteps": [
         {
           "device": "2AA0",
           "action": "OPEN",
-          "label": "分闸 2AA0（如未分则分）"
+          "label": "2AA0 OPEN"
+        },
+        {
+          "device": "2AA0",
+          "action": "KEY_REMOVE",
+          "label": "2AA0 KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T2"
+          }
         },
         {
           "device": "2AA0",
           "action": "RACK_OUT",
-          "label": "摇出断路器（2次）"
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "2AA0",
+          "action": "RACK_OUT",
+          "label": "摇出至分离位"
         },
         {
           "device": "2AA0",
           "action": "LOTO_TAG_ON",
-          "label": "挂禁止合闸牌"
+          "label": "2AA0 LOTO_TAG_ON"
         }
       ],
-      "note": "拔出钥匙（仿真暂未建模钥匙拔出动作）"
+      "courseStepId": "S5_UTILITY2_LOSS:phase:01"
     },
     {
       "step": 2,
-      "text": "2号变：投入联络 1AA5",
-      "device": "1AA5",
-      "action": "RACK_IN",
+      "text": "检查 2AA0 已分离并挂牌",
+      "device": "2AA0",
+      "action": "SUBMIT_CHECK",
       "subSteps": [
         {
-          "device": "1AA5",
-          "action": "RACK_IN",
-          "label": "摇入 1AA5（2次）"
-        },
-        {
-          "device": "1AA5",
-          "action": "CLOSE",
-          "label": "合闸 1AA5"
+          "device": "2AA0",
+          "action": "SUBMIT_CHECK",
+          "label": "检查 2AA0 已分离并挂牌",
+          "payload": {
+            "checkId": "ISO_2AA0"
+          }
         }
-      ]
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:02"
     },
     {
       "step": 3,
-      "text": "2号变：投入联络 2AA5",
-      "device": "2AA5",
-      "action": "SWITCH_ON",
-      "subSteps": [
-        {
-          "device": "2AA5",
-          "action": "SWITCH_ON",
-          "label": "旋转开关至ON（固定式）"
-        }
-      ],
-      "note": "2AA5为固定式联络开关，按资料文档'摇进2AA5'实际映射为SWITCH_ON"
-    },
-    {
-      "step": 4,
-      "text": "验证 BUS2 恢复带电",
-      "device": null,
-      "action": null,
-      "verification": {
-        "type": "NODE_ENERGIZED",
-        "nodeId": "BUS2"
-      }
-    },
-    {
-      "step": 5,
-      "text": "4号变：分闸并摇出 4AA0",
+      "text": "隔离 4AA0：分闸、拔匙、逐档摇出、挂牌",
       "device": "4AA0",
       "action": "OPEN",
       "subSteps": [
         {
           "device": "4AA0",
           "action": "OPEN",
-          "label": "分闸 4AA0（如未分则分）"
+          "label": "4AA0 OPEN"
+        },
+        {
+          "device": "4AA0",
+          "action": "KEY_REMOVE",
+          "label": "4AA0 KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
         },
         {
           "device": "4AA0",
           "action": "RACK_OUT",
-          "label": "摇出断路器（2次）"
+          "label": "摇出至试验位"
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_OUT",
+          "label": "摇出至分离位"
         },
         {
           "device": "4AA0",
           "action": "LOTO_TAG_ON",
-          "label": "挂禁止合闸牌"
+          "label": "4AA0 LOTO_TAG_ON"
         }
       ],
-      "note": "拔出钥匙（仿真暂未建模钥匙拔出动作）"
+      "courseStepId": "S5_UTILITY2_LOSS:phase:03"
+    },
+    {
+      "step": 4,
+      "text": "检查 4AA0 已分离并挂牌",
+      "device": "4AA0",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "4AA0",
+          "action": "SUBMIT_CHECK",
+          "label": "检查 4AA0 已分离并挂牌",
+          "payload": {
+            "checkId": "ISO_4AA0"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:04"
+    },
+    {
+      "step": 5,
+      "text": "投入教学联络 1AA5",
+      "device": "1AA5",
+      "action": "RACK_IN",
+      "subSteps": [
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "1AA5",
+          "action": "CHARGE",
+          "label": "1AA5 CHARGE"
+        },
+        {
+          "device": "1AA5",
+          "action": "CLOSE",
+          "label": "1AA5 CLOSE"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:05"
     },
     {
       "step": 6,
-      "text": "4号变：投入联络 3AA6+4AA6",
+      "text": "投入教学联络 3AA6",
       "device": "3AA6",
-      "action": "LOTO_TAG_OFF",
+      "action": "RACK_IN",
       "subSteps": [
         {
           "device": "3AA6",
-          "action": "LOTO_TAG_OFF",
-          "label": "摘牌 3AA6"
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
         },
         {
           "device": "3AA6",
           "action": "RACK_IN",
-          "label": "摇入 3AA6（2次）"
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "3AA6",
+          "action": "CHARGE",
+          "label": "3AA6 CHARGE"
         },
         {
           "device": "3AA6",
           "action": "CLOSE",
-          "label": "合闘 3AA6"
-        },
-        {
-          "device": "4AA6",
-          "action": "RACK_IN",
-          "label": "摇入 4AA6（2次）"
-        },
-        {
-          "device": "4AA6",
-          "action": "CLOSE",
-          "label": "合闸 4AA6"
+          "label": "3AA6 CLOSE"
         }
       ],
-      "note": "资料只写3AA6，但拓扑需双侧母联(3AA6+4AA6)都投入"
+      "courseStepId": "S5_UTILITY2_LOSS:phase:06"
     },
     {
       "step": 7,
-      "text": "验证 BUS4 恢复带电",
-      "device": null,
-      "action": null,
-      "verification": {
-        "type": "NODE_ENERGIZED",
-        "nodeId": "BUS4"
-      }
+      "text": "投入教学联络 4AA6",
+      "device": "4AA6",
+      "action": "KEY_INSERT",
+      "subSteps": [
+        {
+          "device": "4AA6",
+          "action": "KEY_INSERT",
+          "label": "4AA6 KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "摇入至试验位"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "摇入至工作位"
+        },
+        {
+          "device": "4AA6",
+          "action": "CHARGE",
+          "label": "4AA6 CHARGE"
+        },
+        {
+          "device": "4AA6",
+          "action": "CLOSE",
+          "label": "4AA6 CLOSE"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:07"
+    },
+    {
+      "step": 8,
+      "text": "闭合固定式教学联络 2AA5",
+      "device": "2AA5",
+      "action": "SWITCH_ON",
+      "subSteps": [
+        {
+          "device": "2AA5",
+          "action": "SWITCH_ON",
+          "label": "2AA5 SWITCH_ON"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:08"
+    },
+    {
+      "step": 9,
+      "text": "确认 BUS2 由 T1 转供",
+      "device": "BUS2",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "BUS2",
+          "action": "SUBMIT_CHECK",
+          "label": "确认 BUS2 由 T1 转供",
+          "payload": {
+            "checkId": "TRANSFER_2"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:09"
+    },
+    {
+      "step": 10,
+      "text": "确认 BUS4 由 T3 转供",
+      "device": "BUS4",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "BUS4",
+          "action": "SUBMIT_CHECK",
+          "label": "确认 BUS4 由 T3 转供",
+          "payload": {
+            "checkId": "TRANSFER_4"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:10"
+    },
+    {
+      "step": 11,
+      "text": "2AA4 支路复电（虚拟教学操作）",
+      "device": "VBR_2AA4",
+      "action": "SWITCH_ON",
+      "subSteps": [
+        {
+          "device": "VBR_2AA4",
+          "action": "SWITCH_ON",
+          "label": "VBR_2AA4 SWITCH_ON"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:11"
+    },
+    {
+      "step": 12,
+      "text": "2AA4 教学负荷复电检查",
+      "device": "VLOAD_2AA4",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "VLOAD_2AA4",
+          "action": "SUBMIT_CHECK",
+          "label": "2AA4 教学负荷复电检查",
+          "payload": {
+            "checkId": "LOAD_2AA4"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:12"
+    },
+    {
+      "step": 13,
+      "text": "4AA4 支路复电（虚拟教学操作）",
+      "device": "VBR_4AA4",
+      "action": "SWITCH_ON",
+      "subSteps": [
+        {
+          "device": "VBR_4AA4",
+          "action": "SWITCH_ON",
+          "label": "VBR_4AA4 SWITCH_ON"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:13"
+    },
+    {
+      "step": 14,
+      "text": "4AA4 教学负荷复电检查",
+      "device": "VLOAD_4AA4",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "VLOAD_4AA4",
+          "action": "SUBMIT_CHECK",
+          "label": "4AA4 教学负荷复电检查",
+          "payload": {
+            "checkId": "LOAD_4AA4"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:14"
+    },
+    {
+      "step": 15,
+      "text": "接收课程模拟来电通知，确认进入回切阶段",
+      "device": "VLOAD_4AA4",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "VLOAD_4AA4",
+          "action": "SUBMIT_CHECK",
+          "label": "接收课程模拟来电通知，确认进入回切阶段",
+          "payload": {
+            "checkId": "RESTORE_NOTICE"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:15"
+    },
+    {
+      "step": 16,
+      "text": "先断开教学联络回路",
+      "device": "2AA5",
+      "action": "SWITCH_OFF",
+      "subSteps": [
+        {
+          "device": "2AA5",
+          "action": "SWITCH_OFF",
+          "label": "2AA5 SWITCH_OFF"
+        },
+        {
+          "device": "1AA5",
+          "action": "OPEN",
+          "label": "1AA5 OPEN"
+        },
+        {
+          "device": "3AA6",
+          "action": "OPEN",
+          "label": "3AA6 OPEN"
+        },
+        {
+          "device": "4AA6",
+          "action": "OPEN",
+          "label": "4AA6 OPEN"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:16"
+    },
+    {
+      "step": 17,
+      "text": "退出联络 1AA5",
+      "device": "1AA5",
+      "action": "RACK_OUT",
+      "subSteps": [
+        {
+          "device": "1AA5",
+          "action": "RACK_OUT",
+          "label": "1AA5 RACK_OUT"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_OUT",
+          "label": "1AA5 RACK_OUT"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:17"
+    },
+    {
+      "step": 18,
+      "text": "退出联络 3AA6",
+      "device": "3AA6",
+      "action": "RACK_OUT",
+      "subSteps": [
+        {
+          "device": "3AA6",
+          "action": "RACK_OUT",
+          "label": "3AA6 RACK_OUT"
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_OUT",
+          "label": "3AA6 RACK_OUT"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:18"
+    },
+    {
+      "step": 19,
+      "text": "退出联络 4AA6",
+      "device": "4AA6",
+      "action": "KEY_REMOVE",
+      "subSteps": [
+        {
+          "device": "4AA6",
+          "action": "KEY_REMOVE",
+          "label": "4AA6 KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_OUT",
+          "label": "4AA6 RACK_OUT"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_OUT",
+          "label": "4AA6 RACK_OUT"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:19"
+    },
+    {
+      "step": 20,
+      "text": "解除本次作业挂牌并恢复 2AA0",
+      "device": "2AA0",
+      "action": "LOTO_TAG_OFF",
+      "subSteps": [
+        {
+          "device": "2AA0",
+          "action": "LOTO_TAG_OFF",
+          "label": "2AA0 LOTO_TAG_OFF"
+        },
+        {
+          "device": "2AA0",
+          "action": "KEY_INSERT",
+          "label": "2AA0 KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T2"
+          }
+        },
+        {
+          "device": "2AA0",
+          "action": "RACK_IN",
+          "label": "2AA0 RACK_IN"
+        },
+        {
+          "device": "2AA0",
+          "action": "RACK_IN",
+          "label": "2AA0 RACK_IN"
+        },
+        {
+          "device": "2AA0",
+          "action": "CHARGE",
+          "label": "2AA0 CHARGE"
+        },
+        {
+          "device": "2AA0",
+          "action": "CLOSE",
+          "label": "2AA0 CLOSE"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:20"
+    },
+    {
+      "step": 21,
+      "text": "确认 BUS2 已回切至 T2",
+      "device": "BUS2",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "BUS2",
+          "action": "SUBMIT_CHECK",
+          "label": "确认 BUS2 已回切至 T2",
+          "payload": {
+            "checkId": "RESTORE_2"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:21"
+    },
+    {
+      "step": 22,
+      "text": "解除本次作业挂牌并恢复 4AA0",
+      "device": "4AA0",
+      "action": "LOTO_TAG_OFF",
+      "subSteps": [
+        {
+          "device": "4AA0",
+          "action": "LOTO_TAG_OFF",
+          "label": "4AA0 LOTO_TAG_OFF"
+        },
+        {
+          "device": "4AA0",
+          "action": "KEY_INSERT",
+          "label": "4AA0 KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_IN",
+          "label": "4AA0 RACK_IN"
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_IN",
+          "label": "4AA0 RACK_IN"
+        },
+        {
+          "device": "4AA0",
+          "action": "CHARGE",
+          "label": "4AA0 CHARGE"
+        },
+        {
+          "device": "4AA0",
+          "action": "CLOSE",
+          "label": "4AA0 CLOSE"
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:22"
+    },
+    {
+      "step": 23,
+      "text": "确认 BUS4 已回切至 T4",
+      "device": "BUS4",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "BUS4",
+          "action": "SUBMIT_CHECK",
+          "label": "确认 BUS4 已回切至 T4",
+          "payload": {
+            "checkId": "RESTORE_4"
+          }
+        }
+      ],
+      "courseStepId": "S5_UTILITY2_LOSS:phase:23"
+    },
+    {
+      "step": 24,
+      "courseStepId": "S5_UTILITY2_LOSS:services",
+      "text": "核对照明、电梯、水泵和IT服务恢复。"
     }
   ],
   "objectives": [
     {
-      "id": "OBJ1",
+      "id": "TRANSFER_2",
       "type": "NODE_ENERGIZED",
       "nodeId": "BUS2",
+      "source": "T1",
       "mustBe": true,
-      "note": "T1转供后BUS2必须带电",
-      "finalState": true
+      "note": "BUS2 曾由 T1 转供",
+      "courseStepId": "S5_UTILITY2_LOSS:services"
     },
     {
-      "id": "OBJ2",
+      "id": "TRANSFER_4",
       "type": "NODE_ENERGIZED",
       "nodeId": "BUS4",
+      "source": "T3",
       "mustBe": true,
-      "note": "T3转供后BUS4必须带电",
-      "finalState": true
+      "note": "BUS4 曾由 T3 转供",
+      "courseStepId": "S5_UTILITY2_LOSS:services"
+    },
+    {
+      "id": "RESTORE_2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS2",
+      "source": "T2",
+      "mustBe": true,
+      "finalState": true,
+      "requiresObjectiveIds": [
+        "TRANSFER_2"
+      ],
+      "note": "最终 BUS2 恢复 T2 供电",
+      "courseStepId": "S5_UTILITY2_LOSS:services"
+    },
+    {
+      "id": "RESTORE_4",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS4",
+      "source": "T4",
+      "mustBe": true,
+      "finalState": true,
+      "requiresObjectiveIds": [
+        "TRANSFER_4"
+      ],
+      "note": "最终 BUS4 恢复 T4 供电",
+      "courseStepId": "S5_UTILITY2_LOSS:services"
+    },
+    {
+      "id": "EXIT_1AA5",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA5",
+      "expect": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "finalState": true,
+      "note": "1AA5 最终退出",
+      "courseStepId": "S5_UTILITY2_LOSS:phase:17"
+    },
+    {
+      "id": "EXIT_3AA6",
+      "type": "DEVICE_STATE",
+      "deviceId": "3AA6",
+      "expect": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "finalState": true,
+      "note": "3AA6 最终退出",
+      "courseStepId": "S5_UTILITY2_LOSS:phase:18"
+    },
+    {
+      "id": "EXIT_4AA6",
+      "type": "DEVICE_STATE",
+      "deviceId": "4AA6",
+      "expect": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "finalState": true,
+      "note": "4AA6 最终退出",
+      "courseStepId": "S5_UTILITY2_LOSS:phase:19"
+    },
+    {
+      "id": "NO_PARALLEL",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "全过程不得并列",
+      "courseStepId": "S5_UTILITY2_LOSS:services"
+    },
+    {
+      "id": "FINAL_VBR_2AA4",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "VLOAD_2AA4",
+      "mustBe": true,
+      "finalState": true,
+      "note": "VBR_2AA4 教学支路最终复电",
+      "courseStepId": "S5_UTILITY2_LOSS:services"
+    },
+    {
+      "id": "FINAL_VBR_4AA4",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "VLOAD_4AA4",
+      "mustBe": true,
+      "finalState": true,
+      "note": "VBR_4AA4 教学支路最终复电",
+      "courseStepId": "S5_UTILITY2_LOSS:services"
     },
     {
       "id": "OBJ3",
       "type": "DEVICE_STATE",
       "deviceId": "2AA0",
-      "note": "2AA0必须挂牌隔离",
       "expect": {
+        "pos": "DISCONNECTED",
+        "contact": "OPEN",
         "tag_LOTO": "ON"
       },
-      "finalState": true
+      "note": "2AA0 已完成挂牌隔离",
+      "courseStepId": "S5_UTILITY2_LOSS:phase:01"
     },
     {
       "id": "OBJ4",
       "type": "DEVICE_STATE",
       "deviceId": "4AA0",
-      "note": "4AA0必须挂牌隔离",
       "expect": {
+        "pos": "DISCONNECTED",
+        "contact": "OPEN",
         "tag_LOTO": "ON"
       },
-      "finalState": true
+      "note": "4AA0 已完成挂牌隔离",
+      "courseStepId": "S5_UTILITY2_LOSS:phase:03"
     }
   ],
   "scoring": {
     "startScore": 100,
-    "violations": []
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "ISO_2AA0",
+      "ISO_4AA0",
+      "TRANSFER_2",
+      "TRANSFER_4",
+      "LOAD_2AA4",
+      "LOAD_4AA4",
+      "RESTORE_NOTICE",
+      "RESTORE_2",
+      "RESTORE_4"
+    ],
+    "requiredObjectiveIds": [
+      "TRANSFER_2",
+      "TRANSFER_4",
+      "RESTORE_2",
+      "RESTORE_4",
+      "EXIT_1AA5",
+      "EXIT_3AA6",
+      "EXIT_4AA6",
+      "NO_PARALLEL",
+      "FINAL_VBR_2AA4",
+      "FINAL_VBR_4AA4",
+      "OBJ3",
+      "OBJ4"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "ISO_2AA0",
+        "title": "检查 2AA0 已分离并挂牌",
+        "requiresEvidence": true,
+        "deviceId": "2AA0",
+        "expect": {
+          "contact": "OPEN",
+          "pos": "DISCONNECTED",
+          "tag_LOTO": "ON"
+        },
+        "evidencePolicy": "history",
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "2AA0",
+            "fields": [
+              "contact",
+              "pos",
+              "tag_LOTO",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS2",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ISO_4AA0",
+        "title": "检查 4AA0 已分离并挂牌",
+        "requiresEvidence": true,
+        "deviceId": "4AA0",
+        "expect": {
+          "contact": "OPEN",
+          "pos": "DISCONNECTED",
+          "tag_LOTO": "ON"
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "ISO_2AA0"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "4AA0",
+            "fields": [
+              "contact",
+              "pos",
+              "tag_LOTO",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TRANSFER_2",
+        "title": "确认 BUS2 由 T1 转供",
+        "requiresEvidence": true,
+        "deviceId": "BUS2",
+        "expect": {
+          "energized": true,
+          "source": "T1"
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "ISO_4AA0"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "BUS2",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TRANSFER_4",
+        "title": "确认 BUS4 由 T3 转供",
+        "requiresEvidence": true,
+        "deviceId": "BUS4",
+        "expect": {
+          "energized": true,
+          "source": "T3"
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "TRANSFER_2"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "BUS4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LOAD_2AA4",
+        "title": "2AA4 教学负荷复电检查",
+        "requiresEvidence": true,
+        "deviceId": "VLOAD_2AA4",
+        "expect": {
+          "energized": true
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "TRANSFER_4"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "VLOAD_2AA4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "LOAD_4AA4",
+        "title": "4AA4 教学负荷复电检查",
+        "requiresEvidence": true,
+        "deviceId": "VLOAD_4AA4",
+        "expect": {
+          "energized": true
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "LOAD_2AA4"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "VLOAD_4AA4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RESTORE_NOTICE",
+        "title": "接收课程模拟来电通知，确认进入回切阶段",
+        "requiresEvidence": true,
+        "deviceId": "VLOAD_4AA4",
+        "expect": {
+          "energized": true
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "LOAD_4AA4"
+        ],
+        "onAcceptedTrigger": "GRID_RESTORED",
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "VLOAD_4AA4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RESTORE_2",
+        "title": "确认 BUS2 已回切至 T2",
+        "requiresEvidence": true,
+        "deviceId": "BUS2",
+        "expect": {
+          "energized": true,
+          "source": "T2"
+        },
+        "evidencePolicy": "current",
+        "requiresStepIds": [
+          "RESTORE_NOTICE"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "BUS2",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RESTORE_4",
+        "title": "确认 BUS4 已回切至 T4",
+        "requiresEvidence": true,
+        "deviceId": "BUS4",
+        "expect": {
+          "energized": true,
+          "source": "T4"
+        },
+        "evidencePolicy": "current",
+        "requiresStepIds": [
+          "RESTORE_2"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "BUS4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "displayName": "市电II停电处理",
+  "difficulty": 3,
+  "description": "市电 II 停电处理：隔离、南北联络转供、虚拟支路复电检查、来电通知与回切。",
+  "source": "teaching",
+  "aliases": [],
+  "course": {
+    "version": 1,
+    "id": "course:S5_UTILITY2_LOSS",
+    "steps": [
+      {
+        "id": "S5_UTILITY2_LOSS:phase:01",
+        "title": "隔离 2AA0：分闸、拔匙、逐档摇出、挂牌",
+        "hint": "隔离 2AA0：分闸、拔匙、逐档摇出、挂牌",
+        "deviceId": "2AA0",
+        "actionHint": "OPEN",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:01:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:01:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "2AA0",
+                "keyId": "KEY_T2"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T2",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:01:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:01:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:01:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "2AA0",
+                "payload": {
+                  "workId": "WORK_2AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:02",
+        "title": "检查 2AA0 已分离并挂牌",
+        "hint": "检查 2AA0 已分离并挂牌",
+        "deviceId": "2AA0",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:02:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "ISO_2AA0"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "ISO_2AA0"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:03",
+        "title": "隔离 4AA0：分闸、拔匙、逐档摇出、挂牌",
+        "hint": "隔离 4AA0：分闸、拔匙、逐档摇出、挂牌",
+        "deviceId": "4AA0",
+        "actionHint": "OPEN",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:03:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:03:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "4AA0",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:03:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:03:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:03:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "4AA0",
+                "payload": {
+                  "workId": "WORK_4AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:04",
+        "title": "检查 4AA0 已分离并挂牌",
+        "hint": "检查 4AA0 已分离并挂牌",
+        "deviceId": "4AA0",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:04:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "ISO_4AA0"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "ISO_4AA0"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:05",
+        "title": "投入教学联络 1AA5",
+        "hint": "投入教学联络 1AA5",
+        "deviceId": "1AA5",
+        "actionHint": "RACK_IN",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:04"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:05:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:05:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:05:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:05:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:06",
+        "title": "投入教学联络 3AA6",
+        "hint": "投入教学联络 3AA6",
+        "deviceId": "3AA6",
+        "actionHint": "RACK_IN",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:05"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:06:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:06:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:06:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:06:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:07",
+        "title": "投入教学联络 4AA6",
+        "hint": "投入教学联络 4AA6",
+        "deviceId": "4AA6",
+        "actionHint": "KEY_INSERT",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:06"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:07:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "4AA6",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "4AA6"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:07:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:07:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:07:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:07:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:08",
+        "title": "闭合固定式教学联络 2AA5",
+        "hint": "闭合固定式教学联络 2AA5",
+        "deviceId": "2AA5",
+        "actionHint": "SWITCH_ON",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:07"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:08:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SWITCH_CLOSE",
+                "switchId": "2AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:09",
+        "title": "确认 BUS2 由 T1 转供",
+        "hint": "确认 BUS2 由 T1 转供",
+        "deviceId": "BUS2",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:08"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:09:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "TRANSFER_2"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "TRANSFER_2"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:10",
+        "title": "确认 BUS4 由 T3 转供",
+        "hint": "确认 BUS4 由 T3 转供",
+        "deviceId": "BUS4",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:09"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:10:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "TRANSFER_4"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "TRANSFER_4"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:11",
+        "title": "2AA4 支路复电（虚拟教学操作）",
+        "hint": "2AA4 支路复电（虚拟教学操作）",
+        "deviceId": "VBR_2AA4",
+        "actionHint": "SWITCH_ON",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:10"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:11:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SWITCH_CLOSE",
+                "switchId": "VBR_2AA4"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "VBR_2AA4",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:12",
+        "title": "2AA4 教学负荷复电检查",
+        "hint": "2AA4 教学负荷复电检查",
+        "deviceId": "VLOAD_2AA4",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:11"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:12:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "LOAD_2AA4"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "LOAD_2AA4"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:13",
+        "title": "4AA4 支路复电（虚拟教学操作）",
+        "hint": "4AA4 支路复电（虚拟教学操作）",
+        "deviceId": "VBR_4AA4",
+        "actionHint": "SWITCH_ON",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:12"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:13:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SWITCH_CLOSE",
+                "switchId": "VBR_4AA4"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "VBR_4AA4",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:14",
+        "title": "4AA4 教学负荷复电检查",
+        "hint": "4AA4 教学负荷复电检查",
+        "deviceId": "VLOAD_4AA4",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:13"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:14:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "LOAD_4AA4"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "LOAD_4AA4"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:15",
+        "title": "接收课程模拟来电通知，确认进入回切阶段",
+        "hint": "接收课程模拟来电通知，确认进入回切阶段",
+        "deviceId": "VLOAD_4AA4",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:14"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:15:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "RESTORE_NOTICE"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "RESTORE_NOTICE"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:16",
+        "title": "先断开教学联络回路",
+        "hint": "先断开教学联络回路",
+        "deviceId": "2AA5",
+        "actionHint": "SWITCH_OFF",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:15"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:16:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SWITCH_OPEN",
+                "switchId": "2AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA5",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:16:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:16:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:16:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:17",
+        "title": "退出联络 1AA5",
+        "hint": "退出联络 1AA5",
+        "deviceId": "1AA5",
+        "actionHint": "RACK_OUT",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:16"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:17:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:17:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:18",
+        "title": "退出联络 3AA6",
+        "hint": "退出联络 3AA6",
+        "deviceId": "3AA6",
+        "actionHint": "RACK_OUT",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:17"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:18:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:18:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:19",
+        "title": "退出联络 4AA6",
+        "hint": "退出联络 4AA6",
+        "deviceId": "4AA6",
+        "actionHint": "KEY_REMOVE",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:18"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:19:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "4AA6",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:19:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:19:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:20",
+        "title": "解除本次作业挂牌并恢复 2AA0",
+        "hint": "解除本次作业挂牌并恢复 2AA0",
+        "deviceId": "2AA0",
+        "actionHint": "LOTO_TAG_OFF",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:19"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:20:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_REMOVE",
+                "breakerId": "2AA0",
+                "payload": {
+                  "workId": "WORK_2AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "tag_LOTO": "OFF"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:20:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "2AA0",
+                "keyId": "KEY_T2"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T2",
+                "expect": {
+                  "location": "2AA0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:20:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:20:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:20:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:20:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:21",
+        "title": "确认 BUS2 已回切至 T2",
+        "hint": "确认 BUS2 已回切至 T2",
+        "deviceId": "BUS2",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:20"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:21:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "RESTORE_2"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "RESTORE_2"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:22",
+        "title": "解除本次作业挂牌并恢复 4AA0",
+        "hint": "解除本次作业挂牌并恢复 4AA0",
+        "deviceId": "4AA0",
+        "actionHint": "LOTO_TAG_OFF",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:21"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:22:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_REMOVE",
+                "breakerId": "4AA0",
+                "payload": {
+                  "workId": "WORK_4AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "tag_LOTO": "OFF"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:22:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "4AA0",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "4AA0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:22:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:22:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:22:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:phase:22:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:phase:23",
+        "title": "确认 BUS4 已回切至 T4",
+        "hint": "确认 BUS4 已回切至 T4",
+        "deviceId": "BUS4",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:22"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:phase:23:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "RESTORE_4"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "RESTORE_4"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S5_UTILITY2_LOSS:services",
+        "title": "核对物业服务恢复",
+        "hint": "母线带电后，按需要确认电梯恢复条件并重启设备，检查照明、电梯、水泵和IT服务实际可用。",
+        "requiresStepIds": [
+          "S5_UTILITY2_LOSS:phase:23"
+        ],
+        "instructions": [
+          {
+            "id": "S5_UTILITY2_LOSS:services:confirm:BR_ELEV_1",
+            "input": {
+              "kind": "SERVICE_CONFIRM",
+              "serviceId": "BR_ELEV_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "powerAvailable": true,
+                  "canConfirm": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:services:restart:BR_ELEV_1",
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_ELEV_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "powerAvailable": true,
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:services:restart:BR_PUMP_1",
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_PUMP_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_PUMP_1",
+                "expect": {
+                  "powerAvailable": true,
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:services:available:BR_LIGHT_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_LIGHT_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:services:available:BR_ELEV_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:services:available:BR_PUMP_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_PUMP_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5_UTILITY2_LOSS:services:available:BR_IT_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_IT_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "sim-core/config-data/service-map.json",
+          "note": "四类教学服务的自动、延时、人工确认及重启策略，不代表现场设备控制接线。"
+        }
+      }
+    ]
   }
 }

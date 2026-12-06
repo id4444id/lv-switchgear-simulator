@@ -21,6 +21,10 @@ import {
   ATSSelectedSource
 } from '../types';
 
+import { normalizeGeneratorState } from '../engine/GeneratorProcess';
+import { atsTransferPhase } from '../models/ATS_ASCO_BYPASS';
+import { SAFETY_ACTION_TYPES } from '../types/safetyActions';
+
 /**
  * Custom clone function with structuredClone fallback
  * More efficient than JSON.parse/stringify for complex objects
@@ -365,11 +369,22 @@ export function reduceLOTOAttach(state: GlobalState, action: LOTOAction): Global
   breaker.tag_LOTO = 'ON';
   // I4-03a：挂牌记录作业归属（workId/责任角色/原因），旧布尔挂牌迁移为教学作业记录
   const payload = (action as any).payload ?? {};
+  const rawWork = typeof payload.workId === 'string' ? payload.workId.trim() : '';
+  const rawRole = typeof payload.role === 'string' ? payload.role.trim() : '';
+  // G-02：显式传了空作业号/空角色就拒绝，不能悄悄落成默认值让牌面与记录不一致
+  if (payload.workId !== undefined && !rawWork) {
+    console.warn(`[Reducer] Cannot attach LOTO to ${action.breakerId}: 作业编号为空`);
+    return state;
+  }
+  if (payload.role !== undefined && !rawRole) {
+    console.warn(`[Reducer] Cannot attach LOTO to ${action.breakerId}: 责任角色为空`);
+    return state;
+  }
   newState.lotoRecords = newState.lotoRecords ?? {};
   newState.lotoRecords[action.breakerId] = {
-    workId: (payload.workId as string) || `WORK_${action.breakerId}`,
-    ownerRole: (payload.role as string) || 'TRAINEE',
-    reason: (payload.reason as string) || '检修隔离',
+    workId: rawWork || `WORK_${action.breakerId}`,
+    ownerRole: rawRole || 'TRAINEE',
+    reason: typeof payload.reason === 'string' && payload.reason.trim() ? payload.reason.trim() : '检修隔离',
     createdAt: Date.now()
   };
   newState.timestamp = Date.now();
@@ -397,9 +412,17 @@ export function reduceLOTORemove(state: GlobalState, action: LOTOAction): Global
   const record = newState.lotoRecords?.[action.breakerId];
   const payload = (action as any).payload ?? {};
   const requestedWork = payload.workId as string | undefined;
+  const requestedRole = typeof payload.role === 'string' && payload.role.trim() ? payload.role.trim() : undefined;
   if (record && record.workId !== 'LEGACY' && requestedWork !== record.workId) {
     console.warn(
       `[Reducer] Cannot remove LOTO from ${action.breakerId}: 作业不匹配（牌属于 ${record.workId}，请求 ${requestedWork ?? '(未提供)'}）`
+    );
+    return state;
+  }
+  // G-02：错角色不能解除别人的牌；未提供角色时按同班组处理（兼容只传作业号的入口）
+  if (record && requestedRole && record.ownerRole !== requestedRole) {
+    console.warn(
+      `[Reducer] Cannot remove LOTO from ${action.breakerId}: 责任角色不匹配（牌属于 ${record.ownerRole}，请求 ${requestedRole}）`
     );
     return state;
   }
@@ -424,19 +447,16 @@ export function reduceATSSetSource(state: GlobalState, action: ATSAction): Globa
     return state;
   }
 
-  if (!action.requestedSource) {
-    console.warn(`[Reducer] No requestedSource specified for ATS_SET_SOURCE`);
+  if (!action.requestedSource || !['NONE', 'NORMAL', 'EMERGENCY'].includes(action.requestedSource)) {
+    console.warn(`[Reducer] No valid requestedSource specified for ATS_SET_SOURCE`);
     return state;
   }
 
   const requestedSource = action.requestedSource;
 
-  // BBM: First open current contact
-  if (ats.selectedSource === 'NORMAL') {
-    ats.contacts.NORMAL_CONTACT = 'OPEN';
-  } else if (ats.selectedSource === 'EMERGENCY') {
-    ats.contacts.EMERG_CONTACT = 'OPEN';
-  }
+  // BBM：候选状态先断开两个输入，再闭合目标；提交是原子事务，不暴露双导通。
+  ats.contacts.NORMAL_CONTACT = 'OPEN';
+  ats.contacts.EMERG_CONTACT = 'OPEN';
 
   // Update selected source
   ats.selectedSource = requestedSource;
@@ -448,6 +468,7 @@ export function reduceATSSetSource(state: GlobalState, action: ATSAction): Globa
     ats.contacts.EMERG_CONTACT = 'CLOSED';
   }
 
+  ats.transferPhase = atsTransferPhase(ats);
   newState.timestamp = Date.now();
   return newState;
 }
@@ -469,6 +490,7 @@ export function reduceATSCloseOutput(state: GlobalState, action: ATSAction): Glo
   }
 
   ats.contacts.OUTPUT_ISOLATOR = 'CLOSED';
+  ats.transferPhase = atsTransferPhase(ats);
   newState.timestamp = Date.now();
   return newState;
 }
@@ -490,6 +512,7 @@ export function reduceATSOpenOutput(state: GlobalState, action: ATSAction): Glob
   }
 
   ats.contacts.OUTPUT_ISOLATOR = 'OPEN';
+  ats.transferPhase = atsTransferPhase(ats);
   newState.timestamp = Date.now();
   return newState;
 }
@@ -505,7 +528,7 @@ export function reduceATSSetMode(state: GlobalState, action: ATSAction): GlobalS
     return state;
   }
 
-  if (!action.mode) {
+  if (!action.mode || !['AUTO', 'MANUAL'].includes(action.mode)) {
     console.warn(`[Reducer] No mode specified for ATS_SET_MODE`);
     return state;
   }
@@ -526,14 +549,14 @@ export function reduceATSSetMode(state: GlobalState, action: ATSAction): GlobalS
 export function reduceSourceChange(state: GlobalState, action: SourceChangeAction): GlobalState {
   const newState = cloneState(state);
 
-  if (action.payload.utilityA_ok !== undefined) {
-    newState.sources.utilityA_ok = action.payload.utilityA_ok;
-  }
-  if (action.payload.utilityB_ok !== undefined) {
-    newState.sources.utilityB_ok = action.payload.utilityB_ok;
+  for (const [field, value] of Object.entries(action.payload)) {
+    if (field === 'gen') continue;
+    if (!Object.prototype.hasOwnProperty.call(newState.sources, field)) throw new Error(`未知电源可用条件: ${field}`);
+    if (typeof value !== 'boolean') throw new Error(`电源可用条件 ${field} 必须为布尔值`);
+    newState.sources[field] = value;
   }
   if (action.payload.gen) {
-    newState.sources.gen = { ...newState.sources.gen, ...action.payload.gen };
+    newState.sources.gen = normalizeGeneratorState(action.payload.gen, newState.sources.gen);
     newState.gen = newState.sources.gen;
   }
 
@@ -757,6 +780,8 @@ export function reduce(state: GlobalState, action: Action): GlobalState {
     case 'SOURCE_CHANGE':
       return reduceSourceChange(state, action as SourceChangeAction);
 
+    case 'RESTORE_DISPLAY_SUPPLY': {if(!state.cabinets?.[action.deviceId])return state;const next=JSON.parse(JSON.stringify(state)) as GlobalState;next.cabinets![action.deviceId].auxiliaryPower=true;return next;}
+    case 'SET_CONTROL_MODE': {if(!(action.deviceId in state.breakers)||!['LOCAL','REMOTE'].includes(action.mode))return state;const next=JSON.parse(JSON.stringify(state)) as GlobalState;next.breakers[action.deviceId].control_mode=action.mode;return next;}
     case 'KEY_REMOVE':
       if ('keyId' in action && 'deviceId' in action) {
         return reduceKeyRemove(state, action as KeyAction);
@@ -784,13 +809,14 @@ export function reduce(state: GlobalState, action: Action): GlobalState {
  * 执行入口（BrowserSimulation/ScenarioRunner）用它拒绝未知动作，杜绝"原状态返回=成功"。
  */
 const KNOWN_ACTION_TYPES: ReadonlySet<string> = new Set([
+  ...SAFETY_ACTION_TYPES,
   'BREAKER_OPEN', 'BREAKER_CLOSE', 'BREAKER_RACK_IN', 'BREAKER_RACK_OUT', 'BREAKER_CHARGE',
   'BREAKER_TRIP', 'BREAKER_RESET', 'RESET_PROTECTION',
   'SWITCH_OPEN', 'SWITCH_CLOSE',
   'LOTO_ATTACH', 'LOTO_REMOVE',
   'ATS_SET_SOURCE', 'ATS_CLOSE_OUTPUT', 'ATS_OPEN_OUTPUT', 'ATS_SET_MODE',
-  'KEY_REMOVE', 'KEY_INSERT',
-  'SOURCE_CHANGE',
+  'RESTORE_DISPLAY_SUPPLY', 'SET_CONTROL_MODE', 'KEY_REMOVE', 'KEY_INSERT',
+  'SOURCE_CHANGE', 'CABINET_CONTROL',
   'RACK_IN', 'RACK_OUT', 'CLOSE', 'OPEN', 'RESET_TRIP', 'CHARGE'
 ]);
 

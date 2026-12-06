@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "mt32-text",
+      "sourceId": "mt32-text",
+      "path": "设计资料/断路器mt32/施耐德 Masterpact MT32 H1.txt",
+      "sha256": "2a1928b18ceff6eee9293676e7d606805a197215a5d0a8ce1756a9c110c1af5c",
+      "location": "全文；以段落关键词储能机构、Ready to Close、MicroLogic、故障脱扣定位",
+      "trust": "secondary-conflicted",
+      "status": "local-read",
+      "applicability": "本项目教学；现场型号/附件/接线待逐台核验",
+      "numericPolicy": "不从二次文本导入实机定值"
+    },
+    {
+      "id": "switching-2020",
+      "sourceId": "switching-2020",
+      "path": "设计资料/断路器mt32/倒闸资料.md",
+      "sha256": "3245304151a76e11365139624cdf504f949d2d41945921cf64140b028967f066",
+      "location": "L1—136全文；第1章影响范围，第2章转供与启动，第3—4章缺陷与安全制度",
+      "trust": "local-project-text",
+      "status": "local-read",
+      "applicability": "本项目教学；现场型号/附件/接线待逐台核验",
+      "numericPolicy": "不从二次文本导入实机定值"
+    },
+    {
+      "id": "safety-local",
+      "sourceId": "safety-local",
+      "path": "设计资料/断路器mt32/倒闸安全手册.md",
+      "sha256": "74834908d2d3fc702486ff139c7596b2aa6d878a1c7ec1afd5d765e455c5ee90",
+      "location": "L1—309全文；L116—162失压/就绪/ATS/发电机，L186—192红线，L271—282本地手册权威措辞",
+      "trust": "local-project-text",
+      "status": "local-read",
+      "applicability": "本项目教学；现场型号/附件/接线待逐台核验",
+      "numericPolicy": "不从二次文本导入实机定值"
+    },
+    {
+      "id": "teaching-runtime",
+      "sourceId": "teaching-runtime",
+      "path": "sim-core/config-data/service-map.json",
+      "sha256": "1f740fbfb79180744615bb371c699bbcd540f0401472b2b4ecdedcb66d132bef",
+      "location": "branches[].recovery；明确教学时序/回路",
+      "trust": "teaching",
+      "status": "local-read",
+      "applicability": "本项目教学；现场型号/附件/接线待逐台核验",
+      "numericPolicy": "不从二次文本导入实机定值"
+    },
+    {
+      "id": "teaching-topology",
+      "sourceId": "teaching-topology",
+      "path": "sim-core/config-data/topology.v2.json",
+      "sha256": "ff906c5d76810614c90de2dd8cc36e12635ea153e51f51e7706e1ed9b52e8043",
+      "location": "devices、edges、defaults；模型事实不是实机确认",
+      "trust": "teaching",
+      "status": "local-read",
+      "applicability": "本项目教学；现场型号/附件/接线待逐台核验",
+      "numericPolicy": "不从二次文本导入实机定值"
+    },
+    {
+      "id": "photo-T1",
+      "sourceId": "photo-T1",
+      "path": "设计资料/1#变压器.jpg",
+      "sha256": "22a95f2a21868c25e433c17c7d95f305aadc08bcd1921fff9798e90e11df86f3",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T1区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "photo-T1-loads",
+      "sourceId": "photo-T1-loads",
+      "path": "设计资料/1#变压器负荷表.jpg",
+      "sha256": "c82fb24968be58b8ca1f10e8109b0dac924b194ce25324b30ee3112c626d4e58",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T1区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "photo-T2",
+      "sourceId": "photo-T2",
+      "path": "设计资料/2#变压器.jpg",
+      "sha256": "098d3b17e8ab09ef7f8ab997147f3c663c8587086a766b3cc0f5ae50336df614",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T2区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "photo-T2-loads",
+      "sourceId": "photo-T2-loads",
+      "path": "设计资料/2#变压器负荷表.jpg",
+      "sha256": "7ba5332c3b91c22c58d259dfaeab8c8df035a401d0740ac49b236f641f08efd8",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T2区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "photo-T3",
+      "sourceId": "photo-T3",
+      "path": "设计资料/3#变压器.jpg",
+      "sha256": "00001a503334b459a5135e102acdcab98d2cc32d59daff0b866bafaaa4d5553f",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T3区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "photo-T3-loads",
+      "sourceId": "photo-T3-loads",
+      "path": "设计资料/3#变压器负荷表.jpg",
+      "sha256": "f0b63c3d78ec6a6f1e7ae324d14a55aec1965dacedb95595b46912771783e528",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T3区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "photo-T4",
+      "sourceId": "photo-T4",
+      "path": "设计资料/4#变压器.jpg",
+      "sha256": "f9cb477268fb16f1c558346cae11f00d4ab201159d7467fc2d283b7189e7952c",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T4区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "photo-T4-loads",
+      "sourceId": "photo-T4-loads",
+      "path": "设计资料/4#变压器负荷表.jpg",
+      "sha256": "fbd8d26b89b2271bb15b0b6c59310cccf57579d283e127a0b30c3a8cea334a18",
+      "location": "整幅图像；2026-11-04人工阅图",
+      "trust": "photo-reference",
+      "status": "visual-read",
+      "applicability": "T4区域柜列外观/系统图参考",
+      "limitations": "可见封闭柜列、面板及墙面系统图；小字和数值未逐字核验；不能证明油浸附件、内部接线或已装传感器。"
+    },
+    {
+      "id": "teaching:pq-dip-v1",
+      "sourceId": "teaching:pq-dip-v1",
+      "path": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+      "status": "VIRTUAL_TEACHING_SETTING"
+    },
+    {
+      "id": "teaching:resistive-star-v1",
+      "sourceId": "teaching:resistive-star-v1",
+      "path": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+      "status": "VIRTUAL_TEACHING_SETTING"
+    },
+    {
+      "id": "teaching:transformer-thermal-v1",
+      "sourceId": "teaching:transformer-thermal-v1",
+      "path": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+      "status": "VIRTUAL_TEACHING_SETTING"
+    },
+    {
+      "id": "teaching:local-connection-v1",
+      "sourceId": "teaching:local-connection-v1",
+      "path": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+      "status": "VIRTUAL_TEACHING_SETTING"
+    },
+    {
+      "id": "teaching:ideal-independent-bank-v1",
+      "sourceId": "teaching:ideal-independent-bank-v1",
+      "path": "sim-core/src/models/IdealSinglePhaseBank.ts",
+      "status": "VIRTUAL_TEACHING_SETTING",
+      "location": "三台独立单相理想bank，额定线电压10kV/400V，比25；两侧N固定，无耦合、阻抗和暂态，非现场T1。",
+      "sha256": "e00cf53b2ced5e33ab09953b3132e3fc10ed985c7445ac20f75959643b7eaaa4",
+      "applicability": "仅虚拟三台独立单相理想YNyn0 bank，两侧N固定，额定线电压10kV/400V；非实机T1或厂家核验轨迹"
+    }
+  ],
+  "templates": [
+    {
+      "templateId": "DX01",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX02",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX03",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX04",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX05",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX06",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX07",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX08",
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "status": "partial-state-comparison"
+    },
+    {
+      "templateId": "DX09",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "DX10",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "DX11",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "DX12",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "DX13",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "DX14",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "CA01",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "CA02",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "CA03",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    },
+    {
+      "templateId": "CA04",
+      "sourceIds": [
+        "mt32-text"
+      ],
+      "status": "blocked-model-or-material"
+    }
+  ],
+  "limitations": [
+    "TXT混用NW/MTZ及Micrologic配置，非原厂逐页证据。",
+    "未引用未取得的原厂正文作为已核实依据。",
+    "教学时序和回路不作为现场值或实机扣分标准。",
+    "倒闸资料2.2的4号变转供引用3AA6与已有配置存在差异；不直接据其改动课程接线。",
+    "本地安全手册将电压表0和指示全灭称双确认，不替代现有验电/工具自检规则；其优先于现场规程措辞未采用。"
+  ]
+}

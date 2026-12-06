@@ -1,0 +1,32 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fontSnapshot": {
+    "elements": 2670,
+    "method": "All HTMLElement computed px sizes snapshotted first, then inline important original-size x2; no DPR/Canvas zoom"
+  },
+  "command": "{\"type\":\"VERIFY_DEVICE\",\"deviceId\":\"cabinet-fixed\"}",
+  "normalFont": 16,
+  "enlargedFont": 32,
+  "normalSelectFont": 16,
+  "enlargedSelectFont": 32,
+  "normal": {
+    "x": 23,
+    "y": 620.5,
+    "width": 253,
+    "height": 44.390625
+  },
+  "enlarged": {
+    "x": 23,
+    "y": 640.5,
+    "width": 253,
+    "height": 70.796875
+  },
+  "overflow": {
+    "viewport": 1920,
+    "scroll": 1920,
+    "candidates": []
+  }
+}

@@ -211,3 +211,19 @@ export class Simulation {
 }
 
 export default Simulation;
+
+export { diagnosticsForScenario } from './config/ConfigProvider';
+export type { DiagnosticConfig, DiagnosticCatalogConfig, DiagnosticEvidenceConfig, MeasurementPointsConfig } from './config/ConfigProvider';
+export { validateDiagnosticConfig } from './config/diagnosticValidation';
+
+export { profilesForScenario } from './config/ConfigProvider';
+
+export {requireTeachingMeasurements,requireCaseMaterials} from './config/ConfigProvider';
+
+export {learnerDiagnosticJournal} from './engine/LearnerDiagnosticReport';
+
+export {serviceMapForDiagnosticScenario} from './config/virtualServiceOverrides';
+
+export {planExternalIndicatorRepair} from './engine/ExternalIndicatorRepair';
+
+export * from './public/SupplyObservationProjection';

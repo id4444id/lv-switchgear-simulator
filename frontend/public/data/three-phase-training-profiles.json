@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_NOT_RUNTIME_INTEGRATED",
+  "scope": "Virtual LV ideal source, TN-S source neutral, resistive star loads, ABC only. No transformer winding/HV missing-phase mapping, earth faults, harmonics, source impedance or reactive loads.",
+  "profiles": [
+    {
+      "id": "virtual-resistive-star-v1",
+      "sourceId": "teaching:resistive-star-v1",
+      "provenance": "VIRTUAL_TEACHING_SETTING",
+      "topology": "IDEAL_SOURCE_RESISTIVE_STAR",
+      "earthing": "TN-S_TEACHING",
+      "phaseSequence": "ABC",
+      "conditionIds": [
+        "virtual-lv-resistive-star-v1"
+      ],
+      "maxPhaseV": 300,
+      "minResistanceOhm": 1,
+      "normalPhaseRangeV": [
+        207,
+        253
+      ],
+      "normalLineRangeV": [
+        358.53451716675755,
+        438.20885431492593
+      ],
+      "normalCurrentImbalancePu": 0.1,
+      "compareCurrentImbalance": false
+    }
+  ]
+}

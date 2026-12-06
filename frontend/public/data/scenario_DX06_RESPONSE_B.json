@@ -1,0 +1,2238 @@
+{
+  "version": "1.0",
+  "id": "DX06_RESPONSE_B",
+  "name": "DX06 备用供电响应调查 · 情境06",
+  "description": "明确虚拟拓扑与虚拟手车柜诊断工作单；先观测并保留未影响区域对照，作出限定范围判断，按正式五防操作票隔离接地并安全交接，不宣称已修复源或ATS。",
+  "difficulty": 3,
+  "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "trip_state": "NOT_TRIPPED",
+        "protection_indication": "NORMAL"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": true,
+        "ready": true
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [
+    {
+      "id": "HANDOFF_ISOLATED_MAIN",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "contact": "OPEN",
+        "pos": "CONNECTED",
+        "trip_state": "NOT_TRIPPED"
+      },
+      "finalState": true,
+      "note": "保持本教学工作单主开关分闸与规定位置；安全隔离由独立虚拟接点事实复核",
+      "courseStepId": "DX05_SAFE_HANDOFF:verify"
+    },
+    {
+      "id": "WF_NO_VIOLATION",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "teaching-prevention-1",
+        "teaching-prevention-2",
+        "teaching-prevention-3",
+        "teaching-prevention-4",
+        "teaching-prevention-5",
+        "teaching-prevention-2-cart",
+        "WF_NO_PARALLEL_T1_T2",
+        "WF_NO_PARALLEL_T1_T3",
+        "WF_NO_PARALLEL_T1_T4",
+        "WF_NO_PARALLEL_T1_GEN",
+        "WF_NO_PARALLEL_T2_T3",
+        "WF_NO_PARALLEL_T2_T4",
+        "WF_NO_PARALLEL_T2_GEN",
+        "WF_NO_PARALLEL_T3_T4",
+        "WF_NO_PARALLEL_T3_GEN",
+        "WF_NO_PARALLEL_T4_GEN",
+        "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34",
+        "G1_REV_NO_PARALLEL_T12",
+        "G2_REV_NO_PARALLEL_T34",
+        "G_MULTI_SOURCE"
+      ],
+      "note": "五防违规不能靠高分覆盖",
+      "courseStepId": "DX05_SAFE_HANDOFF:verify"
+    }
+  ],
+  "procedure": {
+    "steps": []
+  },
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [
+      {
+        "ruleId": "teaching-prevention-1",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-5",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2-cart",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T4_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_REV_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_REV_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G_MULTI_SOURCE",
+        "penalty": 20
+      }
+    ],
+    "criticalRuleIds": [
+      "teaching-prevention-3",
+      "teaching-prevention-4",
+      "teaching-prevention-5",
+      "WF_NO_PARALLEL_T1_T2",
+      "WF_NO_PARALLEL_T1_T3",
+      "WF_NO_PARALLEL_T1_T4",
+      "WF_NO_PARALLEL_T1_GEN",
+      "WF_NO_PARALLEL_T2_T3",
+      "WF_NO_PARALLEL_T2_T4",
+      "WF_NO_PARALLEL_T2_GEN",
+      "WF_NO_PARALLEL_T3_T4",
+      "WF_NO_PARALLEL_T3_GEN",
+      "WF_NO_PARALLEL_T4_GEN",
+      "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34",
+      "G1_REV_NO_PARALLEL_T12",
+      "G2_REV_NO_PARALLEL_T34",
+      "G_MULTI_SOURCE"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 100,
+      "mechanical": 40,
+      "procedure": 40,
+      "teaching": 40,
+      "system": 0
+    },
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": [
+      "HANDOFF_ISOLATED_MAIN",
+      "WF_NO_VIOLATION"
+    ]
+  },
+  "fivePrevention": {
+    "enabled": true,
+    "deviceIds": [
+      "cabinet-cart",
+      "cabinet-fixed",
+      "cabinet-ring"
+    ],
+    "regionIds": [
+      "region-cart-line",
+      "region-cart-work",
+      "region-fixed-line",
+      "region-fixed-work",
+      "region-ring-line",
+      "region-ring-work",
+      "region-cart-main-output",
+      "region-fixed-main-output",
+      "region-ring-main-output"
+    ],
+    "permitMode": "STRICT",
+    "ticketId": "ticket-DX05_SAFE_HANDOFF",
+    "initialState": {
+      "isolationDevices": {
+        "isolation-cart": {
+          "id": "isolation-cart",
+          "position": "CLOSED",
+          "auxiliaryPosition": "CLOSED",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-fixed": {
+          "id": "isolation-fixed",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-ring": {
+          "id": "isolation-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "earthingDevices": {
+        "earthing-cart": {
+          "id": "earthing-cart",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        },
+        "earthing-ring": {
+          "id": "earthing-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "compartments": {
+        "compartment-cart": {
+          "id": "compartment-cart",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-fixed": {
+          "id": "compartment-fixed",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-ring": {
+          "id": "compartment-ring",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        }
+      },
+      "keys": {
+        "key-cart": {
+          "id": "key-cart",
+          "location": "isolation-cart",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        },
+        "key-fixed": {
+          "id": "key-fixed",
+          "location": "exchange-cart-fixed",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        }
+      },
+      "voltageTools": {
+        "voltage-tool-shared": {
+          "id": "voltage-tool-shared",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        },
+        "voltage-tool-spare": {
+          "id": "voltage-tool-spare",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        }
+      },
+      "portableEarths": {
+        "portable-earth-shared": {
+          "id": "portable-earth-shared",
+          "groundEnd": "DISCONNECTED",
+          "conductors": {
+            "L1": {
+              "state": "DISCONNECTED"
+            },
+            "L2": {
+              "state": "DISCONNECTED"
+            },
+            "L3": {
+              "state": "DISCONNECTED"
+            }
+          },
+          "ownerId": null,
+          "workId": null,
+          "revision": 0
+        }
+      }
+    }
+  },
+  "course": {
+    "version": 1,
+    "id": "DX06_RESPONSE_B",
+    "steps": [
+      {
+        "id": "DX05_SAFE_HANDOFF:observe",
+        "title": "读取电源、区域及机构事实与反证",
+        "hint": "读取电源、区域及机构事实与反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX06_RESPONSE_B:observe:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-running",
+                "checkItem": "scope-generator-running"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX06_RESPONSE_B:observe:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-ready",
+                "checkItem": "scope-generator-ready"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX06_RESPONSE_B:observe:2",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-ats-output",
+                "checkItem": "scope-ats-output"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:diagnose",
+        "title": "提交限定范围的证据判断与交接建议",
+        "hint": "提交限定范围的证据判断与交接建议",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:observe"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:diagnose:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "atsOutput",
+                "conclusion": "HANDOFF",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按虚拟教学工作单隔离后交接，不越权强送电",
+                "scope": "拓扑状态核对；不确诊现场上游故障"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "supportedDiagnosis": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:01",
+        "title": "显式核对虚拟手车柜身份",
+        "hint": "显式核对虚拟手车柜身份；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VERIFY_DEVICE",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:diagnose"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:01:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "verification",
+              "id": "cabinet-cart",
+              "expect": {
+                "verified": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:02",
+        "title": "分闸示意主开关1AA0",
+        "hint": "分闸示意主开关1AA0；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "BREAKER_OPEN",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:01"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:02:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:02",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_02",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:02:action",
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "1AA0"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "device",
+              "id": "1AA0",
+              "expect": {
+                "contact": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:03",
+        "title": "分离独立虚拟手车一次接点",
+        "hint": "分离独立虚拟手车一次接点；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "ISOLATION_OPEN",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:02"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:03:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:03",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_03",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:03:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "isolation",
+                "id": "isolation-cart",
+                "expect": {
+                  "position": "OPEN",
+                  "auxiliaryPosition": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ISOLATION_OPEN",
+                "isolationDeviceId": "isolation-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "isolation",
+              "id": "isolation-cart",
+              "expect": {
+                "position": "OPEN",
+                "auxiliaryPosition": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:04",
+        "title": "释放已可靠隔离/关锁后的教学钥匙",
+        "hint": "释放已可靠隔离/关锁后的教学钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:03"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:04:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:04",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_04",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:04:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "position": "RELEASED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-cart",
+                "lockId": "isolation-cart",
+                "target": "RELEASED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "position": "RELEASED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:05",
+        "title": "取出并持有本作业钥匙",
+        "hint": "取出并持有本作业钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_REMOVE",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:04"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:05:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:05",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_05",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:05:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "held": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_REMOVE",
+                "keyId": "key-cart",
+                "lockId": "isolation-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "held": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:06",
+        "title": "将钥匙插入下一指定锁位",
+        "hint": "将钥匙插入下一指定锁位；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_INSERT",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:05"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:06:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:06",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_06",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:06:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "location": "door-cart"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_INSERT",
+                "keyId": "key-cart",
+                "lockId": "door-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "location": "door-cart"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:07",
+        "title": "转动钥匙至捕获工作挡",
+        "hint": "转动钥匙至捕获工作挡；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:06"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:07:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:07",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_07",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:07:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "position": "LOCKED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-cart",
+                "lockId": "door-cart",
+                "target": "LOCKED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "position": "LOCKED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:08",
+        "title": "验电前独立完成工具自检",
+        "hint": "验电前独立完成工具自检；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TOOL_PRECHECK",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:07"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:08:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:08",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_08",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:08:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "tool",
+                "id": "voltage-tool-shared",
+                "expect": {
+                  "preCheck": "PASSED",
+                  "postCheck": "NOT_DONE",
+                  "regionId": "region-cart-work"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TOOL_PRECHECK",
+                "toolId": "voltage-tool-shared",
+                "regionId": "region-cart-work"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "tool",
+              "id": "voltage-tool-shared",
+              "expect": {
+                "preCheck": "PASSED",
+                "postCheck": "NOT_DONE",
+                "regionId": "region-cart-work"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:09",
+        "title": "在本区域检测L1",
+        "hint": "在本区域检测L1；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:08"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:09:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:09",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_09",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:09:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L1": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-cart",
+                "phase": "L1"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L1": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:10",
+        "title": "在本区域检测L2",
+        "hint": "在本区域检测L2；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:09"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:10:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:10",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_10",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:10:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L2": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-cart",
+                "phase": "L2"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L2": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:11",
+        "title": "在本区域检测L3",
+        "hint": "在本区域检测L3；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:10"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:11:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:11",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_11",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:11:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L3": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-cart",
+                "phase": "L3"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L3": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:12",
+        "title": "验电后复查工具并确认完整无电证据",
+        "hint": "验电后复查工具并确认完整无电证据；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TOOL_POSTCHECK",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:11"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:12:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:12",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_12",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:12:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "valid": true
+                }
+              },
+              {
+                "target": "safety",
+                "kind": "tool",
+                "id": "voltage-tool-shared",
+                "expect": {
+                  "postCheck": "PASSED",
+                  "ownerId": null,
+                  "regionId": null
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TOOL_POSTCHECK",
+                "toolId": "voltage-tool-shared",
+                "regionId": "region-cart-work"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "valid": true
+              }
+            },
+            {
+              "target": "safety",
+              "kind": "tool",
+              "id": "voltage-tool-shared",
+              "expect": {
+                "postCheck": "PASSED",
+                "ownerId": null,
+                "regionId": null
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:13",
+        "title": "插入本柜教学地刀操作柄",
+        "hint": "插入本柜教学地刀操作柄；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "EARTHING_HANDLE_INSERT",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:12"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:13:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:13",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_13",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:13:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "earthing",
+                "id": "earthing-cart",
+                "expect": {
+                  "handle": "INSERTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "EARTHING_HANDLE_INSERT",
+                "earthingDeviceId": "earthing-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "earthing",
+              "id": "earthing-cart",
+              "expect": {
+                "handle": "INSERTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:14",
+        "title": "确认隔离及有效验电后合教学地刀",
+        "hint": "确认隔离及有效验电后合教学地刀；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "EARTHING_CLOSE",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:13"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:14:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:14",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_14",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:14:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "earthing",
+                "id": "earthing-cart",
+                "expect": {
+                  "position": "CLOSED",
+                  "auxiliaryPosition": "CLOSED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "EARTHING_CLOSE",
+                "earthingDeviceId": "earthing-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "earthing",
+              "id": "earthing-cart",
+              "expect": {
+                "position": "CLOSED",
+                "auxiliaryPosition": "CLOSED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:15",
+        "title": "地刀到位后回收操作柄",
+        "hint": "地刀到位后回收操作柄；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "EARTHING_HANDLE_REMOVE",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:14"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:15:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "earthing",
+                "id": "earthing-cart",
+                "expect": {
+                  "handle": "STOWED",
+                  "handleOwnerId": null
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "EARTHING_HANDLE_REMOVE",
+                "earthingDeviceId": "earthing-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "earthing",
+              "id": "earthing-cart",
+              "expect": {
+                "handle": "STOWED",
+                "handleOwnerId": null
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:16",
+        "title": "解除隔室门锁",
+        "hint": "解除隔室门锁；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_UNLOCK",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:15"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:16:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:16",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_16",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:16:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "locked": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_UNLOCK",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "locked": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:17",
+        "title": "打开已可靠隔离接地的隔室",
+        "hint": "打开已可靠隔离接地的隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_OPEN",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:16"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:17:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:17",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_17",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:17:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "door": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_OPEN",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "door": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:18",
+        "title": "人员进入本作业隔室",
+        "hint": "人员进入本作业隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_ENTER",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:17"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:18:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:18",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_18",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:18:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "inside": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_ENTER",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "inside": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:19",
+        "title": "人员退出作业隔室",
+        "hint": "人员退出作业隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_EXIT",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:18"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:19:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "inside": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_EXIT",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "inside": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:20",
+        "title": "确认无人后关闭隔室",
+        "hint": "确认无人后关闭隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_CLOSE",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:19"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:20:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:20",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_20",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:20:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "door": "CLOSED",
+                  "occupancyCount": 0
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_CLOSE",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "door": "CLOSED",
+                "occupancyCount": 0
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:step:21",
+        "title": "锁闭并核对隔室终态",
+        "hint": "锁闭并核对隔室终态；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_LOCK",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:20"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:step:21:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:permit:21",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_ACTION_21",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:step:21:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "locked": true,
+                  "door": "CLOSED",
+                  "occupancyCount": 0
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_LOCK",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "locked": true,
+                "door": "CLOSED",
+                "occupancyCount": 0
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:maintenance-authorize",
+        "title": "确认身份并取得专属保护交接许可",
+        "hint": "确认身份并取得专属保护交接许可",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:step:21"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        },
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:maintenance-authorize:0",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:maintenance-authorize:1",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:handoff-permit",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_HANDOFF",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:handoff",
+        "title": "按专属许可记录安全交接，保留保护根因",
+        "hint": "按专属许可记录安全交接，保留保护根因",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:maintenance-authorize"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:handoff:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "MAINTAIN",
+              "request": {
+                "actionId": "handoff-atsOutput",
+                "targetId": "1AA0",
+                "componentId": "atsOutput",
+                "diagnosisId": "diagnosis:1",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3"
+                ]
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "maintenanceCompleted": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:fresh-observe",
+        "title": "交接后重新核对保护条件仍然存在",
+        "hint": "交接后重新核对保护条件仍然存在",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:handoff"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:fresh-observe:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-running",
+                "checkItem": "scope-generator-running"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 4
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:verify",
+        "title": "保持隔离接地和无人关门，验收安全交接",
+        "hint": "保持隔离接地和无人关门，验收安全交接",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:fresh-observe"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:verify:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:4"
+              ],
+              "endpoint": "SAFE_HANDOFF"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "SAFE_HANDOFF"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX06_RESPONSE_B",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "SAFE_HANDOFF"
+      }
+    ],
+    "virtualTeaching": true
+  }
+}

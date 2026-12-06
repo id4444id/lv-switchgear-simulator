@@ -47,6 +47,12 @@ const ACTION_LABELS: Record<string, { label: string; icon: ReactNode; color: str
     'ATS_CLOSE_OUTPUT': { label: 'ATS闭合输出', icon: <Circle size={16} />, color: '#22c55e' },
     'ATS_OPEN_OUTPUT': { label: 'ATS断开输出', icon: <CircleDot size={16} />, color: '#ef4444' },
     'CHARGE': { label: '储能', icon: <Zap size={16} />, color: '#8b5cf6' },
+    'KEY_INSERT': { label: '插入钥匙', icon: <Lock size={16} />, color: '#64748b' },
+    'KEY_REMOVE': { label: '拔出钥匙', icon: <Unlock size={16} />, color: '#64748b' },
+    'SWITCH_ON': { label: '开关闭合', icon: <Circle size={16} />, color: '#22c55e' },
+    'SWITCH_OFF': { label: '开关断开', icon: <CircleDot size={16} />, color: '#ef4444' },
+    'RESET_PROTECTION': { label: '保护指示复位', icon: <Settings size={16} />, color: '#64748b' },
+    'RESET_TRIP': { label: '机械复位', icon: <Settings size={16} />, color: '#64748b' },
 };
 
 const DEFAULT_ACTION = { label: '操作', icon: <Settings size={16} />, color: '#64748b' };

@@ -72,6 +72,31 @@
       "id": "ATS_OUT",
       "type": "ATS_PORT",
       "label": "3AA7 输出(Output)"
+    },
+    {
+      "id": "VLOAD_1AA4",
+      "type": "LOAD",
+      "label": "1AA4 教学负荷"
+    },
+    {
+      "id": "VLOAD_1AA10",
+      "type": "LOAD",
+      "label": "1AA10 教学负荷"
+    },
+    {
+      "id": "VLOAD_3AA4",
+      "type": "LOAD",
+      "label": "3AA4 教学负荷"
+    },
+    {
+      "id": "VLOAD_2AA4",
+      "type": "LOAD",
+      "label": "2AA4 教学负荷"
+    },
+    {
+      "id": "VLOAD_4AA4",
+      "type": "LOAD",
+      "label": "4AA4 教学负荷"
     }
   ],
   "devices": [
@@ -129,6 +154,31 @@
       "id": "3AA7",
       "type": "ATS_ASCO_BYPASS",
       "label": "油机投切ATS（ASCO控制器+蓝色手柄）"
+    },
+    {
+      "id": "VBR_1AA4",
+      "type": "SWITCH_FIXED_ROTARY",
+      "label": "1AA4 支路复电（虚拟教学）"
+    },
+    {
+      "id": "VBR_1AA10",
+      "type": "SWITCH_FIXED_ROTARY",
+      "label": "1AA10 支路复电（虚拟教学）"
+    },
+    {
+      "id": "VBR_3AA4",
+      "type": "SWITCH_FIXED_ROTARY",
+      "label": "3AA4 支路复电（虚拟教学）"
+    },
+    {
+      "id": "VBR_2AA4",
+      "type": "SWITCH_FIXED_ROTARY",
+      "label": "2AA4 支路复电（虚拟教学）"
+    },
+    {
+      "id": "VBR_4AA4",
+      "type": "SWITCH_FIXED_ROTARY",
+      "label": "4AA4 支路复电（虚拟教学）"
     }
   ],
   "edges": [
@@ -251,6 +301,51 @@
         "id": "3AA7",
         "channel": "OUTPUT_ISOLATOR"
       }
+    },
+    {
+      "id": "E_VBR_1AA4",
+      "from": "BUS1",
+      "to": "VLOAD_1AA4",
+      "control": {
+        "kind": "switch_fixed_rotary",
+        "id": "VBR_1AA4"
+      }
+    },
+    {
+      "id": "E_VBR_1AA10",
+      "from": "BUS1",
+      "to": "VLOAD_1AA10",
+      "control": {
+        "kind": "switch_fixed_rotary",
+        "id": "VBR_1AA10"
+      }
+    },
+    {
+      "id": "E_VBR_3AA4",
+      "from": "BUS3",
+      "to": "VLOAD_3AA4",
+      "control": {
+        "kind": "switch_fixed_rotary",
+        "id": "VBR_3AA4"
+      }
+    },
+    {
+      "id": "E_VBR_2AA4",
+      "from": "BUS2",
+      "to": "VLOAD_2AA4",
+      "control": {
+        "kind": "switch_fixed_rotary",
+        "id": "VBR_2AA4"
+      }
+    },
+    {
+      "id": "E_VBR_4AA4",
+      "from": "BUS4",
+      "to": "VLOAD_4AA4",
+      "control": {
+        "kind": "switch_fixed_rotary",
+        "id": "VBR_4AA4"
+      }
     }
   ],
   "defaults": {
@@ -322,6 +417,63 @@
       ],
       "description": "发电机钥匙: 控制发电机断路器",
       "enforcement": "block"
+    }
+  ],
+  "sources": [
+    {
+      "id": "T1",
+      "nodeId": "SRC_T1",
+      "availability": {
+        "kind": "utility",
+        "field": "utilityA_ok"
+      }
+    },
+    {
+      "id": "T2",
+      "nodeId": "SRC_T2",
+      "availability": {
+        "kind": "utility",
+        "field": "utilityB_ok"
+      }
+    },
+    {
+      "id": "T3",
+      "nodeId": "SRC_T3",
+      "availability": {
+        "kind": "utility",
+        "field": "utilityA_ok"
+      }
+    },
+    {
+      "id": "T4",
+      "nodeId": "SRC_T4",
+      "availability": {
+        "kind": "utility",
+        "field": "utilityB_ok"
+      }
+    },
+    {
+      "id": "GEN",
+      "nodeId": "GEN_BUS",
+      "availability": {
+        "kind": "generator"
+      }
+    }
+  ],
+  "conflictRules": [
+    {
+      "sources": [
+        "T1",
+        "T2"
+      ],
+      "ruleId": "G1_NO_PARALLEL_T12"
+    },
+    {
+      "sources": [
+        "T3",
+        "T4"
+      ],
+      "ruleId": "G2_NO_PARALLEL_T34"
     }
   ]
 }

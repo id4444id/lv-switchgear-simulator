@@ -16,7 +16,11 @@
           "rating": "150/5",
           "tags": [
             "EMERGENCY_LIGHTING"
-          ]
+          ],
+          "loadId": "1AA12:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA12",
@@ -27,7 +31,11 @@
           "rating": "100/5",
           "tags": [
             "AV"
-          ]
+          ],
+          "loadId": "1AA12:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA12",
@@ -38,7 +46,11 @@
           "rating": "150/5",
           "tags": [
             "FIRE_POWER"
-          ]
+          ],
+          "loadId": "1AA12:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA12",
@@ -50,7 +62,11 @@
           "tags": [
             "PUMP",
             "SEWAGE_PUMP"
-          ]
+          ],
+          "loadId": "1AA12:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA12",
@@ -58,7 +74,11 @@
           "name": "北楼一层大堂总服务台",
           "tier": "L2",
           "uncertain": false,
-          "rating": "150/5"
+          "rating": "150/5",
+          "loadId": "1AA12:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA12",
@@ -69,7 +89,11 @@
           "rating": "400/5",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "1AA12:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA12",
@@ -80,7 +104,11 @@
           "rating": "400/5",
           "tags": [
             "FLOOD_LIGHTING"
-          ]
+          ],
+          "loadId": "1AA12:1L7",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA12",
@@ -91,7 +119,11 @@
           "rating": "150/5",
           "tags": [
             "SPARE"
-          ]
+          ],
+          "loadId": "1AA12:1L8",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS1"
@@ -108,7 +140,11 @@
           "rating": "250/5",
           "tags": [
             "EMERGENCY_LIGHTING"
-          ]
+          ],
+          "loadId": "1AA11:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -119,7 +155,11 @@
           "rating": "100/5",
           "tags": [
             "AV"
-          ]
+          ],
+          "loadId": "1AA11:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -131,7 +171,11 @@
           "tags": [
             "AV",
             "LED_WALL"
-          ]
+          ],
+          "loadId": "1AA11:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -142,7 +186,11 @@
           "rating": "150/5",
           "tags": [
             "AV"
-          ]
+          ],
+          "loadId": "1AA11:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -153,7 +201,11 @@
           "rating": "250/5",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "1AA11:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -164,7 +216,11 @@
           "rating": "75/5",
           "tags": [
             "FLOOD_LIGHTING"
-          ]
+          ],
+          "loadId": "1AA11:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -176,7 +232,11 @@
           "tags": [
             "FIRE_CONTROL_MAIN",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "1AA11:1L7",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -188,7 +248,11 @@
           "tags": [
             "IT_MAIN",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "1AA11:1L8",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA11",
@@ -199,7 +263,11 @@
           "rating": "250/5",
           "tags": [
             "GUESTROOM_DIST"
-          ]
+          ],
+          "loadId": "1AA11:1L9",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS1"
@@ -216,7 +284,11 @@
           "rating": "800/5",
           "tags": [
             "CHILLER_AUX"
-          ]
+          ],
+          "loadId": "1AA10:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA10",
@@ -227,7 +299,11 @@
           "rating": "800/5",
           "tags": [
             "CHILLER"
-          ]
+          ],
+          "loadId": "1AA10:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA10",
@@ -238,7 +314,11 @@
           "rating": "150/5",
           "tags": [
             "COOLING_TOWER"
-          ]
+          ],
+          "loadId": "1AA10:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA10",
@@ -249,7 +329,11 @@
           "rating": "400/5",
           "tags": [
             "COOLING_TOWER_FAN"
-          ]
+          ],
+          "loadId": "1AA10:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA10",
@@ -260,7 +344,11 @@
           "rating": "400/5",
           "tags": [
             "HVAC"
-          ]
+          ],
+          "loadId": "1AA10:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA10",
@@ -271,7 +359,11 @@
           "rating": "400/5",
           "tags": [
             "SPARE"
-          ]
+          ],
+          "loadId": "1AA10:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS1"
@@ -288,7 +380,11 @@
           "rating": "100/5",
           "tags": [
             "LED_WALL"
-          ]
+          ],
+          "loadId": "1AA8:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -299,7 +395,11 @@
           "rating": "100/5",
           "tags": [
             "AV"
-          ]
+          ],
+          "loadId": "1AA8:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -310,7 +410,11 @@
           "rating": "150/5",
           "tags": [
             "KITCHEN_EXHAUST"
-          ]
+          ],
+          "loadId": "1AA8:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -321,7 +425,11 @@
           "rating": "100/5",
           "tags": [
             "COOLING_TOWER_FAN"
-          ]
+          ],
+          "loadId": "1AA8:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -332,7 +440,11 @@
           "rating": "150/5",
           "tags": [
             "SPARE"
-          ]
+          ],
+          "loadId": "1AA8:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -343,7 +455,11 @@
           "rating": "400/5",
           "tags": [
             "HVAC_AHU"
-          ]
+          ],
+          "loadId": "1AA8:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -354,7 +470,11 @@
           "rating": "400/5",
           "tags": [
             "COOLING_TOWER_FAN"
-          ]
+          ],
+          "loadId": "1AA8:1L7",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -366,7 +486,11 @@
           "tags": [
             "ELEVATOR",
             "PASSENGER_ELEVATOR"
-          ]
+          ],
+          "loadId": "1AA8:1L8",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "1AA8",
@@ -377,7 +501,11 @@
           "rating": "400/5",
           "tags": [
             "CHILLER_AUX"
-          ]
+          ],
+          "loadId": "1AA8:1L9",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS1"
@@ -394,7 +522,11 @@
           "rating": "140/5",
           "tags": [
             "EMERGENCY_LIGHTING"
-          ]
+          ],
+          "loadId": "2AA12:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA12",
@@ -405,7 +537,11 @@
           "rating": "80/5",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "2AA12:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA12",
@@ -416,7 +552,11 @@
           "rating": "140/5",
           "tags": [
             "HVAC"
-          ]
+          ],
+          "loadId": "2AA12:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA12",
@@ -427,7 +567,11 @@
           "rating": "140/5",
           "tags": [
             "FLOOD_LIGHTING"
-          ]
+          ],
+          "loadId": "2AA12:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA12",
@@ -435,7 +579,11 @@
           "name": "（未拍清）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "2AA12:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA12",
@@ -443,7 +591,11 @@
           "name": "（未拍清）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "2AA12:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA12",
@@ -455,7 +607,11 @@
           "tags": [
             "FEEDER"
           ],
-          "note": "CT/变比未看清"
+          "note": "CT/变比未看清",
+          "loadId": "2AA12:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS2"
@@ -472,7 +628,11 @@
           "rating": "200A",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "2AA11:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA11",
@@ -483,7 +643,11 @@
           "rating": "70A",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "2AA11:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA11",
@@ -494,7 +658,11 @@
           "rating": "140A",
           "tags": [
             "AV"
-          ]
+          ],
+          "loadId": "2AA11:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA11",
@@ -505,7 +673,11 @@
           "rating": "114A",
           "tags": [
             "HVAC_FANCOIL"
-          ]
+          ],
+          "loadId": "2AA11:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA11",
@@ -516,7 +688,11 @@
           "rating": "170A",
           "tags": [
             "HVAC_FANCOIL"
-          ]
+          ],
+          "loadId": "2AA11:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA11",
@@ -527,7 +703,11 @@
           "rating": "250A",
           "tags": [
             "HVAC_FANCOIL"
-          ]
+          ],
+          "loadId": "2AA11:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA11",
@@ -538,7 +718,11 @@
           "rating": "170A",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "2AA11:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS2"
@@ -556,7 +740,11 @@
           "tags": [
             "LIGHTING",
             "SPA"
-          ]
+          ],
+          "loadId": "2AA10:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA10",
@@ -567,7 +755,11 @@
           "rating": "80A",
           "tags": [
             "SOCKET"
-          ]
+          ],
+          "loadId": "2AA10:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA10",
@@ -578,7 +770,11 @@
           "rating": "125A",
           "tags": [
             "KITCHEN_EXHAUST"
-          ]
+          ],
+          "loadId": "2AA10:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA10",
@@ -589,7 +785,11 @@
           "rating": "60A",
           "tags": [
             "VENTILATION"
-          ]
+          ],
+          "loadId": "2AA10:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA10",
@@ -597,7 +797,11 @@
           "name": "（未拍到）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "2AA10:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA10",
@@ -605,7 +809,11 @@
           "name": "（未拍到）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "2AA10:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA10",
@@ -613,7 +821,11 @@
           "name": "（未拍到）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "2AA10:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA10",
@@ -625,7 +837,11 @@
           "tags": [
             "FIRE_ELEVATOR",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "2AA10:1L8",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS2"
@@ -642,7 +858,11 @@
           "rating": "115A",
           "tags": [
             "LAUNDRY"
-          ]
+          ],
+          "loadId": "2AA9:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA9",
@@ -654,7 +874,11 @@
           "tags": [
             "SPA",
             "LIGHTING"
-          ]
+          ],
+          "loadId": "2AA9:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA9",
@@ -665,7 +889,11 @@
           "rating": "190A",
           "tags": [
             "SPA"
-          ]
+          ],
+          "loadId": "2AA9:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA9",
@@ -677,7 +905,11 @@
           "tags": [
             "HVAC",
             "POOL"
-          ]
+          ],
+          "loadId": "2AA9:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA9",
@@ -688,7 +920,11 @@
           "rating": "150A",
           "tags": [
             "KITCHEN"
-          ]
+          ],
+          "loadId": "2AA9:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA9",
@@ -699,7 +935,11 @@
           "rating": "370A",
           "tags": [
             "KITCHEN"
-          ]
+          ],
+          "loadId": "2AA9:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA9",
@@ -710,7 +950,11 @@
           "rating": "370A",
           "tags": [
             "KITCHEN"
-          ]
+          ],
+          "loadId": "2AA9:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "2AA9",
@@ -721,7 +965,11 @@
           "rating": "150A",
           "tags": [
             "POOL_MECH"
-          ]
+          ],
+          "loadId": "2AA9:1L8",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS2"
@@ -738,7 +986,11 @@
           "rating": "75/5",
           "tags": [
             "GUESTROOM_LIGHTING"
-          ]
+          ],
+          "loadId": "3AA12:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA12",
@@ -749,7 +1001,11 @@
           "rating": "150/5",
           "tags": [
             "GUESTROOM_LIGHTING"
-          ]
+          ],
+          "loadId": "3AA12:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA12",
@@ -762,7 +1018,11 @@
             "FIRE_PUMP_BACKUP",
             "CRITICAL"
           ],
-          "note": "与4AA6主泵容量标注存在差异，建议后续复核"
+          "note": "与4AA6主泵容量标注存在差异，建议后续复核",
+          "loadId": "3AA12:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS3"
@@ -779,7 +1039,11 @@
           "rating": "75/5",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "3AA11:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA11",
@@ -790,7 +1054,11 @@
           "rating": "75/5",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "3AA11:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA11",
@@ -802,7 +1070,11 @@
           "tags": [
             "FIRE_CONTROL_BACKUP",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "3AA11:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA11",
@@ -814,7 +1086,11 @@
           "tags": [
             "IT_BACKUP",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "3AA11:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA11",
@@ -825,7 +1101,11 @@
           "rating": "250/5",
           "tags": [
             "GUESTROOM_DIST"
-          ]
+          ],
+          "loadId": "3AA11:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS3"
@@ -843,7 +1123,11 @@
           "tags": [
             "LIFE_PUMP_MAIN",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "3AA10:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA10",
@@ -855,7 +1139,11 @@
           "tags": [
             "HOT_WATER_PUMP_MAIN",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "3AA10:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA10",
@@ -866,7 +1154,11 @@
           "rating": "100/5",
           "tags": [
             "HVAC"
-          ]
+          ],
+          "loadId": "3AA10:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA10",
@@ -877,7 +1169,11 @@
           "rating": "250/5",
           "tags": [
             "HVAC"
-          ]
+          ],
+          "loadId": "3AA10:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA10",
@@ -888,7 +1184,11 @@
           "rating": "250/5",
           "tags": [
             "KITCHEN"
-          ]
+          ],
+          "loadId": "3AA10:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA10",
@@ -899,7 +1199,11 @@
           "rating": "400/5",
           "tags": [
             "HVAC"
-          ]
+          ],
+          "loadId": "3AA10:1L6",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS3"
@@ -916,7 +1220,11 @@
           "rating": "250/5",
           "tags": [
             "LAUNDRY"
-          ]
+          ],
+          "loadId": "3AA9:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA9",
@@ -927,7 +1235,11 @@
           "rating": "250/5",
           "tags": [
             "POOL_HEATING"
-          ]
+          ],
+          "loadId": "3AA9:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA9",
@@ -939,7 +1251,11 @@
           "tags": [
             "SPA",
             "HVAC"
-          ]
+          ],
+          "loadId": "3AA9:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA9",
@@ -950,7 +1266,11 @@
           "rating": "250/5",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "3AA9:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA9",
@@ -961,7 +1281,11 @@
           "rating": "250/5",
           "tags": [
             "GUESTROOM_DIST"
-          ]
+          ],
+          "loadId": "3AA9:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS3"
@@ -979,7 +1303,11 @@
           "tags": [
             "ELEVATOR",
             "PASSENGER_ELEVATOR"
-          ]
+          ],
+          "loadId": "3AA5:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA5",
@@ -991,7 +1319,11 @@
           "tags": [
             "ELEVATOR",
             "PASSENGER_ELEVATOR"
-          ]
+          ],
+          "loadId": "3AA5:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA5",
@@ -1002,7 +1334,11 @@
           "rating": "100/5",
           "tags": [
             "GUESTROOM_LIGHTING"
-          ]
+          ],
+          "loadId": "3AA5:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA5",
@@ -1013,7 +1349,11 @@
           "rating": "250/5",
           "tags": [
             "FIRE_ALARM"
-          ]
+          ],
+          "loadId": "3AA5:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA5",
@@ -1021,7 +1361,11 @@
           "name": "（未拍到）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "3AA5:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "3AA5",
@@ -1032,7 +1376,11 @@
           "rating": "400/5",
           "tags": [
             "HVAC"
-          ]
+          ],
+          "loadId": "3AA5:1L6",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS3"
@@ -1049,7 +1397,11 @@
           "rating": "370A",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "4AA5:1L1",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA5",
@@ -1060,7 +1412,11 @@
           "rating": "370A",
           "tags": [
             "KITCHEN"
-          ]
+          ],
+          "loadId": "4AA5:1L2",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA5",
@@ -1071,7 +1427,11 @@
           "rating": "280A",
           "tags": [
             "LAUNDRY"
-          ]
+          ],
+          "loadId": "4AA5:1L3",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA5",
@@ -1082,7 +1442,11 @@
           "rating": "300A",
           "tags": [
             "HVAC"
-          ]
+          ],
+          "loadId": "4AA5:1L4",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA5",
@@ -1090,7 +1454,11 @@
           "name": "（未拍到）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "4AA5:1L5",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA5",
@@ -1098,7 +1466,11 @@
           "name": "（未拍到）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "4AA5:1L6",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA5",
@@ -1106,7 +1478,11 @@
           "name": "（未拍到）",
           "tier": "L2",
           "uncertain": true,
-          "rating": ""
+          "rating": "",
+          "loadId": "4AA5:1L7",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA5",
@@ -1118,7 +1494,11 @@
           "tags": [
             "BOILER_CONTROL",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA5:1L8",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS4"
@@ -1136,7 +1516,11 @@
           "tags": [
             "ELEVATOR",
             "PASSENGER_ELEVATOR"
-          ]
+          ],
+          "loadId": "4AA6:1L1",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA6",
@@ -1148,7 +1532,11 @@
           "tags": [
             "ELEVATOR",
             "FREIGHT_ELEVATOR"
-          ]
+          ],
+          "loadId": "4AA6:1L2",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA6",
@@ -1159,7 +1547,11 @@
           "rating": "80A",
           "tags": [
             "KITCHEN_EXHAUST"
-          ]
+          ],
+          "loadId": "4AA6:1L3",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA6",
@@ -1173,7 +1565,11 @@
             "JOCKEY_PUMP",
             "CRITICAL"
           ],
-          "note": "根据电气设计说明复核：55A容量为稳压泵或消防控制电源，主消防泵动力见3AA12-1L3(250A)"
+          "note": "根据电气设计说明复核：55A容量为稳压泵或消防控制电源，主消防泵动力见3AA12-1L3(250A)",
+          "loadId": "4AA6:1L4",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA6",
@@ -1185,7 +1581,11 @@
           "tags": [
             "LIFE_PUMP_BACKUP",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA6:1L5",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA6",
@@ -1197,7 +1597,11 @@
           "tags": [
             "HOT_WATER_PUMP_BACKUP",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA6:1L6",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA6",
@@ -1209,7 +1613,11 @@
           "tags": [
             "FIRE_DRAIN_PUMP",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA6:1L7",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS4"
@@ -1227,7 +1635,11 @@
           "tags": [
             "FIRE_CONTROL_LOCAL",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA10:1L1",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA10",
@@ -1239,7 +1651,11 @@
           "tags": [
             "FIRE_LIGHTING",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA10:1L2",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA10",
@@ -1251,7 +1667,11 @@
           "tags": [
             "FIRE_DRAIN_PUMP",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA10:1L3",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA10",
@@ -1262,7 +1682,11 @@
           "rating": "210A",
           "tags": [
             "LIGHTING"
-          ]
+          ],
+          "loadId": "4AA10:1L4",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA10",
@@ -1274,7 +1698,11 @@
           "tags": [
             "FIRE_LIGHTING",
             "CRITICAL"
-          ]
+          ],
+          "loadId": "4AA10:1L5",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         },
         {
           "panelId": "4AA10",
@@ -1286,10 +1714,173 @@
           "tags": [
             "UPS_INPUT",
             "IT_CRITICAL"
-          ]
+          ],
+          "loadId": "4AA10:1L6",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
         }
       ],
       "busId": "BUS4"
+    },
+    "TEACHING_BUS1": {
+      "label": "教学服务映射",
+      "busId": "BUS1",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "BR_LIGHT_1",
+          "loadId": "LOAD_LIGHT_1",
+          "name": "公共照明（教学）",
+          "busId": "BUS1",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "照明支路挂接 1AA3 为教学假设，现场回路未核验",
+          "tags": [
+            "lighting"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "BR_ELEV_1",
+          "loadId": "LOAD_ELEV_1",
+          "name": "客梯（教学）",
+          "busId": "BUS1",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "电梯双电源末端互投为教学简化",
+          "tags": [
+            "elevator"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "VLOAD_1AA4",
+          "loadId": "VLOAD_1AA4",
+          "nodeId": "VLOAD_1AA4",
+          "busId": "BUS1",
+          "switchIds": [
+            "VBR_1AA4"
+          ],
+          "name": "1AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        },
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "VLOAD_1AA10",
+          "loadId": "VLOAD_1AA10",
+          "nodeId": "VLOAD_1AA10",
+          "busId": "BUS1",
+          "switchIds": [
+            "VBR_1AA10"
+          ],
+          "name": "1AA10 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
+    },
+    "TEACHING_BUS3": {
+      "label": "教学服务映射",
+      "busId": "BUS3",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS3",
+          "circuitId": "BR_PUMP_1",
+          "loadId": "LOAD_PUMP_1",
+          "name": "生活水泵（教学）",
+          "busId": "BUS3",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "水泵挂接 BUS3（应急母线）为教学假设",
+          "tags": [
+            "water"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS3",
+          "circuitId": "BR_IT_1",
+          "loadId": "LOAD_IT_1",
+          "name": "IT 机房 UPS（教学）",
+          "busId": "BUS3",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "IT 机房双电源为教学假设",
+          "tags": [
+            "it"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS3",
+          "circuitId": "VLOAD_3AA4",
+          "loadId": "VLOAD_3AA4",
+          "nodeId": "VLOAD_3AA4",
+          "busId": "BUS3",
+          "switchIds": [
+            "VBR_3AA4"
+          ],
+          "name": "3AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
+    },
+    "TEACHING_BUS2": {
+      "label": "教学支路映射",
+      "busId": "BUS2",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS2",
+          "circuitId": "VLOAD_2AA4",
+          "loadId": "VLOAD_2AA4",
+          "nodeId": "VLOAD_2AA4",
+          "busId": "BUS2",
+          "switchIds": [
+            "VBR_2AA4"
+          ],
+          "name": "2AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
+    },
+    "TEACHING_BUS4": {
+      "label": "教学支路映射",
+      "busId": "BUS4",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS4",
+          "circuitId": "VLOAD_4AA4",
+          "loadId": "VLOAD_4AA4",
+          "nodeId": "VLOAD_4AA4",
+          "busId": "BUS4",
+          "switchIds": [
+            "VBR_4AA4"
+          ],
+          "name": "4AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
     }
   },
   "notes": [

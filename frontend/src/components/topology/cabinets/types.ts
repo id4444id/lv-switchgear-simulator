@@ -2,7 +2,7 @@
  * 3D 柜体组件共享类型和常量
  */
 
-import type { BreakerState, Action } from '../../../types';
+import type { BreakerState, Action, TeachingVisual } from '../../../types';
 
 // ============ 配色 ============
 export const COLORS = {
@@ -35,10 +35,14 @@ export interface MasterpactCabinetProps extends BaseCabinetProps {
 export interface DrawerCabinetProps extends BaseCabinetProps {
     drawerCount: number;
     label?: string;
+    isCurrentStep?: boolean;
+    teachingVisual?: TeachingVisual | null;
 }
 
 export interface SimpleCabinetProps extends BaseCabinetProps {
     label?: string;
+    isCurrentStep?: boolean;
+    teachingVisual?: TeachingVisual | null;
 }
 
 export interface ChillerCabinetProps extends SimpleCabinetProps {

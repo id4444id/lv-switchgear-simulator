@@ -67,7 +67,7 @@ describe('Batch 2 Regression (P1 fixes)', () => {
       execOK(sim, { type: 'SOURCE_CHANGE', payload: { utilityA_ok: true } });
     });
 
-    test('S4 市电I停电处理全流程可完成（隔离挂牌 + 联络转供）', () => {
+    test('S4 市电I转供成功，但缺少检查与回切不能完成课程', () => {
       const scenario = configLoader.loadScenario('S4_UTILITY1_LOSS');
       const runner = new ScenarioRunner({ topology, rules, scenario });
       runner.start();
@@ -90,17 +90,17 @@ describe('Batch 2 Regression (P1 fixes)', () => {
       expect(runner.getState().nodes['BUS1'].source).toBe(SourceType.T2);
 
       // 南侧联络恢复 BUS3（3AA6 初始可能带牌）
-      execOK(runner, { type: 'LOTO_REMOVE', breakerId: '3AA6' } as LOTOAction);
+      expect(runner.getState().breakers['3AA6'].tag_LOTO).toBe('OFF');
       connect(runner, '3AA6');
       connect(runner, '4AA6');
       expect(runner.isNodeEnergized('BUS3')).toBe(true);
       expect(runner.getState().nodes['BUS3'].source).toBe(SourceType.T4);
 
-      expect(runner.isComplete()).toBe(true);
+      expect(runner.isComplete()).toBe(false);
       runner.stop();
     });
 
-    test('S5 市电II停电处理全流程可完成', () => {
+    test('S5 市电II转供成功，但缺少检查与回切不能完成课程', () => {
       const scenario = configLoader.loadScenario('S5_UTILITY2_LOSS');
       const runner = new ScenarioRunner({ topology, rules, scenario });
       runner.start();
@@ -119,13 +119,13 @@ describe('Batch 2 Regression (P1 fixes)', () => {
       expect(runner.isNodeEnergized('BUS2')).toBe(true);
 
       // 南侧联络恢复 BUS4
-      execOK(runner, { type: 'LOTO_REMOVE', breakerId: '3AA6' } as LOTOAction);
+      expect(runner.getState().breakers['3AA6'].tag_LOTO).toBe('OFF');
       connect(runner, '3AA6');
       connect(runner, '4AA6');
       expect(runner.isNodeEnergized('BUS4')).toBe(true);
       expect(runner.getState().nodes['BUS4'].source).toBe(SourceType.T3);
 
-      expect(runner.isComplete()).toBe(true);
+      expect(runner.isComplete()).toBe(false);
       runner.stop();
     });
   });

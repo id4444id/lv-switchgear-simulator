@@ -1,0 +1,860 @@
+{
+  "version": "1.0",
+  "id": "DX06_ATS_RESTORE",
+  "name": "DX06 备用供电响应调查 · 情境02",
+  "description": "明确虚拟发电机时序/ATS路径与原始服务事实；不推定现场参数。不把running当ready，不通过解除联锁强送电。安全停止只说明独立虚拟工作单的门锁/人员/工具终态，未证明ATS或发电机范围无电。",
+  "difficulty": 2,
+  "source": "明确教学服务恢复策略",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "spring_energy": "CHARGED",
+        "trip_state": "NOT_TRIPPED"
+      },
+      "2AA0": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA0": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "MANUAL",
+        "selectedSource": "EMERGENCY",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "CLOSED",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": false,
+      "utilityB_ok": false,
+      "gen": {
+        "running": true,
+        "ready": true
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [
+    {
+      "id": "DX06_ATS_RESTORE:BUS1",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS1",
+      "mustBe": false,
+      "finalState": true,
+      "note": "GEN明确只供本应急母线范围；不把所有区域恢复作为目标",
+      "courseStepId": "DX06_ATS_RESTORE:17"
+    },
+    {
+      "id": "DX06_ATS_RESTORE:BUS2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS2",
+      "mustBe": false,
+      "finalState": true,
+      "note": "GEN明确只供本应急母线范围；不把所有区域恢复作为目标",
+      "courseStepId": "DX06_ATS_RESTORE:17"
+    },
+    {
+      "id": "DX06_ATS_RESTORE:BUS3",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS3",
+      "mustBe": true,
+      "finalState": true,
+      "note": "GEN明确只供本应急母线范围；不把所有区域恢复作为目标",
+      "courseStepId": "DX06_ATS_RESTORE:17",
+      "source": "GEN"
+    },
+    {
+      "id": "DX06_ATS_RESTORE:BUS4",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS4",
+      "mustBe": false,
+      "finalState": true,
+      "note": "GEN明确只供本应急母线范围；不把所有区域恢复作为目标",
+      "courseStepId": "DX06_ATS_RESTORE:17"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": [
+      "DX06_ATS_RESTORE:BUS1",
+      "DX06_ATS_RESTORE:BUS2",
+      "DX06_ATS_RESTORE:BUS3",
+      "DX06_ATS_RESTORE:BUS4"
+    ]
+  },
+  "procedure": {
+    "steps": []
+  },
+  "course": {
+    "id": "DX06_ATS_RESTORE",
+    "version": 1,
+    "steps": [
+      {
+        "id": "DX06_ATS_RESTORE:0",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:0:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-ready",
+                "checkItem": "scope-generator-ready"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:1",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:1:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-ats-output",
+                "checkItem": "scope-ats-output"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:2",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:2:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-ats-selected-source",
+                "checkItem": "scope-ats-selected-source"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:3",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:3:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-ats-emergency",
+                "checkItem": "scope-ats-emergency"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:4",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:4:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-main3-position",
+                "checkItem": "scope-main3-position"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:5",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:5:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 6
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-main3-contact",
+                "checkItem": "scope-main3-contact"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:6",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:6:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 7
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-main3-loto",
+                "checkItem": "scope-main3-loto"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:7",
+        "title": "提交限定源与路径范围的有证据判断",
+        "hint": "提交限定源与路径范围的有证据判断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:7:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalATSOutputPrerequisite",
+                "conclusion": "NORMAL_INTERLOCK",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3",
+                  "evidence:4",
+                  "evidence:5",
+                  "evidence:6",
+                  "evidence:7"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按批准路径恢复具体服务或停止转供专业接收；不解除未满足联锁",
+                "scope": "虚拟源/ATS与本服务范围，未证实无电不得进入"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:8",
+        "title": "源ready且防反送前提满足后关闭ATS输出隔离",
+        "hint": "源ready且防反送前提满足后关闭ATS输出隔离",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:8:input",
+            "until": [
+              {
+                "target": "node",
+                "id": "BUS3",
+                "expect": {
+                  "energized": true,
+                  "source": "GEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ATS_CLOSE_OUTPUT",
+                "atsId": "3AA7"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:9",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:9:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 8
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:service-status",
+                "checkItem": "service-status"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:10",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:9"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:10:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 9
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-region-3",
+                "checkItem": "scope-region-3"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:11",
+        "title": "提交限定源与路径范围的有证据判断",
+        "hint": "提交限定源与路径范围的有证据判断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:10"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:11:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 2
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalATSServiceRecovery",
+                "conclusion": "NORMAL_INTERLOCK",
+                "evidenceIds": [
+                  "evidence:8",
+                  "evidence:9"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按批准路径恢复具体服务或停止转供专业接收；不解除未满足联锁",
+                "scope": "虚拟源/ATS与本服务范围，未证实无电不得进入"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:12",
+        "title": "只重启本教学水泵并等待其既有恢复策略",
+        "hint": "只重启本教学水泵并等待其既有恢复策略",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:11"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:12:input",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_PUMP_1",
+                "expect": {
+                  "status": "AVAILABLE"
+                }
+              }
+            ],
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_PUMP_1"
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:13",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:12"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:13:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 10
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:service-status",
+                "checkItem": "service-status"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:14",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:13"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:14:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 11
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-ready",
+                "checkItem": "scope-generator-ready"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:15",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:14"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:15:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 12
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-ats-output",
+                "checkItem": "scope-ats-output"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:16",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:15"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:16:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 13
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-region-3",
+                "checkItem": "scope-region-3"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_ATS_RESTORE:17",
+        "title": "新证据复核目标服务、GEN就绪与真实ATS供电路径",
+        "hint": "新证据复核目标服务、GEN就绪与真实ATS供电路径",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_ATS_RESTORE:16"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_ATS_RESTORE:17:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "SERVICE_RESTORED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:10",
+                "evidence:11",
+                "evidence:12",
+                "evidence:13"
+              ],
+              "endpoint": "SERVICE_RESTORED"
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX06_ATS_RESTORE",
+    "serviceBindings": [
+      {
+        "targetId": "1AA0",
+        "serviceId": "BR_PUMP_1"
+      }
+    ],
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "SERVICE_RESTORED"
+      }
+    ],
+    "virtualTeaching": true
+  }
+}

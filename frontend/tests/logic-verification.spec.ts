@@ -1,346 +1,105 @@
-/**
- * 交互逻辑错误验证测试
- * 验证按钮点击后的状态变化和规则引擎逻辑
- */
+/** UI behaviour through visible controls; report downloads verify facts without runtime access. */
 import { test, expect } from '@playwright/test';
+import { catalog, s1Scenario, sourceScenario, openTraining, selectDevice, tab, downloadReport } from './helpers/training';
 
-test.setTimeout(120000);
-
-test.describe('交互逻辑验证', () => {
-
-    test('S1场景 - 完整操作流程逻辑验证', async ({ page }) => {
-        console.log('\n📋 S1场景完整操作流程逻辑验证\n');
-
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(4000);
-
-        // 检查初始状态
-        console.log('--- 初始状态检查 ---');
-
-        // 点击3D场景打开1AA0面板
-        const canvas = page.locator('canvas').first();
-        const box = await canvas.boundingBox();
-        let panelOpened = false;
-
-        if (box) {
-            for (let x = 0.3; x <= 0.85; x += 0.08) {
-                for (let y = 0.35; y <= 0.7; y += 0.1) {
-                    await page.mouse.click(box.x + box.width * x, box.y + box.height * y);
-                    await page.waitForTimeout(250);
-
-                    const panel = page.locator('.masterpact-panel');
-                    if (await panel.count() > 0) {
-                        const deviceId = await panel.locator('.device-id').textContent();
-                        console.log(`✅ 打开面板: ${deviceId}`);
-                        panelOpened = true;
-
-                        // 检查按钮状态
-                        const pushOff = panel.locator('.push-btn.off-btn');
-                        const pushOn = panel.locator('.push-btn.on-btn');
-
-                        if (await pushOff.count() > 0) {
-                            const offDisabled = await pushOff.evaluate(el =>
-                                el.classList.contains('disabled') || el.hasAttribute('disabled')
-                            );
-                            const onDisabled = await pushOn.evaluate(el =>
-                                el.classList.contains('disabled') || el.hasAttribute('disabled')
-                            );
-
-                            // 检查触点状态
-                            const contactStatus = await panel.locator('.contact-status').textContent();
-                            console.log(`   触点状态: ${contactStatus}`);
-                            console.log(`   分闸按钮: ${offDisabled ? '禁用' : '可用'}`);
-                            console.log(`   合闸按钮: ${onDisabled ? '禁用' : '可用'}`);
-
-                            // 逻辑验证1：如果是合闸状态，分闸应该可用
-                            if (contactStatus?.includes('I') || contactStatus?.includes('ON')) {
-                                if (!offDisabled) {
-                                    console.log('✅ 逻辑正确: 合闸状态下分闸可用');
-                                } else {
-                                    console.log('❌ 逻辑错误: 合闸状态下分闸应该可用');
-                                }
-                            }
-
-                            // 测试分闸操作
-                            if (!offDisabled) {
-                                await pushOff.click();
-                                console.log('   执行: 点击分闸');
-                                await page.waitForTimeout(800);
-
-                                // 检查状态变化
-                                const newContactStatus = await panel.locator('.contact-status').textContent();
-                                console.log(`   新触点状态: ${newContactStatus}`);
-
-                                // 验证状态变化（强断言：分闸必须生效）
-                                expect(
-                                  newContactStatus?.includes('O') || newContactStatus?.includes('OFF'),
-                                  `分闸后触点状态应变为 OFF，实际: ${newContactStatus}`
-                                ).toBe(true);
-                                console.log('✅ 分闸成功');
-
-                                // 检查摇出按钮
-                                const rackOutBtn = panel.locator('.rack-btn').filter({ hasText: '摇出' });
-                                if (await rackOutBtn.count() > 0) {
-                                    const rackOutDisabled = await rackOutBtn.isDisabled();
-                                    console.log(`   摇出按钮: ${rackOutDisabled ? '禁用' : '可用'}`);
-
-                                    // 逻辑验证2：分闸后摇出应该可用
-                                    if (!rackOutDisabled) {
-                                        console.log('✅ 逻辑正确: 分闸后摇出可用');
-
-                                        // 执行摇出
-                                        await rackOutBtn.click();
-                                        console.log('   执行: 第1次摇出');
-                                        await page.waitForTimeout(500);
-
-                                        // 检查位置变化
-                                        const posItems = panel.locator('.pos-item.active');
-                                        if (await posItems.count() > 0) {
-                                            const posText = await posItems.textContent();
-                                            console.log(`   当前位置: ${posText}`);
-                                        }
-
-                                        // 继续摇出到断开位
-                                        if (!(await rackOutBtn.isDisabled())) {
-                                            await rackOutBtn.click();
-                                            console.log('   执行: 第2次摇出');
-                                            await page.waitForTimeout(500);
-
-                                            const posItems2 = panel.locator('.pos-item.active');
-                                            if (await posItems2.count() > 0) {
-                                                const posText2 = await posItems2.textContent();
-                                                console.log(`   当前位置: ${posText2}`);
-                                                // 强断言：两段摇出后必须到达断开位
-                                                expect(posText2, `两段摇出后应到 Disconnected，实际: ${posText2}`).toContain('Disconnect');
-                                                console.log('✅ 摇出到断开位成功');
-                                            }
-                                        }
-                                    } else {
-                                        console.log('❌ 逻辑错误: 分闸后摇出应该可用');
-                                    }
-                                }
-                            }
-                        }
-
-                        await page.screenshot({ path: './test-results/logic-test-s1.png' });
-                        break;
-                    }
-                }
-                if (panelOpened) break;
-            }
-        }
-
-        // 强断言：真实页面必须能打开操作面板（必要控件不存在即失败）
-        expect(panelOpened, 'S1 页面必须能通过点击打开 Masterpact 操作面板').toBe(true);
-
-        console.log('\n✅ S1场景逻辑验证完成\n');
+test.describe('操作逻辑与独立检查', () => {
+    test('S1分闸并两档摇出后，必须另行提交隔离检查', async ({ page }, info) => {
+        await openTraining(page, s1Scenario!.id, 'practice');
+        const inspector = await selectDevice(page, '1AA0');
+        await expect(inspector.locator('.contact-status')).toHaveText('I');
+        await inspector.getByRole('button', { name: /Push OFF/ }).click();
+        await expect(inspector.locator('.contact-status')).toHaveText('O');
+        const rack = inspector.getByRole('button', { name: '摇出', exact: true });
+        await expect(rack).toBeEnabled(); await rack.click();
+        await expect(inspector.locator('.pos-item.active')).toHaveText('Test');
+        await expect(rack).toBeEnabled(); await rack.click();
+        await expect(inspector.locator('.pos-item.active')).toHaveText('Disconnected');
+        await expect(rack).toBeDisabled();
+        const row = page.locator('.check-row').filter({ hasText: sourceScenario(s1Scenario!).procedure.steps[0].title });
+        await expect(row).toContainText('未检查');
+        await row.getByRole('button', { name: '检查确认', exact: true }).click();
+        await expect(row).toContainText('✓ 有效');
+        const report = await downloadReport(page, info, 's1-isolation');
+        expect(report.snapshot.state.breakers['1AA0']).toMatchObject({ contact: 'OPEN', pos: 'DISCONNECTED' });
+        expect(report.checks.find(check => check.id === 'STEP_ISOLATE_CHECK')?.valid).toBe(true);
+        expect(report.snapshot.course?.completedStepIds).toEqual([]); // Key transfer and LOTO were not performed.
+        expect(report.complete).toBe(false);
     });
 
-    test('规则引擎验证 - 合闸状态禁止摇出', async ({ page }) => {
-        console.log('\n📋 规则引擎验证: 合闸状态禁止摇出\n');
-
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(4000);
-
-        const canvas = page.locator('canvas').first();
-        const box = await canvas.boundingBox();
-
-        if (box) {
-            // 点击找到设备
-            for (let x = 0.3; x <= 0.85; x += 0.1) {
-                await page.mouse.click(box.x + box.width * x, box.y + box.height * 0.5);
-                await page.waitForTimeout(300);
-
-                const panel = page.locator('.masterpact-panel');
-                if (await panel.count() > 0) {
-                    const deviceId = await panel.locator('.device-id').textContent();
-                    const contactStatus = await panel.locator('.contact-status').textContent();
-
-                    console.log(`设备: ${deviceId}, 触点: ${contactStatus}`);
-
-                    // 检查摇出按钮在合闸状态下是否禁用
-                    const rackOutBtn = panel.locator('.rack-btn').filter({ hasText: '摇出' });
-                    if (await rackOutBtn.count() > 0) {
-                        const isDisabled = await rackOutBtn.isDisabled();
-                        const isClosed = contactStatus?.includes('I') || contactStatus?.trim() === 'I';
-
-                        if (isClosed) {
-                            // 强断言：合闸状态下摇出按钮必须禁用
-                            expect(isDisabled, '合闸状态下摇出按钮必须禁用').toBe(true);
-                            console.log('✅ 规则正确: 合闸状态下摇出按钮禁用');
-                        } else {
-                            console.log(`   设备已分闸，摇出按钮: ${isDisabled ? '禁用' : '可用'}`);
-                        }
-                    }
-
-                    await panel.locator('.close-btn').click();
-                    break;
-                }
-            }
-        }
-
-        console.log('\n✅ 规则引擎验证完成\n');
+    test('合闸设备的摇出控件明确禁用，设备事实与日志不伪造抽架动作', async ({ page }, info) => {
+        await openTraining(page, s1Scenario!.id, 'practice');
+        const inspector = await selectDevice(page, '1AA0');
+        await expect(inspector.locator('.contact-status')).toHaveText('I');
+        const rack = inspector.getByRole('button', { name: '摇出', exact: true });
+        await expect(rack).toBeVisible(); await expect(rack).toBeDisabled();
+        await expect(rack).toHaveAttribute('title', /.+/);
+        const report = await downloadReport(page, info, 'closed-rack-guard');
+        expect(report.snapshot.state.breakers['1AA0']).toMatchObject({ contact: 'CLOSED', pos: 'CONNECTED' });
+        expect(report.snapshot.operationLog?.filter(operation => operation.action.type === 'BREAKER_RACK_OUT')).toEqual([]);
+        // This verifies a UI guard, not a fabricated kernel refusal attempt.
     });
 
-    test('S3场景 - 模拟双路失电后的操作流程', async ({ page }) => {
-        console.log('\n📋 S3场景: 模拟双路失电后操作流程验证\n');
-
-        await page.goto('http://localhost:5173/training/S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3?mode=practice');
-        await page.waitForTimeout(4000);
-
-        // 步骤1: 点击模拟双路失电（强断言：教员控件必须存在）
-        const blackoutBtn = page.locator('.sim-btn').filter({ hasText: '模拟双路失电' });
-        await expect(blackoutBtn).toHaveCount(1);
-        await blackoutBtn.click();
-        {
-            console.log('✅ 点击: 模拟双路失电');
-            await page.waitForTimeout(1500);
-
-            // 检查HMI面板状态变化（强断言：HMI 必须存在）
-            const hmiPanel = page.locator('.hmi-panel');
-            await expect(hmiPanel).toHaveCount(1);
-            const sourceStatus = await hmiPanel.evaluate(el => {
-                const items = el.querySelectorAll('.source-item, [class*="source"]');
-                return Array.from(items).map(i => i.textContent).join(', ');
-            });
-            console.log(`   电源状态: ${sourceStatus.substring(0, 80)}...`);
-        }
-
-        // 步骤2: 点击启动发电机
-        const genBtn = page.locator('.sim-btn').filter({ hasText: '启动发电机' });
-        if (await genBtn.count() > 0) {
-            await genBtn.click();
-            console.log('✅ 点击: 启动发电机');
-            await page.waitForTimeout(2000);
-        }
-
-        // 步骤3: 检查是否需要先隔离3AA0
-        // 打开3AA0面板
-        const canvas = page.locator('canvas').first();
-        const box = await canvas.boundingBox();
-
-        if (box) {
-            for (let x = 0.3; x <= 0.8; x += 0.1) {
-                await page.mouse.click(box.x + box.width * x, box.y + box.height * 0.5);
-                await page.waitForTimeout(300);
-
-                const panel = page.locator('.masterpact-panel');
-                if (await panel.count() > 0) {
-                    const deviceId = await panel.locator('.device-id').textContent();
-                    console.log(`   打开面板: ${deviceId}`);
-
-                    // 如果是3AA0，执行分闸摇出
-                    if (deviceId?.includes('3AA0')) {
-                        const pushOff = panel.locator('.push-btn.off-btn');
-                        if (await pushOff.count() > 0) {
-                            const offDisabled = await pushOff.evaluate(el =>
-                                el.classList.contains('disabled')
-                            );
-                            if (!offDisabled) {
-                                await pushOff.click();
-                                console.log('✅ 执行: 3AA0分闸');
-                                await page.waitForTimeout(500);
-                            }
-                        }
-                    }
-
-                    await panel.locator('.close-btn').click();
-                    break;
-                }
-            }
-        }
-
-        await page.screenshot({ path: './test-results/logic-test-s3.png' });
-        console.log('\n✅ S3场景逻辑验证完成\n');
+    test('S3可见教员启动、就绪显示与3AA0隔离检查一致（不冒充完整回切）', async ({ page }, info) => {
+        test.setTimeout(60_000);
+        const s3 = catalog.find(entry => entry.id === 'S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3');
+        expect(s3, '目录必须保留S3课程').toBeDefined();
+        await openTraining(page, s3!.id, 'practice');
+        await expect(page.locator('.top-status-bar .compact-status').filter({ hasText: /^市电 I /  })).toHaveText('市电 I 失电');
+        await expect(page.locator('.top-status-bar .compact-status').filter({ hasText: /^市电 II /  })).toHaveText('市电 II 失电');
+        await tab(page, '工具');
+        await page.getByRole('button', { name: '启动发电机', exact: true }).click();
+        await expect(page.locator('.top-status-bar .compact-status.running')).toHaveText('发电✔', { timeout: 20_000 });
+        const inspector = await selectDevice(page, '3AA0');
+        await inspector.getByRole('button', { name: /Push OFF/ }).click();
+        await expect(inspector.locator('.contact-status')).toHaveText('O');
+        await inspector.getByRole('button', { name: '摇出', exact: true }).click();
+        await expect(inspector.locator('.pos-item.active')).toHaveText('Test');
+        await inspector.getByRole('button', { name: '摇出', exact: true }).click();
+        await expect(inspector.locator('.pos-item.active')).toHaveText('Disconnected');
+        await tab(page, '任务');
+        const row = page.locator('.check-row').filter({ hasText: sourceScenario(s3!).procedure.steps[0].title });
+        await expect(row).toContainText('未检查');
+        await row.getByRole('button', { name: '检查确认', exact: true }).click();
+        await expect(row).toContainText('✓ 有效');
+        const report = await downloadReport(page, info, 's3-generator-isolation');
+        expect(report.snapshot.state.sources).toMatchObject({ utilityA_ok: false, utilityB_ok: false });
+        expect(report.snapshot.state.gen.ready).toBe(true);
+        expect(report.snapshot.state.breakers['3AA0']).toMatchObject({ contact: 'OPEN', pos: 'DISCONNECTED' });
+        expect(report.checks.find(check => check.id === 'ISO_3AA0')?.valid).toBe(true);
+        expect(report.snapshot.state.nodes.BUS3.energized).toBe(false);
+        expect(report.complete).toBe(false);
     });
 
-    test('步骤进度验证 - 操作后步骤自动推进', async ({ page }) => {
-        console.log('\n📋 步骤进度验证\n');
-
-        // 使用demo模式自动推进
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=demo');
-        await page.waitForTimeout(3000);
-
-        // 记录初始步骤
-        const initialStep = await page.locator('.step-progress').textContent();
-        console.log(`初始步骤: ${initialStep}`);
-
-        // 点击下一步
-        const nextBtn = page.locator('.demo-btn').filter({ hasText: '下一步' });
-        if (await nextBtn.count() > 0 && !(await nextBtn.isDisabled())) {
-            await nextBtn.click();
-            console.log('✅ 点击: 下一步');
-            await page.waitForTimeout(500);
-
-            const newStep = await page.locator('.step-progress').textContent();
-            console.log(`新步骤: ${newStep}`);
-
-            // 强断言：点击下一步后步骤必须推进
-            expect(initialStep?.trim()).not.toBe(newStep?.trim());
-            console.log('✅ 步骤正确推进');
-        }
-
-        // 继续推进几步
-        for (let i = 0; i < 3; i++) {
-            if (!(await nextBtn.isDisabled())) {
-                await nextBtn.click();
-                await page.waitForTimeout(400);
-            }
-        }
-
-        const finalStep = await page.locator('.step-progress').textContent();
-        console.log(`最终步骤: ${finalStep}`);
-
-        // 检验当前活动步骤
-        const activeCard = page.locator('.step-card.active');
-        if (await activeCard.count() > 0) {
-            const activeText = await activeCard.locator('.step-text').textContent();
-            console.log(`当前步骤内容: ${activeText}`);
-        }
-
-        console.log('\n✅ 步骤进度验证完成\n');
+    test('演示单步提交真实动作和独立检查后推进，不只改变提示', async ({ page }, info) => {
+        await openTraining(page, s1Scenario!.id, 'demo');
+        const activeText = page.locator('.step-card.active .step-text');
+        await expect(activeText).toBeVisible();
+        const before = await activeText.innerText(); expect(before.trim()).not.toBe('');
+        await page.getByRole('button', { name: '快速演示', exact: true }).click();
+        await page.getByRole('button', { name: '执行当前步骤', exact: true }).click();
+        await expect(page.locator('.step-card.completed')).toHaveCount(1, { timeout: 20_000 });
+        await expect(activeText).not.toHaveText(before);
+        await expect(page.getByRole('button', { name: '自动播放', exact: true })).toBeVisible();
+        await expect(page.locator('.check-row').filter({ hasText: sourceScenario(s1Scenario!).procedure.steps[0].title })).toContainText('✓ 有效');
+        const report = await downloadReport(page, info, 'demo-one-step-facts');
+        expect(report.snapshot.course?.completedStepIds).toHaveLength(1);
+        expect(report.snapshot.state.breakers['1AA0']).toMatchObject({ contact: 'OPEN', pos: 'DISCONNECTED' });
+        expect(report.checks.find(check => check.id === 'STEP_ISOLATE_CHECK')?.valid).toBe(true);
     });
 
-    test('Toast反馈验证 - 操作成功/失败提示', async ({ page }) => {
-        console.log('\n📋 Toast反馈验证\n');
-
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(4000);
-
-        const canvas = page.locator('canvas').first();
-        const box = await canvas.boundingBox();
-
-        if (box) {
-            for (let x = 0.3; x <= 0.8; x += 0.1) {
-                await page.mouse.click(box.x + box.width * x, box.y + box.height * 0.5);
-                await page.waitForTimeout(300);
-
-                const panel = page.locator('.masterpact-panel');
-                if (await panel.count() > 0) {
-                    const pushOff = panel.locator('.push-btn.off-btn');
-                    if (await pushOff.count() > 0) {
-                        const isDisabled = await pushOff.evaluate(el => el.classList.contains('disabled'));
-
-                        if (!isDisabled) {
-                            await pushOff.click();
-                            console.log('✅ 点击分闸按钮');
-                            await page.waitForTimeout(800);
-
-                            // 强断言：操作后必须有 Toast 反馈
-                            const toast = page.locator('[class*="toast"], [class*="Toaster"]');
-                            await expect(toast.first()).toBeVisible();
-                            const toastText = await toast.first().textContent();
-                            console.log(`   Toast内容: ${toastText?.substring(0, 50)}`);
-                            console.log('✅ Toast反馈正常');
-
-                            await page.screenshot({ path: './test-results/toast-feedback.png' });
-                        }
-                    }
-                    break;
-                }
-            }
-        }
-
-        console.log('\n✅ Toast反馈验证完成\n');
+    test('成功提示对应分闸事实，错误检查提示对应未生成证据', async ({ page }, info) => {
+        await openTraining(page, s1Scenario!.id, 'practice');
+        const inspector = await selectDevice(page, '1AA0');
+        await inspector.getByRole('button', { name: /Push OFF/ }).click();
+        await expect(inspector.locator('.contact-status')).toHaveText('O');
+        await expect(page.locator('.toast.success .toast-message').filter({ hasText: '1AA0 分闸' })).toBeVisible();
+        const row = page.locator('.check-row').filter({ hasText: sourceScenario(s1Scenario!).procedure.steps.find(step => step.id === 'STEP_RESTORE_CHECK')!.title });
+        await row.getByRole('button', { name: '检查确认', exact: true }).click();
+        await expect(page.locator('.toast.error .toast-message')).toContainText('检查不通过：1AA0');
+        await expect(row).toContainText('未检查');
+        const report = await downloadReport(page, info, 'check-error-feedback');
+        expect(report.snapshot.state.breakers['1AA0'].contact).toBe('OPEN');
+        expect(report.checks.find(check => check.id === 'STEP_RESTORE_CHECK')?.valid).toBe(false);
+        expect(report.complete).toBe(false);
     });
 });

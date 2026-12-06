@@ -116,7 +116,7 @@ export class FaultEngine {
   runCheck(faultId: string, checkItem: string, version: number): { result: string } {
     const st = this.active.get(faultId);
     const def = this.definitions.get(faultId);
-    if (!st || !def) return { result: '无异常' };
+    if (!st || !def) return { result: '没有该故障的有效检查结果，不能据此判定设备正常' };
     if (!def.checks.includes(checkItem)) return { result: '该检查项不适用于当前现象' };
 
     let result: string;
@@ -131,13 +131,22 @@ export class FaultEngine {
         result = def.target === 'deviceState' ? '保护面板有告警记录' : '保护面板无异常记录';
         break;
       case 'confirm-position':
-        result = def.target === 'deviceState' ? '设备位置与命令不一致' : '设备位置正常';
+        result = def.target === 'deviceState' ? '已核对机构位置；保护脱扣不代表抽架位置改变' : '设备位置正常';
         break;
       default:
-        result = '检查完成，未见明显异常';
+        return { result: '该检查尚未建模，无法判断；未生成有效证据' };
     }
     st.checks[checkItem] = { result, atVersion: version };
     return { result };
+  }
+
+  /** 该设备是否做过至少一项现场检查（“不能凭空清故障”的依据） */
+  hasDiagnosticCheck(deviceId: string): boolean {
+    for (const st of this.active.values()) {
+      const def = this.definitions.get(st.faultId)!;
+      if (def.targetId === deviceId && Object.keys(st.checks).length > 0) return true;
+    }
+    return false;
   }
 
   /** 学员可见投影：只暴露激活故障的现象与检查项（不暴露 ID） */
@@ -146,6 +155,31 @@ export class FaultEngine {
       const def = this.definitions.get(st.faultId)!;
       return { title: def.title.replace(/\(.*\)$/, ''), symptom: def.symptom, checks: def.checks };
     });
+  }
+
+  /** 设备命令按持续故障作用面检查；机械复位不会清除故障。 */
+  checkCommand(deviceId: string, type: string, source?: string): string | undefined {
+    for (const st of this.active.values()) {
+      const def = this.definitions.get(st.faultId)!;
+      if (def.targetId !== deviceId) continue;
+      if (def.target === 'deviceState' && ['BREAKER_CLOSE', 'CLOSE'].includes(type)) return def.symptom;
+      if (def.target === 'controlPower' && source === 'REMOTE') return def.symptom;
+    }
+    return undefined;
+  }
+
+  dispose(): void {
+    for (const timer of this.autoClearTimers.values()) timer.cancel();
+    this.autoClearTimers.clear();
+  }
+
+  /** 某设备是否存在指定类型的持续故障（F-03：电动储能与手动储能分开判定） */
+  hasActiveTarget(deviceId: string, target: FaultDefinition['target']): boolean {
+    for (const st of this.active.values()) {
+      const def = this.definitions.get(st.faultId)!;
+      if (def.target === target && def.targetId === deviceId) return true;
+    }
+    return false;
   }
 
   /** 故障对控制电源可用性的影响（DeviceModelManager.hasControlPower 叠加此判断） */
@@ -158,12 +192,13 @@ export class FaultEngine {
   }
 
   /** 序列化（I5-01c）：故障状态与待触发事件加入会话快照 */
-  exportState(): { faultId: string; activatedAtSimMs: number; activatedVersion: number; checks: Record<string, { result: string; atVersion: number }> }[] {
+  exportState(): { faultId: string; activatedAtSimMs: number; activatedVersion: number; checks: Record<string, { result: string; atVersion: number }>; autoClearRemainingMs?: number }[] {
     return [...this.active.values()].map(st => ({
       faultId: st.faultId,
       activatedAtSimMs: st.activatedAtSimMs,
       activatedVersion: st.activatedVersion,
-      checks: { ...st.checks }
+      checks: JSON.parse(JSON.stringify(st.checks)),
+      autoClearRemainingMs: this.definitions.get(st.faultId)?.mode === 'auto' ? Math.max(0, (this.definitions.get(st.faultId)?.autoClearMs ?? 0) - (this.clock.now() - st.activatedAtSimMs)) : undefined
     }));
   }
 
@@ -176,7 +211,7 @@ export class FaultEngine {
       const def = this.definitions.get(st.faultId);
       if (def?.mode === 'auto' && def.autoClearMs) {
         const elapsed = this.clock.now() - st.activatedAtSimMs;
-        const remaining = Math.max(0, def.autoClearMs - elapsed);
+        const remaining = st.autoClearRemainingMs ?? Math.max(0, def.autoClearMs - elapsed);
         const handle = this.clock.schedule(remaining, () => this.clearFault(st.faultId, 'AUTO'));
         this.autoClearTimers.set(st.faultId, handle);
       }

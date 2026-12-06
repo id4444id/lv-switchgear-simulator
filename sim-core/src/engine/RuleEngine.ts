@@ -30,6 +30,14 @@ export interface RuleContext {
   };
 }
 
+/** Configured appliesTo names and incoming commands share one alias vocabulary. */
+const ruleActionName = (type: string): string => ({
+  BREAKER_RACK_IN: 'RACK_IN', BREAKER_RACK_OUT: 'RACK_OUT',
+  BREAKER_CLOSE: 'CLOSE', SWITCH_CLOSE: 'CLOSE',
+  BREAKER_OPEN: 'OPEN', SWITCH_OPEN: 'OPEN',
+  BREAKER_CHARGE: 'CHARGE', BREAKER_RESET: 'RESET_TRIP',
+} as Record<string, string>)[type] ?? type;
+
 export class RuleEngine {
   /**
    * JSON-Logic 运算符白名单。配置中出现白名单之外的运算符视为配置错误，
@@ -45,6 +53,7 @@ export class RuleEngine {
 
   private static readonly VAR_ROOTS = new Set(['ctx', 'state']);
 
+  private conflictRules: Array<{ sources: string[]; ruleId: string }> = [];
   private rules: Rule[];
   private powerFlowSolver?: PowerFlowSolver;
   /** keyId → 联锁强度（block=无钥匙拒绝合闸；warn=仅告警） */
@@ -58,6 +67,7 @@ export class RuleEngine {
     }
     if (options?.topology) {
       this.powerFlowSolver = new PowerFlowSolver(options.topology);
+      this.conflictRules = options.topology.conflictRules ?? [];
       this.keyEnforcement = new Map(
         (options.topology.keys ?? []).map(k => [k.keyId, k.enforcement ?? 'warn'])
       );
@@ -171,13 +181,7 @@ export class RuleEngine {
       deviceId = action.atsId;
     }
 
-    // Normalize action type for rule matching
-    let actionType = action.type;
-    // Handle aliases
-    if (actionType === 'BREAKER_RACK_IN') actionType = 'RACK_IN' as any;
-    if (actionType === 'BREAKER_RACK_OUT') actionType = 'RACK_OUT' as any;
-    if (actionType === 'BREAKER_CLOSE' || actionType === 'SWITCH_CLOSE') actionType = 'CLOSE' as any;
-    if (actionType === 'BREAKER_OPEN' || actionType === 'SWITCH_OPEN') actionType = 'OPEN' as any;
+    const actionType = ruleActionName(action.type);
 
     const context: RuleContext = {
       action: actionType,
@@ -234,19 +238,7 @@ export class RuleEngine {
     const deviceMatch = appliesTo.deviceIds.includes(context.deviceId);
     if (!deviceMatch) return false;
 
-    // Check if action matches (normalize action names)
-    const actionMatch = appliesTo.actions.some(ruleAction => {
-      // Direct match
-      if (ruleAction === context.action) return true;
-
-      // Handle aliases
-      if (ruleAction === 'RACK_IN' && context.action === 'BREAKER_RACK_IN') return true;
-      if (ruleAction === 'RACK_OUT' && context.action === 'BREAKER_RACK_OUT') return true;
-      if (ruleAction === 'CLOSE' && (context.action === 'BREAKER_CLOSE' || context.action === 'SWITCH_CLOSE')) return true;
-      if (ruleAction === 'OPEN' && (context.action === 'BREAKER_OPEN' || context.action === 'SWITCH_OPEN')) return true;
-
-      return false;
-    });
+    const actionMatch = appliesTo.actions.some(ruleAction => ruleActionName(ruleAction) === ruleActionName(context.action));
 
     return actionMatch;
   }
@@ -340,17 +332,6 @@ export class RuleEngine {
     return next;
   }
 
-  private sourceTypeToSourceNodeId(source: SourceType): string {
-    switch (source) {
-      case SourceType.T1: return 'SRC_T1';
-      case SourceType.T2: return 'SRC_T2';
-      case SourceType.T3: return 'SRC_T3';
-      case SourceType.T4: return 'SRC_T4';
-      case SourceType.GEN: return 'GEN_BUS';
-      default: return 'NONE';
-    }
-  }
-
   /**
    * 动态钥匙联锁规则（稳定 ID：KEY_INTERLOCK）：
    * enforcement=block 的钥匙，其关联设备合闸时钥匙必须已插入该设备。
@@ -425,12 +406,8 @@ export class RuleEngine {
    */
   private mapConflictRuleId(sources: SourceType[]): string {
     const set = new Set(sources);
-    if (set.size === 2 && set.has(SourceType.T1) && set.has(SourceType.T2)) {
-      return 'G1_NO_PARALLEL_T12';
-    }
-    if (set.size === 2 && set.has(SourceType.T3) && set.has(SourceType.T4)) {
-      return 'G2_NO_PARALLEL_T34';
-    }
+    const match = this.conflictRules.find(rule => rule.sources.length === set.size && rule.sources.every(source => set.has(source)));
+    if (match) return match.ruleId;
     return 'G_MULTI_SOURCE';
   }
 

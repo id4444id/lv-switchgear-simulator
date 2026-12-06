@@ -3,6 +3,7 @@
  * 演示模式教学提示浮层 - 在相机聚焦时显示操作说明
  */
 
+import type { CourseView } from 'lv-switchgear-sim-core';
 import type { ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -38,21 +39,22 @@ const SAFETY_NOTES: Record<string, { icon: ReactNode; text: string }> = {
     'RACK_IN': { icon: <AlertTriangle size={16} />, text: '确认断路器处于分闸状态' },
     'CLOSE': { icon: <AlertTriangle size={16} />, text: '确认一次回路无接地、短路' },
     'LOTO_TAG_ON': { icon: <AlertTriangle size={16} />, text: '挂牌后禁止合闸操作' },
-    'OPEN': { icon: <Lightbulb size={16} />, text: '分闸操作弹簧能量释放' },
+    'OPEN': { icon: <Lightbulb size={16} />, text: '分闸不直接消耗合闸弹簧储能；再次合闸前仍需检查就绪条件' },
 };
 
 // 操作说明映射
 const ACTION_DESCRIPTIONS: Record<string, string> = {
     'OPEN': '按下红色 Push OFF 按钮，断路器分闸断开负荷',
-    'CLOSE': '按下绿色 Push ON 按钮，断路器合闸接通负荷',
-    'RACK_IN': '使用摇把将断路器手车从试验位摇至工作位',
-    'RACK_OUT': '使用摇把将断路器手车摇出至分离位',
+    'CLOSE': '按下 Push ON 按钮请求合闸，是否向负荷送电取决于位置和供电路径',
+    'RACK_IN': '按本教学配置摇入一档，完成后确认位置指示',
+    'RACK_OUT': '按本教学配置摇出一档，完成后确认位置指示',
     'LOTO_TAG_ON': '悬挂"禁止合闸"警示牌，锁定操作把手',
-    'LOTO_TAG_OFF': '确认安全后摘除警示牌，解除锁定',
+    'LOTO_TAG_OFF': '核对所属作业及解除条件后摘除警示牌',
     'CHARGE': '操作储能手柄，为合闸弹簧充能',
 };
 
 interface DemoHintOverlayProps {
+    courseView?: CourseView | null;
     deviceId: string;
     deviceLabel: string;
     actionType: string;
@@ -68,10 +70,12 @@ export function DemoHintOverlay({
     stepNumber,
     totalSteps,
     visible,
+    courseView,
 }: DemoHintOverlayProps) {
     const actionInfo = ACTION_ICONS[actionType] || DEFAULT_ACTION;
     const safetyNote = SAFETY_NOTES[actionType];
-    const description = ACTION_DESCRIPTIONS[actionType] || '执行此操作';
+    const description = courseView?.hint ?? ACTION_DESCRIPTIONS[actionType] ?? '执行此操作';
+    if (courseView && !courseView.policy.hints) return null;
 
     return (
         <AnimatePresence>
@@ -124,7 +128,7 @@ export function DemoHintOverlay({
                                     <div className={`anim-push-button ${actionType === 'OPEN' ? 'red' : 'green'} pressing`}>
                                         <span>{actionType === 'OPEN' ? 'O' : 'I'}</span>
                                     </div>
-                                    <span className="anim-label">按压{actionType === 'OPEN' ? '红色' : '绿色'}按钮</span>
+                                    <span className="anim-label">按压 {actionType === 'OPEN' ? 'Push OFF' : 'Push ON'} 按钮</span>
                                 </div>
                             )}
                             {actionType === 'CHARGE' && (

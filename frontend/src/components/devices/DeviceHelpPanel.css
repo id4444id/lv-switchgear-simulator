@@ -1,0 +1,218 @@
+/**
+ * K-03 部件说明面板样式。
+ * 只作用于 .device-help-*，避免影响 MasterpactPanel 与 3D 控制台。
+ */
+
+.device-help-panel {
+    margin-top: 10px;
+    color: var(--color-text-secondary, #94a3b8);
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.device-help-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-primary, #f8fafc);
+    font-weight: 600;
+}
+
+.device-help-count {
+    padding: 1px 6px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.16);
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.device-help-profile {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--color-bg-tertiary, #334155);
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.device-help-lead {
+    margin: 6px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.device-help-section {
+    margin-top: 10px;
+}
+
+.device-help-section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 6px;
+    padding-left: 7px;
+    border-left: 3px solid #38bdf8;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.device-help-section-title span {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.device-help-parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 6px;
+    align-items: start;
+}
+
+.device-help-part {
+    padding: 7px 9px;
+    border: 1px solid rgba(71, 85, 105, 0.75);
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.device-help-part-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+}
+
+.device-help-part-name {
+    color: #f1f5f9;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.device-help-tag {
+    padding: 0 6px;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 10px;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.device-help-tag--document {
+    border-color: rgba(34, 197, 94, 0.55);
+    background: rgba(22, 101, 52, 0.35);
+    color: #86efac;
+}
+
+.device-help-tag--site {
+    border-color: rgba(245, 158, 11, 0.55);
+    background: rgba(120, 53, 15, 0.35);
+    color: #fcd34d;
+}
+
+.device-help-tag--teaching {
+    border-color: rgba(59, 130, 246, 0.55);
+    background: rgba(30, 64, 175, 0.35);
+    color: #93c5fd;
+}
+
+.device-help-tag--uncovered {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.35);
+    color: #fca5a5;
+}
+
+.device-help-description {
+    margin: 4px 0 0;
+    color: #cbd5e1;
+}
+
+.device-help-meta {
+    margin: 3px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.device-help-teaching {
+    margin: 4px 0 0;
+    padding-top: 3px;
+    border-top: 1px dashed rgba(71, 85, 105, 0.6);
+    color: #e2e8f0;
+    font-size: 11px;
+}
+
+.device-help-field-label {
+    display: inline-block;
+    margin-right: 5px;
+    color: #7dd3fc;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.device-help-teaching .device-help-field-label {
+    color: #fbbf24;
+}
+
+.device-help-file {
+    padding: 0 2px;
+    border-radius: 3px;
+    background: rgba(14, 116, 144, 0.2);
+    color: #bae6fd;
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    overflow-wrap: anywhere;
+}
+
+.device-help-notice {
+    margin: 8px 0;
+    padding: 6px 8px;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-left: 3px solid #f59e0b;
+    border-radius: 4px;
+    background: rgba(120, 53, 15, 0.22);
+    color: #fde68a;
+    font-size: 11px;
+}
+
+.device-help-reference {
+    margin-top: 8px;
+}
+
+.device-help-reference > summary {
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.device-help-reference[open] > summary {
+    margin-bottom: 6px;
+}
+
+.device-help-evidence {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #334155;
+}
+
+.device-help-evidence-title {
+    margin-bottom: 4px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.device-help-evidence-row {
+    margin-bottom: 3px;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+.device-help-evidence-tag {
+    color: #64748b;
+}

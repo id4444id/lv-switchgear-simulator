@@ -76,6 +76,21 @@
     "switches": {
       "2AA5": {
         "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
       }
     }
   },
@@ -150,10 +165,28 @@
           "pos": "DISCONNECTED",
           "contact": "OPEN"
         }
-      }
+      },
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:01"
     },
     {
       "step": 2,
+      "text": "检查 3AA0 已分闸并摇至分离位",
+      "device": "3AA0",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "label": "检查 3AA0 已分闸并摇至分离位",
+          "payload": {
+            "checkId": "ISO_3AA0"
+          }
+        }
+      ],
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:02"
+    },
+    {
+      "step": 3,
       "text": "投入发电机进线 3AA8",
       "device": "3AA8",
       "action": "RACK_IN",
@@ -186,10 +219,11 @@
           "pos": "CONNECTED",
           "contact": "CLOSED"
         }
-      }
+      },
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03"
     },
     {
-      "step": 3,
+      "step": 4,
       "text": "启动发电机，等待油机就绪",
       "device": null,
       "action": "START_GEN",
@@ -205,10 +239,11 @@
         "expect": {
           "gen.ready": true
         }
-      }
+      },
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:04"
     },
     {
-      "step": 4,
+      "step": 5,
       "text": "ATS切换到EMERGENCY并闭合输出",
       "device": "3AA7",
       "action": "ATS_SET_EMERGENCY",
@@ -227,33 +262,56 @@
       "verification": {
         "type": "NODE_ENERGIZED",
         "nodeId": "BUS3"
-      }
+      },
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:05"
     },
     {
-      "step": 5,
+      "step": 6,
+      "text": "确认 ATS 已切至应急源",
+      "device": "3AA7",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "3AA7",
+          "action": "SUBMIT_CHECK",
+          "label": "确认 ATS 已切至应急源",
+          "payload": {
+            "checkId": "ATS_EMERG"
+          }
+        }
+      ],
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:06"
+    },
+    {
+      "step": 7,
       "text": "验证 BUS3 由油机反送带电",
       "device": null,
       "action": null,
       "verification": {
         "type": "NODE_ENERGIZED",
         "nodeId": "BUS3"
-      }
+      },
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:07"
     },
     {
-      "step": 6,
-      "text": "【教员触发】市电恢复",
-      "device": null,
-      "action": "TRIGGER_GRID_RESTORED",
+      "step": 8,
+      "text": "接收课程模拟来电通知，确认进入回切阶段",
+      "device": "BUS3",
+      "action": "SUBMIT_CHECK",
       "subSteps": [
         {
-          "device": null,
-          "action": "TRIGGER_GRID_RESTORED",
-          "label": "点击【恢复市电】按钮"
+          "device": "BUS3",
+          "action": "SUBMIT_CHECK",
+          "label": "确认来电通知",
+          "payload": {
+            "checkId": "RESTORE_NOTICE"
+          }
         }
-      ]
+      ],
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:08"
     },
     {
-      "step": 7,
+      "step": 9,
       "text": "断开 ATS 输出隔离",
       "device": "3AA7",
       "action": "ATS_OPEN_OUTPUT",
@@ -263,10 +321,11 @@
           "action": "ATS_OPEN_OUTPUT",
           "label": "断开ATS输出隔离"
         }
-      ]
+      ],
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:09"
     },
     {
-      "step": 8,
+      "step": 10,
       "text": "退出发电机：分闸并摇出 3AA8",
       "device": "3AA8",
       "action": "OPEN",
@@ -286,10 +345,11 @@
           "action": "RACK_OUT",
           "label": "摇出至断开位"
         }
-      ]
+      ],
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:10"
     },
     {
-      "step": 9,
+      "step": 11,
       "text": "恢复 3AA0：摇入并合闸",
       "device": "3AA0",
       "action": "RACK_IN",
@@ -318,10 +378,28 @@
       "verification": {
         "type": "NODE_ENERGIZED",
         "nodeId": "BUS3"
-      }
+      },
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11"
     },
     {
-      "step": 10,
+      "step": 12,
+      "text": "确认回切后 3AA0 工作位合闸",
+      "device": "3AA0",
+      "action": "SUBMIT_CHECK",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "label": "确认回切后 3AA0 工作位合闸",
+          "payload": {
+            "checkId": "RESTORE_3AA0"
+          }
+        }
+      ],
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:12"
+    },
+    {
+      "step": 13,
       "text": "验证回切完成：BUS3 由市电供电",
       "device": null,
       "action": null,
@@ -332,7 +410,13 @@
           "pos": "CONNECTED",
           "contact": "CLOSED"
         }
-      }
+      },
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:13"
+    },
+    {
+      "step": 14,
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services",
+      "text": "核对照明、电梯、水泵和IT服务恢复。"
     }
   ],
   "objectives": [
@@ -342,7 +426,8 @@
       "nodeId": "BUS3",
       "mustBe": true,
       "source": "GEN",
-      "note": "BUS3 曾由 GEN 反送供电（过程证据）"
+      "note": "BUS3 曾由 GEN 反送供电（过程证据）",
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:05"
     },
     {
       "id": "OBJ1",
@@ -354,7 +439,8 @@
       "requiresObjectiveIds": [
         "OBJ_GEN"
       ],
-      "finalState": true
+      "finalState": true,
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11"
     },
     {
       "id": "OBJ2",
@@ -367,7 +453,8 @@
         "G2_NO_PARALLEL_T34",
         "G_MULTI_SOURCE"
       ],
-      "note": "关键闭锁不得触发"
+      "note": "关键闭锁不得触发",
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services"
     },
     {
       "id": "OBJ3",
@@ -381,11 +468,998 @@
       "requiresObjectiveIds": [
         "OBJ_GEN"
       ],
-      "finalState": true
+      "finalState": true,
+      "courseStepId": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:13"
     }
   ],
   "scoring": {
     "startScore": 100,
-    "violations": []
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "ISO_3AA0",
+      "ATS_EMERG",
+      "RESTORE_NOTICE",
+      "RESTORE_3AA0"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ_GEN",
+      "OBJ1",
+      "OBJ2",
+      "OBJ3"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "ISO_3AA0",
+        "title": "检查 3AA0 已分闸并分离",
+        "requiresEvidence": true,
+        "deviceId": "3AA0",
+        "expect": {
+          "contact": "OPEN",
+          "pos": "DISCONNECTED"
+        },
+        "evidencePolicy": "history",
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "3AA0",
+            "fields": [
+              "contact",
+              "pos",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS3",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ATS_EMERG",
+        "title": "确认 ATS 已切至应急源",
+        "requiresEvidence": true,
+        "deviceId": "3AA7",
+        "expect": {
+          "selectedSource": "EMERGENCY"
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "ISO_3AA0"
+        ],
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "3AA7",
+            "fields": [
+              "selectedSource",
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RESTORE_NOTICE",
+        "title": "接收课程模拟来电通知，确认进入回切阶段",
+        "requiresEvidence": true,
+        "deviceId": "BUS3",
+        "expect": {
+          "energized": true,
+          "source": "GEN"
+        },
+        "evidencePolicy": "history",
+        "requiresStepIds": [
+          "ATS_EMERG"
+        ],
+        "onAcceptedTrigger": "GRID_RESTORED",
+        "evidenceDependencies": [
+          {
+            "target": "node",
+            "id": "BUS3",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RESTORE_3AA0",
+        "title": "确认回切后 3AA0 工作位合闸",
+        "requiresEvidence": true,
+        "deviceId": "3AA0",
+        "expect": {
+          "contact": "CLOSED",
+          "pos": "CONNECTED"
+        },
+        "requiresStepIds": [
+          "RESTORE_NOTICE"
+        ],
+        "evidencePolicy": "current",
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "3AA0",
+            "fields": [
+              "contact",
+              "pos",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS3",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "displayName": "双路失电 → 油机 ATS 反送",
+  "difficulty": 5,
+  "description": "双路市电失压后，通过柴油发电机 ATS 反送恢复 BUS3 供电，市电恢复后回切。",
+  "source": "teaching",
+  "aliases": [
+    "S3_ATS_BACKFEED_BUS3"
+  ],
+  "course": {
+    "version": 1,
+    "id": "course:S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+    "steps": [
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:01",
+        "title": "隔离 3AA0：分闸并摇出至断开位",
+        "hint": "隔离 3AA0：分闸并摇出至断开位",
+        "deviceId": "3AA0",
+        "actionHint": "OPEN",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:01:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:01:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:01:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:01:verification",
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "DISCONNECTED",
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:02",
+        "title": "检查 3AA0 已分闸并摇至分离位",
+        "hint": "检查 3AA0 已分闸并摇至分离位",
+        "deviceId": "3AA0",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:02:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "ISO_3AA0"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "ISO_3AA0"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03",
+        "title": "投入发电机进线 3AA8",
+        "hint": "投入发电机进线 3AA8",
+        "deviceId": "3AA8",
+        "actionHint": "RACK_IN",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03:verification",
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "CONNECTED",
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:04",
+        "title": "启动发电机，等待油机就绪",
+        "hint": "启动发电机，等待油机就绪",
+        "deviceId": "",
+        "actionHint": "START_GEN",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:04:input:01",
+            "input": {
+              "kind": "START_GENERATOR"
+            },
+            "until": [
+              {
+                "target": "generator",
+                "expect": {
+                  "ready": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:04:verification",
+            "until": [
+              {
+                "target": "sources",
+                "expect": {
+                  "gen.ready": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:05",
+        "title": "ATS切换到EMERGENCY并闭合输出",
+        "hint": "ATS切换到EMERGENCY并闭合输出",
+        "deviceId": "3AA7",
+        "actionHint": "ATS_SET_EMERGENCY",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:04"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:05:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ATS_SET_SOURCE",
+                "atsId": "3AA7",
+                "requestedSource": "EMERGENCY"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA7",
+                "expect": {
+                  "selectedSource": "EMERGENCY"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:05:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ATS_CLOSE_OUTPUT",
+                "atsId": "3AA7"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA7",
+                "expect": {
+                  "contacts.OUTPUT_ISOLATOR": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:05:verification",
+            "until": [
+              {
+                "target": "node",
+                "id": "BUS3",
+                "expect": {
+                  "energized": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:06",
+        "title": "确认 ATS 已切至应急源",
+        "hint": "确认 ATS 已切至应急源",
+        "deviceId": "3AA7",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:05"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:06:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "ATS_EMERG"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "ATS_EMERG"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:07",
+        "title": "验证 BUS3 由油机反送带电",
+        "hint": "验证 BUS3 由油机反送带电",
+        "deviceId": "",
+        "actionHint": "",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:06"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:07:verification",
+            "until": [
+              {
+                "target": "node",
+                "id": "BUS3",
+                "expect": {
+                  "energized": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:08",
+        "title": "接收课程模拟来电通知，确认进入回切阶段",
+        "hint": "接收课程模拟来电通知，确认进入回切阶段",
+        "deviceId": "BUS3",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:07"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:08:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "RESTORE_NOTICE"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "RESTORE_NOTICE"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:09",
+        "title": "断开 ATS 输出隔离",
+        "hint": "断开 ATS 输出隔离",
+        "deviceId": "3AA7",
+        "actionHint": "ATS_OPEN_OUTPUT",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:08"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:09:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ATS_OPEN_OUTPUT",
+                "atsId": "3AA7"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA7",
+                "expect": {
+                  "contacts.OUTPUT_ISOLATOR": "OPEN"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:10",
+        "title": "退出发电机：分闸并摇出 3AA8",
+        "hint": "退出发电机：分闸并摇出 3AA8",
+        "deviceId": "3AA8",
+        "actionHint": "OPEN",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:09"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:10:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:10:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:10:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11",
+        "title": "恢复 3AA0：摇入并合闸",
+        "hint": "恢复 3AA0：摇入并合闸",
+        "deviceId": "3AA0",
+        "actionHint": "RACK_IN",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:10"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11:verification",
+            "until": [
+              {
+                "target": "node",
+                "id": "BUS3",
+                "expect": {
+                  "energized": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:12",
+        "title": "确认回切后 3AA0 工作位合闸",
+        "hint": "确认回切后 3AA0 工作位合闸",
+        "deviceId": "3AA0",
+        "actionHint": "SUBMIT_CHECK",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:11"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:12:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "RESTORE_3AA0"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "RESTORE_3AA0"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:13",
+        "title": "验证回切完成：BUS3 由市电供电",
+        "hint": "验证回切完成：BUS3 由市电供电",
+        "deviceId": "",
+        "actionHint": "",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:12"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:13:verification",
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "CONNECTED",
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "教学步骤由既有课程及项目修订对账；检查独立提交；虚拟支路操作不作为现场操作票。"
+        }
+      },
+      {
+        "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services",
+        "title": "核对物业服务恢复",
+        "hint": "母线带电后，按需要确认电梯恢复条件并重启设备，检查照明、电梯、水泵和IT服务实际可用。",
+        "requiresStepIds": [
+          "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:phase:13"
+        ],
+        "instructions": [
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services:confirm:BR_ELEV_1",
+            "input": {
+              "kind": "SERVICE_CONFIRM",
+              "serviceId": "BR_ELEV_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "powerAvailable": true,
+                  "canConfirm": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services:restart:BR_ELEV_1",
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_ELEV_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "powerAvailable": true,
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services:restart:BR_PUMP_1",
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_PUMP_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_PUMP_1",
+                "expect": {
+                  "powerAvailable": true,
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services:available:BR_LIGHT_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_LIGHT_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services:available:BR_ELEV_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services:available:BR_PUMP_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_PUMP_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3:services:available:BR_IT_1",
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_IT_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "sim-core/config-data/service-map.json",
+          "note": "四类教学服务的自动、延时、人工确认及重启策略，不代表现场设备控制接线。"
+        }
+      }
+    ]
+  },
+  "generatorPolicy": {
+    "startDelayMs": 0,
+    "readyDelayMs": 10000,
+    "failStartAttempts": 0,
+    "failReadyAttempts": 0,
+    "note": "教学流程参数；正常课程默认成功，失败仅专项夹具启用，不代表实机控制器"
   }
 }

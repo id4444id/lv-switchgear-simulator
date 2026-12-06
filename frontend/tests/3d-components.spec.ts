@@ -1,262 +1,75 @@
-/**
- * 3D 组件自动化测试
- * 检测 Canvas 渲染、WebGL 上下文、3D 元素是否正常
- */
-import { test, expect } from '@playwright/test';
+/** Visible, actually drawn Canvas contracts. No private R3F handles, mesh-count or camera-trajectory claims. */
+import {test,expect,type Page,type TestInfo} from '@playwright/test';
+import {writeFileSync} from 'node:fs';
+import {openTraining,selectDevice} from './helpers/training';
 
-test.describe('3D 组件测试', () => {
+type BrowserErrors={pageErrors:string[];consoleErrors:string[];fatalConsoleMessages:string[]};
+const observedErrors=new WeakMap<Page,BrowserErrors>();
+const fatalMessage=/TypeError|ReferenceError|Uncaught|WebGL.*(?:error|fail|lost)|THREE.*(?:error|fail)|Shader Error|CONTEXT_LOST_WEBGL/i;
+async function drawnScene(page:Page){
+ const scene=page.locator('.scene-viewport');await expect(scene,'必须存在真实场景容器').toHaveCount(1);await expect(scene).toBeVisible();
+ const canvas=scene.locator('canvas');await expect(canvas,'不能以缺少Canvas作为跳过理由').toHaveCount(1);await expect(canvas).toBeVisible();
+ await expect(canvas).toHaveAttribute('data-scene-renderer-ready','true',{timeout:30000});
+ await expect.poll(async()=>Number(await canvas.getAttribute('data-scene-first-draw-calls')),{timeout:30000,message:'必须由Three生产者报告真实首次绘制调用'}).toBeGreaterThan(0);
+ const box=await canvas.boundingBox();if(!box)throw Error('真实已绘制Canvas缺少可见命中区域');expect(box.width).toBeGreaterThan(100);expect(box.height).toBeGreaterThan(100);
+ return {scene,canvas,box};
+}
+async function producerMetadata(page:Page,info:TestInfo,label:string){
+ const {canvas,box}=await drawnScene(page);
+ // Metadata is published by the renderer that owns the context after a real draw. Do not request another context.
+ const metadata=await canvas.evaluate(element=>{const canvas=element as HTMLCanvasElement;return{ready:canvas.dataset.sceneRendererReady,firstDrawCalls:Number(canvas.dataset.sceneFirstDrawCalls),renderer:canvas.dataset.sceneRenderer??'',antialias:canvas.dataset.sceneAntialias,pixelWidth:canvas.width,pixelHeight:canvas.height,visibility:document.visibilityState};});
+ expect(metadata.ready).toBe('true');expect(metadata.firstDrawCalls).toBeGreaterThan(0);expect(metadata.pixelWidth).toBeGreaterThan(0);expect(metadata.pixelHeight).toBeGreaterThan(0);expect(metadata.antialias).toMatch(/^(true|false)$/);expect(metadata.visibility).toBe('visible');
+ const file=info.outputPath(`${label}.json`);writeFileSync(file,JSON.stringify({...metadata,box,scope:'producer first draw and visible DOM; not a Three mesh count or full performance acceptance'},null,2));await info.attach(label,{path:file,contentType:'application/json'});return metadata;
+}
 
-    test.beforeEach(async ({ page }) => {
-        // 捕获控制台错误
-        page.on('console', msg => {
-            if (msg.type() === 'error') {
-                console.log(`❌ 控制台错误: ${msg.text()}`);
-            }
-        });
+test.describe('3D 组件测试',()=>{
+ test.describe.configure({timeout:60000});
+ test.beforeEach(async({page})=>{
+  const errors:BrowserErrors={pageErrors:[],consoleErrors:[],fatalConsoleMessages:[]};observedErrors.set(page,errors);
+  page.on('pageerror',error=>errors.pageErrors.push(error.message));
+  page.on('console',message=>{const text=message.text();if(message.type()==='error')errors.consoleErrors.push(text);if(fatalMessage.test(text))errors.fatalConsoleMessages.push(text);});
+  await openTraining(page,'S1_T1_MAINT_TO_T2','practice');await drawnScene(page);
+ });
+ test.afterEach(async({page},info)=>{
+  const errors=observedErrors.get(page);expect(errors,'每项均必须安装实际浏览器错误监听').toBeDefined();
+  const file=info.outputPath('browser-errors.json');writeFileSync(file,JSON.stringify(errors,null,2));await info.attach('browser-errors',{path:file,contentType:'application/json'});
+  expect(errors!.pageErrors,'真实pageerror不能只打印后仍通过').toEqual([]);expect(errors!.consoleErrors,'实际console.error必须清空').toEqual([]);expect(errors!.fatalConsoleMessages,'WebGL/Three/shader/context致命消息不能忽略').toEqual([]);
+ });
 
-        // 捕获页面错误
-        page.on('pageerror', error => {
-            console.log(`❌ 页面错误: ${error.message}`);
-        });
-    });
+ test('3D Canvas 渲染检测',async({page},info)=>{
+  await producerMetadata(page,info,'canvas-first-draw');await page.screenshot({path:info.outputPath('3d-canvas-test.png'),fullPage:false});
+ });
 
-    test('3D Canvas 渲染检测', async ({ page }) => {
-        // 1. 导航到训练页面
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
+ test('3D 场景元素存在性检测',async({page},info)=>{
+  await producerMetadata(page,info,'scene-visible-elements');const {scene}=await drawnScene(page);
+  // These are real rendered scene-anchor DOM observations, not invented access to a Three scene tree.
+  for(const id of ['T1','T2','T3','T4']){const marker=scene.locator(`[data-observation-id="${id}"]`);await expect(marker).toHaveCount(1);await expect(marker.getByRole('button').first()).toBeVisible();await expect(marker).toHaveAttribute('data-observed-supply','SUPPLIED');}
+  const picker=page.getByRole('combobox',{name:'选择操作设备',exact:true});await expect(picker.locator('option[value="1AA0"]')).toHaveCount(1);const inspector=await selectDevice(page,'1AA0');await expect(picker).toHaveValue('1AA0');await expect(inspector.locator('.inspector-heading')).toContainText('1AA0');
+  await page.screenshot({path:info.outputPath('scene-elements-and-known-device.png'),fullPage:true});
+ });
 
-        // 2. 等待页面加载
-        await page.waitForTimeout(3000);
+ test('3D 交互功能测试',async({page},info)=>{
+  await producerMetadata(page,info,'interaction-first-draw');const {scene}=await drawnScene(page);await page.screenshot({path:info.outputPath('3d-before-selection.png')});
+  const t1=scene.locator('[data-observation-id="T1"]'),t2=scene.locator('[data-observation-id="T2"]');
+  await t1.getByRole('button').first().click();await expect(t1).toHaveClass(/\bselected\b/);await expect(t1.getByRole('button').first()).toHaveAttribute('aria-expanded','true');const detail1=scene.getByRole('region',{name:'1# 变压器区可观察详情',exact:true});await expect(detail1).toBeVisible();await expect(detail1).toContainText('观测节点：BUS1');await expect(detail1).toContainText('来源：T1');await expect(page.getByRole('complementary',{name:'设备操作面板',exact:true})).toHaveAttribute('data-device-id','1AA0');
+  await t2.getByRole('button').first().click();await expect(t2).toHaveClass(/\bselected\b/);await expect(t1).not.toHaveClass(/\bselected\b/);await expect(detail1).toHaveCount(0);const detail2=scene.getByRole('region',{name:'2# 变压器区可观察详情',exact:true});await expect(detail2).toBeVisible();await expect(detail2).toContainText('观测节点：BUS2');await expect(detail2).toContainText('来源：T2');await expect(page.getByRole('complementary',{name:'设备操作面板',exact:true})).toHaveAttribute('data-device-id','2AA0');
+  const inspector=await selectDevice(page,'1AA0');await expect(page.getByRole('combobox',{name:'选择操作设备',exact:true})).toHaveValue('1AA0');await expect(inspector.locator('.inspector-heading')).toContainText('当前设备 · 1AA0');await expect(detail2).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('3d-after-real-selection.png')});
+  // Screenshots record two real selection states; there is no pixel assertion or camera-rotation claim.
+ });
 
-        // 3. 检查 Canvas 元素是否存在
-        const canvas = page.locator('canvas');
-        await expect(canvas).toBeVisible();
-        console.log('✅ Canvas 元素存在');
+ test('控制台错误检测',async({page},info)=>{
+  await producerMetadata(page,info,'console-check-first-draw');await page.waitForTimeout(5000);await drawnScene(page);
+  // The shared afterEach asserts captured page errors, console errors and fatal warnings for all five cases.
+  await page.screenshot({path:info.outputPath('console-observation.png'),fullPage:false});
+ });
 
-        // 4. 获取 Canvas 尺寸
-        const canvasBox = await canvas.boundingBox();
-        console.log(`📐 Canvas 尺寸: ${canvasBox?.width} x ${canvasBox?.height}`);
-        expect(canvasBox?.width).toBeGreaterThan(100);
-        expect(canvasBox?.height).toBeGreaterThan(100);
-
-        // 5. 检查 WebGL 上下文是否正常
-        const hasWebGL = await page.evaluate(() => {
-            const canvas = document.querySelector('canvas');
-            if (!canvas) return { success: false, error: 'Canvas not found' };
-
-            const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-            if (!gl) return { success: false, error: 'WebGL context failed' };
-
-            // 检查是否有渲染内容（非全黑/全透明）
-            const pixels = new Uint8Array(4);
-            gl.readPixels(
-                Math.floor(canvas.width / 2),
-                Math.floor(canvas.height / 2),
-                1, 1,
-                gl.RGBA,
-                gl.UNSIGNED_BYTE,
-                pixels
-            );
-
-            const hasContent = pixels[0] + pixels[1] + pixels[2] + pixels[3] > 0;
-
-            return {
-                success: true,
-                vendor: gl.getParameter(gl.VENDOR),
-                renderer: gl.getParameter(gl.RENDERER),
-                hasContent,
-                centerPixel: Array.from(pixels)
-            };
-        });
-
-        console.log('🎮 WebGL 信息:', hasWebGL);
-        expect(hasWebGL.success).toBe(true);
-
-        // 6. 截图保存
-        await page.screenshot({
-            path: './test-results/3d-canvas-test.png',
-            fullPage: false
-        });
-        console.log('📸 截图已保存: 3d-canvas-test.png');
-    });
-
-    test('3D 场景元素存在性检测', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        // 检查 Three.js 场景是否存在
-        const sceneInfo = await page.evaluate(() => {
-            // @ts-ignore
-            const canvas = document.querySelector('canvas');
-            if (!canvas) return { error: 'Canvas not found' };
-
-            // 检查 React Three Fiber 的 __r3f 属性
-            // @ts-ignore
-            const r3f = canvas.__r3f;
-            if (!r3f) return { error: 'R3F context not found on canvas' };
-
-            const state = r3f.fiber;
-            if (!state) return { error: 'R3F state not found' };
-
-            // 获取场景信息
-            const scene = state.scene;
-            const camera = state.camera;
-
-            // 统计场景中的对象
-            let meshCount = 0;
-            let lightCount = 0;
-            let groupCount = 0;
-
-            scene?.traverse?.((obj: any) => {
-                if (obj.type === 'Mesh') meshCount++;
-                if (obj.type?.includes('Light')) lightCount++;
-                if (obj.type === 'Group') groupCount++;
-            });
-
-            return {
-                hasSscene: !!scene,
-                hasCamera: !!camera,
-                cameraPosition: camera?.position ? [camera.position.x, camera.position.y, camera.position.z] : null,
-                meshCount,
-                lightCount,
-                groupCount,
-                totalChildren: scene?.children?.length || 0
-            };
-        });
-
-        console.log('🎬 3D 场景信息:', sceneInfo);
-
-        if (sceneInfo.error) {
-            console.log('⚠️ 警告:', sceneInfo.error);
-        } else {
-            expect(sceneInfo.meshCount).toBeGreaterThan(0);
-            console.log(`✅ 场景包含 ${sceneInfo.meshCount} 个 Mesh 对象`);
-            console.log(`✅ 场景包含 ${sceneInfo.lightCount} 个灯光`);
-        }
-    });
-
-    test('3D 交互功能测试', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        const canvas = page.locator('canvas');
-        const box = await canvas.boundingBox();
-
-        if (!box) {
-            console.log('❌ 无法获取 Canvas 位置');
-            return;
-        }
-
-        // 截图：初始状态
-        await page.screenshot({ path: './test-results/3d-before-rotate.png' });
-
-        // 模拟鼠标拖拽旋转
-        const centerX = box.x + box.width / 2;
-        const centerY = box.y + box.height / 2;
-
-        await page.mouse.move(centerX, centerY);
-        await page.mouse.down();
-        await page.mouse.move(centerX + 150, centerY - 50, { steps: 10 });
-        await page.mouse.up();
-        await page.waitForTimeout(500);
-
-        // 截图：旋转后
-        await page.screenshot({ path: './test-results/3d-after-rotate.png' });
-        console.log('✅ 3D 场景旋转交互测试完成');
-
-        // 点击一个设备
-        await page.mouse.click(centerX - 100, centerY);
-        await page.waitForTimeout(500);
-
-        // 检查是否有设备被选中（HTML overlay 出现）
-        const tooltip = page.locator('div:has-text("触点")').first();
-        const hasTooltip = await tooltip.isVisible().catch(() => false);
-        console.log(`📌 设备选中提示框: ${hasTooltip ? '显示' : '未显示'}`);
-
-        await page.screenshot({ path: './test-results/3d-device-click.png' });
-    });
-
-    test('控制台错误检测', async ({ page }) => {
-        const errors: string[] = [];
-        const warnings: string[] = [];
-
-        page.on('console', msg => {
-            if (msg.type() === 'error') errors.push(msg.text());
-            if (msg.type() === 'warning') warnings.push(msg.text());
-        });
-
-        page.on('pageerror', error => {
-            errors.push(error.message);
-        });
-
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(5000);
-
-        console.log('\n📋 控制台报告:');
-        console.log(`  - 错误数: ${errors.length}`);
-        console.log(`  - 警告数: ${warnings.length}`);
-
-        if (errors.length > 0) {
-            console.log('\n❌ 错误列表:');
-            errors.forEach((e, i) => console.log(`  ${i + 1}. ${e.substring(0, 200)}`));
-        }
-
-        if (warnings.length > 0) {
-            console.log('\n⚠️ 警告列表:');
-            warnings.forEach((w, i) => console.log(`  ${i + 1}. ${w.substring(0, 200)}`));
-        }
-
-        // 不应该有致命错误
-        const fatalErrors = errors.filter(e =>
-            e.includes('TypeError') ||
-            e.includes('ReferenceError') ||
-            e.includes('WebGL') ||
-            e.includes('THREE')
-        );
-
-        expect(fatalErrors.length).toBe(0);
-    });
-
-    test('3D 渲染性能测试', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(2000);
-
-        // 测量 FPS
-        const fps = await page.evaluate(() => {
-            return new Promise<number>((resolve) => {
-                let frameCount = 0;
-                const startTime = performance.now();
-
-                function countFrame() {
-                    frameCount++;
-                    if (performance.now() - startTime < 1000) {
-                        requestAnimationFrame(countFrame);
-                    } else {
-                        resolve(frameCount);
-                    }
-                }
-
-                requestAnimationFrame(countFrame);
-            });
-        });
-
-        console.log(`🎯 渲染帧率: ${fps} FPS`);
-        expect(fps).toBeGreaterThan(20); // 至少20帧
-
-        // 测量内存使用（如果可用）
-        const memory = await page.evaluate(() => {
-            // @ts-ignore
-            if (performance.memory) {
-                // @ts-ignore
-                return {
-                    usedJSHeapSize: Math.round(performance.memory.usedJSHeapSize / 1024 / 1024),
-                    totalJSHeapSize: Math.round(performance.memory.totalJSHeapSize / 1024 / 1024),
-                };
-            }
-            return null;
-        });
-
-        if (memory) {
-            console.log(`💾 内存使用: ${memory.usedJSHeapSize} MB / ${memory.totalJSHeapSize} MB`);
-        }
-    });
+ test('3D 渲染性能测试',async({page},info)=>{
+  await producerMetadata(page,info,'performance-first-draw');await drawnScene(page);
+  const sample=await page.evaluate(()=>new Promise<{frames:number;elapsedMs:number;rafFps:number;visibility:string}>((resolve,reject)=>{if(document.visibilityState!=='visible')throw Error('FPS采样要求真实可见页面');let frames=0;const start=performance.now();const tick=(now:number)=>{if(document.visibilityState!=='visible'){reject(Error('FPS采样期间页面不可见'));return;}frames++;const elapsedMs=now-start;if(elapsedMs<1000)requestAnimationFrame(tick);else resolve({frames,elapsedMs,rafFps:frames*1000/elapsedMs,visibility:document.visibilityState});};requestAnimationFrame(tick);}));
+  expect(sample.visibility).toBe('visible');expect(sample.elapsedMs).toBeGreaterThanOrEqual(1000);expect(sample.rafFps).toBeGreaterThan(20);
+  const memory=await page.evaluate(()=>{const perf=performance as Performance&{memory?:{usedJSHeapSize:number;totalJSHeapSize:number}};return perf.memory?{available:true as const,usedJSHeapSize:perf.memory.usedJSHeapSize,totalJSHeapSize:perf.memory.totalJSHeapSize}:{available:false as const,reason:'performance.memory unavailable in this browser'};});
+  if(memory.available){expect(Number.isFinite(memory.usedJSHeapSize)).toBe(true);expect(memory.usedJSHeapSize).toBeGreaterThanOrEqual(0);expect(memory.totalJSHeapSize).toBeGreaterThan(0);}
+  const file=info.outputPath('visible-canvas-raf-sample.json');writeFileSync(file,JSON.stringify({sample,memory,scope:'visible browser RAF >20 after producer-confirmed first Canvas draw; not WF30 strict frame/feedback or resource-release acceptance'},null,2));await info.attach('visible-canvas-raf-sample',{path:file,contentType:'application/json'});await drawnScene(page);
+ });
 });

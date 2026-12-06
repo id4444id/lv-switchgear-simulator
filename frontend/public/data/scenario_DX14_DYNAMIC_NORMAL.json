@@ -1,0 +1,429 @@
+{
+  "version": "1.0",
+  "id": "DX14_DYNAMIC_NORMAL",
+  "name": "DX14 局部测温差异调查 · 情境05",
+  "description": "明确虚拟受限模型；三相为理想源纯电阻星形TN-S，不外推真实高压或现场定值；连接处理禁止带电紧固。",
+  "difficulty": 2,
+  "source": "明确虚拟教学记录；非现场录波或实机试验；数值仅用于课程比较，不构成标准限值或操作定值。",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX14_DYNAMIC_NORMAL",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "NORMAL_OBSERVED"
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "DX14_DYNAMIC_NORMAL:course",
+    "steps": [
+      {
+        "id": "DX14_DYNAMIC_NORMAL:step:0",
+        "title": "读取当前新证据 DX14:temperature",
+        "hint": "读取当前新证据 DX14:temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:step:0:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX14:temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX14-thermal",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX14_DYNAMIC_NORMAL:diag:1",
+        "title": "读取声明虚拟交叉证据 contactResistanceOhm",
+        "hint": "读取声明虚拟交叉证据 contactResistanceOhm",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX14_DYNAMIC_NORMAL:step:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:diag:1:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX14:input:contactResistanceOhm",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX14_DYNAMIC_NORMAL:diag:2",
+        "title": "读取声明虚拟交叉证据 bulkRiseC",
+        "hint": "读取声明虚拟交叉证据 bulkRiseC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX14_DYNAMIC_NORMAL:diag:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:diag:2:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX14:input:bulkRiseC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX14_DYNAMIC_NORMAL:diag:3",
+        "title": "读取声明虚拟交叉证据 currentA",
+        "hint": "读取声明虚拟交叉证据 currentA",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX14_DYNAMIC_NORMAL:diag:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:diag:3:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX14:input:currentA",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 4
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX14_DYNAMIC_NORMAL:diag:4",
+        "title": "提交根因、范围与反证判断；不足则保持安全交接",
+        "hint": "提交根因、范围与反证判断；不足则保持安全交接",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX14_DYNAMIC_NORMAL:diag:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:diag:4:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalObservation",
+                "conclusion": "TRANSIENT_CLEARED",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3",
+                  "evidence:4"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按声明授权纠正后以新证据复核",
+                "scope": "明确虚拟模型；参数遥测与现场实测不可互换"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX14_DYNAMIC_NORMAL:normal:5",
+        "title": "正常对照判断后等待新的正式时钟观测窗口",
+        "hint": "正常对照判断后等待新的正式时钟观测窗口",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX14_DYNAMIC_NORMAL:diag:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:normal:5:action",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 1000
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX14-thermal",
+                "expect": {
+                  "observationAgeMs": {
+                    "gte": 1000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX14_DYNAMIC_NORMAL:normal:6",
+        "title": "正常判断后重新读取 DX14:temperature",
+        "hint": "正常判断后重新读取 DX14:temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX14_DYNAMIC_NORMAL:normal:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:normal:6:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX14:temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX14_DYNAMIC_NORMAL:normal:7",
+        "title": "新观测与实际模型及原始服务正常复核，不写维修或恢复记录",
+        "hint": "新观测与实际模型及原始服务正常复核，不写维修或恢复记录",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX14_DYNAMIC_NORMAL:normal:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX14_DYNAMIC_NORMAL:normal:7:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:5"
+              ],
+              "endpoint": "NORMAL_OBSERVED"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "NORMAL_OBSERVED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      }
+    ]
+  },
+  "teachingMeasurements": {
+    "enabled": true,
+    "controls": []
+  },
+  "procedure": {
+    "steps": []
+  }
+}

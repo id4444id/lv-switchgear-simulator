@@ -10,6 +10,15 @@ import {
   GlobalState
 } from '../types';
 
+/** 原子迁移后的权威电气阶段；教学动画不能提前改变这些触点。 */
+export type ATSTransferPhase = 'ISOLATED' | 'SOURCE_SELECTED' | 'SUPPLYING';
+export function atsTransferPhase(state: ATSState): ATSTransferPhase {
+  const normal = state.contacts.NORMAL_CONTACT === 'CLOSED', emergency = state.contacts.EMERG_CONTACT === 'CLOSED';
+  if (normal && emergency) throw new Error(`ATS ${state.id} BBM违规：两个输入触点同时闭合`);
+  if (!normal && !emergency) return 'ISOLATED';
+  return state.contacts.OUTPUT_ISOLATOR === 'CLOSED' ? 'SUPPLYING' : 'SOURCE_SELECTED';
+}
+
 export class ATS_ASCO_BYPASS {
   readonly id: string;
 
@@ -25,6 +34,9 @@ export class ATS_ASCO_BYPASS {
     requestedSource: ATSSelectedSource,
     globalState?: GlobalState
   ): { canDo: boolean; reason?: string } {
+    if (!['NONE', 'NORMAL', 'EMERGENCY'].includes(requestedSource)) return { canDo: false, reason: `ATS ${this.id} 选择源非法` };
+    const bbm = this.checkBBMConstraint(state);
+    if (!bbm.valid) return { canDo: false, reason: bbm.reason };
     // If requesting same source, no change needed
     if (state.selectedSource === requestedSource) {
       return { canDo: true };
@@ -83,6 +95,10 @@ export class ATS_ASCO_BYPASS {
       return { canDo: false, reason: `ATS ${this.id} 输出隔离开关已闭合` };
     }
 
+    const bbm = this.checkBBMConstraint(state);
+    if (!bbm.valid) return { canDo: false, reason: bbm.reason };
+    const selectedContact = state.selectedSource === 'NORMAL' ? state.contacts.NORMAL_CONTACT : state.selectedSource === 'EMERGENCY' ? state.contacts.EMERG_CONTACT : 'OPEN';
+    if (state.selectedSource !== 'NONE' && selectedContact !== 'CLOSED') return { canDo: false, reason: `ATS ${this.id} 选择源与实际输入触点不一致，不能闭合输出` };
     // Must have a source selected
     if (state.selectedSource === 'NONE') {
       return { canDo: false, reason: `ATS ${this.id} 未选择电源` };
@@ -118,9 +134,8 @@ export class ATS_ASCO_BYPASS {
    * Check if mode can be changed
    */
   canSetMode(state: ATSState, newMode: ATSMode): { canDo: boolean; reason?: string } {
-    if (state.mode === newMode) {
-      return { canDo: false, reason: `ATS ${this.id} 已处于 ${newMode} 模式` };
-    }
+    if (!['AUTO', 'MANUAL'].includes(newMode)) return { canDo: false, reason: `ATS ${this.id} 模式非法` };
+    if (state.mode === newMode) return { canDo: true };
     return { canDo: true };
   }
 
@@ -157,10 +172,10 @@ export class ATS_ASCO_BYPASS {
     if (this.canOpenOutput(state).canDo) {
       actions.push('ATS_OPEN_OUTPUT');
     }
-    if (this.canSetMode(state, 'AUTO').canDo) {
+    if (state.mode !== 'AUTO' && this.canSetMode(state, 'AUTO').canDo) {
       actions.push('ATS_SET_MODE:AUTO');
     }
-    if (this.canSetMode(state, 'MANUAL').canDo) {
+    if (state.mode !== 'MANUAL' && this.canSetMode(state, 'MANUAL').canDo) {
       actions.push('ATS_SET_MODE:MANUAL');
     }
 

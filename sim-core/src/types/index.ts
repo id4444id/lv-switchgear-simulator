@@ -1,18 +1,17 @@
 /**
  * Core type definitions for LV Switchgear Simulation
  */
+export * from './events';
+export type * from './CourseStep';
+export type * from './FivePrevention';
 
 // ============ Source Types ============
-export enum SourceType {
-  T1 = 'T1',
-  T2 = 'T2',
-  T3 = 'T3',
-  T4 = 'T4',
-  GEN = 'GEN',
-  ATS_NORMAL = 'ATS_NORMAL',
-  ATS_EMERG = 'ATS_EMERG',
-  NONE = 'NONE'
-}
+/** Stable legacy names remain available; actual source identities come from topology.sources. */
+export const SourceType = {
+  T1: 'T1', T2: 'T2', T3: 'T3', T4: 'T4', GEN: 'GEN',
+  ATS_NORMAL: 'ATS_NORMAL', ATS_EMERG: 'ATS_EMERG', NONE: 'NONE'
+} as const;
+export type SourceType = string;
 
 // ============ Device State Types ============
 export type ContactState = 'OPEN' | 'CLOSED';
@@ -53,6 +52,7 @@ export type SpringEnergy = 'CHARGED' | 'DISCHARGED';
 export type TripState = 'NOT_TRIPPED' | 'TRIPPED';
 
 export interface BreakerState {
+  control_mode?: 'LOCAL' | 'REMOTE';
   id: string;
   contact: ContactState;
   pos: PositionState;
@@ -83,6 +83,7 @@ export interface ATSContacts {
 }
 
 export interface ATSState {
+  transferPhase?: import('../models/ATS_ASCO_BYPASS').ATSTransferPhase;
   id: string;
   mode: ATSMode;
   selectedSource: ATSSelectedSource;
@@ -101,6 +102,7 @@ export interface KeyState {
 export type LoadTier = 'L0' | 'L1' | 'L2';
 
 export interface CircuitState {
+  loadId?: string; origin?: 'document' | 'teaching';
   panelId: string;
   circuitId: string;
   name: string;
@@ -111,13 +113,16 @@ export interface CircuitState {
 }
 
 // ============ Generator State ============
+export type GeneratorPhase = 'STOPPED' | 'STARTING' | 'RUNNING_NOT_READY' | 'READY' | 'FAILED';
 export interface GeneratorState {
+  phase?: GeneratorPhase; failureReason?: string;
   running: boolean;
   ready: boolean;
 }
 
 // ============ Sources State ============
 export interface SourcesState {
+  [field: string]: boolean | GeneratorState;
   utilityA_ok: boolean;
   utilityB_ok: boolean;
   gen: GeneratorState;
@@ -133,6 +138,8 @@ export interface LotoRecord {
 }
 
 export interface GlobalState {
+  /** 缺省仅兼容旧课；启用五防时必须是完整enabled域。 */
+  safety?: import('./FivePrevention').FivePreventionState;
   nodes: Record<string, NodeState>;
   breakers: Record<string, BreakerState>;
   switches: Record<string, FixedRotaryState>;
@@ -142,11 +149,15 @@ export interface GlobalState {
   gen: GeneratorState;
   /** 挂牌归属：设备 ID → 作业记录（缺省无牌） */
   lotoRecords?: Record<string, LotoRecord>;
+  cabinets?: Record<string, import('../models/CabinetMechanism').CabinetState>;
   timestamp: number;
 }
 
 // ============ Action Types ============
 export type ActionType =
+  | 'CABINET_CONTROL'
+  | 'RESTORE_DISPLAY_SUPPLY'
+  | 'SET_CONTROL_MODE'
   | 'BREAKER_OPEN'
   | 'BREAKER_CLOSE'
   | 'BREAKER_RACK_IN'
@@ -172,7 +183,8 @@ export type ActionType =
   | 'OPEN'     // Alias
   | 'RESET_TRIP' // Alias
   | 'CHARGE'     // Alias
-  | 'RESET_PROTECTION'; // 保护指示复位（I2-02c：与机械复位分离）
+  | 'RESET_PROTECTION'
+  | import('./FivePrevention').SafetyAction['type'];
 
 export interface BaseAction {
   type: ActionType;
@@ -207,6 +219,9 @@ export interface ATSAction extends BaseAction {
   mode?: ATSMode;
 }
 
+export interface RestoreDisplaySupplyAction extends BaseAction {type:'RESTORE_DISPLAY_SUPPLY';deviceId:string}
+export interface ControlModeAction extends BaseAction {type:'SET_CONTROL_MODE';deviceId:string;mode:'LOCAL'|'REMOTE'}
+
 export interface KeyAction extends BaseAction {
   type: 'KEY_REMOVE' | 'KEY_INSERT';
   keyId: string;
@@ -218,7 +233,8 @@ export interface SourceChangeAction extends BaseAction {
   payload: Partial<SourcesState>;
 }
 
-export type Action = BreakerAction | SwitchAction | LOTOAction | ATSAction | KeyAction | SourceChangeAction;
+export type LegacyAction = import('../models/CabinetMechanism').CabinetControlAction | BreakerAction | SwitchAction | LOTOAction | ATSAction | KeyAction | SourceChangeAction | ControlModeAction | RestoreDisplaySupplyAction;
+export type Action = LegacyAction | import('./FivePrevention').SafetyAction;
 
 // ============ Rule Types ============
 export type RuleSeverity = 'BLOCK' | 'WARNING';
@@ -248,9 +264,9 @@ export interface RulesConfig {
 }
 
 // ============ Topology Types ============
-export type NodeType = 'BUS' | 'LINK' | 'SOURCE' | 'ATS_PORT';
+export type NodeType = 'BUS' | 'LINK' | 'SOURCE' | 'ATS_PORT' | 'LOAD';
 export type DeviceType = 'ACB_DRAWOUT' | 'ACB_DRAWOUT_WITH_LOTO' | 'SWITCH_FIXED_ROTARY' | 'ATS_ASCO_BYPASS';
-export type EdgeControlKind = 'breaker' | 'switch_fixed_rotary' | 'ats';
+export type EdgeControlKind = 'breaker' | 'switch_fixed_rotary' | 'ats' | 'safety_isolation';
 
 export interface TopologyNode {
   id: string;
@@ -292,7 +308,30 @@ export interface TopologyKeyConfig {
   enforcement?: 'block' | 'warn';
 }
 
+export interface SourceDefinition {
+  id: string;
+  nodeId: string;
+  label?: string;
+  availability: { kind: 'utility'; field: string } | { kind: 'generator' } | { kind: 'always' };
+}
+
+export interface EdgePowerView {
+  edgeId: string;
+  conductive: boolean;
+  energized: boolean;
+  source: SourceType;
+  sources: SourceType[];
+  conflict: boolean;
+  /** Teaching traversal direction, not a numerical power-flow measurement. */
+  direction: 'FORWARD' | 'REVERSE' | 'NONE' | 'CONFLICT';
+  fromEnergized: boolean;
+  toEnergized: boolean;
+  activePath: string[];
+}
+
 export interface TopologyConfig {
+  sources?: SourceDefinition[];
+  conflictRules?: Array<{ sources: string[]; ruleId: string }>;
   version: string;
   name: string;
   description: string;
@@ -320,11 +359,13 @@ export interface ScenarioEvent {
 }
 
 export interface ScriptHint {
+  courseStepId?: string;
   step: number;
   text: string;
 }
 
 export interface Objective {
+  courseStepId?: string;
   id: string;
   type: 'NODE_ENERGIZED' | 'NO_RULE_VIOLATION' | 'DEVICE_STATE';
   nodeId?: string;
@@ -347,11 +388,22 @@ export interface Objective {
 }
 
 export interface ScoringConfig {
+  criticalRuleIds?: string[];
+  categoryPenaltyCaps?: Partial<Record<ConstraintCategory, number>>;
+  passScore?: number;
+  requiredCheckIds?: string[];
+  requiredObjectiveIds?: string[];
   startScore: number;
   violations: any[];
 }
 
 export interface Scenario {
+  teachingMeasurements?: {enabled:boolean;serviceBindings?:Array<{modelId:string;serviceId:string}>;controls?:Array<{modelId:string;settingIds:string[];targetId:string;kind:'OPERATING'|'MAINTENANCE'}>};
+  diagnosticCase?: {materialsId:string;seed:number;completion:'structured-conclusion';requiredPhysicalEndpoint?:{targetId:string;endpoint:'SAFE_STOP'|'SAFE_HANDOFF'}};
+  diagnostics?: { enabled: boolean; templateId: string; virtualServiceOverrides?:Array<{serviceId:string;switchId:string}>; serviceBindings?:Array<{targetId:string;serviceId:string}>; virtualTeaching?: boolean; virtualDeviceOverrides?: Array<{deviceId:string;attachments:DeviceAttachment[];capabilities?:{electricRecharge:true};parameters?:{electricRechargeMs:number}}>; initialFaults?: Array<{deviceId:string;kind:'controlPower'|'chargeMotor'|'protection'}>; requiredVerifications?:Array<{targetId:string;endpoint:import('./Diagnostics').VerificationResult['endpoint']}> };
+  fivePrevention?: import('./FivePrevention').ScenarioFivePrevention;
+  generatorPolicy?: { startDelayMs?: number; readyDelayMs?: number; failStartAttempts?: number; failReadyAttempts?: number; failureReason?: string; note?: string };
+  course?: import('./CourseStep').CourseDefinition;
   version: string;
   id: string;
   name: string;
@@ -366,6 +418,7 @@ export interface Scenario {
     switches?: Record<string, Partial<FixedRotaryState>>;
     ats?: Record<string, Partial<ATSState>>;
     sources?: Partial<SourcesState>;
+    keys?: Record<string,{location:string}>;
   };
   events: ScenarioEvent[];
   scriptHints: ScriptHint[];
@@ -376,6 +429,11 @@ export interface Scenario {
 }
 
 export interface ProcedureStepConfig {
+  evidenceDependencies?: import('./CourseStep').EvidenceDependency[];
+  requiresStepIds?: string[];
+  onAcceptedTrigger?: string;
+  /** history保留阶段检查；current随关键供电变化失效（默认）。 */
+  evidencePolicy?: 'history' | 'current';
   id: string;
   title: string;
   /** 是否需要提交检查证据（确认设备处于期望状态） */
@@ -390,6 +448,8 @@ export interface ProcedureConfig {
 
 /** 检查证据（I4-02b）：记录检查的设备、时间、当时状态版本 */
 export interface CheckEvidence {
+  dependencySnapshot?: Record<string, unknown>;
+  invalidationReason?: string;
   stepId: string;
   deviceId?: string;
   /** 提交证据时的状态版本：关键供电变化后旧证据按配置失效 */
@@ -404,6 +464,7 @@ export interface CheckEvidence {
 
 // ============ Load Types ============
 export interface CircuitConfig {
+  loadId?: string; busId?: string; nodeId?: string; switchIds?: string[]; origin?: 'document' | 'teaching'; evidence?: string;
   panelId: string;
   circuitId: string;
   name: string;
@@ -433,8 +494,8 @@ export interface LoadsConfig {
 // ============ Redundancy Types ============
 export interface RedundancyPair {
   system: string;
-  main: { panelId: string; circuitId: string };
-  backup: { panelId: string; circuitId: string };
+  main: { panelId: string; circuitId: string; loadId?: string };
+  backup: { panelId: string; circuitId: string; loadId?: string };
   uncertain?: boolean;
   notes?: string;
 }
@@ -467,10 +528,23 @@ export interface LoadSheddingConfig {
 // ============ Output Types ============
 export type OperatorType = 'TRAINEE' | 'SCRIPT' | 'SYSTEM';
 
+/** 兼容旧展示日志的教学记录；不属于可执行设备 Action。 */
+export type TeachingLogAction =
+  | { type: 'FAULT_INJECT'; deviceId: string; faultKind: 'protection' | 'controlPower' | 'chargeMotor' }
+  | { type: 'FAULT_CHECK'; deviceId: string; checkId: string }
+  | { type: 'FAULT_CLEAR'; deviceId: string };
+
 export interface OperationLogEntry {
+  safety?: import('./FivePrevention').FivePreventionEvaluation;
+  status?: 'COMMITTED' | 'REJECTED' | 'DUPLICATE' | 'NO_CHANGE' | 'CANCELLED' | 'ERROR';
+  reasonCode?: string;
   timestamp: number;
-  action: Action;
+  simTimeMs?: number;
+  changes?: Array<{ field: string; before: unknown; after: unknown }>;
+  action: Action | TeachingLogAction;
   result: 'ALLOWED' | 'BLOCKED';
+  /** 该命令没有造成任何状态变化（重复/无效操作）：不算一次真实动作 */
+  noChange?: boolean;
   denyReason?: string;
   operator: OperatorType;
   stateSnapshot?: string;
@@ -514,6 +588,7 @@ export interface ConflictInfo {
 }
 
 export interface PowerFlowResult {
+  edges: Map<string, EdgePowerView>;
   nodes: Map<string, NodeState>;
   paths: Map<string, string[]>;
   conflicts: ConflictInfo[];
@@ -533,6 +608,8 @@ export interface RuleEvalResult {
 
 // ============ Action Result ============
 export interface ActionResult {
+  safety?: import('./FivePrevention').FivePreventionEvaluation;
+  status?: 'COMMITTED' | 'REJECTED' | 'DUPLICATE' | 'NO_CHANGE' | 'CANCELLED' | 'ERROR';
   success: boolean;
   allowed: boolean;
   error?: string;
@@ -578,6 +655,11 @@ export type EvidenceSourceKind = 'document' | 'site' | 'teaching';
  * site/teaching 只允许摘要文字，禁止为摘要编造页码或范围。
  */
 export interface FieldEvidence {
+  documentId?: string;
+  documentNumber?: string;
+  revision?: string;
+  conditions?: string[];
+  confirmation?: 'reference' | 'pending' | 'confirmed';
   source: EvidenceSourceKind;
   /** 引用文字：document 为原文摘句，site 为现场记录，teaching 为教学说明 */
   quote?: string;
@@ -615,7 +697,14 @@ export interface DeviceAttachment {
 }
 
 /** 一类设备的行为配置（教学抽出式断路器 / 教学旋转开关 / 教学 ATS 等） */
+export interface DeviceMechanismConfig { chargeStrokes: number; rackStageDegrees: number; engageThreshold: number }
+export interface DeviceMotionConfig {
+  keyTurnRadians: number; chargeAngleRadians: number; chargeDragPixels: number; rackPullPixels: number;
+  rotationDegreesPerPixel: number; bodyDepth: { CONNECTED: number; TEST: number; DISCONNECTED: number };
+}
 export interface DeviceBehaviorProfile {
+  mechanism?: DeviceMechanismConfig;
+  visual?: DeviceVisualConfig;
   id: string;
   kind: 'ACB_DRAWOUT' | 'SWITCH_FIXED_ROTARY' | 'ATS_ASCO_BYPASS';
   version: string;
@@ -630,8 +719,23 @@ export interface DeviceBehaviorProfile {
   evidence?: Record<string, FieldEvidence>;
 }
 
+export interface DeviceVisualConfig {
+  motion?: DeviceMotionConfig;
+  helpVariant: 'mt32' | 'rotary' | 'ats';
+  /** 操作族前缀（如 mt32），资料索引需含 operationId 以此前缀加点开头的操作。 */
+  operationEvidenceId?: string;
+  assetId?: string;
+}
+
 /** 设备实例：现场柜号 → 行为配置引用 + 实例级依据 */
 export interface DeviceInstanceConfig {
+  overrides?: {
+    mechanism?: Partial<DeviceMechanismConfig>;
+    parameters?: Record<string, number | string | boolean>;
+    capabilities?: Partial<DeviceCapabilities>;
+    attachments?: DeviceAttachment[];
+    visual?: DeviceVisualConfig;
+  };
   id: string;
   profileId: string;
   evidence?: Record<string, FieldEvidence>;
@@ -647,7 +751,27 @@ export interface DeviceProfilesConfig {
 }
 
 /** 会话快照（I4-04a）：版本固定于 sessionSchema.SESSION_SCHEMA_VERSION */
-export interface SessionSnapshot {
+export interface SessionStateSnapshot {
+  teachingMeasurements?: import('./TeachingMeasurements').TeachingMeasurementSnapshot;
+  diagnosticCase?: import('./DiagnosticCases').CaseDiagnosticState;
+  diagnostic?: import('../engine/DeviceDiagnosticRuntime').DeviceDiagnosticSnapshot;
+  generatorRuntime?: { attempt: number; phase: GeneratorPhase; pending?: { kind: 'RUN' | 'READY'; remainingMs: number; readyDelayMs?: number } };
+  course?: import('./CourseStep').CourseRunnerState;
+  taskCauses?: SessionTaskCauses;
+  mode?: 'demo' | 'practice' | 'exam';
+  running?: boolean;
+  stateVersion?: number;
+  lastPowerChangeVersion?: number;
+  assessment?: ReturnType<import('../engine/AssessmentEngine').AssessmentEngine['exportState']>;
+  faults?: ReturnType<import('../engine/FaultEngine').FaultEngine['exportState']>;
+  faultDefinitions?: import('../engine/FaultEngine').FaultDefinition[];
+  evidence?: CheckEvidence[];
+  recharges?: Array<{ breakerId: string; remainingMs: number }>;
+  generatorRemainingMs?: number;
+  seenCommandIds?: string[];
+  operationEpoch?: number;
+  clock?: { speed: number; paused: boolean };
+  elapsedMs?: number;
   schemaVersion: number;
   configVersion: string;
   /** 保存时的仿真时间（时钟为 SessionClock 时用于校准） */
@@ -661,7 +785,35 @@ export interface SessionSnapshot {
   triggeredEventIds: string[];
   /** 待执行事件：保存类型与剩余时间，而非函数 */
   pendingEvents: Array<{ eventId: string; remainingMs: number }>;
-  operationLog?: OperationLogEntry[];
   /** 支路服务状态（I5-04：状态纳入快照） */
-  services?: Array<{ branchId: string; status: string; outageSince?: number }>;
+  services?: ReturnType<import('../engine/ServiceEngine').ServiceEngine['exportState']>;
 }
+
+/** 无事件/日志/录制种子的设备与运行时状态，可作为单份重放初态。 */
+export interface SessionTaskCauses {
+  scenario: Record<string, string>;
+  recharge: Record<string, string>;
+  services: Record<string, string>;
+  generator?: string;
+  course?: string;
+}
+export interface SessionSnapshot extends SessionStateSnapshot {
+  branchEpoch?: number;
+  checkpointCounter?: number;
+  checkpointPolicy?: { checkpointLimit: number; checkpointBytesLimit: number };
+  rollbackAudit?: Array<{ checkpointId: string; simTimeMs: number; operationEpoch: number; operator: OperatorType; allowed: boolean; reason?: string; discardedOperationLog?: OperationLogEntry[] }>;
+  operationLog?: OperationLogEntry[];
+  events?: import('./events').SessionEvent[];
+  eventSequence?: number;
+  eventSessionId?: string;
+  recordingSeed?: SessionStateSnapshot;
+  recordedCheckpoints?: Array<{ afterSequence: number; summary: import('../engine/sessionSummary').SessionStableSummary }>;
+  recordedSummary?: import('../engine/sessionSummary').SessionStableSummary;
+  recordingStatus?: 'COMPLETE' | 'LEGACY_LOG_INCOMPLETE';
+  sessionDigest?: string;
+}
+
+export * from './Diagnostics';
+
+export * from './TeachingMeasurements';
+export * from './DiagnosticCases';

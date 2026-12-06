@@ -61,13 +61,7 @@ interface SimStoreState {
     selectDevice: (deviceId: string | null) => void;
     highlightPath: (path: string[]) => void;
 
-    // 设备状态更新 (用于本地乐观更新)
-    updateBreaker: (id: string, updates: Partial<BreakerState>) => void;
-    updateSwitch: (id: string, updates: Partial<SwitchState>) => void;
-    updateATS: (id: string, updates: Partial<ATSState>) => void;
-    updateNode: (id: string, updates: Partial<NodeState>) => void;
-    updateSources: (updates: Partial<SourcesState>) => void;
-    updateGenerator: (updates: Partial<GeneratorState>) => void;
+
 }
 
 const initialState = {
@@ -76,7 +70,7 @@ const initialState = {
     switches: {},
     ats: {},
     keys: {},
-    sources: { utilityA_ok: true, utilityB_ok: true },
+    sources: { utilityA_ok: true, utilityB_ok: true, gen: { running: false, ready: false } },
     gen: { running: false, ready: false },
 
     currentScenario: null,
@@ -139,12 +133,8 @@ export const useSimStore = create<SimStoreState>()(
         addViolation: (violation) =>
             set((state) => {
                 state.violations.push(violation);
-                // 扣分策略与内核一致：按场景违规映射，缺省 BLOCK 10 / WARNING 5。
-                // runner 模式下内核已扣分，由 setScore 以内核分数覆盖。
-                const scoring = (state.currentScenario?.scoring?.violations ?? []) as Array<{ ruleId: string; penalty?: number }>;
-                const rule = scoring.find(v => v.ruleId === violation.ruleId);
-                const penalty = rule?.penalty ?? (violation.severity === 'BLOCK' ? 10 : 5);
-                state.score = Math.max(0, state.score - penalty);
+                // Notification projection only; authoritative score arrives via setScore.
+
             }),
 
         /** 用内核运行时的分数覆盖本地分数（保证浏览器与 CLI 同口径） */
@@ -177,58 +167,6 @@ export const useSimStore = create<SimStoreState>()(
                 state.highlightedPath = path;
             }),
 
-        // ============ 设备状态更新 ============
-        updateBreaker: (id, updates) =>
-            set((state) => {
-                if (state.breakers[id]) {
-                    Object.assign(state.breakers[id], updates);
-                } else {
-                    state.breakers[id] = {
-                        contact: 'OPEN',
-                        pos: 'DISCONNECTED',
-                        ...updates,
-                    };
-                }
-            }),
-
-        updateSwitch: (id, updates) =>
-            set((state) => {
-                if (state.switches[id]) {
-                    Object.assign(state.switches[id], updates);
-                } else {
-                    state.switches[id] = { contact: 'OPEN', ...updates };
-                }
-            }),
-
-        updateATS: (id, updates) =>
-            set((state) => {
-                if (state.ats[id]) {
-                    Object.assign(state.ats[id], updates);
-                }
-            }),
-
-        updateNode: (id, updates) =>
-            set((state) => {
-                if (state.nodes[id]) {
-                    Object.assign(state.nodes[id], updates);
-                } else {
-                    state.nodes[id] = {
-                        energized: false,
-                        source: null,
-                        ...updates,
-                    };
-                }
-            }),
-
-        updateSources: (updates) =>
-            set((state) => {
-                Object.assign(state.sources, updates);
-            }),
-
-        updateGenerator: (updates) =>
-            set((state) => {
-                Object.assign(state.gen, updates);
-            }),
     }))
 );
 

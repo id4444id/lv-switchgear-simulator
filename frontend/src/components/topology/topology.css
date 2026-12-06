@@ -13,7 +13,7 @@
 }
 
 /* 当面板打开时隐藏3D场景中的Html标签 */
-.scene-container.panel-open canvas~div {
+.scene-container.panel-open canvas~div:not(.demo-step-marker) {
     visibility: hidden;
 }
 

@@ -1,0 +1,659 @@
+{
+  "version": "1.0",
+  "id": "S1C_T1_FAULT_TRANSFER",
+  "family": "S1_T1_MAINT_TO_T2",
+  "name": "T1 故障跳闸 → T2 转供 BUS1（教学）",
+  "displayName": "T1 故障跳闸 → T2 转供 BUS1（教学）",
+  "difficulty": 2,
+  "description": "保护脱扣后先确认故障、隔离 1AA0，再经 1AA5/2AA5 转供；不直接合闸，不伪造故障已清除。",
+  "source": "teaching",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF",
+        "trip_state": "TRIPPED",
+        "protection_indication": "TRIPPED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "先看 MicroLogic/保护指示，确认是故障跳闸，不得直接合闸",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1C_T1_FAULT_TRANSFER:phase:01",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1C_TRIP_CONFIRM"
+          },
+          "label": "S1C_TRIP_CONFIRM"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "拔匙、逐档摇出、挂牌，并独立确认隔离",
+      "device": "1AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S1C_T1_FAULT_TRANSFER:phase:02",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "KEY_REMOVE",
+          "label": "KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T1_LINK"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "1AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_1AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1C_ISO_CHECK"
+          },
+          "label": "S1C_ISO_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "电压表=0、灯全灭；查反送",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1C_T1_FAULT_TRANSFER:phase:03",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1C_DEAD_CHECK"
+          },
+          "label": "S1C_DEAD_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "1AA0 钥匙转入 1AA5；摇入合闸；2AA5 旋转至 ON",
+      "device": "1AA5",
+      "action": "RACK_IN",
+      "courseStepId": "S1C_T1_FAULT_TRANSFER:phase:04",
+      "subSteps": [
+        {
+          "device": "1AA5",
+          "action": "KEY_INSERT",
+          "label": "KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T1_LINK"
+          }
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA5",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "1AA5",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "2AA5",
+          "action": "SWITCH_ON",
+          "label": "SWITCH_CLOSE"
+        },
+        {
+          "device": "1AA5",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1C_TRANSFER_CHECK"
+          },
+          "label": "S1C_TRANSFER_CHECK"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "1AA0 故障后隔离",
+      "courseStepId": "S1C_T1_FAULT_TRANSFER:phase:02"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS1",
+      "mustBe": true,
+      "source": "T2",
+      "note": "BUS1 由 T2 转供",
+      "courseStepId": "S1C_T1_FAULT_TRANSFER:phase:04"
+    },
+    {
+      "id": "OBJ3",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "不得并列/反送",
+      "courseStepId": "S1C_T1_FAULT_TRANSFER:phase:04"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "S1C_TRIP_CONFIRM",
+      "S1C_ISO_CHECK",
+      "S1C_DEAD_CHECK",
+      "S1C_TRANSFER_CHECK"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ1",
+      "OBJ2",
+      "OBJ3"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "S1C_TRIP_CONFIRM",
+        "title": "确认 1AA0 保护脱扣、故障范围与不可直接合闸",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1C_ISO_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 1AA0 已隔离（分离位、已分闸）",
+        "requiresEvidence": true,
+        "deviceId": "1AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "1AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS1",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S1C_DEAD_CHECK",
+        "title": "确认 BUS1 失压双确认",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1C_TRANSFER_CHECK",
+        "title": "确认 BUS1 已由 T2 转供",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "S1C_T1_FAULT_TRANSFER",
+    "steps": [
+      {
+        "id": "S1C_T1_FAULT_TRANSFER:phase:01",
+        "title": "确认保护脱扣",
+        "hint": "先看 MicroLogic/保护指示，确认是故障跳闸，不得直接合闸",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:01:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1C_TRIP_CONFIRM"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1C_TRIP_CONFIRM"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1C_T1_FAULT_TRANSFER:phase:02",
+        "title": "隔离 1AA0",
+        "hint": "拔匙、逐档摇出、挂牌，并独立确认隔离",
+        "requiresStepIds": [
+          "S1C_T1_FAULT_TRANSFER:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:02:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "1AA0",
+                "keyId": "KEY_T1_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T1_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:02:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:02:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:02:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "1AA0",
+                "payload": {
+                  "workId": "WORK_1AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:02:input:05",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1C_ISO_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1C_ISO_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S1C_T1_FAULT_TRANSFER:phase:03",
+        "title": "BUS1 失压双确认",
+        "hint": "电压表=0、灯全灭；查反送",
+        "requiresStepIds": [
+          "S1C_T1_FAULT_TRANSFER:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:03:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1C_DEAD_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1C_DEAD_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1C_T1_FAULT_TRANSFER:phase:04",
+        "title": "合联络转供 BUS1",
+        "hint": "1AA0 钥匙转入 1AA5；摇入合闸；2AA5 旋转至 ON",
+        "requiresStepIds": [
+          "S1C_T1_FAULT_TRANSFER:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:04:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "1AA5",
+                "keyId": "KEY_T1_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T1_LINK",
+                "expect": {
+                  "location": "1AA5"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:04:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:04:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:04:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:04:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:04:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SWITCH_CLOSE",
+                "switchId": "2AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1C_T1_FAULT_TRANSFER:phase:04:input:07",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1C_TRANSFER_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1C_TRANSFER_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA5",
+        "actionHint": "RACK_IN"
+      }
+    ]
+  }
+}

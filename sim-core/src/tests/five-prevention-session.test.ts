@@ -1,0 +1,65 @@
+import { ConfigLoader } from '../config/ConfigLoader';
+import { ScenarioRunner } from '../engine/ScenarioRunner';
+import { ManualClock } from '../engine/SimulationClock';
+import type { Action } from '../types';
+import { safetyFixture } from './fixtures/fivePrevention';
+function sessionFixture() {
+  const f = safetyFixture(), loader = new ConfigLoader('./config-data'), scenario = loader.loadScenario('S1_T1_MAINT_TO_T2');
+  scenario.fivePrevention = f.scope; scenario.course = undefined; scenario.procedure = undefined; scenario.events = [];
+  scenario.scoring.requiredCheckIds = [];
+  // 本批验证原子动作链；延时状态在下一专项用真实配置验证，不把零延时称为硬件时序。
+  f.definition.voltageTools.forEach(tool => tool.testDurationMs = 0); f.definition.earthingDevices.forEach(device => device.motionMs = 0); f.definition.compartments.forEach(device => device.motionMs = 0);
+  const clock = new ManualClock(), runner = new ScenarioRunner({ topology: f.topology, rules: loader.loadRules(), scenario, fivePrevention: f.definition, clock });
+  return { ...f, clock, runner };
+}
+test('正式COMMAND完成固定柜验电、便携接地和人员作业，拒绝不留局部变化', () => {
+  const { runner } = sessionFixture();
+  const command = (action: Action) => { const result = runner.dispatchInput({ kind: 'COMMAND', action }); expect({ type: action.type, error: result.error, reasonCode: result.reasonCode, success: result.success }).toEqual({ type: action.type, error: undefined, reasonCode: undefined, success: true }); return result; };
+  command({ type: 'VERIFY_DEVICE', deviceId: 'cabinet-fixed' });
+  command({ type: 'BREAKER_OPEN', breakerId: '2AA0' });
+  command({ type: 'SAFETY_KEY_INSERT', keyId: 'key-cart', lockId: 'exchange-cart-fixed' });
+  command({ type: 'SAFETY_KEY_TURN', keyId: 'key-cart', lockId: 'exchange-cart-fixed', target: 'LOCKED' });
+  command({ type: 'KEY_EXCHANGE', exchangeId: 'exchange-cart-fixed' });
+  command({ type: 'SAFETY_KEY_INSERT', keyId: 'key-fixed', lockId: 'isolation-fixed' });
+  command({ type: 'SAFETY_KEY_TURN', keyId: 'key-fixed', lockId: 'isolation-fixed', target: 'LOCKED' });
+  command({ type: 'ISOLATION_OPEN', isolationDeviceId: 'isolation-fixed' });
+  const before = runner.getState();
+  expect(runner.dispatchInput({ kind: 'COMMAND', action: { type: 'COMPARTMENT_UNLOCK', compartmentId: 'compartment-fixed' } }).success).toBe(false);
+  expect(runner.getState()).toEqual(before);
+  command({ type: 'VOLTAGE_TOOL_PRECHECK', toolId: 'voltage-tool-shared', regionId: 'region-fixed-work' });
+  for (const phase of ['L1','L2','L3'] as const) command({ type: 'VOLTAGE_TEST', toolId: 'voltage-tool-shared', pointId: 'test-point-fixed', phase });
+  command({ type: 'VOLTAGE_TOOL_POSTCHECK', toolId: 'voltage-tool-shared', regionId: 'region-fixed-work' });
+  const point = 'earth-point-fixed';
+  command({ type: 'PORTABLE_EARTH_GROUND_CONNECT', kitId: 'portable-earth-shared', earthingPointId: point, workId: 'fixed-work' });
+  for (const phase of ['L1','L2','L3'] as const) command({ type: 'PORTABLE_EARTH_PHASE_CONNECT', kitId: 'portable-earth-shared', earthingPointId: point, workId: 'fixed-work', phase });
+  command({ type: 'SAFETY_KEY_TURN', keyId: 'key-fixed', lockId: 'isolation-fixed', target: 'RELEASED' });
+  command({ type: 'SAFETY_KEY_REMOVE', keyId: 'key-fixed', lockId: 'isolation-fixed' });
+  command({ type: 'SAFETY_KEY_INSERT', keyId: 'key-fixed', lockId: 'door-fixed' });
+  command({ type: 'SAFETY_KEY_TURN', keyId: 'key-fixed', lockId: 'door-fixed', target: 'LOCKED' });
+  command({ type: 'COMPARTMENT_UNLOCK', compartmentId: 'compartment-fixed' }); command({ type: 'COMPARTMENT_OPEN', compartmentId: 'compartment-fixed' }); command({ type: 'COMPARTMENT_ENTER', compartmentId: 'compartment-fixed' });
+  expect(runner.getSafetyView().state.enabled).toBe(true);
+  const occupied = runner.getState();
+  expect(runner.dispatchInput({ kind: 'COMMAND', action: { type: 'COMPARTMENT_CLOSE', compartmentId: 'compartment-fixed' } }).success).toBe(false);
+  expect(runner.getState()).toEqual(occupied);
+  command({ type: 'COMPARTMENT_EXIT', compartmentId: 'compartment-fixed' }); command({ type: 'COMPARTMENT_CLOSE', compartmentId: 'compartment-fixed' }); command({ type: 'COMPARTMENT_LOCK', compartmentId: 'compartment-fixed' });
+  expect(runner.dispatchInput({ kind: 'COMMAND', action: { type: 'PORTABLE_EARTH_GROUND_DISCONNECT', kitId: 'portable-earth-shared' } }).reasonCode).toBe('REMOVE_CONDUCTORS_FIRST');
+  for (const phase of ['L1','L2','L3'] as const) command({ type: 'PORTABLE_EARTH_PHASE_DISCONNECT', kitId: 'portable-earth-shared', phase });
+  command({ type: 'PORTABLE_EARTH_GROUND_DISCONNECT', kitId: 'portable-earth-shared' });
+  command({ type: 'SAFETY_KEY_TURN', keyId: 'key-fixed', lockId: 'door-fixed', target: 'RELEASED' });
+  command({ type: 'SAFETY_KEY_REMOVE', keyId: 'key-fixed', lockId: 'door-fixed' });
+  command({ type: 'SAFETY_KEY_INSERT', keyId: 'key-fixed', lockId: 'isolation-fixed' });
+  command({ type: 'SAFETY_KEY_TURN', keyId: 'key-fixed', lockId: 'isolation-fixed', target: 'LOCKED' });
+  command({ type: 'ISOLATION_CLOSE', isolationDeviceId: 'isolation-fixed' });
+  expect(runner.exportSession().events!.filter(event => event.event.kind === 'COMMAND').length).toBeGreaterThan(20);
+  runner.stop();
+});
+test('权威动作列表预检纯函数；界面不用构造phase/work/permit ID', () => {
+  const { runner } = sessionFixture(), before = runner.getState();
+  const options = runner.getSafetyActionOptions('cabinet-fixed');
+  expect(options.some(option => option.action.type === 'VOLTAGE_TEST' && option.action.phase === 'L1')).toBe(true);
+  expect(options.some(option => option.action.type === 'PORTABLE_EARTH_GROUND_CONNECT' && option.action.workId)).toBe(true);
+  expect(options.some(option => option.action.type === 'COMPARTMENT_ENTER' && !option.available)).toBe(true);
+  expect(runner.getState()).toEqual(before);
+  const definition = runner.getSafetyDefinition()!; definition.devices.length = 0; expect(runner.getSafetyDefinition()!.devices.length).toBe(3);
+  runner.stop();
+});

@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';import base from './playwright.supply.config';
+export default defineConfig({...base,use:{...base.use,baseURL:'http://127.0.0.1:5196'},webServer:{command:'npx vite preview --host 127.0.0.1 --port 5196 --strictPort',url:'http://127.0.0.1:5196',reuseExistingServer:true,timeout:30000},outputDir:'../docs/diagnostic-evidence/batch-g-audit/focus-debug',reporter:[['list'],['json',{outputFile:'../docs/diagnostic-evidence/batch-g-audit/focus-debug-results.json'}]]});

@@ -1,0 +1,1053 @@
+{
+  "version": "1.0",
+  "id": "S1B_T1_BUS_DEAD",
+  "name": "T1 计划检修、母线停电 → 隔离/验电/逐路恢复（教学）",
+  "displayName": "T1 检修 · 母线停电",
+  "difficulty": 2,
+  "description": "单台变压器计划检修且 BUS1 母线停电：隔离 1AA0、退出电容柜、确认所有电源断开、母线双确认、切除 L2 大负荷、10kV 隔离接地、恢复 1AA0 与负荷。电容/抽屉为教学确认，不改变一次拓扑。",
+  "source": "teaching",
+  "aliases": [
+    "S1B_T1_MAINT_BUS_DEAD"
+  ],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "分闸、拔匙、逐档摇出、挂牌，并独立检查",
+      "device": "1AA0",
+      "action": "OPEN",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:01",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "1AA0",
+          "action": "KEY_REMOVE",
+          "label": "KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T1_LINK"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "1AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_1AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_ISO_CHECK"
+          },
+          "label": "S1B_ISO_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "转供/停电前先退出电容柜，等待放电；这是教学确认，不改变一次拓扑",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:02",
+      "visual": {
+        "kind": "CAPACITOR_OFF",
+        "deviceId": "1AA1",
+        "busId": "BUS1"
+      },
+      "payload": {
+        "checkId": "S1B_CAP_OFF_CHECK"
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_CAP_OFF_CHECK"
+          },
+          "label": "S1B_CAP_OFF_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "确认 1AA0、1AA5、2AA5 及任何反送路径均已断开",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:03",
+      "payload": {
+        "checkId": "S1B_SOURCES_CHECK"
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_SOURCES_CHECK"
+          },
+          "label": "S1B_SOURCES_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "电压表=0、指示灯全灭，必要时验电；查反送",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:04",
+      "visual": {
+        "kind": "BUS_DEAD_VERIFY",
+        "nodeId": "BUS1"
+      },
+      "payload": {
+        "checkId": "S1B_BUS_DEAD_CHECK"
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_BUS_DEAD_CHECK"
+          },
+          "label": "S1B_BUS_DEAD_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "text": "只切冷冻、空调、厨房等 L2 大负荷，不切 L0；记录回路",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:05",
+      "visual": {
+        "kind": "DRAWER_SHED",
+        "deviceId": "1AA8",
+        "circuits": [
+          "1AA8",
+          "1AA10"
+        ]
+      },
+      "payload": {
+        "checkId": "S1B_LOAD_SHED_CHECK"
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_LOAD_SHED_CHECK"
+          },
+          "label": "S1B_LOAD_SHED_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "text": "确认 10kV 断路器分闸、隔离、接地；办理工作许可（由高压持证人员执行）",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:06",
+      "payload": {
+        "checkId": "S1B_HV_PERMIT_CHECK"
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_HV_PERMIT_CHECK"
+          },
+          "label": "S1B_HV_PERMIT_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "text": "摘牌、摇入、插钥匙、储能、合闸；确认 BUS1 由 T1 供电",
+      "device": "1AA0",
+      "action": "RACK_IN",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:07",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "LOTO_TAG_OFF",
+          "label": "LOTO_REMOVE",
+          "payload": {
+            "workId": "WORK_1AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "KEY_INSERT",
+          "label": "KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T1_LINK"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA0",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "1AA0",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_RESTORE_CHECK"
+          },
+          "label": "S1B_RESTORE_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "text": "按 L0→L1→L2 分批恢复，先小负荷后大电机；监视电流",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:08",
+      "visual": {
+        "kind": "DRAWER_RESTORE",
+        "deviceId": "1AA8",
+        "circuits": [
+          "1AA8",
+          "1AA10"
+        ]
+      },
+      "payload": {
+        "checkId": "S1B_LOAD_RESTORE_CHECK"
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_LOAD_RESTORE_CHECK"
+          },
+          "label": "S1B_LOAD_RESTORE_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "text": "母线电压稳定、负荷恢复后，按功率因数逐步投入电容",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:09",
+      "visual": {
+        "kind": "CAPACITOR_ON",
+        "deviceId": "1AA1",
+        "busId": "BUS1"
+      },
+      "payload": {
+        "checkId": "S1B_CAP_ON_CHECK"
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S1B_CAP_ON_CHECK"
+          },
+          "label": "S1B_CAP_ON_CHECK"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "1AA0 必须摇出至分离位",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:01"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "不得并列/反送",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:09"
+    },
+    {
+      "id": "OBJ3",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "pos": "CONNECTED",
+        "contact": "CLOSED"
+      },
+      "requiresObjectiveIds": [
+        "OBJ1"
+      ],
+      "note": "恢复完成：1AA0 工作位合闸",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:07"
+    },
+    {
+      "id": "OBJ4",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS1",
+      "mustBe": true,
+      "source": "T1",
+      "requiresObjectiveIds": [
+        "OBJ3"
+      ],
+      "finalState": true,
+      "note": "恢复完成：BUS1 由 T1 供电",
+      "courseStepId": "S1B_T1_BUS_DEAD:phase:07"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "S1B_ISO_CHECK",
+      "S1B_CAP_OFF_CHECK",
+      "S1B_SOURCES_CHECK",
+      "S1B_BUS_DEAD_CHECK",
+      "S1B_LOAD_SHED_CHECK",
+      "S1B_HV_PERMIT_CHECK",
+      "S1B_RESTORE_CHECK",
+      "S1B_LOAD_RESTORE_CHECK",
+      "S1B_CAP_ON_CHECK"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ1",
+      "OBJ2",
+      "OBJ3",
+      "OBJ4"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "S1B_ISO_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 1AA0 已隔离（分离位、已分闸）",
+        "requiresEvidence": true,
+        "deviceId": "1AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "1AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS1",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S1B_CAP_OFF_CHECK",
+        "title": "确认电容柜 1AA1/1AA2 已退出并等待放电（教学）",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1B_SOURCES_CHECK",
+        "title": "确认 BUS1 所有电源已断开（1AA0/1AA5/2AA5）",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1B_BUS_DEAD_CHECK",
+        "title": "确认 BUS1 双确认失压（电压表 0/灯全灭/必要时验电）",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1B_LOAD_SHED_CHECK",
+        "title": "确认 L2 大负荷已切除（不切 L0）",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1B_HV_PERMIT_CHECK",
+        "title": "确认 10kV 已隔离接地并办理工作许可",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1B_RESTORE_CHECK",
+        "title": "确认恢复后 1AA0 工作位合闸",
+        "requiresEvidence": true,
+        "deviceId": "1AA0",
+        "expect": {
+          "pos": "CONNECTED",
+          "contact": "CLOSED"
+        },
+        "evidencePolicy": "current",
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "1AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS1",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S1B_LOAD_RESTORE_CHECK",
+        "title": "确认 L2 负荷已分批恢复",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S1B_CAP_ON_CHECK",
+        "title": "确认电容柜已按功率因数逐步投入（教学）",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "S1B_T1_BUS_DEAD",
+    "steps": [
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:01",
+        "title": "隔离 1AA0",
+        "hint": "分闸、拔匙、逐档摇出、挂牌，并独立检查",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:01:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:01:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "1AA0",
+                "keyId": "KEY_T1_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T1_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:01:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:01:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:01:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "1AA0",
+                "payload": {
+                  "workId": "WORK_1AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:01:input:06",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_ISO_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_ISO_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "OPEN"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:02",
+        "title": "退出电容柜 1AA1/1AA2",
+        "hint": "转供/停电前先退出电容柜，等待放电；这是教学确认，不改变一次拓扑",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:02:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_CAP_OFF_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_CAP_OFF_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA1",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:03",
+        "title": "确认 BUS1 所有电源断开",
+        "hint": "确认 1AA0、1AA5、2AA5 及任何反送路径均已断开",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:03:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_SOURCES_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_SOURCES_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:04",
+        "title": "BUS1 失压双确认",
+        "hint": "电压表=0、指示灯全灭，必要时验电；查反送",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:04:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_BUS_DEAD_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_BUS_DEAD_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:05",
+        "title": "切除 L2 大负荷",
+        "hint": "只切冷冻、空调、厨房等 L2 大负荷，不切 L0；记录回路",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:05:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_LOAD_SHED_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_LOAD_SHED_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA8",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:06",
+        "title": "10kV 隔离接地与工作许可",
+        "hint": "确认 10kV 断路器分闸、隔离、接地；办理工作许可（由高压持证人员执行）",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:06:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_HV_PERMIT_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_HV_PERMIT_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:07",
+        "title": "恢复 1AA0",
+        "hint": "摘牌、摇入、插钥匙、储能、合闸；确认 BUS1 由 T1 供电",
+        "requiresStepIds": [
+          "S1B_T1_BUS_DEAD:phase:06"
+        ],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:07:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_REMOVE",
+                "breakerId": "1AA0",
+                "payload": {
+                  "workId": "WORK_1AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "tag_LOTO": "OFF"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:07:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "1AA0",
+                "keyId": "KEY_T1_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T1_LINK",
+                "expect": {
+                  "location": "1AA0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:07:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:07:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:07:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:07:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:07:input:07",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_RESTORE_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_RESTORE_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "RACK_IN"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:08",
+        "title": "分批恢复 L2 负荷",
+        "hint": "按 L0→L1→L2 分批恢复，先小负荷后大电机；监视电流",
+        "requiresStepIds": [
+          "S1B_T1_BUS_DEAD:phase:07"
+        ],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:08:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_LOAD_RESTORE_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_LOAD_RESTORE_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA8",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S1B_T1_BUS_DEAD:phase:09",
+        "title": "投入电容柜",
+        "hint": "母线电压稳定、负荷恢复后，按功率因数逐步投入电容",
+        "requiresStepIds": [
+          "S1B_T1_BUS_DEAD:phase:08"
+        ],
+        "instructions": [
+          {
+            "id": "S1B_T1_BUS_DEAD:phase:09:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S1B_CAP_ON_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S1B_CAP_ON_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "单台变压器母线停电检修教学步骤；电容/抽屉操作为教学确认，不改变一次拓扑。"
+        },
+        "deviceId": "1AA1",
+        "actionHint": "SUBMIT_CHECK"
+      }
+    ]
+  },
+  "family": "S1_T1_MAINT_TO_T2"
+}

@@ -1,0 +1,59 @@
+{
+  "recordedAt": "2026-11-05T02:40:14.038Z",
+  "environment": {
+    "browser": "150.0.7871.128",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "node": "v22.22.2",
+    "platform": "linux",
+    "arch": "x64",
+    "osRelease": "6.17.0-35-generic",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13850HX",
+    "cpuCount": 28,
+    "totalMemoryBytes": 33318207488,
+    "server": "production preview 127.0.0.1:5173",
+    "cpuIsolation": false,
+    "concurrency": "single-owned-test-browser"
+  },
+  "budgetsMs": {
+    "bootstrap": 30000,
+    "import": 30000,
+    "tab": 2000,
+    "expand": 2000
+  },
+  "bootstrapMs": 951.3716869999989,
+  "small": {
+    "snapshotBytes": 349892,
+    "importMs": 167.636262,
+    "tabSamplesMs": [
+      81.6492750000034,
+      73.65633099999832,
+      67.42753800000355,
+      76.54672399999981
+    ],
+    "expandSamplesMs": [
+      65.03306699999666,
+      60.31144499999937,
+      71.57718300000124
+    ]
+  },
+  "large": {
+    "snapshotBytes": 35447903,
+    "importMs": 1532.598417000001,
+    "tabSamplesMs": [
+      95.33304099999077,
+      493.7652339999913,
+      80.10605000000214,
+      515.2502510000049
+    ],
+    "expandSamplesMs": [
+      506.2863170000055,
+      533.5073940000002,
+      501.45043900000746
+    ]
+  },
+  "archivePrefix": "post-bank-final-result",
+  "method": "Same page/context/config, 1440x900, both datasets paused during four tab and three review-expansion samples; DOM-ready end points, no runtime injection."
+}

@@ -1,0 +1,439 @@
+{
+  "version": "1.1",
+  "id": "DX02",
+  "name": "DX02 复电后的物业服务检查",
+  "description": "根据当前可观察状态与证据确定范围，按许可执行处置或安全交接，再取得新证据复核。虚拟教学设备，不授予现场操作许可。",
+  "difficulty": 2,
+  "source": "明确教学服务恢复策略",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "CONNECTED",
+        "spring_energy": "CHARGED",
+        "trip_state": "NOT_TRIPPED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "OPEN",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "恢复电梯支路规定电源",
+      "courseStepId": "DX02:step:1"
+    },
+    {
+      "step": 2,
+      "text": "读取复电后服务仍待恢复的权威状态",
+      "courseStepId": "DX02:step:2"
+    },
+    {
+      "step": 3,
+      "text": "判断为服务确认和重启条件未完成",
+      "courseStepId": "DX02:step:3"
+    },
+    {
+      "step": 4,
+      "text": "按教学策略确认恢复条件",
+      "courseStepId": "DX02:step:4"
+    },
+    {
+      "step": 5,
+      "text": "实际重启教学电梯并等待服务可用",
+      "courseStepId": "DX02:step:5"
+    },
+    {
+      "step": 6,
+      "text": "服务动作完成后重新读取权威服务状态",
+      "courseStepId": "DX02:step:6"
+    },
+    {
+      "step": 7,
+      "text": "用服务动作后的新证据验收服务恢复",
+      "courseStepId": "DX02:step:7"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "DX02_SERVICE_RECOVERY_SUPPLY",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "finalState": true,
+      "courseStepId": "DX02:step:7",
+      "note": "规定供电已恢复；服务恢复必须另用正式的新证据验收"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": [
+      "DX02_SERVICE_RECOVERY_SUPPLY"
+    ]
+  },
+  "procedure": {
+    "steps": []
+  },
+  "course": {
+    "version": 1,
+    "id": "DX02",
+    "steps": [
+      {
+        "id": "DX02:step:1",
+        "title": "恢复电梯支路规定电源",
+        "hint": "恢复电梯支路规定电源",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX02:input:1:1",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "status": "PENDING_RECOVERY",
+                  "powerAvailable": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX02:step:2",
+        "title": "读取复电后服务仍待恢复的权威状态",
+        "hint": "读取复电后服务仍待恢复的权威状态",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX02:step:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX02:input:2:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:service-status",
+                "checkItem": "service-status"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX02:step:3",
+        "title": "判断为服务确认和重启条件未完成",
+        "hint": "判断为服务确认和重启条件未完成",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX02:step:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX02:input:3:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "serviceRecovery",
+                "conclusion": "NORMAL_INTERLOCK",
+                "evidenceIds": [
+                  "evidence:1"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按明确教学策略处置并保留未修复根因",
+                "scope": "明确教学状态"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "supportedDiagnosis": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX02:step:4",
+        "title": "按教学策略确认恢复条件",
+        "hint": "按教学策略确认恢复条件",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX02:step:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX02:input:4:1",
+            "input": {
+              "kind": "SERVICE_CONFIRM",
+              "serviceId": "BR_ELEV_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "canConfirm": false
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX02:step:5",
+        "title": "实际重启教学电梯并等待服务可用",
+        "hint": "实际重启教学电梯并等待服务可用",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX02:step:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX02:input:5:1",
+            "input": {
+              "kind": "SERVICE_RESTART",
+              "serviceId": "BR_ELEV_1"
+            },
+            "until": [
+              {
+                "target": "service",
+                "id": "BR_ELEV_1",
+                "expect": {
+                  "status": "AVAILABLE",
+                  "running": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX02:step:6",
+        "title": "服务动作完成后重新读取权威服务状态",
+        "hint": "服务动作完成后重新读取权威服务状态",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX02:step:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX02:input:6:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:service-status",
+                "checkItem": "service-status"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX02:step:7",
+        "title": "用服务动作后的新证据验收服务恢复",
+        "hint": "用服务动作后的新证据验收服务恢复",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX02:step:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX02:input:7:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:2"
+              ],
+              "endpoint": "SERVICE_RESTORED"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "SERVICE_RESTORED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX02",
+    "serviceBindings": [
+      {
+        "targetId": "1AA0",
+        "serviceId": "BR_ELEV_1"
+      }
+    ],
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "SERVICE_RESTORED"
+      }
+    ]
+  },
+  "aliases": []
+}

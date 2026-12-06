@@ -1,0 +1,2365 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-11-04.evidence.3",
+  "scope": "低压参考资料已供帮助与报告查询；fivePrevention 为独立五防来源/适用范围索引，不向 MT32 operations 混入虚拟高压动作；资料登记不代表运行时、页面或实机核验完成。",
+  "statusVocabulary": {
+    "local-text": "本地二次资料已读，非原厂逐页核验",
+    "local-text-conflicted": "存在混型/参数/功能冲突，不能整段采信",
+    "local-text-unverified-parameter": "二次资料数值，未核为实机参数",
+    "project-correction": "已读项目修订摘要，非未取得附件正文",
+    "secondary-other-series": "建模转述涉及MTZ，适用于MT32仍待核",
+    "teaching": "当前教学机制/明确虚拟约定",
+    "photo-reference": "照片可见事实，仅参考对象",
+    "unverified": "资料不足或不采用"
+  },
+  "implementationRefs": [
+    "sim-core/src/models/CabinetMechanism.ts",
+    "sim-core/src/state/reducers.ts",
+    "sim-core/src/models/ACB_DRAWOUT.ts",
+    "sim-core/src/models/ACB_DRAWOUT_WITH_LOTO.ts",
+    "sim-core/src/models/KeyInterlock.ts"
+  ],
+  "documents": [
+    {
+      "id": "mt32-txt",
+      "path": "设计资料/断路器mt32/施耐德 Masterpact MT32 H1.txt",
+      "availability": "local-read",
+      "authority": "secondary-conflicted",
+      "revision": null,
+      "page": null,
+      "sha256": "2a1928b18ceff6eee9293676e7d606805a197215a5d0a8ce1756a9c110c1af5c",
+      "limitations": "不是逐台现场确认；原厂编号、版次和页码未取得。"
+    },
+    {
+      "id": "mt32-md",
+      "path": "设计资料/断路器mt32/断路器.md",
+      "availability": "local-read",
+      "authority": "secondary-conflicted",
+      "revision": null,
+      "page": null,
+      "sha256": "b8545d17847e4c79cf5c9a9081ac0720bf2d4c036558b412bea946b71f5783f9",
+      "limitations": "不是逐台现场确认；原厂编号、版次和页码未取得。"
+    },
+    {
+      "id": "mt32-detail",
+      "path": "设计资料/断路器mt32/倒闸细节.md",
+      "availability": "local-read",
+      "authority": "secondary-conflicted",
+      "revision": null,
+      "page": null,
+      "sha256": "9fa3c425c43135063696ac82b7e7a88a4e6886ea67bd51b5ec0fe801e9d07b1d",
+      "limitations": "不是逐台现场确认；原厂编号、版次和页码未取得。"
+    },
+    {
+      "id": "mt32-model",
+      "path": "设计资料/断路器mt32/真实建模还原提示词.md",
+      "availability": "local-read",
+      "authority": "secondary-other-series",
+      "revision": null,
+      "page": null,
+      "sha256": "fec7628355d34e87a69544ade02021aaa14cb46659ea8ec75ea51d3a3132f4a9",
+      "limitations": "不是逐台现场确认；原厂编号、版次和页码未取得。"
+    },
+    {
+      "id": "site-photo",
+      "path": "设计资料/断路器mt32/刀闸.jpg",
+      "availability": "local-read",
+      "authority": "photo-reference",
+      "revision": null,
+      "page": null,
+      "sha256": "f207d16031f737b3790b1a628047a10c7ab220b36d8a99ec11944d53bed6a0e5",
+      "limitations": "仅确认此照片可见外观与文字，未建立与柜号的一一对应。"
+    },
+    {
+      "id": "project-corrections",
+      "path": "docs/剩余任务交接清单-20261103.md",
+      "availability": "local-read",
+      "authority": "project-summary",
+      "revision": null,
+      "page": null,
+      "sha256": "0280585f8a78122dc0c4a88a40c8f7f187ec5c87dfadc6c7a5162b99897dcd25",
+      "limitations": "不是逐台现场确认；原厂编号、版次和页码未取得。"
+    },
+    {
+      "id": "revision-report",
+      "title": "施耐德 Masterpact MT32 H1 核验修订稿",
+      "path": null,
+      "url": "https://chatgpt.com/library?file_id=libfile_7e3fcb62202881919ce924628295e1c1&account_id=personal",
+      "availability": "unavailable-body",
+      "authority": "unread",
+      "revision": null,
+      "page": null,
+      "limitations": "工作区按文件名关键词核验未找到正文；仅有库链接，未读取内容。"
+    },
+    {
+      "id": "revision-matrix",
+      "title": "施耐德 MT32H1 原厂资料核验与 TXT 需求矩阵",
+      "path": null,
+      "url": "https://chatgpt.com/library?file_id=libfile_9f79d7d29c088191a38a879d838d84aa&account_id=personal",
+      "availability": "unavailable-body",
+      "authority": "unread",
+      "revision": null,
+      "page": null,
+      "limitations": "工作区按文件名关键词核验未找到正文；仅有库链接，未读取内容。"
+    },
+    {
+      "id": "switching-safety",
+      "path": "设计资料/断路器mt32/倒闸安全手册.md",
+      "availability": "local-read",
+      "authority": "secondary-training-requirements",
+      "revision": null,
+      "page": null,
+      "sha256": "74834908d2d3fc702486ff139c7596b2aa6d878a1c7ec1afd5d765e455c5ee90",
+      "limitations": "未签审的整理文本；其中“唯一有效依据”“与现场规程冲突以本手册为准”不采纳；零表计和灯灭不能形成正式验电合格证据。"
+    },
+    {
+      "id": "historic-switching",
+      "path": "设计资料/断路器mt32/倒闸资料.md",
+      "availability": "local-read",
+      "authority": "historical-secondary",
+      "revision": null,
+      "page": null,
+      "sha256": "3245304151a76e11365139624cdf504f949d2d41945921cf64140b028967f066",
+      "limitations": "标题为2020年11月停电资料，文件修订/签审批次未知；支持教学需求，不是当前操作票。2AA5摇架及柜号映射冲突不采纳。"
+    },
+    {
+      "id": "wf-plan",
+      "path": "docs/五防联锁集成文件级任务清单-20261104.md",
+      "availability": "local-read",
+      "authority": "project-requirement",
+      "revision": null,
+      "page": null,
+      "sha256": "1c7f01f04c9deef205206d95335cad2f7b0f0a61e4742f6d2c65be68da9ea850",
+      "limitations": "2026-11-04项目实施计划；引用标准/厂家链接不是已核原文，也不是现场规程。"
+    }
+  ],
+  "photoRegions": [
+    {
+      "id": "photo.off",
+      "documentId": "site-photo",
+      "region": "中央红色 O Push OFF 按钮",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "按钮文字与红色",
+      "doesNotConfirm": "不能证明按压力和行程"
+    },
+    {
+      "id": "photo.on",
+      "documentId": "site-photo",
+      "region": "中央黑色 I Push ON 按钮",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "按钮文字与黑色",
+      "doesNotConfirm": "不能证明合闸全部条件"
+    },
+    {
+      "id": "photo.windows",
+      "documentId": "site-photo",
+      "region": "按钮下方 ON 窗和右侧黄色 OK 窗",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "独立状态窗口存在",
+      "doesNotConfirm": "瞬时值不能作为当前仿真状态"
+    },
+    {
+      "id": "photo.reset",
+      "documentId": "site-photo",
+      "region": "左上红色圆形件与 Reset 印字",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "外观位置及标签",
+      "doesNotConfirm": "不能确认可按压部件、内部机制与行程"
+    },
+    {
+      "id": "photo.key",
+      "documentId": "site-photo",
+      "region": "中央偏左上钥匙座及斜置钥匙",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "钥匙座与钥匙外观",
+      "doesNotConfirm": "约45°静态姿态不能确定启用或拔出档"
+    },
+    {
+      "id": "photo.charge",
+      "documentId": "site-photo",
+      "region": "中央上部竖槽与手柄区域",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "可见竖槽结构",
+      "doesNotConfirm": "不能从照片确定储能手柄准确行程或往复次数"
+    },
+    {
+      "id": "photo.rack",
+      "documentId": "site-photo",
+      "region": "底部横条的孔位、白色件、位置文字与右端圆件",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "抽架区域及位置标识外观",
+      "doesNotConfirm": "各孔/白色件精确功能、圈数与IBPO安装未确认"
+    },
+    {
+      "id": "photo.meter",
+      "documentId": "site-photo",
+      "region": "左侧 Micrologic 5.0 E 面板、LCD、菜单键与 Test/Reset 标记",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "保护单元标识与按键外观",
+      "doesNotConfirm": "不证明全部菜单能力、供电接线、保护试验与复位语义"
+    },
+    {
+      "id": "photo.nameplate",
+      "documentId": "site-photo",
+      "region": "右侧 Masterpact MT32 H1 铭牌",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "型号、Ui/Uimp及Ue-Icu对应标记",
+      "doesNotConfirm": "不是每台实例铭牌；照片文字不能确定附件与安装尺寸"
+    },
+    {
+      "id": "photo.loto",
+      "documentId": "site-photo",
+      "region": "底部横条疑似挂锁区域",
+      "coordinateSystem": "qualitative-not-calibrated",
+      "confirms": "仅可定位待核区域",
+      "doesNotConfirm": "挂锁锁扣、孔径、数量及现场LOTO接线未证实"
+    }
+  ],
+  "operations": [
+    {
+      "operationId": "mt32.off",
+      "title": "Push OFF 分闸",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "BREAKER_OPEN",
+        "OPEN"
+      ],
+      "fields": [
+        "breakers[id].contact",
+        "breakers[id].spring_energy"
+      ],
+      "preconditions": [
+        "设备存在；命令经过统一许可/规则管线"
+      ],
+      "stateChanges": [
+        "contact=OPEN；弹簧、机械脱扣、保护指示、故障不由分闸自动清除"
+      ],
+      "display": {
+        "during": "按钮按压/回弹只表意；提交前不预改触头",
+        "final": "OFF；弹簧显示内核实际值；带电结果另由供电图判定"
+      },
+      "rejections": [
+        "设备未知或上层命令权限拒绝"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-md",
+          "locator": {
+            "anchor": "### 4.2 分闸与防跳功能",
+            "characterRange": {
+              "start": 1814,
+              "endExclusive": 1829,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text"
+        },
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "分闸不必然消耗合闸弹簧",
+            "characterRange": {
+              "start": 4727,
+              "endExclusive": 4738,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "project-correction"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.off",
+        "photo.windows"
+      ],
+      "teachingAssumptions": [
+        "按压节奏未校准；并发合分闸防跳不据本文判定已完成"
+      ],
+      "siteGaps": [
+        "真实按钮行程、远方脱扣附件"
+      ]
+    },
+    {
+      "operationId": "mt32.on",
+      "title": "Push ON 合闸",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "BREAKER_CLOSE",
+        "CLOSE"
+      ],
+      "fields": [
+        "contact",
+        "spring_energy",
+        "trip_state",
+        "pos",
+        "tag_LOTO",
+        "cabinets[id].keyStage"
+      ],
+      "preconditions": [
+        "工作位；试验位仅closeAtTest=true；已储能、机械复位；钥匙/锁牌/持续故障及课程规则满足；摇柄收管、手柄回程、无未完成钥匙或挂牌手势"
+      ],
+      "stateChanges": [
+        "contact=CLOSED；spring_energy=DISCHARGED；charged=false；不会自动清故障或证明母线复电"
+      ],
+      "display": {
+        "during": "按压中保留权威状态；拒绝时不得显示已合闸",
+        "final": "ON与DISCHARGED；未配置MCH则不自动再储能"
+      },
+      "rejections": [
+        "POSITION_DISCONNECTED",
+        "CLOSE_AT_TEST_NOT_PERMITTED",
+        "TRIPPED_NEEDS_RESET",
+        "SPRING_NOT_CHARGED",
+        "LOTO_BLOCKED",
+        "钥匙/故障/手势或课程规则拒绝"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-md",
+          "locator": {
+            "anchor": "### 4.1 合闸就绪条件",
+            "characterRange": {
+              "start": 1659,
+              "endExclusive": 1673,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text-conflicted"
+        },
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "已储能不等于准备合闸",
+            "characterRange": {
+              "start": 4716,
+              "endExclusive": 4726,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "project-correction"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.on",
+        "photo.windows"
+      ],
+      "teachingAssumptions": [
+        "照片黑色ON优先于二次文本的绿色；OK为教学就绪核验，不宣称完整PF触点"
+      ],
+      "siteGaps": [
+        "MN/MX/XF/MCH安装和控制电压"
+      ]
+    },
+    {
+      "operationId": "mt32.mechanical-reset",
+      "title": "机械脱扣复位",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "RESET_TRIP",
+        "BREAKER_RESET"
+      ],
+      "fields": [
+        "trip_state",
+        "protection_indication",
+        "contact",
+        "spring_energy"
+      ],
+      "preconditions": [
+        "contact=OPEN且trip_state=TRIPPED；命令许可有效"
+      ],
+      "stateChanges": [
+        "仅trip_state=NOT_TRIPPED；保护指示、持续故障、弹簧及触头保留"
+      ],
+      "display": {
+        "during": "Reset按入深度为教学动画",
+        "final": "机械复位已完成；可仍保留保护指示和拒合原因"
+      },
+      "rejections": [
+        "触头未分闸",
+        "非机械脱扣态",
+        "上层许可拒绝"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-md",
+          "locator": {
+            "anchor": "### 8.2 标准复位流程",
+            "characterRange": {
+              "start": 2936,
+              "endExclusive": 2950,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text-conflicted"
+        },
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "机械复位、保护指示复位、位置释放分别建模",
+            "characterRange": {
+              "start": 4758,
+              "endExclusive": 4778,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "project-correction"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.reset"
+      ],
+      "teachingAssumptions": [
+        "按入/弹出动画为教学表达"
+      ],
+      "siteGaps": [
+        "照片红色件是灯还是按钮、真实位置与行程"
+      ]
+    },
+    {
+      "operationId": "mt32.protection-reset",
+      "title": "保护指示复位",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "RESET_PROTECTION"
+      ],
+      "fields": [
+        "protection_indication",
+        "trip_state"
+      ],
+      "preconditions": [
+        "设备存在且命令许可有效；不把有持续故障当作已排除"
+      ],
+      "stateChanges": [
+        "仅protection_indication=NORMAL；不清机械脱扣、故障和会话脱扣历史"
+      ],
+      "display": {
+        "during": "独立教学入口，不冒充已核实原厂按键",
+        "final": "指示正常；机械脱扣和持续故障独立显示"
+      },
+      "rejections": [
+        "上层许可拒绝；不得将复位记录当排故证据"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "机械复位、保护指示复位、位置释放分别建模",
+            "characterRange": {
+              "start": 4758,
+              "endExclusive": 4778,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "project-correction"
+        },
+        {
+          "documentId": "mt32-txt",
+          "locator": {
+            "anchor": "机械与逻辑复位序列",
+            "characterRange": {
+              "start": 4825,
+              "endExclusive": 4834,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text-conflicted"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.meter"
+      ],
+      "teachingAssumptions": [
+        "独立RESET_PROTECTION是教学语义；本地文本混入MicroLogic X清日志说法"
+      ],
+      "siteGaps": [
+        "5.0 E具体Test/Reset按键语义与供电条件原厂页未得"
+      ]
+    },
+    {
+      "operationId": "mt32.charge",
+      "title": "手动储能",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:CHARGE_PULL",
+        "CABINET_CONTROL:CHARGE_RETURN",
+        "CABINET_CONTROL:CHARGE_CANCEL",
+        "BREAKER_CHARGE",
+        "CHARGE"
+      ],
+      "fields": [
+        "cabinets[id].pulled",
+        "pullProgress",
+        "strokes",
+        "spring_energy",
+        "charged"
+      ],
+      "preconditions": [
+        "教学柜门展开、摇柄收管；manualCharge=true；最终提交限CONNECTED/TEST；弹簧未储能"
+      ],
+      "stateChanges": [
+        "完整下拉并回程才strokes+1；达到有效mechanism.chargeStrokes（默认4次）后，内层BREAKER_CHARGE令spring_energy=CHARGED；CHARGE_CANCEL保留已完成次数"
+      ],
+      "display": {
+        "during": "显示下拉进度和已完成次数；未达当前配置次数不显示已储能",
+        "final": "CHARGED；READY另按全部合闸条件计算"
+      },
+      "rejections": [
+        "ALREADY_CHARGED",
+        "MANUAL_CHARGE_NOT_AVAILABLE",
+        "POSITION_NOT_ALLOWED",
+        "手势amount越界/未展开教学门/摇柄占用"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-txt",
+          "locator": {
+            "anchor": "通常需要连续下拉 6 到 8 次",
+            "characterRange": {
+              "start": 1559,
+              "endExclusive": 1575,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text-unverified-parameter"
+        },
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "四次完整往复",
+            "characterRange": {
+              "start": 4880,
+              "endExclusive": 4886,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "teaching"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.charge",
+        "photo.windows"
+      ],
+      "teachingAssumptions": [
+        "默认4次完整往复、100像素与转角为教学参数，可由有效profile配置；6–8次仅二次资料记载，非原厂或实测核验"
+      ],
+      "siteGaps": [
+        "实际手柄位置、圈数、阻力与终点"
+      ]
+    },
+    {
+      "operationId": "mt32.rack-release",
+      "title": "抽架位置释放",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:RACK_RELEASE"
+      ],
+      "fields": [
+        "racking.phase",
+        "racking.releasePressed",
+        "racking.releasePopOut"
+      ],
+      "preconditions": [
+        "教学门展开、分闸、无挂牌及未完成手势；摇柄插入到位且phase=ENGAGED"
+      ],
+      "stateChanges": [
+        "phase=RELEASED；releasePressed=true；releasePopOut=false；不改变pos"
+      ],
+      "display": {
+        "during": "释放按钮按入；随后可摇动",
+        "final": "到档时按钮弹出并进入POSITION_STOP"
+      },
+      "rejections": [
+        "未啮合",
+        "工具未插入到位",
+        "分闸/挂牌/手势条件不满足"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-model",
+          "locator": {
+            "anchor": "## 6.4 位置释放按钮",
+            "characterRange": {
+              "start": 3321,
+              "endExclusive": 3334,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "secondary-other-series"
+        },
+        {
+          "documentId": "mt32-detail",
+          "locator": {
+            "anchor": "按住抽架灰色",
+            "characterRange": {
+              "start": 1193,
+              "endExclusive": 1199,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text-conflicted"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.rack"
+      ],
+      "teachingAssumptions": [
+        "先啮合后释放为当前教学状态机；不能冒充IBPO附件的按OFF插柄顺序"
+      ],
+      "siteGaps": [
+        "真实释放按钮识别、IBPO可选附件与插柄前置"
+      ]
+    },
+    {
+      "operationId": "mt32.rack-handle",
+      "title": "摇柄插入、啮合、旋转、核对与收管",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:RACK_INSERT",
+        "CABINET_CONTROL:RACK_READY",
+        "CABINET_CONTROL:RACK_PULL",
+        "CABINET_CONTROL:RACK_TURN",
+        "CABINET_CONTROL:RACK_CONFIRM",
+        "CABINET_CONTROL:RACK_ABORT",
+        "CABINET_CONTROL:RACK_REMOVE",
+        "CABINET_CONTROL:RACK_STOWED"
+      ],
+      "fields": [
+        "racking.toolMotion",
+        "racking.phase",
+        "racking.pullMm",
+        "racking.visualAngle",
+        "racking.rotationDeg",
+        "racking.currentPosition",
+        "pos"
+      ],
+      "preconditions": [
+        "教学门展开、分闸、无挂牌及未完成手势；公共摇柄仅一个占用者；TURN须释放后；CONFIRM须到档"
+      ],
+      "stateChanges": [
+        "INSERTING→INSERTED；达到配置啮合阈值（默认6）后啮合；CW摇入/CCW摇出；累计配置每档角度（默认180°）发内层RACK_IN/OUT并到档；ABORT回当前已确认档，不伪造目标到位；REMOVE→RETURNING→STORED"
+      ],
+      "display": {
+        "during": "显示工具插还/啮合/转动阶段；不到档不改pos",
+        "final": "POSITION_STOP时读取新pos；释放弹出；核对后才能再啮合释放；收管后工具可复用"
+      },
+      "rejections": [
+        "公共工具占用",
+        "接点闭合/挂牌/未完成手势",
+        "未释放/未到档",
+        "转量越界或已到机构端点"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-model",
+          "locator": {
+            "anchor": "## 6.3 右下角",
+            "characterRange": {
+              "start": 3067,
+              "endExclusive": 3077,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "secondary-other-series"
+        },
+        {
+          "documentId": "mt32-txt",
+          "locator": {
+            "anchor": "抽出式装置的位置管理与移位操作",
+            "characterRange": {
+              "start": 2558,
+              "endExclusive": 2573,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.rack"
+      ],
+      "teachingAssumptions": [
+        "默认180°/档、6阈值、0/.10/.24深度和动画时序均为可配置教学参数，非实机校准；逻辑mechanism与visual.motion分开"
+      ],
+      "siteGaps": [
+        "真实圈数、深度、工具规格及门联锁"
+      ]
+    },
+    {
+      "operationId": "mt32.position",
+      "title": "位置与一次/二次指示",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "BREAKER_RACK_IN",
+        "RACK_IN",
+        "BREAKER_RACK_OUT",
+        "RACK_OUT"
+      ],
+      "fields": [
+        "pos",
+        "position_contacts.CE/CT/CD",
+        "engagement.primary_clusters",
+        "engagement.secondary_control"
+      ],
+      "preconditions": [
+        "分闸；摇入还需无挂牌；命令、机构及课程规则许可"
+      ],
+      "stateChanges": [
+        "CONNECTED⇄TEST⇄DISCONNECTED逐档；CE/CT/CD按pos派生one-hot；一次仅CONNECTED接入，二次CONNECTED/TEST接入"
+      ],
+      "display": {
+        "during": "转动中仍显示已确认档及动作阶段",
+        "final": "工作/试验/分离分别显示一次二次接入；试验位本体合闸不使一次侧送电"
+      },
+      "rejections": [
+        "RACK_WITH_CONTACT_CLOSED",
+        "ALREADY_AT_POSITION",
+        "LOTO_BLOCKED",
+        "上层机构/课程拒绝"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-md",
+          "locator": {
+            "anchor": "## 五、抽出式断路器位置管理",
+            "characterRange": {
+              "start": 1920,
+              "endExclusive": 1935,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text"
+        },
+        {
+          "documentId": "mt32-model",
+          "locator": {
+            "anchor": "## 6.2 白色箭头",
+            "characterRange": {
+              "start": 2816,
+              "endExclusive": 2827,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "secondary-other-series"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.rack"
+      ],
+      "teachingAssumptions": [
+        "直接命令与手势路径应共用管线；分离位并不代表全部检修许可完成"
+      ],
+      "siteGaps": [
+        "CE/CT/CD附件实际安装及接线"
+      ]
+    },
+    {
+      "operationId": "mt32.key",
+      "title": "钥匙选择、对位、两挡和拔插",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:KEY_SELECT",
+        "CABINET_CONTROL:KEY_ALIGN",
+        "CABINET_CONTROL:KEY_RELEASE",
+        "CABINET_CONTROL:KEY_CANCEL",
+        "KEY_INSERT",
+        "KEY_REMOVE"
+      ],
+      "fields": [
+        "cabinets[id].keyId",
+        "cabinets[id].keyStage",
+        "keys[keyId].location",
+        "breakers[id].keySlot"
+      ],
+      "preconditions": [
+        "教学门展开、工具收管；钥匙匹配关联设备；ALIGN须在OPERATOR；RELEASE须在本柜且已分闸；实际拔插走KeyInterlock"
+      ],
+      "stateChanges": [
+        "ALIGN仅置seated不改归属；KEY_INSERT/REMOVE才改location/keySlot；RELEASE仅置release；CANCEL回idle不凭空移动钥匙"
+      ],
+      "display": {
+        "during": "分开显示对位/启用/拔出阶段和实际归属",
+        "final": "竖向启用、横向拔出为当前资料约定；归属只读内核；warn/block按实例配置"
+      },
+      "rejections": [
+        "错钥匙",
+        "钥匙不在操作者或本柜",
+        "合闸不能释放",
+        "阶段未回正确档",
+        "工具占用"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-txt",
+          "locator": {
+            "anchor": "钥匙锁定系统的操作规范",
+            "characterRange": {
+              "start": 4304,
+              "endExclusive": 4315,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text"
+        },
+        {
+          "documentId": "mt32-detail",
+          "locator": {
+            "anchor": "将钥匙逆时针旋转至水平",
+            "characterRange": {
+              "start": 1081,
+              "endExclusive": 1092,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.key"
+      ],
+      "teachingAssumptions": [
+        "π/2转角为教学；当前warn不等于实机具有硬闭锁"
+      ],
+      "siteGaps": [
+        "钥匙编码、锁芯结构、启用/拔出方向及强制等级逐台待核"
+      ]
+    },
+    {
+      "operationId": "mt32.loto",
+      "title": "锁牌准备、挂牌和解除",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:LOCK_PREPARE",
+        "LOTO_ATTACH",
+        "LOTO_REMOVE"
+      ],
+      "fields": [
+        "cabinets[id].lockPrepared",
+        "tag_LOTO",
+        "lotoRecords[id].workId/ownerRole/reason"
+      ],
+      "preconditions": [
+        "准备须分闸、配置锁牌且教学门展开；ATTACH须OPEN+DISCONNECTED且未挂牌；REMOVE须同作业，显式角色须匹配"
+      ],
+      "stateChanges": [
+        "准备不等于已挂牌；ATTACH置ON并记录归属；REMOVE置OFF并删记录；不自动改触头/位置/故障"
+      ],
+      "display": {
+        "during": "准备、已挂、解除分开；未提交不能伪造已上锁",
+        "final": "牌面显示作业与责任角色；挂牌时拒合闸和摇入"
+      },
+      "rejections": [
+        "未配置锁牌",
+        "不在分离位/未分闸",
+        "重复挂牌/无牌可摘",
+        "作业不匹配/角色不匹配/空显式作业号或角色"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-detail",
+          "locator": {
+            "anchor": "#### 4. 安全措施",
+            "characterRange": {
+              "start": 1347,
+              "endExclusive": 1359,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text"
+        },
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "缺资料的采用标识清楚",
+            "characterRange": {
+              "start": 4494,
+              "endExclusive": 4504,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "teaching"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.loto"
+      ],
+      "teachingAssumptions": [
+        "挂锁实体、锁扣和归属策略为教学，不能凭一张照片确认真实闭锁回路"
+      ],
+      "siteGaps": [
+        "挂锁结构、孔径、数量、门联锁及真实LOTO规程"
+      ]
+    },
+    {
+      "operationId": "mt32.meter",
+      "title": "仪表翻页、显示供电、电池与指示检查",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:METER_NEXT",
+        "CABINET_CONTROL:METER_PREV",
+        "CABINET_CONTROL:METER_POWER",
+        "CABINET_CONTROL:METER_BATTERY",
+        "CABINET_CONTROL:INDICATOR_TEST"
+      ],
+      "fields": [
+        "meterPage",
+        "auxiliaryPower",
+        "battery",
+        "indicatorTest",
+        "protection_indication"
+      ],
+      "preconditions": [
+        "教学门展开；翻页需auxiliaryPower；灯检需辅助显示供电或电池非ABSENT；电池枚举OK/LOW/ABSENT；模式权限由上层核验"
+      ],
+      "stateChanges": [
+        "翻页模11；POWER/BATTERY只改教学供电/电池；INDICATOR_TEST只改检查亮起，不脱扣、不清指示或历史"
+      ],
+      "display": {
+        "during": "无显示供电显示无电；无测量显示—，不补照片LCD瞬时值",
+        "final": "11页为教学浏览；松开灯检回到真实指示；不承诺保护二次注入"
+      },
+      "rejections": [
+        "无辅助显示供电不能翻页",
+        "无供电且无电池不能灯检",
+        "电池值非法",
+        "模式或教学门限制"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "mt32-md",
+          "locator": {
+            "anchor": "### 6.2 测量与菜单功能",
+            "characterRange": {
+              "start": 2309,
+              "endExclusive": 2324,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text-conflicted"
+        },
+        {
+          "documentId": "mt32-txt",
+          "locator": {
+            "anchor": "Test/Reset",
+            "characterRange": {
+              "start": 5089,
+              "endExclusive": 5099,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "local-text-conflicted"
+        }
+      ],
+      "photoRegionIds": [
+        "photo.meter"
+      ],
+      "teachingAssumptions": [
+        "11页、辅助24V开关、电池枚举均为虚拟教学配置；不是5.0 E完整菜单/供电规格"
+      ],
+      "siteGaps": [
+        "5.0 E原厂菜单、供电、电池及Test/Reset功能页"
+      ]
+    },
+    {
+      "operationId": "mt32.door",
+      "title": "教学柜门展开/关闭",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:DOOR_OPEN",
+        "CABINET_CONTROL:DOOR_CLOSE"
+      ],
+      "fields": [
+        "cabinets[id].door",
+        "indicatorTest"
+      ],
+      "preconditions": [
+        "设备支持抽出式机构；关门前摇柄已收管且无储能/钥匙/挂牌未完成手势"
+      ],
+      "stateChanges": [
+        "仅门状态改变；关门同时indicatorTest=false"
+      ],
+      "display": {
+        "during": "展开可访问教学机构；不据门动画改变通断",
+        "final": "门开/关与真实触头位置分开显示"
+      },
+      "rejections": [
+        "不支持抽出式机构",
+        "工具未收管或有未完成手势"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "柜门条件、远方动作、钥匙和工具限制",
+            "characterRange": {
+              "start": 4926,
+              "endExclusive": 4943,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "teaching"
+        }
+      ],
+      "photoRegionIds": [],
+      "teachingAssumptions": [
+        "先展开教学柜门是交互约定，不宣称现场门联锁"
+      ],
+      "siteGaps": [
+        "现场关门操作能力及门联锁"
+      ]
+    },
+    {
+      "operationId": "mt32.cancel",
+      "title": "教学手势取消",
+      "appliesTo": "teaching-acb-drawout-basic / teaching-acb-drawout-loto；仅已配置能力适用，不证明9台实例均为MT32实机",
+      "commands": [
+        "CABINET_CONTROL:CANCEL",
+        "CABINET_CONTROL:CHARGE_CANCEL",
+        "CABINET_CONTROL:KEY_CANCEL",
+        "CABINET_CONTROL:RACK_ABORT"
+      ],
+      "fields": [
+        "pulled",
+        "pullProgress",
+        "strokes",
+        "keyStage",
+        "lockPrepared",
+        "racking"
+      ],
+      "preconditions": [
+        "按当前手势选择对应取消；RACK_ABORT仍受当前机构前置核验"
+      ],
+      "stateChanges": [
+        "CANCEL清pulled/pullProgress/strokes/keyStage/lockPrepared，不自动收管摇柄；CHARGE_CANCEL保留已完成strokes；KEY_CANCEL不改钥匙归属；RACK_ABORT不改已确认pos"
+      ],
+      "display": {
+        "during": "说明取消的是手势或准备，保留内核已提交动作",
+        "final": "不回滚触头、钥匙归属或挂牌事实"
+      },
+      "rejections": [
+        "RACK_ABORT不满足插入到位等条件时拒绝"
+      ],
+      "evidenceRefs": [
+        {
+          "documentId": "project-corrections",
+          "locator": {
+            "anchor": "180°/档",
+            "characterRange": {
+              "start": 4873,
+              "endExclusive": 4879,
+              "unit": "unicode-code-point",
+              "base": 0
+            },
+            "page": null
+          },
+          "status": "teaching"
+        }
+      ],
+      "photoRegionIds": [],
+      "teachingAssumptions": [
+        "取消、动画终止和工具生命周期属于教学软件机制"
+      ],
+      "siteGaps": []
+    }
+  ],
+  "fieldEvidence": [
+    {
+      "fieldId": "model",
+      "reference": {
+        "value": "Masterpact MT32 H1",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.nameplate",
+        "status": "photo-reference",
+        "conditions": "仅照片参考设备；不能逐台套用",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "tripUnit",
+      "reference": {
+        "value": "Micrologic 5.0 E",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.meter",
+        "status": "photo-reference",
+        "conditions": "仅照片参考设备；不含MicroLogic X",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "Ui",
+      "reference": {
+        "value": "1000 V",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.nameplate",
+        "status": "photo-reference",
+        "conditions": "额定绝缘电压，不等于工作电压",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "Uimp",
+      "reference": {
+        "value": "12 kV",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.nameplate",
+        "status": "photo-reference",
+        "conditions": "照片参考铭牌",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "Icu",
+      "reference": {
+        "value": "65 kA",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.nameplate",
+        "status": "photo-reference",
+        "conditions": "照片铭牌分别标示Ue 220/440 V~和480/690 V~；不外推其他电压条件",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "Ics",
+      "reference": {
+        "value": "100% Icu",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.nameplate",
+        "status": "photo-reference",
+        "conditions": "随同一铭牌Ue-Icu条件",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "Icw",
+      "reference": {
+        "value": "65 kA / 1 s",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.nameplate",
+        "status": "photo-reference",
+        "conditions": "照片铭牌时间条件不可省略",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "category",
+      "reference": {
+        "value": "B",
+        "sourceDocumentId": "site-photo",
+        "photoRegionId": "photo.nameplate",
+        "status": "photo-reference",
+        "conditions": "照片参考铭牌",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "reference-only",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "dimensions",
+      "reference": {
+        "value": null,
+        "sourceDocumentId": "mt32-txt",
+        "photoRegionId": "photo.nameplate",
+        "status": "unverified",
+        "conditions": "本地422×352×300 mm未分清固定/抽出式，不录作抽出式事实",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null,
+        "conditions": "需柜号对应照片/铭牌与安装方式；不得从reference自动推导已核"
+      },
+      "teaching": {
+        "status": "not-adopted",
+        "conditions": "现场未核不阻断倒闸教学；未知附件/参数使用显式虚拟配置"
+      }
+    },
+    {
+      "fieldId": "attachments-and-control",
+      "reference": {
+        "value": null,
+        "status": "unverified",
+        "conditions": "MN/MX/XF/MCH、IBPO、抽架、CE/CT/CD附件和控制电源接线无原厂或逐台现场证据",
+        "manufacturerDocumentNumber": null,
+        "revision": null,
+        "page": null
+      },
+      "site": {
+        "status": "pending-per-instance",
+        "value": null
+      },
+      "teaching": {
+        "status": "explicit-configuration",
+        "conditions": "只启用配置声明的能力；不得因型号默认全装；MCH再储能不等于自动重合闸"
+      }
+    }
+  ],
+  "fivePrevention": {
+    "version": "2026-11-04.wf-evidence.1",
+    "scope": "资料与覆盖基线；不作为运行时状态或已通过验证的规则结果。coverage描述本轮WF开发前低压基线；未来实现以独立测试/页面证据为准。",
+    "ruleIdNamespace": "FP1..FP5 identifiers are evidence IDs, not runtime reasonCodes",
+    "authority": "teaching-not-site-confirmed",
+    "sourceDocumentNumber": null,
+    "revision": null,
+    "page": null,
+    "virtualDeviceBoundaries": [
+      {
+        "class": "virtual-drawout-hv",
+        "identity": "虚拟高压手车教学柜",
+        "capabilities": [
+          "手车位置",
+          "地刀（仅配置装配）",
+          "独立隔室"
+        ],
+        "siteConfirmed": false
+      },
+      {
+        "class": "virtual-fixed-isolation",
+        "identity": "虚拟固定隔离教学柜",
+        "capabilities": [
+          "固定隔离设备",
+          "便携接地点",
+          "独立隔室"
+        ],
+        "excluded": [
+          "抽架"
+        ],
+        "siteConfirmed": false
+      },
+      {
+        "class": "virtual-ring-main",
+        "identity": "虚拟环网教学柜",
+        "capabilities": [
+          "按配置区分负荷开断/隔离",
+          "接地设备",
+          "多源反送"
+        ],
+        "siteConfirmed": false
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "FP1.READINESS",
+        "target": "FP1",
+        "deviceClasses": [
+          "低压抽出式ACB"
+        ],
+        "action": "合闸",
+        "coverage": "部分覆盖",
+        "implementation": "existing-lv-subrule",
+        "conditions": "储能/复位/位置条件；不等同对象核对和票据授权",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "mt32-md",
+            "locator": {
+              "anchor": "4.1 合闸就绪条件",
+              "characterRange": {
+                "start": 1663,
+                "endExclusive": 1673,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "local-text-conflicted"
+          }
+        ],
+        "ownerTasks": [
+          "WF-09"
+        ],
+        "siteGaps": [
+          "现场MN/MX/XF及就绪接点安装待核"
+        ]
+      },
+      {
+        "ruleId": "FP1.IDENTIFY",
+        "target": "FP1",
+        "deviceClasses": [
+          "启用严格授权的虚拟柜"
+        ],
+        "action": "核对铭牌→操作",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "核对绑定设备/工作对象，选柜与摄像机变化不能产生证据",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-09.1",
+              "characterRange": {
+                "start": 7721,
+                "endExclusive": 7728,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-09"
+        ],
+        "siteGaps": [
+          "真实扫码/编码方案未取得"
+        ]
+      },
+      {
+        "ruleId": "FP1.PERMIT",
+        "target": "FP1",
+        "deviceClasses": [
+          "启用授权的虚拟柜"
+        ],
+        "action": "签发/提交/撤销授权",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "票版本/步骤/角色/期限/依赖匹配；拒绝不消费许可",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "historic-switching",
+            "locator": {
+              "anchor": "严格执行工作票制度",
+              "characterRange": {
+                "start": 2714,
+                "endExclusive": 2723,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-09"
+        ],
+        "siteGaps": [
+          "现场票制、岗位和签审批次待核"
+        ]
+      },
+      {
+        "ruleId": "FP1.PROTECTION",
+        "target": "FP1",
+        "deviceClasses": [
+          "低压及虚拟保护设备"
+        ],
+        "action": "保护分闸",
+        "coverage": "部分覆盖",
+        "implementation": "existing-lv-subrule",
+        "conditions": "保护来源不可被学员票步骤或动画租约阻塞",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "保护需要分闸但没有学员操作票",
+              "characterRange": {
+                "start": 27842,
+                "endExclusive": 27856,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-07",
+          "WF-09"
+        ],
+        "siteGaps": [
+          "现场保护定值、控制回路未核"
+        ]
+      },
+      {
+        "ruleId": "FP2.ACB_RACK",
+        "target": "FP2",
+        "deviceClasses": [
+          "低压抽出式ACB"
+        ],
+        "action": "摇进/摇出",
+        "coverage": "完整覆盖（仅局部子规则）",
+        "implementation": "existing-lv-subrule",
+        "conditions": "已有触头OPEN前置；不证明高压手车/隔离全目标",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "mt32-detail",
+            "locator": {
+              "anchor": "3. 摇出（抽出）断路器",
+              "characterRange": {
+                "start": 1167,
+                "endExclusive": 1179,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "local-text-conflicted"
+          }
+        ],
+        "ownerTasks": [
+          "WF-10"
+        ],
+        "siteGaps": [
+          "抽架附件、钥匙方向和行程逐台待核"
+        ]
+      },
+      {
+        "ruleId": "FP2.FIXED",
+        "target": "FP2",
+        "deviceClasses": [
+          "原固定旋转开关"
+        ],
+        "action": "摇架/隔离",
+        "coverage": "不适用",
+        "implementation": "not-applicable",
+        "conditions": "旧固定开关无抽架；不可凭名称推导可隔离/可带负荷开断",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "固定开关不因名字含",
+              "characterRange": {
+                "start": 797,
+                "endExclusive": 806,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-03",
+          "WF-10"
+        ],
+        "siteGaps": [
+          "2AA5设备类型及隔离额定能力待核"
+        ]
+      },
+      {
+        "ruleId": "FP2.ISOLATOR",
+        "target": "FP2",
+        "deviceClasses": [
+          "虚拟固定隔离柜/环网柜"
+        ],
+        "action": "分合隔离设备",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "按能力区分隔离与负荷开断；主开关OPEN及相关路径约束",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-10.1",
+              "characterRange": {
+                "start": 8437,
+                "endExclusive": 8444,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-06",
+          "WF-10"
+        ],
+        "siteGaps": [
+          "联动顺序、额定能力及机构无厂家资料"
+        ]
+      },
+      {
+        "ruleId": "FP2.TRUCK",
+        "target": "FP2",
+        "deviceClasses": [
+          "虚拟手车柜"
+        ],
+        "action": "工作/试验/隔离位置移动",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "独立手车状态含中间位/未知；不能复用MT32身份",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-10.2",
+              "characterRange": {
+                "start": 8498,
+                "endExclusive": 8505,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-06",
+          "WF-10"
+        ],
+        "siteGaps": [
+          "位置接点和速度/行程均教学参数"
+        ]
+      },
+      {
+        "ruleId": "FP3.TEST",
+        "target": "FP3",
+        "deviceClasses": [
+          "有规定验电点的虚拟柜"
+        ],
+        "action": "工具检查/分相检测/结束检查",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "工具等级/点位覆盖/前后自检证据完整，灯灭不等于DEAD",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "historic-switching",
+            "locator": {
+              "anchor": "停电、验电、接地",
+              "characterRange": {
+                "start": 2782,
+                "endExclusive": 2790,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-11"
+        ],
+        "siteGaps": [
+          "工具型号、耐压等级、自检和点位现场未核"
+        ]
+      },
+      {
+        "ruleId": "FP3.TEST_INVALIDATE",
+        "target": "FP3",
+        "deviceClasses": [
+          "启用验电证据的虚拟区域"
+        ],
+        "action": "相关供电/隔离变化后再操作",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "证据按区域依赖和模拟时间失效；恢复表面状态不复活",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-11.2",
+              "characterRange": {
+                "start": 9188,
+                "endExclusive": 9195,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-11",
+          "WF-18"
+        ],
+        "siteGaps": [
+          "有效期为教学配置，非实机数值"
+        ]
+      },
+      {
+        "ruleId": "FP3.EARTH_SWITCH",
+        "target": "FP3",
+        "deviceClasses": [
+          "明确具备地刀的虚拟柜"
+        ],
+        "action": "合地刀",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "全部相关源不可达+可靠隔离+有效验电；UNKNOWN阻断",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-12.1",
+              "characterRange": {
+                "start": 9820,
+                "endExclusive": 9827,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-12"
+        ],
+        "siteGaps": [
+          "无MT32地刀证据；机械互锁、接地点均教学配置"
+        ]
+      },
+      {
+        "ruleId": "FP3.PORTABLE_EARTH",
+        "target": "FP3",
+        "deviceClasses": [
+          "有便携接地点的虚拟柜"
+        ],
+        "action": "接地端/各导体端连接",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "逐端记录工具/区域/工作归属；部分连接仍是危险事实",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-12.2",
+              "characterRange": {
+                "start": 9876,
+                "endExclusive": 9883,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-12"
+        ],
+        "siteGaps": [
+          "实物地线规格、连接顺序现场未核；本轮为教学协议"
+        ]
+      },
+      {
+        "ruleId": "FP3.LV_NOT_APPLICABLE",
+        "target": "FP3",
+        "deviceClasses": [
+          "原低压MT32柜"
+        ],
+        "action": "地刀操作",
+        "coverage": "不适用",
+        "implementation": "not-applicable",
+        "conditions": "未证明安装地刀，不为旧柜新增高压地刀或接地点",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "不能把高压地刀、手车和隔室关系直接套到低压MT32",
+              "characterRange": {
+                "start": 364,
+                "endExclusive": 389,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-01",
+          "WF-03"
+        ],
+        "siteGaps": [
+          "现场是否有另设接地设施继续待核"
+        ]
+      },
+      {
+        "ruleId": "FP4.NO_PARALLEL",
+        "target": "FP4",
+        "deviceClasses": [
+          "已有低压联络/发电系统"
+        ],
+        "action": "联络/进线合闸",
+        "coverage": "部分覆盖",
+        "implementation": "existing-lv-subrule",
+        "conditions": "现有防并列是防倒送局部；不能替代接地可达性判定",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "historic-switching",
+            "locator": {
+              "anchor": "做好防止电源倒送事故发生",
+              "characterRange": {
+                "start": 3221,
+                "endExclusive": 3233,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-05",
+          "WF-13"
+        ],
+        "siteGaps": [
+          "真实机械/电气互锁接线未核"
+        ]
+      },
+      {
+        "ruleId": "FP4.ATS_BBM",
+        "target": "FP4",
+        "deviceClasses": [
+          "教学ATS"
+        ],
+        "action": "电源切换",
+        "coverage": "完整覆盖（仅BBM子规则）",
+        "implementation": "existing-lv-subrule",
+        "conditions": "旧教学ATS原子先断后合；不证明实机延时或具备接地闭锁",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "historic-switching",
+            "locator": {
+              "anchor": "先断后通",
+              "characterRange": {
+                "start": 3174,
+                "endExclusive": 3178,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-08",
+          "WF-13"
+        ],
+        "siteGaps": [
+          "ASCO型号/真实切换时间未逐台核验"
+        ]
+      },
+      {
+        "ruleId": "FP4.ENERGIZE",
+        "target": "FP4",
+        "deviceClasses": [
+          "全部启用五防可控送电设备"
+        ],
+        "action": "合闸/母联/ATS/发电源投送",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "候选状态不得使任何相关接地处可达；含跨柜/反送",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-13.1",
+              "characterRange": {
+                "start": 10526,
+                "endExclusive": 10533,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-05",
+          "WF-08",
+          "WF-13"
+        ],
+        "siteGaps": [
+          "变压器耦合和多源关系必须显式教学配置"
+        ]
+      },
+      {
+        "ruleId": "FP4.MULTI_EARTH",
+        "target": "FP4",
+        "deviceClasses": [
+          "虚拟多接地点区域"
+        ],
+        "action": "撤地后送电",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "所有相关地线/地刀均清除；无关隔离区域不一刀切封锁",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "两组地线仅拆一组",
+              "characterRange": {
+                "start": 27598,
+                "endExclusive": 27606,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-13"
+        ],
+        "siteGaps": [
+          "所有现场接地点库存未取得"
+        ]
+      },
+      {
+        "ruleId": "FP4.EXTERNAL_ARRIVAL",
+        "target": "FP4",
+        "deviceClasses": [
+          "外部电源可影响区域"
+        ],
+        "action": "上级来电/故障恢复",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "真实外部事实记录并暴露危险，不能用拒绝命令抹去来电",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "接地期间外部上级恢复来电",
+              "characterRange": {
+                "start": 27642,
+                "endExclusive": 27654,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-08",
+          "WF-16"
+        ],
+        "siteGaps": [
+          "无真实硬件断路/通信控制能力"
+        ]
+      },
+      {
+        "ruleId": "FP5.COMPARTMENT",
+        "target": "FP5",
+        "deviceClasses": [
+          "有独立隔室的虚拟高压柜"
+        ],
+        "action": "开隔室门/进入",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "按门关联区域判定；进线带电与下游无电分别计算",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-14.1",
+              "characterRange": {
+                "start": 11247,
+                "endExclusive": 11254,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-14"
+        ],
+        "siteGaps": [
+          "隔板、防护等级、可接近边界现场未核"
+        ]
+      },
+      {
+        "ruleId": "FP5.OCCUPANCY",
+        "target": "FP5",
+        "deviceClasses": [
+          "虚拟隔室作业区域"
+        ],
+        "action": "有人/门开时送电",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "门及人员状态依配置阻断相关可控送电；外来电仍为危险事实",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-14.2",
+              "characterRange": {
+                "start": 11305,
+                "endExclusive": 11312,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-14",
+          "WF-16"
+        ],
+        "siteGaps": [
+          "门联锁与人员检测装置均未证明安装"
+        ]
+      },
+      {
+        "ruleId": "FP5.ORDINARY_DOOR",
+        "target": "FP5",
+        "deviceClasses": [
+          "旧低压教学柜门"
+        ],
+        "action": "普通门开关",
+        "coverage": "不适用",
+        "implementation": "not-applicable",
+        "conditions": "普通教学柜门不是隔室安全许可；不得显示已安全进入带电间隔",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "普通门/隔室门",
+              "characterRange": {
+                "start": 26341,
+                "endExclusive": 26348,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-14",
+          "WF-24",
+          "WF-31"
+        ],
+        "siteGaps": [
+          "旧柜门无隔室/门联锁现场证据"
+        ]
+      },
+      {
+        "ruleId": "FP1.KEY",
+        "target": "FP1",
+        "deviceClasses": [
+          "配置有钥匙关系的低压柜"
+        ],
+        "action": "取/插钥匙及合闸",
+        "coverage": "部分覆盖",
+        "implementation": "existing-lv-subrule",
+        "conditions": "已有唯一位置及配置block/warn；钥匙不等于人员操作授权",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "mt32-md",
+            "locator": {
+              "anchor": "7.2 机械 / 钥匙联锁",
+              "characterRange": {
+                "start": 2739,
+                "endExclusive": 2752,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "local-text-conflicted"
+          }
+        ],
+        "ownerTasks": [
+          "WF-15"
+        ],
+        "siteGaps": [
+          "钥匙编码/跨柜交换箱及强制联锁安装未核"
+        ]
+      },
+      {
+        "ruleId": "FP1.KEY_EXCHANGE",
+        "target": "FP1",
+        "deviceClasses": [
+          "显式交换关系的虚拟柜"
+        ],
+        "action": "交换/捕获/释放钥匙",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "跨柜唯一库存，动作中断和恢复不可复制钥匙",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "WF-15.1",
+              "characterRange": {
+                "start": 11955,
+                "endExclusive": 11962,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-15",
+          "WF-18"
+        ],
+        "siteGaps": [
+          "所有交换方案和钥匙行程仅教学"
+        ]
+      },
+      {
+        "ruleId": "FP1.LOTO",
+        "target": "FP1",
+        "deviceClasses": [
+          "已有挂牌能力低压柜/虚拟工作区"
+        ],
+        "action": "挂牌/摘牌/合闸",
+        "coverage": "部分覆盖",
+        "implementation": "existing-lv-subrule",
+        "conditions": "已有合闸及摇进闭锁；多工作归属/他人锁权限需扩展验证",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "mt32-detail",
+            "locator": {
+              "anchor": "4. 安全措施",
+              "characterRange": {
+                "start": 1352,
+                "endExclusive": 1359,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "local-text-conflicted"
+          }
+        ],
+        "ownerTasks": [
+          "WF-09",
+          "WF-15"
+        ],
+        "siteGaps": [
+          "照片挂牌不能证明挂锁构造和解锁权限"
+        ]
+      },
+      {
+        "ruleId": "FP3.UNKNOWN",
+        "target": "FP3",
+        "deviceClasses": [
+          "虚拟位置/验电传感器"
+        ],
+        "action": "接地/进入/送电前诊断",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "物理事实、辅助接点和观察证据分开；未知不回落安全",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "三种事实分开",
+              "characterRange": {
+                "start": 656,
+                "endExclusive": 662,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-02",
+          "WF-16"
+        ],
+        "siteGaps": [
+          "传感器种类/常开常闭接线未核"
+        ]
+      },
+      {
+        "ruleId": "FP4.ALL_SOURCES",
+        "target": "FP4",
+        "deviceClasses": [
+          "多源虚拟区域"
+        ],
+        "action": "安全路径查询",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "查询全部相关源，不能复用只选首个供电源的显示字段",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "市电断，母联或发电机仍能反送",
+              "characterRange": {
+                "start": 27402,
+                "endExclusive": 27416,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-05",
+          "WF-25"
+        ],
+        "siteGaps": [
+          "无精确潮流/短路计算承诺"
+        ]
+      },
+      {
+        "ruleId": "FP1.ATOMIC",
+        "target": "FP1",
+        "deviceClasses": [
+          "全部五防正式入口"
+        ],
+        "action": "预检/实际提交/拒绝",
+        "coverage": "缺失",
+        "implementation": "planned-not-verified",
+        "conditions": "实际提交重新校验；拒绝不改领域/工具/授权，审计允许记录",
+        "authority": "teaching-not-site-confirmed",
+        "siteConfirmed": false,
+        "evidenceRefs": [
+          {
+            "documentId": "wf-plan",
+            "locator": {
+              "anchor": "拒绝语义",
+              "characterRange": {
+                "start": 602,
+                "endExclusive": 606,
+                "unit": "unicode-code-point",
+                "base": 0
+              },
+              "page": null
+            },
+            "status": "teaching"
+          }
+        ],
+        "ownerTasks": [
+          "WF-07",
+          "WF-17"
+        ],
+        "siteGaps": [
+          "不代表现场控制系统或防误认证"
+        ]
+      }
+    ],
+    "notAdopted": [
+      {
+        "documentId": "switching-safety",
+        "anchor": "唯一有效操作依据",
+        "reason": "未签审二次文本，不能取代现场有效规程/操作票。"
+      },
+      {
+        "documentId": "switching-safety",
+        "anchor": "以本手册为准",
+        "reason": "与现场规程冲突时优先本手册的声明不采纳。"
+      },
+      {
+        "documentId": "switching-safety",
+        "anchor": "双确认",
+        "reason": "零表计/灯灭仅观察，不生成正式验电合格证据；未确认失压禁止合闸仅限相关倒换教学上下文，不能泛化阻断所有合闸或保护分闸。"
+      },
+      {
+        "documentId": "historic-switching",
+        "anchor": "2AA5",
+        "reason": "文字要求摇架与当前固定开关教学能力冲突，不采纳为固定开关抽架依据。"
+      },
+      {
+        "documentId": "mt32-md",
+        "anchor": "MicroLogic X",
+        "reason": "混用其他系列能力，不证明MT32已装MicroLogic X或高压联锁。"
+      }
+    ]
+  }
+}

@@ -1,51 +1,22 @@
+import { isEditingTarget, movementInputAllowed, createMovementKeys, clearMovementKeys } from '../../hooks/navigationInput';
+import { getSimBridge } from '../../bridge';
 /**
  * 第一人称视角控制器
  * 从鸟瞰视角切换到 FPS 模式，用于柜内操作
  */
 
-import React, { useRef, useEffect, useCallback, useState, Component } from 'react';
-import type { ErrorInfo } from 'react';
+import { CABINET_FOCUS, type CabinetFocus } from '../../config/cabinetMotion';
+import { useRef, useEffect, useCallback, useState } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
-import { PointerLockControls } from '@react-three/drei';
-import type { PointerLockControls as PointerLockControlsImpl } from 'three-stdlib';
+import { PointerLockControls as PointerLockControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import { Gamepad2 } from 'lucide-react';
 
-// Error Boundary for PointerLockControls - 处理 drei 的 Gamepad API 兼容性问题
-interface ControlsErrorBoundaryState {
-    hasError: boolean;
-}
-
-class ControlsErrorBoundary extends Component<{ children: React.ReactNode }, ControlsErrorBoundaryState> {
-    state: ControlsErrorBoundaryState = { hasError: false };
-
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    static getDerivedStateFromError(_error: unknown): ControlsErrorBoundaryState {
-        return { hasError: true };
-    }
-
-    componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-        void errorInfo;
-        // 静默处理 Gamepad API 相关错误
-        if (error.message?.includes('connected') || error.message?.includes('getGamepads')) {
-            console.debug('[ControlsErrorBoundary] Caught Gamepad API error, continuing without gamepad support');
-        } else {
-            console.warn('[ControlsErrorBoundary] Caught unexpected error:', error.message);
-        }
-    }
-
-    render() {
-        if (this.state.hasError) {
-            // 出错时返回 null，场景继续运行但没有 PointerLock 功能
-            return null;
-        }
-        return this.props.children;
-    }
-}
-
-
 export interface FirstPersonControllerProps {
     enabled: boolean;
+    focusPart?: CabinetFocus;
+    /** 示范镜头按子动作取景时覆盖 focusPart 的默认点位；仍是教学镜头，不改设备状态。 */
+    focusOverride?: { point: [number, number, number]; distance: number; side?: number } | null;
     targetPosition: [number, number, number];
     targetRotationY?: number; // 柜体朝向（弧度），用于计算相机朝向
     onEnter?: () => void;
@@ -53,16 +24,10 @@ export interface FirstPersonControllerProps {
     onTogglePanel?: () => void;
 }
 
-// 键盘状态
-const keyState = {
-    forward: false,
-    backward: false,
-    left: false,
-    right: false,
-};
-
 export function FirstPersonController({
     enabled,
+    focusPart = 'whole',
+    focusOverride = null,
     targetPosition,
     targetRotationY = 0,
     onEnter,
@@ -70,141 +35,48 @@ export function FirstPersonController({
     onTogglePanel,
 }: FirstPersonControllerProps) {
     const { camera } = useThree();
+    const keyState = useRef(createMovementKeys()).current;
     const controlsRef = useRef<PointerLockControlsImpl | null>(null);
     const [isLocked, setIsLocked] = useState(false);
-    const [isMouseUnlocked, setIsMouseUnlocked] = useState(false); // 鼠标解锁但仍在第一人称
     const [isTransitioning, setIsTransitioning] = useState(false);
     const transitionProgress = useRef(0);
     const startPosition = useRef(new THREE.Vector3());
     const startRotation = useRef(new THREE.Euler());
 
-    // 目标位置：柜体前方 1.5m，高度 1.6m（人眼高度）
-    // 根据柜体朝向计算偏移（而不是固定 z+1.5）
-    const forwardX = Math.sin(targetRotationY);
-    const forwardZ = Math.cos(targetRotationY);
-    const cameraDistance = 1.5; // 相机到柜体的距离
-
-    const fpPosition = new THREE.Vector3(
-        targetPosition[0] + forwardX * cameraDistance,
-        1.6,
-        targetPosition[2] + forwardZ * cameraDistance
+    const focus = focusOverride ?? CABINET_FOCUS[focusPart];
+    const forwardX = Math.sin(targetRotationY), forwardZ = Math.cos(targetRotationY);
+    const target = new THREE.Vector3(
+        targetPosition[0] + focus.point[0] * Math.cos(targetRotationY) + focus.point[2] * forwardX,
+        focus.point[1],
+        targetPosition[2] - focus.point[0] * forwardX + focus.point[2] * forwardZ,
     );
-    const fpLookAt = new THREE.Vector3(
-        targetPosition[0],
-        1.2,
-        targetPosition[2]
-    );
+    const fpPosition = target.clone().add(new THREE.Vector3(forwardX * focus.distance + Math.cos(targetRotationY) * (focus.side ?? 0), focusPart === 'whole' ? .35 : 0, forwardZ * focus.distance - forwardX * (focus.side ?? 0)));
+    const fpLookAt = target;
 
-    // 手动 Raycasting：PointerLock 模式下点击使用屏幕中心坐标
-    const raycaster = useRef(new THREE.Raycaster());
-    const centerPointer = useRef(new THREE.Vector2(0, 0)); // 屏幕中心 (0, 0)
-    const { scene, gl } = useThree();
-
-    // 准星命中状态
-    const [, setCrosshairHit] = useState(false);
-
-    // 手动 raycast 转发事件（click + pointer events）
-    useEffect(() => {
-        if (!isLocked && !isMouseUnlocked) return;
-
-        // 辅助：查找命中对象的 R3F handlers
-        const findHandler = (eventName: string) => {
-            raycaster.current.setFromCamera(centerPointer.current, camera);
-            const intersects = raycaster.current.intersectObjects(scene.children, true);
-            for (const intersect of intersects) {
-                let obj: THREE.Object3D | null = intersect.object;
-                while (obj) {
-                    const r3fHandlers = (obj as unknown as { __r3f?: { handlers?: Record<string, ((e: unknown) => void) | undefined> } }).__r3f?.handlers;
-                    if (r3fHandlers?.[eventName]) {
-                        return { handler: r3fHandlers[eventName], intersect, obj };
-                    }
-                    obj = obj.parent;
-                }
-            }
-            return null;
-        };
-
-        // 创建模拟事件
-        const createFakeEvent = (event: MouseEvent | PointerEvent, intersect: THREE.Intersection, obj: THREE.Object3D) => ({
-            ...event,
-            eventObject: obj,
-            object: intersect.object,
-            distance: intersect.distance,
-            point: intersect.point,
-            face: intersect.face,
-            uv: intersect.uv,
-            stopPropagation: () => { },
-        });
-
-        const handleClick = (event: MouseEvent) => {
-            if (event.button !== 0) return;
-            const result = findHandler('onClick');
-            if (result) {
-                result.handler(createFakeEvent(event, result.intersect, result.obj));
-            }
-        };
-
-        const handlePointerDown = (event: PointerEvent) => {
-            const result = findHandler('onPointerDown');
-            if (result) {
-                result.handler(createFakeEvent(event, result.intersect, result.obj));
-            }
-        };
-
-        const handlePointerMove = (event: PointerEvent) => {
-            raycaster.current.setFromCamera(centerPointer.current, camera);
-            const intersects = raycaster.current.intersectObjects(scene.children, true);
-            const hasInteractive = intersects.some(intersect => {
-                let obj: THREE.Object3D | null = intersect.object;
-                while (obj) {
-                    const r3fHandlers = (obj as unknown as { __r3f?: { handlers?: { onClick?: unknown; onPointerDown?: unknown } } }).__r3f?.handlers;
-                    if (r3fHandlers?.onClick || r3fHandlers?.onPointerDown) return true;
-                    obj = obj.parent;
-                }
-                return false;
-            });
-            setCrosshairHit(hasInteractive);
-
-            const result = findHandler('onPointerMove');
-            if (result) {
-                result.handler(createFakeEvent(event, result.intersect, result.obj));
-            }
-        };
-
-        const handlePointerUp = (event: PointerEvent) => {
-            const result = findHandler('onPointerUp');
-            if (result) {
-                result.handler(createFakeEvent(event, result.intersect, result.obj));
-            }
-        };
-
-        const canvas = gl.domElement;
-        canvas.addEventListener('click', handleClick);
-        canvas.addEventListener('pointerdown', handlePointerDown);
-        canvas.addEventListener('pointermove', handlePointerMove);
-        canvas.addEventListener('pointerup', handlePointerUp);
-
-        return () => {
-            canvas.removeEventListener('click', handleClick);
-            canvas.removeEventListener('pointerdown', handlePointerDown);
-            canvas.removeEventListener('pointermove', handlePointerMove);
-            canvas.removeEventListener('pointerup', handlePointerUp);
-        };
-    }, [isLocked, isMouseUnlocked, camera, scene, gl]);
+    const { gl } = useThree();
+    const entered = useRef('');
+    const poseKey = `${focusPart}:${focus.point.join(',')}:${focus.distance}:${focus.side ?? 0}:${targetPosition.join(',')}:${targetRotationY}`;
 
     // 进入第一人称模式 - 摄像机飞行动画
     useEffect(() => {
-        if (enabled && !isLocked && !isTransitioning) {
+        if (!enabled) { entered.current = ''; clearMovementKeys(keyState); controlsRef.current?.unlock(); return; }
+        if (entered.current !== poseKey) {
+            entered.current = poseKey;
+            controlsRef.current?.unlock();
             // 记录起始位置
             startPosition.current.copy(camera.position);
             startRotation.current.copy(camera.rotation);
             setIsTransitioning(true);
             transitionProgress.current = 0;
         }
-    }, [enabled, camera, isLocked, isTransitioning]);
+    }, [enabled, camera, poseKey, keyState]);
 
     // 摄像机过渡动画
     useFrame((_, delta) => {
+        const paused = getSimBridge().isPaused();
+        const editing = isEditingTarget(document.activeElement);
+        if (!movementInputAllowed({ enabled, paused, locked: isLocked, editing })) clearMovementKeys(keyState);
+        if (!enabled || paused) return;
         if (isTransitioning) {
             transitionProgress.current += delta * 1.5; // 约0.67秒完成
             const t = Math.min(transitionProgress.current, 1);
@@ -223,13 +95,13 @@ export function FirstPersonController({
 
             if (t >= 1) {
                 setIsTransitioning(false);
-                // 锁定指针
-                controlsRef.current?.lock();
+                // 默认保持鼠标可用，环顾由显式按钮启用
+
             }
         }
 
         // WASD 移动 (仅在锁定状态)
-        if (isLocked) {
+        if (movementInputAllowed({ enabled, paused, locked: isLocked, editing })) {
             const moveSpeed = 3 * delta;
             const direction = new THREE.Vector3();
             camera.getWorldDirection(direction);
@@ -252,19 +124,22 @@ export function FirstPersonController({
     // 键盘事件处理
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.code === 'Escape' && enabled && !e.repeat) {
+                getSimBridge().interruptPendingActions(); clearMovementKeys(keyState);
+                if(document.pointerLockElement===gl.domElement)document.exitPointerLock();
+                if (e.shiftKey) onExit?.();
+                return; // Native Esc may still close a select or release pointer lock.
+            }
+            if (!enabled || getSimBridge().isPaused() || isEditingTarget(e.target)) { clearMovementKeys(keyState); return; }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.repeat && (e.code === 'KeyF' || e.code === 'Escape')) return;
+            if (!isLocked && ['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) return;
             switch (e.code) {
                 case 'KeyW': keyState.forward = true; break;
                 case 'KeyS': keyState.backward = true; break;
                 case 'KeyA': keyState.left = true; break;
                 case 'KeyD': keyState.right = true; break;
                 case 'KeyF': onTogglePanel?.(); break; // F 键切换面板
-                case 'Escape':
-                    if (e.shiftKey) {
-                        // Shift+ESC 真正退出第一人称
-                        onExit?.();
-                    }
-                    // 普通 ESC 由 PointerLockControls 处理解锁
-                    break;
             }
         };
         const handleKeyUp = (e: KeyboardEvent) => {
@@ -276,54 +151,52 @@ export function FirstPersonController({
             }
         };
 
+        const clearKeys = () => { clearMovementKeys(keyState); };
+        const leave = () => { clearKeys(); controlsRef.current?.unlock(); };
+        const focus = (event: FocusEvent) => { if (isEditingTarget(event.target)) clearKeys(); };
+        const visibility = () => { if (document.hidden) leave(); };
+        window.addEventListener('focusin', focus);
+        document.addEventListener('visibilitychange', visibility);
+        window.addEventListener('blur', leave);
         window.addEventListener('keydown', handleKeyDown);
         window.addEventListener('keyup', handleKeyUp);
         return () => {
+            clearKeys(); window.removeEventListener('blur', leave);
+            window.removeEventListener('focusin', focus); document.removeEventListener('visibilitychange', visibility);
             window.removeEventListener('keydown', handleKeyDown);
             window.removeEventListener('keyup', handleKeyUp);
         };
-    }, [onTogglePanel, onExit]);
+    }, [onTogglePanel, onExit, enabled, isLocked, keyState, gl]);
 
     // PointerLock 事件处理
     const handleLock = useCallback(() => {
+        if (!enabled || getSimBridge().isPaused()) { controlsRef.current?.unlock(); return; }
+        clearMovementKeys(keyState);
         setIsLocked(true);
-        setIsMouseUnlocked(false);
+
         onEnter?.();
-    }, [onEnter]);
+    }, [onEnter, enabled, keyState]);
 
     const handleUnlock = useCallback(() => {
+        clearMovementKeys(keyState);
         setIsLocked(false);
-        setIsMouseUnlocked(true); // ESC 只解锁鼠标，不退出第一人称
+
         // onExit 由 Shift+ESC 触发
-    }, []);
+    }, [keyState]);
 
-    // 点击画布重新锁定鼠标
-    const handleCanvasClick = useCallback(() => {
-        if (isMouseUnlocked && !isLocked) {
-            controlsRef.current?.lock();
-        }
-    }, [isMouseUnlocked, isLocked]);
-
-    // 监听画布点击以重新锁定
     useEffect(() => {
-        if (!isMouseUnlocked) return;
-        const canvas = gl.domElement;
-        const handler = () => handleCanvasClick();
-        canvas.addEventListener('click', handler);
-        return () => canvas.removeEventListener('click', handler);
-    }, [isMouseUnlocked, gl, handleCanvasClick]);
-
-    if (!enabled) return null;
-
-    return (
-        <ControlsErrorBoundary>
-            <PointerLockControls
-                ref={controlsRef}
-                onLock={handleLock}
-                onUnlock={handleUnlock}
-            />
-        </ControlsErrorBoundary>
-    );
+        const controls = new PointerLockControlsImpl(camera, gl.domElement);
+        controlsRef.current = controls;
+        controls.addEventListener('lock', handleLock);
+        controls.addEventListener('unlock', handleUnlock);
+        return () => {
+            controls.removeEventListener('lock', handleLock);
+            controls.removeEventListener('unlock', handleUnlock);
+            controls.unlock(); controls.dispose(); controlsRef.current = null;
+            clearMovementKeys(keyState);
+        };
+    }, [camera, gl, handleLock, handleUnlock, keyState]);
+    return null;
 }
 
 // 退出提示 UI
@@ -332,8 +205,8 @@ export function FirstPersonExitHint({ visible }: { visible: boolean }) {
 
     return (
         <div style={{
-            position: 'fixed',
-            top: '16px',
+            position: 'absolute',
+            top: '12px',
             left: '50%',
             transform: 'translateX(-50%)',
             background: 'rgba(0, 0, 0, 0.8)',
@@ -354,7 +227,7 @@ export function FirstPersonExitHint({ visible }: { visible: boolean }) {
                 fontFamily: 'monospace',
             }}>Shift+ESC</span>
             <span>退出第一人称</span>
-            <span style={{ color: '#94a3b8', marginLeft: '8px' }}>（ESC仅解锁鼠标，点击画布重新锁定）</span>
+            <span style={{ color: '#94a3b8', marginLeft: '8px' }}>（ESC仅解锁鼠标，点击环顾按钮锁定）</span>
         </div>
     );
 }
@@ -365,7 +238,7 @@ export function FirstPersonControlsHint({ visible }: { visible: boolean }) {
 
     return (
         <div style={{
-            position: 'fixed',
+            position: 'absolute',
             bottom: '16px',
             left: '16px',
             background: 'rgba(0, 0, 0, 0.8)',
@@ -401,7 +274,7 @@ export function FirstPersonCrosshair({ visible }: { visible: boolean }) {
     if (!visible) return null;
     return (
         <div style={{
-            position: 'fixed',
+            position: 'absolute',
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',

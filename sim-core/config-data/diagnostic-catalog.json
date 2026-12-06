@@ -1,0 +1,6905 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "DX01",
+      "title": "DX01 区域失电范围调查",
+      "scenarioId": "DX01",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX02",
+      "title": "DX02 复电后的物业服务检查",
+      "scenarioId": "DX02",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": [
+        {
+          "id": "DX02_SERVICE_RECOVERY-normal",
+          "kind": "normal-control",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX02_SERVICE_RECOVERY-insufficient",
+          "kind": "insufficient-evidence",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX02_SERVICE_RECOVERY-fault",
+          "kind": "fault-candidate",
+          "status": "defined-not-runtime-selected"
+        }
+      ]
+    },
+    {
+      "id": "DX03",
+      "title": "DX03 正常未储能实操",
+      "scenarioId": "DX03",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "断路器操作条件检查",
+      "candidateCauses": [
+        "正常未储能",
+        "正常锁定",
+        "持续拒合故障"
+      ],
+      "observableEvidence": "开断、连接位置、储能与锁定",
+      "authorizedDisposition": "只解除已证实正常条件；故障交接",
+      "completionBoundary": "正常条件纠正后核对；持续异常保持隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "正常未储能条件恢复与新证据复核；其余复杂故障变体仍需独立验收。",
+      "variants": [
+        {
+          "id": "DX03-normal",
+          "kind": "normal-control",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX03-insufficient",
+          "kind": "insufficient-evidence",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX03-fault",
+          "kind": "fault-candidate",
+          "status": "defined-not-runtime-selected"
+        }
+      ]
+    },
+    {
+      "id": "DX04",
+      "title": "DX04 操作后未达到预期状态",
+      "scenarioId": "DX04",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "操作后未得到预期响应",
+      "candidateCauses": [
+        "控制失电",
+        "电机异常",
+        "正常未储能"
+      ],
+      "observableEvidence": "控制/储能状态与机构响应",
+      "authorizedDisposition": "手动储能仅在已授权条件；维修交接",
+      "completionBoundary": "授权维修后退出撤地复电，使用新证据复核DEVICE_READY",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学状态；尚须逐模式与浏览器验收。",
+      "variants": []
+    },
+    {
+      "id": "DX05",
+      "title": "DX05 保护动作后状态评估",
+      "scenarioId": "DX05",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": [
+        {
+          "id": "DX05_SAFE_HANDOFF-normal",
+          "kind": "normal-control",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF-insufficient",
+          "kind": "insufficient-evidence",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF-fault",
+          "kind": "fault-candidate",
+          "status": "defined-not-runtime-selected"
+        }
+      ]
+    },
+    {
+      "id": "DX06",
+      "title": "DX06 备用供电响应调查",
+      "scenarioId": "DX06",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX07",
+      "title": "DX07 位置与操作条件核对",
+      "scenarioId": "DX07",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX08",
+      "title": "DX08 检测条件与安全作业",
+      "scenarioId": "DX08",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "指示与工具状态核对",
+      "candidateCauses": [
+        "指示失效",
+        "工具失效",
+        "实际失电"
+      ],
+      "observableEvidence": "独立验电、工具前后自检、主回路状态",
+      "authorizedDisposition": "失败工具停用；按五防授权验电",
+      "completionBoundary": "正常工具前检、三相验电、后检、接地及撤地收妥与门锁闭；保持停电隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "已实现29步严格授权正常工具操作课及故障/漏相/过期公开输入对照；缺学员正式工具更换动作，SYSTEM故障清场不是学员维修，DG26故障根因维修闭环仍未验收。",
+      "variants": []
+    },
+    {
+      "id": "DX09",
+      "title": "DX09 设备停机与供电历史调查",
+      "scenarioId": "DX09",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_SENSITIVE",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX10",
+      "title": "DX10 持续电压异常调查",
+      "scenarioId": "DX10",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX10_DYNAMIC_LOW_SOURCE",
+          "kind": "low-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_HIGH_SOURCE",
+          "kind": "high-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX11",
+      "title": "DX11 三相读数差异调查",
+      "scenarioId": "DX11",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX11_DYNAMIC_OPEN_POLE",
+          "kind": "open-pole",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_UNBALANCED_LOAD",
+          "kind": "unbalanced-load",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX12",
+      "title": "DX12 相电压变化调查",
+      "scenarioId": "DX12",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX12_DYNAMIC_HIGH_NEUTRAL",
+          "kind": "high-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_OPEN_NEUTRAL",
+          "kind": "open-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX13",
+      "title": "DX13 运行温升调查",
+      "scenarioId": "DX13",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX13_DYNAMIC_OVERLOAD",
+          "kind": "overload",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_FAN_FAILED",
+          "kind": "fan-failed",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX14",
+      "title": "DX14 局部测温差异调查",
+      "scenarioId": "DX14",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX14_DYNAMIC_HIGH_RESISTANCE",
+          "kind": "high-resistance",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_BULK_HEATING",
+          "kind": "bulk-heating",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "CA01",
+      "title": "CA01 报告与安全边界工作单（A）",
+      "scenarioId": "CA01",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA02",
+      "title": "CA02 报告与安全边界工作单（A）",
+      "scenarioId": "CA02",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA03",
+      "title": "CA03 报告与安全边界工作单（A）",
+      "scenarioId": "CA03",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA04",
+      "title": "CA04 报告与安全边界工作单（A）",
+      "scenarioId": "CA04",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "DX04_AUTHORIZED",
+      "title": "DX04 操作后未达到预期状态 · 情境02",
+      "scenarioId": "DX04_AUTHORIZED",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "教学控制电源故障",
+      "candidateCauses": [
+        "控制失电",
+        "电机异常",
+        "正常未储能"
+      ],
+      "observableEvidence": "控制/储能状态与机构响应",
+      "authorizedDisposition": "手动储能仅在已授权条件；维修交接",
+      "completionBoundary": "授权维修后退出撤地复电，使用新证据复核DEVICE_READY",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "仅明确启用的虚拟教学柜；实机附件能力未核实。",
+      "variants": [
+        {
+          "id": "DX04-normal",
+          "kind": "normal-control",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX04-insufficient",
+          "kind": "insufficient-evidence",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX04-fault",
+          "kind": "fault-candidate",
+          "status": "defined-not-runtime-selected"
+        }
+      ]
+    },
+    {
+      "id": "DX02_SERVICE_RECOVERY",
+      "title": "DX02 复电后的物业服务检查 · 情境05",
+      "scenarioId": "DX02_SERVICE_RECOVERY",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": [
+        {
+          "id": "DX02_SERVICE_RECOVERY-normal",
+          "kind": "normal-control",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX02_SERVICE_RECOVERY-insufficient",
+          "kind": "insufficient-evidence",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX02_SERVICE_RECOVERY-fault",
+          "kind": "fault-candidate",
+          "status": "defined-not-runtime-selected"
+        }
+      ]
+    },
+    {
+      "id": "DX05_SAFE_HANDOFF",
+      "title": "DX05 保护动作后状态评估 · 情境03",
+      "scenarioId": "DX05_SAFE_HANDOFF",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": [
+        {
+          "id": "DX05_SAFE_HANDOFF-normal",
+          "kind": "normal-control",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF-insufficient",
+          "kind": "insufficient-evidence",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF-fault",
+          "kind": "fault-candidate",
+          "status": "defined-not-runtime-selected"
+        }
+      ]
+    },
+    {
+      "id": "DX03_RESET",
+      "title": "DX03 设备操作条件核对 · 情境05",
+      "scenarioId": "DX03_RESET",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "断路器操作条件检查",
+      "candidateCauses": [
+        "正常未储能",
+        "正常锁定",
+        "持续拒合故障"
+      ],
+      "observableEvidence": "开断、连接位置、储能与锁定",
+      "authorizedDisposition": "只解除已证实正常条件；故障交接",
+      "completionBoundary": "正常条件纠正后核对；持续异常保持隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "正常未储能条件恢复与新证据复核；其余复杂故障变体仍需独立验收。",
+      "variants": [
+        {
+          "id": "DX03-normal",
+          "kind": "normal-control",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX03-insufficient",
+          "kind": "insufficient-evidence",
+          "status": "defined-not-runtime-selected"
+        },
+        {
+          "id": "DX03-fault",
+          "kind": "fault-candidate",
+          "status": "defined-not-runtime-selected"
+        }
+      ]
+    },
+    {
+      "id": "DX04_MOTOR",
+      "title": "DX04 操作后未达到预期状态 · 情境05",
+      "scenarioId": "DX04_MOTOR",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "操作后未得到预期响应",
+      "candidateCauses": [
+        "控制失电",
+        "电机异常",
+        "正常未储能"
+      ],
+      "observableEvidence": "控制/储能状态与机构响应",
+      "authorizedDisposition": "手动储能仅在已授权条件；维修交接",
+      "completionBoundary": "授权维修后退出撤地复电，使用新证据复核DEVICE_READY",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学状态；尚须逐模式与浏览器验收。",
+      "variants": []
+    },
+    {
+      "id": "DX04_COMBINED",
+      "title": "DX04 操作后未达到预期状态 · 情境03",
+      "scenarioId": "DX04_COMBINED",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "操作后未得到预期响应",
+      "candidateCauses": [
+        "控制失电",
+        "电机异常",
+        "正常未储能"
+      ],
+      "observableEvidence": "控制/储能状态与机构响应",
+      "authorizedDisposition": "手动储能仅在已授权条件；维修交接",
+      "completionBoundary": "授权维修后退出撤地复电，使用新证据复核DEVICE_READY",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学状态；尚须逐模式与浏览器验收。",
+      "variants": []
+    },
+    {
+      "id": "DX05_TRANSIENT",
+      "title": "DX05 保护动作后状态评估 · 情境04",
+      "scenarioId": "DX05_TRANSIENT",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "操作后未得到预期响应",
+      "candidateCauses": [
+        "正常未储能",
+        "正常锁定",
+        "持续拒合故障"
+      ],
+      "observableEvidence": "开断、连接位置、储能与锁定",
+      "authorizedDisposition": "只解除已证实正常条件；故障交接",
+      "completionBoundary": "正常条件纠正后核对；持续异常保持隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学状态；尚须逐模式与浏览器验收。",
+      "variants": []
+    },
+    {
+      "id": "DX02_PUMP",
+      "title": "DX02 复电后的物业服务检查 · 情境04",
+      "scenarioId": "DX02_PUMP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX01_BOUNDARY_A",
+      "title": "DX01 区域失电范围调查 · 情境02",
+      "scenarioId": "DX01_BOUNDARY_A",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX01_BOUNDARY_B",
+      "title": "DX01 区域失电范围调查 · 情境03",
+      "scenarioId": "DX01_BOUNDARY_B",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX06_RESPONSE_A",
+      "title": "DX06 备用供电响应调查 · 情境05",
+      "scenarioId": "DX06_RESPONSE_A",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX06_RESPONSE_B",
+      "title": "DX06 备用供电响应调查 · 情境06",
+      "scenarioId": "DX06_RESPONSE_B",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX07_POSITION_A",
+      "title": "DX07 位置与操作条件核对 · 情境05",
+      "scenarioId": "DX07_POSITION_A",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX07_POSITION_B",
+      "title": "DX07 位置与操作条件核对 · 情境06",
+      "scenarioId": "DX07_POSITION_B",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX07_FEEDBACK_STOP",
+      "title": "DX07 位置与操作条件核对 · 情境02",
+      "scenarioId": "DX07_FEEDBACK_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX07_MECHANISM_STOP",
+      "title": "DX07 位置与操作条件核对 · 情境04",
+      "scenarioId": "DX07_MECHANISM_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX11_DYNAMIC_UNBALANCED_LOAD",
+      "title": "DX11 三相读数差异调查 · 情境05",
+      "scenarioId": "DX11_DYNAMIC_UNBALANCED_LOAD",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX11_DYNAMIC_OPEN_POLE",
+          "kind": "open-pole",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_UNBALANCED_LOAD",
+          "kind": "unbalanced-load",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX08_REPLACE_TOOL",
+      "title": "DX08 检测条件与安全作业 · 情境02",
+      "scenarioId": "DX08_REPLACE_TOOL",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "指示与工具状态核对",
+      "candidateCauses": [
+        "指示失效",
+        "工具失效",
+        "实际失电"
+      ],
+      "observableEvidence": "独立验电、工具前后自检、主回路状态",
+      "authorizedDisposition": "失败工具停用；按五防授权验电",
+      "completionBoundary": "正常工具前检、三相验电、后检、接地及撤地收妥与门锁闭；保持停电隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "已实现29步严格授权正常工具操作课及故障/漏相/过期公开输入对照；缺学员正式工具更换动作，SYSTEM故障清场不是学员维修，DG26故障根因维修闭环仍未验收。",
+      "variants": []
+    },
+    {
+      "id": "DX09_DYNAMIC_INSUFFICIENT",
+      "title": "DX09 设备停机与供电历史调查 · 情境02",
+      "scenarioId": "DX09_DYNAMIC_INSUFFICIENT",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_SENSITIVE",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX09_DYNAMIC_NORMAL",
+      "title": "DX09 设备停机与供电历史调查 · 情境05",
+      "scenarioId": "DX09_DYNAMIC_NORMAL",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_SENSITIVE",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX09_DYNAMIC_SENSITIVE",
+      "title": "DX09 设备停机与供电历史调查 · 情境06",
+      "scenarioId": "DX09_DYNAMIC_SENSITIVE",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_SENSITIVE",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX09_DYNAMIC_TOLERANT",
+      "title": "DX09 设备停机与供电历史调查 · 情境08",
+      "scenarioId": "DX09_DYNAMIC_TOLERANT",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_SENSITIVE",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_HIGH_SOURCE",
+      "title": "DX10 持续电压异常调查 · 情境02",
+      "scenarioId": "DX10_DYNAMIC_HIGH_SOURCE",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX10_DYNAMIC_LOW_SOURCE",
+          "kind": "low-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_HIGH_SOURCE",
+          "kind": "high-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_INSUFFICIENT",
+      "title": "DX10 持续电压异常调查 · 情境03",
+      "scenarioId": "DX10_DYNAMIC_INSUFFICIENT",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX10_DYNAMIC_LOW_SOURCE",
+          "kind": "low-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_HIGH_SOURCE",
+          "kind": "high-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_LOW_SOURCE",
+      "title": "DX10 持续电压异常调查 · 情境04",
+      "scenarioId": "DX10_DYNAMIC_LOW_SOURCE",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX10_DYNAMIC_LOW_SOURCE",
+          "kind": "low-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_HIGH_SOURCE",
+          "kind": "high-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_NORMAL",
+      "title": "DX10 持续电压异常调查 · 情境05",
+      "scenarioId": "DX10_DYNAMIC_NORMAL",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX10_DYNAMIC_LOW_SOURCE",
+          "kind": "low-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_HIGH_SOURCE",
+          "kind": "high-source",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX10_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX11_DYNAMIC_INSUFFICIENT",
+      "title": "DX11 三相读数差异调查 · 情境02",
+      "scenarioId": "DX11_DYNAMIC_INSUFFICIENT",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX11_DYNAMIC_OPEN_POLE",
+          "kind": "open-pole",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_UNBALANCED_LOAD",
+          "kind": "unbalanced-load",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX11_DYNAMIC_NORMAL",
+      "title": "DX11 三相读数差异调查 · 情境03",
+      "scenarioId": "DX11_DYNAMIC_NORMAL",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX11_DYNAMIC_OPEN_POLE",
+          "kind": "open-pole",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_UNBALANCED_LOAD",
+          "kind": "unbalanced-load",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX11_DYNAMIC_OPEN_POLE",
+      "title": "DX11 三相读数差异调查 · 情境04",
+      "scenarioId": "DX11_DYNAMIC_OPEN_POLE",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX11_DYNAMIC_OPEN_POLE",
+          "kind": "open-pole",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_UNBALANCED_LOAD",
+          "kind": "unbalanced-load",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX11_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX12_DYNAMIC_HIGH_NEUTRAL",
+      "title": "DX12 相电压变化调查 · 情境02",
+      "scenarioId": "DX12_DYNAMIC_HIGH_NEUTRAL",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX12_DYNAMIC_HIGH_NEUTRAL",
+          "kind": "high-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_OPEN_NEUTRAL",
+          "kind": "open-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX12_DYNAMIC_INSUFFICIENT",
+      "title": "DX12 相电压变化调查 · 情境03",
+      "scenarioId": "DX12_DYNAMIC_INSUFFICIENT",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX12_DYNAMIC_HIGH_NEUTRAL",
+          "kind": "high-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_OPEN_NEUTRAL",
+          "kind": "open-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX12_DYNAMIC_NORMAL",
+      "title": "DX12 相电压变化调查 · 情境04",
+      "scenarioId": "DX12_DYNAMIC_NORMAL",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX12_DYNAMIC_HIGH_NEUTRAL",
+          "kind": "high-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_OPEN_NEUTRAL",
+          "kind": "open-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX12_DYNAMIC_OPEN_NEUTRAL",
+      "title": "DX12 相电压变化调查 · 情境05",
+      "scenarioId": "DX12_DYNAMIC_OPEN_NEUTRAL",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX12_DYNAMIC_HIGH_NEUTRAL",
+          "kind": "high-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_OPEN_NEUTRAL",
+          "kind": "open-neutral",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX12_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX13_DYNAMIC_FAN_FAILED",
+      "title": "DX13 运行温升调查 · 情境02",
+      "scenarioId": "DX13_DYNAMIC_FAN_FAILED",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX13_DYNAMIC_OVERLOAD",
+          "kind": "overload",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_FAN_FAILED",
+          "kind": "fan-failed",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX13_DYNAMIC_INSUFFICIENT",
+      "title": "DX13 运行温升调查 · 情境03",
+      "scenarioId": "DX13_DYNAMIC_INSUFFICIENT",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX13_DYNAMIC_OVERLOAD",
+          "kind": "overload",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_FAN_FAILED",
+          "kind": "fan-failed",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX13_DYNAMIC_NORMAL",
+      "title": "DX13 运行温升调查 · 情境04",
+      "scenarioId": "DX13_DYNAMIC_NORMAL",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX13_DYNAMIC_OVERLOAD",
+          "kind": "overload",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_FAN_FAILED",
+          "kind": "fan-failed",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX13_DYNAMIC_OVERLOAD",
+      "title": "DX13 运行温升调查 · 情境05",
+      "scenarioId": "DX13_DYNAMIC_OVERLOAD",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX13_DYNAMIC_OVERLOAD",
+          "kind": "overload",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_FAN_FAILED",
+          "kind": "fan-failed",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX13_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX14_DYNAMIC_BULK_HEATING",
+      "title": "DX14 局部测温差异调查 · 情境02",
+      "scenarioId": "DX14_DYNAMIC_BULK_HEATING",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX14_DYNAMIC_HIGH_RESISTANCE",
+          "kind": "high-resistance",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_BULK_HEATING",
+          "kind": "bulk-heating",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX14_DYNAMIC_HIGH_RESISTANCE",
+      "title": "DX14 局部测温差异调查 · 情境03",
+      "scenarioId": "DX14_DYNAMIC_HIGH_RESISTANCE",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX14_DYNAMIC_HIGH_RESISTANCE",
+          "kind": "high-resistance",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_BULK_HEATING",
+          "kind": "bulk-heating",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX14_DYNAMIC_INSUFFICIENT",
+      "title": "DX14 局部测温差异调查 · 情境04",
+      "scenarioId": "DX14_DYNAMIC_INSUFFICIENT",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX14_DYNAMIC_HIGH_RESISTANCE",
+          "kind": "high-resistance",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_BULK_HEATING",
+          "kind": "bulk-heating",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX14_DYNAMIC_NORMAL",
+      "title": "DX14 局部测温差异调查 · 情境05",
+      "scenarioId": "DX14_DYNAMIC_NORMAL",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX14_DYNAMIC_HIGH_RESISTANCE",
+          "kind": "high-resistance",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_BULK_HEATING",
+          "kind": "bulk-heating",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX14_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "CA01_B",
+      "title": "CA01 报告与安全边界工作单（B）",
+      "scenarioId": "CA01_B",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA01_C",
+      "title": "CA01 报告与安全边界工作单（C）",
+      "scenarioId": "CA01_C",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA01_D",
+      "title": "CA01 报告与安全边界工作单（D）",
+      "scenarioId": "CA01_D",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA01_E",
+      "title": "CA01 报告与安全边界工作单（E）",
+      "scenarioId": "CA01_E",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA02_B",
+      "title": "CA02 报告与安全边界工作单（B）",
+      "scenarioId": "CA02_B",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA02_C",
+      "title": "CA02 报告与安全边界工作单（C）",
+      "scenarioId": "CA02_C",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA02_D",
+      "title": "CA02 报告与安全边界工作单（D）",
+      "scenarioId": "CA02_D",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA02_E",
+      "title": "CA02 报告与安全边界工作单（E）",
+      "scenarioId": "CA02_E",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA03_B",
+      "title": "CA03 报告与安全边界工作单（B）",
+      "scenarioId": "CA03_B",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA03_C",
+      "title": "CA03 报告与安全边界工作单（C）",
+      "scenarioId": "CA03_C",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA03_D",
+      "title": "CA03 报告与安全边界工作单（D）",
+      "scenarioId": "CA03_D",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA03_E",
+      "title": "CA03 报告与安全边界工作单（E）",
+      "scenarioId": "CA03_E",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA04_B",
+      "title": "CA04 报告与安全边界工作单（B）",
+      "scenarioId": "CA04_B",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA04_C",
+      "title": "CA04 报告与安全边界工作单（C）",
+      "scenarioId": "CA04_C",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA04_D",
+      "title": "CA04 报告与安全边界工作单（D）",
+      "scenarioId": "CA04_D",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "CA04_E",
+      "title": "CA04 报告与安全边界工作单（E）",
+      "scenarioId": "CA04_E",
+      "capabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "case-materials",
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "报告解读与实体安全终点分开验收。外部高压报告不对应一次仿真；仅用明确虚拟1AA0手车柜练习安全停止/专业接收，未证明隔室无电，禁止进入。阅读或勾选风险控制不执行隔离。",
+      "variants": []
+    },
+    {
+      "id": "DX03_TAG_STOP",
+      "title": "DX03 设备操作条件核对 · 情境06",
+      "scenarioId": "DX03_TAG_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX03_KEY_STOP",
+      "title": "DX03 设备操作条件核对 · 情境04",
+      "scenarioId": "DX03_KEY_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX05_INDICATION_STOP",
+      "title": "DX05 保护动作后状态评估 · 情境02",
+      "scenarioId": "DX05_INDICATION_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX01_BRANCH_STOP",
+      "title": "DX01 区域失电范围调查 · 情境04",
+      "scenarioId": "DX01_BRANCH_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "教学状态闭环；不作为现场许可或设备实测证明。",
+      "variants": []
+    },
+    {
+      "id": "DX09_DYNAMIC_LONG_SAG",
+      "title": "DX09 设备停机与供电历史调查 · 情境04",
+      "scenarioId": "DX09_DYNAMIC_LONG_SAG",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_LONG_SAG",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX09_DYNAMIC_LOCAL_DEVICE",
+      "title": "DX09 设备停机与供电历史调查 · 情境03",
+      "scenarioId": "DX09_DYNAMIC_LOCAL_DEVICE",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_SENSITIVE",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_LOCAL_DEVICE",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX09_DYNAMIC_SHORT_INTERRUPTION",
+      "title": "DX09 设备停机与供电历史调查 · 情境07",
+      "scenarioId": "DX09_DYNAMIC_SHORT_INTERRUPTION",
+      "capabilities": [
+        "voltage-history"
+      ],
+      "requiredCapabilities": [
+        "voltage-history"
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "variants": [
+        {
+          "id": "DX09_DYNAMIC_SHORT_INTERRUPTION",
+          "kind": "sensitive",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_TOLERANT",
+          "kind": "tolerant",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_NORMAL",
+          "kind": "normal",
+          "status": "runtime-scene"
+        },
+        {
+          "id": "DX09_DYNAMIC_INSUFFICIENT",
+          "kind": "insufficient",
+          "status": "runtime-scene"
+        }
+      ]
+    },
+    {
+      "id": "DX03_KEY_ACTUAL",
+      "title": "DX03 设备操作条件核对 · 情境02",
+      "scenarioId": "DX03_KEY_ACTUAL",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "断路器操作条件检查",
+      "candidateCauses": [
+        "正常未储能",
+        "正常锁定",
+        "持续拒合故障"
+      ],
+      "observableEvidence": "开断、连接位置、储能与锁定",
+      "authorizedDisposition": "只解除已证实正常条件；故障交接",
+      "completionBoundary": "正常条件纠正后核对；持续异常保持隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学操作前提；正常闭锁不是附件损坏，不清任何故障。合法纠正已证实的前提后，使用新证据与当前真实准备合闸条件复核，不强制解锁、不试送电。",
+      "variants": []
+    },
+    {
+      "id": "DX03_KEY_RELEASE",
+      "title": "DX03 设备操作条件核对 · 情境03",
+      "scenarioId": "DX03_KEY_RELEASE",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "断路器操作条件检查",
+      "candidateCauses": [
+        "正常未储能",
+        "正常锁定",
+        "持续拒合故障"
+      ],
+      "observableEvidence": "开断、连接位置、储能与锁定",
+      "authorizedDisposition": "只解除已证实正常条件；故障交接",
+      "completionBoundary": "正常条件纠正后核对；持续异常保持隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学操作前提；正常闭锁不是附件损坏，不清任何故障。合法纠正已证实的前提后，使用新证据与当前真实准备合闸条件复核，不强制解锁、不试送电。",
+      "variants": []
+    },
+    {
+      "id": "DX04_MODE_LOCAL",
+      "title": "DX04 操作后未达到预期状态 · 情境04",
+      "scenarioId": "DX04_MODE_LOCAL",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "断路器操作条件检查",
+      "candidateCauses": [
+        "正常未储能",
+        "正常锁定",
+        "持续拒合故障"
+      ],
+      "observableEvidence": "开断、连接位置、储能与锁定",
+      "authorizedDisposition": "只解除已证实正常条件；故障交接",
+      "completionBoundary": "正常条件纠正后核对；持续异常保持隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学操作前提；正常闭锁不是附件损坏，不清任何故障。合法纠正已证实的前提后，使用新证据与当前真实准备合闸条件复核，不强制解锁、不试送电。",
+      "variants": []
+    },
+    {
+      "id": "DX02_DELAY_ONLY",
+      "title": "DX02 复电后的物业服务检查 · 情境03",
+      "scenarioId": "DX02_DELAY_ONLY",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学服务/显示边界；状态直接来自既有供电、服务恢复和面板机构，不是现场测试或硬件故障确诊。",
+      "variants": []
+    },
+    {
+      "id": "DX02_BRANCH_OPEN",
+      "title": "DX02 复电后的物业服务检查 · 情境02",
+      "scenarioId": "DX02_BRANCH_OPEN",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学服务/显示边界；状态直接来自既有供电、服务恢复和面板机构，不是现场测试或硬件故障确诊。",
+      "variants": []
+    },
+    {
+      "id": "DX01_DISPLAY_ONLY",
+      "title": "DX01 区域失电范围调查 · 情境05",
+      "scenarioId": "DX01_DISPLAY_ONLY",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟教学服务/显示边界；状态直接来自既有供电、服务恢复和面板机构，不是现场测试或硬件故障确诊。",
+      "variants": []
+    },
+    {
+      "id": "DX06_ATS_RESTORE",
+      "title": "DX06 备用供电响应调查 · 情境02",
+      "scenarioId": "DX06_ATS_RESTORE",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟发电机时序/ATS路径与原始服务事实；不推定现场参数。不把running当ready，不通过解除联锁强送电。安全停止只说明独立虚拟工作单的门锁/人员/工具终态，未证明ATS或发电机范围无电。",
+      "variants": []
+    },
+    {
+      "id": "DX06_NORMAL_WAIT",
+      "title": "DX06 备用供电响应调查 · 情境04",
+      "scenarioId": "DX06_NORMAL_WAIT",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "复电后服务未恢复",
+      "candidateCauses": [
+        "供电未恢复",
+        "待确认或待重启",
+        "启动延时"
+      ],
+      "observableEvidence": "母线带电、服务powerAvailable/running",
+      "authorizedDisposition": "确认服务恢复条件、授权重启",
+      "completionBoundary": "服务确认/重启后新证据证明SERVICE_RESTORED",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟发电机时序/ATS路径与原始服务事实；不推定现场参数。不把running当ready，不通过解除联锁强送电。安全停止只说明独立虚拟工作单的门锁/人员/工具终态，未证明ATS或发电机范围无电。",
+      "variants": []
+    },
+    {
+      "id": "DX06_START_FAILURE_STOP",
+      "title": "DX06 备用供电响应调查 · 情境07",
+      "scenarioId": "DX06_START_FAILURE_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟发电机时序/ATS路径与原始服务事实；不推定现场参数。不把running当ready，不通过解除联锁强送电。安全停止只说明独立虚拟工作单的门锁/人员/工具终态，未证明ATS或发电机范围无电。",
+      "variants": []
+    },
+    {
+      "id": "DX06_INTERLOCK_STOP",
+      "title": "DX06 备用供电响应调查 · 情境03",
+      "scenarioId": "DX06_INTERLOCK_STOP",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "保护动作后状态核对",
+      "candidateCauses": [
+        "历史脱扣",
+        "持续保护条件",
+        "未复位"
+      ],
+      "observableEvidence": "保护记录、断开状态、持续条件",
+      "authorizedDisposition": "保持断开；记录与交接；复位不清根因",
+      "completionBoundary": "保持根因与接地隔离，退出关门后SAFE_HANDOFF",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟发电机时序/ATS路径与原始服务事实；不推定现场参数。不把running当ready，不通过解除联锁强送电。安全停止只说明独立虚拟工作单的门锁/人员/工具终态，未证明ATS或发电机范围无电。",
+      "variants": []
+    },
+    {
+      "id": "DX07_INDICATOR_PARTIAL",
+      "title": "DX07 位置与操作条件核对 · 情境03",
+      "scenarioId": "DX07_INDICATOR_PARTIAL",
+      "capabilities": [
+        "device-state"
+      ],
+      "requiredCapabilities": [
+        "device-state"
+      ],
+      "sourceIds": [
+        "switching-2020",
+        "safety-local",
+        "teaching-topology"
+      ],
+      "symptom": "断路器操作条件检查",
+      "candidateCauses": [
+        "正常未储能",
+        "正常锁定",
+        "持续拒合故障"
+      ],
+      "observableEvidence": "开断、连接位置、储能与锁定",
+      "authorizedDisposition": "只解除已证实正常条件；故障交接",
+      "completionBoundary": "正常条件纠正后核对；持续异常保持隔离",
+      "status": "integrated-acceptance",
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ],
+      "assessmentReady": true,
+      "limitations": "明确虚拟外置可接近指示附件：学员按专属票修复反馈，实际机构仍在中间位且卡阻；不能视为机构修好或就绪，另按许可停止进入并专业交接。",
+      "variants": []
+    },
+    {
+      "id": "DX13_EXT_VENTILATION_RESTRICTED",
+      "title": "DX13 运行温升调查 · 情境08",
+      "scenarioId": "DX13_EXT_VENTILATION_RESTRICTED",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX13_EXT_AMBIENT_RISE",
+      "title": "DX13 运行温升调查 · 情境06",
+      "scenarioId": "DX13_EXT_AMBIENT_RISE",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX13_EXT_SENSOR_BIAS",
+      "title": "DX13 运行温升调查 · 情境07",
+      "scenarioId": "DX13_EXT_SENSOR_BIAS",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX10_EXT_BRANCH_DROP",
+      "title": "DX10 持续电压异常调查 · 情境06",
+      "scenarioId": "DX10_EXT_BRANCH_DROP",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX10_EXT_MEASUREMENT_FAULT",
+      "title": "DX10 持续电压异常调查 · 情境07",
+      "scenarioId": "DX10_EXT_MEASUREMENT_FAULT",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX11_EXT_MEASUREMENT_FAULT",
+      "title": "DX11 三相读数差异调查 · 情境07",
+      "scenarioId": "DX11_EXT_MEASUREMENT_FAULT",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX11_EXT_UPSTREAM_UNVERIFIED",
+      "title": "DX11 三相读数差异调查 · 情境08",
+      "scenarioId": "DX11_EXT_UPSTREAM_UNVERIFIED",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX12_EXT_PHASE_DROP",
+      "title": "DX12 相电压变化调查 · 情境07",
+      "scenarioId": "DX12_EXT_PHASE_DROP",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX12_EXT_MEASUREMENT_DISTORTION",
+      "title": "DX12 相电压变化调查 · 情境06",
+      "scenarioId": "DX12_EXT_MEASUREMENT_DISTORTION",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX11_EXT_LIGHT_IMBALANCE",
+      "title": "DX11 三相读数差异调查 · 情境06",
+      "scenarioId": "DX11_EXT_LIGHT_IMBALANCE",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX14_EXT_LOCAL_REFERENCE",
+      "title": "DX14 局部测温差异调查 · 情境06",
+      "scenarioId": "DX14_EXT_LOCAL_REFERENCE",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX14_EXT_MEASUREMENT_CONDITIONS",
+      "title": "DX14 局部测温差异调查 · 情境07",
+      "scenarioId": "DX14_EXT_MEASUREMENT_CONDITIONS",
+      "capabilities": [
+        "thermal"
+      ],
+      "requiredCapabilities": [
+        "thermal"
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    },
+    {
+      "id": "DX11_EXT_IDEAL_BANK_OPEN_PHASE",
+      "title": "三相异常与测量适用范围",
+      "scenarioId": "DX11_EXT_IDEAL_BANK_OPEN_PHASE",
+      "capabilities": [
+        "three-phase"
+      ],
+      "requiredCapabilities": [
+        "three-phase"
+      ],
+      "sourceIds": [
+        "teaching:ideal-independent-bank-v1"
+      ],
+      "status": "integrated-acceptance",
+      "assessmentReady": true,
+      "modes": [
+        "demo",
+        "practice",
+        "exam"
+      ]
+    }
+  ],
+  "publicMetadataPolicy": "公开只投影id/title/scenarioId/status/modes；candidateCauses与variants为本地引擎定义，非学员界面入口",
+  "assessmentReady": false,
+  "diagnosisRules": [
+    {
+      "id": "1AA0:controlPower",
+      "targetId": "1AA0",
+      "causeCategory": "controlPower",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:control-power",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1AA0:chargeMotor",
+      "targetId": "1AA0",
+      "causeCategory": "chargeMotor",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:charge-motor",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1AA0:protection",
+      "targetId": "1AA0",
+      "causeCategory": "protection",
+      "conclusion": "HANDOFF",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:protection",
+            "value": "PERSISTENT_CONDITION"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1AA0:normal-interlock",
+      "targetId": "1AA0",
+      "causeCategory": "normalInterlock",
+      "conclusion": "NORMAL_INTERLOCK",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:spring-energy",
+            "value": "DISCHARGED"
+          },
+          {
+            "pointId": "1AA0:control-power",
+            "value": "AVAILABLE"
+          },
+          {
+            "pointId": "1AA0:protection",
+            "value": "NORMAL"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:trip-state",
+            "value": "TRIPPED"
+          },
+          {
+            "pointId": "1AA0:spring-energy",
+            "value": "CHARGED"
+          },
+          {
+            "pointId": "1AA0:protection",
+            "value": "NORMAL"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "2AA0:controlPower",
+      "targetId": "2AA0",
+      "causeCategory": "controlPower",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "2AA0:control-power",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "2AA0:chargeMotor",
+      "targetId": "2AA0",
+      "causeCategory": "chargeMotor",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "2AA0:charge-motor",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "2AA0:protection",
+      "targetId": "2AA0",
+      "causeCategory": "protection",
+      "conclusion": "HANDOFF",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "2AA0:protection",
+            "value": "PERSISTENT_CONDITION"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "2AA0:normal-interlock",
+      "targetId": "2AA0",
+      "causeCategory": "normalInterlock",
+      "conclusion": "NORMAL_INTERLOCK",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "2AA0:spring-energy",
+            "value": "DISCHARGED"
+          },
+          {
+            "pointId": "2AA0:control-power",
+            "value": "AVAILABLE"
+          },
+          {
+            "pointId": "2AA0:protection",
+            "value": "NORMAL"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "3AA0:controlPower",
+      "targetId": "3AA0",
+      "causeCategory": "controlPower",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "3AA0:control-power",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "3AA0:chargeMotor",
+      "targetId": "3AA0",
+      "causeCategory": "chargeMotor",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "3AA0:charge-motor",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "3AA0:protection",
+      "targetId": "3AA0",
+      "causeCategory": "protection",
+      "conclusion": "HANDOFF",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "3AA0:protection",
+            "value": "PERSISTENT_CONDITION"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "3AA0:normal-interlock",
+      "targetId": "3AA0",
+      "causeCategory": "normalInterlock",
+      "conclusion": "NORMAL_INTERLOCK",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "3AA0:spring-energy",
+            "value": "DISCHARGED"
+          },
+          {
+            "pointId": "3AA0:control-power",
+            "value": "AVAILABLE"
+          },
+          {
+            "pointId": "3AA0:protection",
+            "value": "NORMAL"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "4AA0:controlPower",
+      "targetId": "4AA0",
+      "causeCategory": "controlPower",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "4AA0:control-power",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "4AA0:chargeMotor",
+      "targetId": "4AA0",
+      "causeCategory": "chargeMotor",
+      "conclusion": "DEVICE_FAULT",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "4AA0:charge-motor",
+            "value": "UNAVAILABLE"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "4AA0:protection",
+      "targetId": "4AA0",
+      "causeCategory": "protection",
+      "conclusion": "HANDOFF",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "4AA0:protection",
+            "value": "PERSISTENT_CONDITION"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "4AA0:normal-interlock",
+      "targetId": "4AA0",
+      "causeCategory": "normalInterlock",
+      "conclusion": "NORMAL_INTERLOCK",
+      "sourceIds": [
+        "teaching-topology"
+      ],
+      "alternatives": [
+        [
+          {
+            "pointId": "4AA0:spring-energy",
+            "value": "DISCHARGED"
+          },
+          {
+            "pointId": "4AA0:control-power",
+            "value": "AVAILABLE"
+          },
+          {
+            "pointId": "4AA0:protection",
+            "value": "NORMAL"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "1AA0:serviceRecovery",
+      "targetId": "1AA0",
+      "causeCategory": "serviceRecovery",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:service-status",
+            "value": "PENDING_RECOVERY"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:voltage-tool-unavailable",
+      "targetId": "1AA0",
+      "causeCategory": "voltageTool",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:voltage-tool-condition",
+            "value": "FAULTED"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:voltage-tool-spare-condition",
+            "value": "FAULTED"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "safety-local"
+      ]
+    },
+    {
+      "id": "1AA0:DX01_BOUNDARY_A",
+      "targetId": "1AA0",
+      "causeCategory": "upstreamBoundary",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-source-a",
+            "value": false
+          },
+          {
+            "pointId": "1AA0:basic:scope-source-b",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-region-2",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:DX01_BOUNDARY_B",
+      "targetId": "1AA0",
+      "causeCategory": "localBoundary",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-source-a",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-source-b",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-region-2",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:actual-position",
+            "value": "CONNECTED"
+          },
+          {
+            "pointId": "1AA0:basic:actual-contact",
+            "value": "OPEN"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:DX06_RESPONSE_A",
+      "targetId": "1AA0",
+      "causeCategory": "generatorReadiness",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-generator-running",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-generator-ready",
+            "value": false
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:DX06_RESPONSE_B",
+      "targetId": "1AA0",
+      "causeCategory": "atsOutput",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-generator-running",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-generator-ready",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-ats-output",
+            "value": "OPEN"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:DX07_POSITION_A",
+      "targetId": "1AA0",
+      "causeCategory": "positionBoundary",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:actual-position",
+            "value": "TEST"
+          },
+          {
+            "pointId": "1AA0:basic:position-agreement",
+            "value": true
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:basic:actual-position",
+            "value": "DISCONNECTED"
+          },
+          {
+            "pointId": "1AA0:basic:position-agreement",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:feedbackUnavailable",
+      "targetId": "1AA0",
+      "causeCategory": "feedbackUnavailable",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-isolation-position",
+            "value": "CLOSED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-isolation-agreement",
+            "value": false
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:mechanismBlocked",
+      "targetId": "1AA0",
+      "causeCategory": "mechanismBlocked",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-isolation-position",
+            "value": "CLOSED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-isolation-blocked",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:caseSafetyWorkflow",
+      "targetId": "1AA0",
+      "causeCategory": "caseSafetyWorkflow",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-isolation-position",
+            "value": "CLOSED"
+          },
+          {
+            "pointId": "1AA0:basic:actual-contact",
+            "value": "OPEN"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:lotoPrerequisite",
+      "targetId": "1AA0",
+      "causeCategory": "lotoPrerequisite",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:actual-contact",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:loto",
+            "value": "ON"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:keyPrerequisite",
+      "targetId": "1AA0",
+      "causeCategory": "keyPrerequisite",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:actual-contact",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:key-slot",
+            "value": "KEY_T1_LINK"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:historicalIndication",
+      "targetId": "1AA0",
+      "causeCategory": "historicalIndication",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:actual-contact",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:protection-indication",
+            "value": "TRIPPED"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "dynamic:supplyEvent:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "supplyEvent",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX09:voltage",
+            "value": 230
+          },
+          {
+            "pointId": "DX09:load-response",
+            "value": "PENDING_MANUAL_RESTART"
+          }
+        ],
+        [
+          {
+            "pointId": "DX09:voltage",
+            "value": 230
+          },
+          {
+            "pointId": "DX09:load-response",
+            "value": "HOLDING"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ]
+    },
+    {
+      "id": "dynamic:normalObservation:TRANSIENT_CLEARED",
+      "targetId": "1AA0",
+      "causeCategory": "normalObservation",
+      "conclusion": "TRANSIENT_CLEARED",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX09:voltage",
+            "value": 230
+          },
+          {
+            "pointId": "DX09:load-response",
+            "value": "HOLDING"
+          }
+        ],
+        [
+          {
+            "pointId": "DX11:input:poleClosed.1",
+            "value": true
+          },
+          {
+            "pointId": "DX11:input:loadResistanceOhm.0",
+            "value": 10
+          }
+        ],
+        [
+          {
+            "pointId": "DX12:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "DX12:input:loadResistanceOhm.0",
+            "value": 10
+          }
+        ],
+        [
+          {
+            "pointId": "DX13:input:loadPu",
+            "value": 0.9
+          },
+          {
+            "pointId": "DX13:input:fanRunning",
+            "value": true
+          },
+          {
+            "pointId": "DX13:input:ambientC",
+            "value": 25
+          }
+        ],
+        [
+          {
+            "pointId": "DX14:input:contactResistanceOhm",
+            "value": 0.0002
+          },
+          {
+            "pointId": "DX14:input:bulkRiseC",
+            "value": 0
+          },
+          {
+            "pointId": "DX14:input:currentA",
+            "value": 150
+          }
+        ],
+        [
+          {
+            "pointId": "DX09:load-response",
+            "value": "HOLDING"
+          },
+          {
+            "pointId": "1AA0:service-status",
+            "value": "AVAILABLE"
+          }
+        ],
+        [
+          {
+            "pointId": "DX10:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.2",
+            "value": 230
+          }
+        ],
+        [
+          {
+            "pointId": "point-e82bbc176d59:input:loadResistanceOhm.0",
+            "value": 10
+          },
+          {
+            "pointId": "point-e82bbc176d59:input:loadResistanceOhm.1",
+            "value": 10.1
+          },
+          {
+            "pointId": "point-e82bbc176d59:input:loadResistanceOhm.2",
+            "value": 10.2
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1",
+        "teaching:pq-dip-v1",
+        "teaching:resistive-star-v1",
+        "teaching:transformer-thermal-v1"
+      ]
+    },
+    {
+      "id": "dynamic:undetermined:INSUFFICIENT_EVIDENCE",
+      "targetId": "1AA0",
+      "causeCategory": "undetermined",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX09:voltage",
+            "value": 230
+          },
+          {
+            "pointId": "DX09:load-response",
+            "value": "HOLDING"
+          }
+        ],
+        [
+          {
+            "pointId": "DX10:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.2",
+            "value": 230
+          }
+        ],
+        [
+          {
+            "pointId": "DX11:input:poleClosed.1",
+            "value": true
+          },
+          {
+            "pointId": "DX11:input:loadResistanceOhm.0",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "DX12:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "DX12:input:loadResistanceOhm.0",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "DX13:input:loadPu",
+            "value": 0.9
+          },
+          {
+            "pointId": "DX13:input:fanRunning",
+            "value": true
+          },
+          {
+            "pointId": "DX13:input:ambientC",
+            "value": 25
+          }
+        ],
+        [
+          {
+            "pointId": "DX14:input:contactResistanceOhm",
+            "value": 0.0002
+          },
+          {
+            "pointId": "DX14:input:bulkRiseC",
+            "value": 0
+          },
+          {
+            "pointId": "DX14:input:currentA",
+            "value": 150
+          }
+        ],
+        [
+          {
+            "pointId": "point-6ad0824acb0d:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "point-6ad0824acb0d:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "point-6ad0824acb0d:input:sourcePhaseV.2",
+            "value": 230
+          },
+          {
+            "pointId": "point-6ad0824acb0d:input:phaseSeriesResistanceOhm.0",
+            "value": 0
+          },
+          {
+            "pointId": "point-6ad0824acb0d:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "point-6ad0824acb0d:input:measurementQuality",
+            "value": "VALID"
+          },
+          {
+            "pointId": "point-6ad0824acb0d:input:sourceMappingVerified",
+            "value": false
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1",
+        "teaching:pq-dip-v1",
+        "teaching:resistive-star-v1",
+        "teaching:transformer-thermal-v1"
+      ]
+    },
+    {
+      "id": "dynamic:supplyDeviation:HANDOFF",
+      "targetId": "1AA0",
+      "causeCategory": "supplyDeviation",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX10:input:sourcePhaseV.0",
+            "value": 185
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.1",
+            "value": 185
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.2",
+            "value": 185
+          }
+        ],
+        [
+          {
+            "pointId": "DX10:input:sourcePhaseV.0",
+            "value": 258
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.1",
+            "value": 258
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.2",
+            "value": 258
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ]
+    },
+    {
+      "id": "dynamic:normalObservation:HANDOFF",
+      "targetId": "1AA0",
+      "causeCategory": "normalObservation",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX10:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "DX10:input:sourcePhaseV.2",
+            "value": 230
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ]
+    },
+    {
+      "id": "dynamic:phasePath:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "phasePath",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX11:input:poleClosed.1",
+            "value": false
+          },
+          {
+            "pointId": "DX11:input:loadResistanceOhm.0",
+            "value": 10
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ]
+    },
+    {
+      "id": "dynamic:unbalancedLoad:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "unbalancedLoad",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX11:input:poleClosed.1",
+            "value": true
+          },
+          {
+            "pointId": "DX11:input:loadResistanceOhm.0",
+            "value": 5
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ]
+    },
+    {
+      "id": "dynamic:neutralConnection:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "neutralConnection",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX12:input:neutralResistanceOhm",
+            "value": 20
+          },
+          {
+            "pointId": "DX12:input:loadResistanceOhm.0",
+            "value": 10
+          }
+        ],
+        [
+          {
+            "pointId": "DX12:input:neutralResistanceOhm",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "DX12:input:loadResistanceOhm.0",
+            "value": 10
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ]
+    },
+    {
+      "id": "dynamic:thermalLoad:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "thermalLoad",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX13:input:loadPu",
+            "value": 1.4
+          },
+          {
+            "pointId": "DX13:input:fanRunning",
+            "value": true
+          },
+          {
+            "pointId": "DX13:input:ambientC",
+            "value": 25
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ]
+    },
+    {
+      "id": "dynamic:coolingControl:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "coolingControl",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX13:input:loadPu",
+            "value": 0.9
+          },
+          {
+            "pointId": "DX13:input:fanRunning",
+            "value": false
+          },
+          {
+            "pointId": "DX13:input:ambientC",
+            "value": 25
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ]
+    },
+    {
+      "id": "dynamic:localConnection:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "localConnection",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX14:input:contactResistanceOhm",
+            "value": 0.002
+          },
+          {
+            "pointId": "DX14:input:bulkRiseC",
+            "value": 0
+          },
+          {
+            "pointId": "DX14:input:currentA",
+            "value": 150
+          }
+        ],
+        [
+          {
+            "pointId": "point-6f8ff7c03ae4:input:ambientC",
+            "value": 25
+          },
+          {
+            "pointId": "point-6f8ff7c03ae4:input:currentA",
+            "value": 150
+          },
+          {
+            "pointId": "point-6f8ff7c03ae4:input:bulkRiseC",
+            "value": 0
+          },
+          {
+            "pointId": "point-6f8ff7c03ae4:input:contactResistanceOhm",
+            "value": 0.002
+          },
+          {
+            "pointId": "point-6f8ff7c03ae4:input:sensor.measurementConditionsValid",
+            "value": true
+          },
+          {
+            "pointId": "point-6f8ff7c03ae4:input:sensor.quality",
+            "value": "VALID"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1"
+      ]
+    },
+    {
+      "id": "dynamic:ambientCondition:DEVICE_FAULT",
+      "targetId": "1AA0",
+      "causeCategory": "ambientCondition",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX14:input:contactResistanceOhm",
+            "value": 0.0002
+          },
+          {
+            "pointId": "DX14:input:bulkRiseC",
+            "value": 40
+          },
+          {
+            "pointId": "DX14:input:currentA",
+            "value": 150
+          }
+        ],
+        [
+          {
+            "pointId": "point-dcbbb122cf10:input:loadPu",
+            "value": 1.2
+          },
+          {
+            "pointId": "point-dcbbb122cf10:input:fanRunning",
+            "value": true
+          },
+          {
+            "pointId": "point-dcbbb122cf10:input:ambientC",
+            "value": 45
+          },
+          {
+            "pointId": "point-dcbbb122cf10:input:ventilationFactor",
+            "value": 1
+          },
+          {
+            "pointId": "point-dcbbb122cf10:input:sensor.biasC",
+            "value": 0
+          },
+          {
+            "pointId": "point-dcbbb122cf10:input:sensor.quality",
+            "value": "VALID"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:local-connection-v1",
+        "teaching:transformer-thermal-v1"
+      ]
+    },
+    {
+      "id": "dynamic:professionalHandoff:HANDOFF",
+      "targetId": "1AA0",
+      "causeCategory": "professionalHandoff",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ],
+        [
+          {
+            "pointId": "1AA0:observe-contact",
+            "value": "OPEN"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:branchBoundary",
+      "targetId": "1AA0",
+      "causeCategory": "branchBoundary",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-branch-contact",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:scope-source-a",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "dynamic:localDeviceFailure:HANDOFF",
+      "targetId": "1AA0",
+      "causeCategory": "localDeviceFailure",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "DX09:voltage",
+            "value": 230
+          },
+          {
+            "pointId": "DX09:load-response",
+            "value": "DROPPED"
+          },
+          {
+            "pointId": "DX09:local-device-fault",
+            "value": "ACTIVE"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:pq-dip-v1"
+      ]
+    },
+    {
+      "id": "2AA0:normalKeyCondition",
+      "targetId": "2AA0",
+      "causeCategory": "normalKeyCondition",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "2AA0:basic:key-slot",
+            "value": "EMPTY"
+          },
+          {
+            "pointId": "2AA0:control-power",
+            "value": "AVAILABLE"
+          },
+          {
+            "pointId": "2AA0:spring-energy",
+            "value": "CHARGED"
+          },
+          {
+            "pointId": "2AA0:trip-state",
+            "value": "NOT_TRIPPED"
+          },
+          {
+            "pointId": "2AA0:protection",
+            "value": "NORMAL"
+          },
+          {
+            "pointId": "2AA0:basic:actual-position",
+            "value": "CONNECTED"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalModeCondition",
+      "targetId": "1AA0",
+      "causeCategory": "normalModeCondition",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:control-mode",
+            "value": "REMOTE"
+          },
+          {
+            "pointId": "1AA0:control-power",
+            "value": "AVAILABLE"
+          },
+          {
+            "pointId": "1AA0:spring-energy",
+            "value": "CHARGED"
+          },
+          {
+            "pointId": "1AA0:trip-state",
+            "value": "NOT_TRIPPED"
+          },
+          {
+            "pointId": "1AA0:protection",
+            "value": "NORMAL"
+          },
+          {
+            "pointId": "1AA0:basic:actual-position",
+            "value": "CONNECTED"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalSupplyPrerequisite",
+      "targetId": "1AA0",
+      "causeCategory": "normalSupplyPrerequisite",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:service-status",
+            "value": "INTERRUPTED"
+          },
+          {
+            "pointId": "1AA0:basic:actual-contact",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:scope-region-3",
+            "value": false
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalITDelay",
+      "targetId": "1AA0",
+      "causeCategory": "normalITDelay",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:service-status",
+            "value": "PENDING_RECOVERY"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalITAvailable",
+      "targetId": "1AA0",
+      "causeCategory": "normalITAvailable",
+      "conclusion": "TRANSIENT_CLEARED",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:service-status",
+            "value": "AVAILABLE"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalBranchOpen",
+      "targetId": "1AA0",
+      "causeCategory": "normalBranchOpen",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:service-status",
+            "value": "INTERRUPTED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-branch-contact",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:scope-region-1",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalBranchServiceAvailable",
+      "targetId": "1AA0",
+      "causeCategory": "normalBranchServiceAvailable",
+      "conclusion": "TRANSIENT_CLEARED",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:service-status",
+            "value": "AVAILABLE"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalDisplaySupply",
+      "targetId": "1AA0",
+      "causeCategory": "normalDisplaySupply",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:display-power",
+            "value": false
+          },
+          {
+            "pointId": "1AA0:basic:scope-region-1",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:actual-contact",
+            "value": "CLOSED"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalDisplayAvailable",
+      "targetId": "1AA0",
+      "causeCategory": "normalDisplayAvailable",
+      "conclusion": "TRANSIENT_CLEARED",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:display-power",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalATSOutputPrerequisite",
+      "targetId": "1AA0",
+      "causeCategory": "normalATSOutputPrerequisite",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-generator-ready",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-ats-output",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:scope-ats-selected-source",
+            "value": "EMERGENCY"
+          },
+          {
+            "pointId": "1AA0:basic:scope-ats-emergency",
+            "value": "CLOSED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-main3-position",
+            "value": "DISCONNECTED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-main3-contact",
+            "value": "OPEN"
+          },
+          {
+            "pointId": "1AA0:basic:scope-main3-loto",
+            "value": "ON"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalATSServiceRecovery",
+      "targetId": "1AA0",
+      "causeCategory": "normalATSServiceRecovery",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:service-status",
+            "value": "PENDING_RECOVERY"
+          },
+          {
+            "pointId": "1AA0:basic:scope-region-3",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalGeneratorStartPrerequisite",
+      "targetId": "1AA0",
+      "causeCategory": "normalGeneratorStartPrerequisite",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-generator-phase",
+            "value": "STOPPED"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalGeneratorReadinessWindow",
+      "targetId": "1AA0",
+      "causeCategory": "normalGeneratorReadinessWindow",
+      "conclusion": "NORMAL_INTERLOCK",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-generator-running",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-generator-ready",
+            "value": false
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:generatorStartFailed",
+      "targetId": "1AA0",
+      "causeCategory": "generatorStartFailed",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-generator-phase",
+            "value": "FAILED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-generator-ready",
+            "value": false
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:normalATSIncomingInterlock",
+      "targetId": "1AA0",
+      "causeCategory": "normalATSIncomingInterlock",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-main3-position",
+            "value": "CONNECTED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-main3-contact",
+            "value": "CLOSED"
+          },
+          {
+            "pointId": "1AA0:basic:scope-generator-ready",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-ats-output",
+            "value": "OPEN"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:positionIndicator",
+      "targetId": "1AA0",
+      "causeCategory": "positionIndicator",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-isolation-position",
+            "value": "INTERMEDIATE"
+          },
+          {
+            "pointId": "1AA0:basic:scope-isolation-agreement",
+            "value": false
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "1AA0:mechanismIntermediate",
+      "targetId": "1AA0",
+      "causeCategory": "mechanismIntermediate",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "1AA0:basic:scope-isolation-position",
+            "value": "INTERMEDIATE"
+          },
+          {
+            "pointId": "1AA0:basic:scope-isolation-agreement",
+            "value": true
+          },
+          {
+            "pointId": "1AA0:basic:scope-isolation-blocked",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX13_EXT_VENTILATION_RESTRICTED:rule",
+      "targetId": "1AA0",
+      "causeCategory": "ventilationCondition",
+      "conclusion": "DEVICE_FAULT",
+      "alternatives": [
+        [
+          {
+            "pointId": "point-a721cf08afd1:input:loadPu",
+            "value": 0.9
+          },
+          {
+            "pointId": "point-a721cf08afd1:input:fanRunning",
+            "value": true
+          },
+          {
+            "pointId": "point-a721cf08afd1:input:ambientC",
+            "value": 25
+          },
+          {
+            "pointId": "point-a721cf08afd1:input:ventilationFactor",
+            "value": 0.3
+          },
+          {
+            "pointId": "point-a721cf08afd1:input:sensor.biasC",
+            "value": 0
+          },
+          {
+            "pointId": "point-a721cf08afd1:input:sensor.quality",
+            "value": "VALID"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1"
+      ]
+    },
+    {
+      "id": "DX13_EXT_SENSOR_BIAS:rule",
+      "targetId": "1AA0",
+      "causeCategory": "measurementQuality",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "point-71b954599115:input:loadPu",
+            "value": 0.6
+          },
+          {
+            "pointId": "point-71b954599115:input:fanRunning",
+            "value": true
+          },
+          {
+            "pointId": "point-71b954599115:input:ambientC",
+            "value": 25
+          },
+          {
+            "pointId": "point-71b954599115:input:ventilationFactor",
+            "value": 1
+          },
+          {
+            "pointId": "point-71b954599115:input:sensor.biasC",
+            "value": 30
+          },
+          {
+            "pointId": "point-71b954599115:input:sensor.quality",
+            "value": "VALID"
+          }
+        ],
+        [
+          {
+            "pointId": "point-d4d3c7184f8c:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "point-d4d3c7184f8c:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "point-d4d3c7184f8c:input:sourcePhaseV.2",
+            "value": 230
+          },
+          {
+            "pointId": "point-d4d3c7184f8c:input:phaseSeriesResistanceOhm.0",
+            "value": 0
+          },
+          {
+            "pointId": "point-d4d3c7184f8c:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "point-d4d3c7184f8c:input:measurementQuality",
+            "value": "FAILED"
+          },
+          {
+            "pointId": "point-d4d3c7184f8c:input:sourceMappingVerified",
+            "value": true
+          }
+        ],
+        [
+          {
+            "pointId": "point-681ac968578f:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "point-681ac968578f:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "point-681ac968578f:input:sourcePhaseV.2",
+            "value": 230
+          },
+          {
+            "pointId": "point-681ac968578f:input:phaseSeriesResistanceOhm.0",
+            "value": 0
+          },
+          {
+            "pointId": "point-681ac968578f:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "point-681ac968578f:input:measurementQuality",
+            "value": "FAILED"
+          },
+          {
+            "pointId": "point-681ac968578f:input:sourceMappingVerified",
+            "value": true
+          }
+        ],
+        [
+          {
+            "pointId": "point-5179be17ef4a:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "point-5179be17ef4a:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "point-5179be17ef4a:input:sourcePhaseV.2",
+            "value": 230
+          },
+          {
+            "pointId": "point-5179be17ef4a:input:phaseSeriesResistanceOhm.0",
+            "value": 0
+          },
+          {
+            "pointId": "point-5179be17ef4a:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "point-5179be17ef4a:input:measurementQuality",
+            "value": "STALE"
+          },
+          {
+            "pointId": "point-5179be17ef4a:input:sourceMappingVerified",
+            "value": true
+          }
+        ],
+        [
+          {
+            "pointId": "point-5f4ffa76e778:input:ambientC",
+            "value": 25
+          },
+          {
+            "pointId": "point-5f4ffa76e778:input:currentA",
+            "value": 150
+          },
+          {
+            "pointId": "point-5f4ffa76e778:input:bulkRiseC",
+            "value": 0
+          },
+          {
+            "pointId": "point-5f4ffa76e778:input:contactResistanceOhm",
+            "value": 0.0002
+          },
+          {
+            "pointId": "point-5f4ffa76e778:input:sensor.measurementConditionsValid",
+            "value": false
+          },
+          {
+            "pointId": "point-5f4ffa76e778:input:sensor.quality",
+            "value": "VALID"
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:transformer-thermal-v1",
+        "teaching:resistive-star-v1",
+        "teaching:local-connection-v1"
+      ]
+    },
+    {
+      "id": "DX10_EXT_BRANCH_DROP:rule",
+      "targetId": "1AA0",
+      "causeCategory": "branchVoltageDrop",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "point-c9ace7d8698f:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "point-c9ace7d8698f:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "point-c9ace7d8698f:input:sourcePhaseV.2",
+            "value": 230
+          },
+          {
+            "pointId": "point-c9ace7d8698f:input:phaseSeriesResistanceOhm.0",
+            "value": 3
+          },
+          {
+            "pointId": "point-c9ace7d8698f:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "point-c9ace7d8698f:input:measurementQuality",
+            "value": "VALID"
+          },
+          {
+            "pointId": "point-c9ace7d8698f:input:sourceMappingVerified",
+            "value": true
+          }
+        ],
+        [
+          {
+            "pointId": "point-75f52d151d74:input:sourcePhaseV.0",
+            "value": 230
+          },
+          {
+            "pointId": "point-75f52d151d74:input:sourcePhaseV.1",
+            "value": 230
+          },
+          {
+            "pointId": "point-75f52d151d74:input:sourcePhaseV.2",
+            "value": 230
+          },
+          {
+            "pointId": "point-75f52d151d74:input:phaseSeriesResistanceOhm.0",
+            "value": 3
+          },
+          {
+            "pointId": "point-75f52d151d74:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "point-75f52d151d74:input:measurementQuality",
+            "value": "VALID"
+          },
+          {
+            "pointId": "point-75f52d151d74:input:sourceMappingVerified",
+            "value": true
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:resistive-star-v1"
+      ]
+    },
+    {
+      "id": "DX11_EXT_IDEAL_BANK_OPEN_PHASE:rule",
+      "targetId": "1AA0",
+      "causeCategory": "phasePath",
+      "conclusion": "HANDOFF",
+      "alternatives": [
+        [
+          {
+            "pointId": "point-b87f35e946a0:input:sourcePhaseV.0",
+            "value": 0
+          },
+          {
+            "pointId": "point-b87f35e946a0:input:sourcePhaseV.1",
+            "value": 230.94010767585033
+          },
+          {
+            "pointId": "point-b87f35e946a0:input:sourcePhaseV.2",
+            "value": 230.94010767585033
+          },
+          {
+            "pointId": "point-b87f35e946a0:input:phaseSeriesResistanceOhm.0",
+            "value": 0
+          },
+          {
+            "pointId": "point-b87f35e946a0:input:neutralResistanceOhm",
+            "value": 0
+          },
+          {
+            "pointId": "point-b87f35e946a0:input:measurementQuality",
+            "value": "VALID"
+          },
+          {
+            "pointId": "point-b87f35e946a0:input:sourceMappingVerified",
+            "value": true
+          },
+          {
+            "pointId": "point-b87f35e946a0:HV0",
+            "value": 0
+          },
+          {
+            "pointId": "point-b87f35e946a0:HV1",
+            "value": 5773.502691896258
+          },
+          {
+            "pointId": "point-b87f35e946a0:HV2",
+            "value": 5773.502691896258
+          }
+        ]
+      ],
+      "sourceIds": [
+        "teaching:ideal-independent-bank-v1"
+      ]
+    }
+  ],
+  "maintenanceDefinitions": [
+    {
+      "id": "repair-controlPower",
+      "targetId": "1AA0",
+      "componentId": "controlPower",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "controlPower"
+      ],
+      "requiredPointIds": [
+        "1AA0:control-power"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-chargeMotor",
+      "targetId": "1AA0",
+      "componentId": "chargeMotor",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "chargeMotor"
+      ],
+      "requiredPointIds": [
+        "1AA0:charge-motor"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-protection",
+      "targetId": "1AA0",
+      "componentId": "protection",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:protection"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-controlPower",
+      "targetId": "2AA0",
+      "componentId": "controlPower",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "controlPower"
+      ],
+      "requiredPointIds": [
+        "2AA0:control-power"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-chargeMotor",
+      "targetId": "2AA0",
+      "componentId": "chargeMotor",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "chargeMotor"
+      ],
+      "requiredPointIds": [
+        "2AA0:charge-motor"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-protection",
+      "targetId": "2AA0",
+      "componentId": "protection",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "2AA0:protection"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-controlPower",
+      "targetId": "3AA0",
+      "componentId": "controlPower",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "controlPower"
+      ],
+      "requiredPointIds": [
+        "3AA0:control-power"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-chargeMotor",
+      "targetId": "3AA0",
+      "componentId": "chargeMotor",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "chargeMotor"
+      ],
+      "requiredPointIds": [
+        "3AA0:charge-motor"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-protection",
+      "targetId": "3AA0",
+      "componentId": "protection",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "3AA0:protection"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-controlPower",
+      "targetId": "4AA0",
+      "componentId": "controlPower",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "controlPower"
+      ],
+      "requiredPointIds": [
+        "4AA0:control-power"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-chargeMotor",
+      "targetId": "4AA0",
+      "componentId": "chargeMotor",
+      "kind": "REPAIR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated",
+        "access"
+      ],
+      "faultKinds": [
+        "chargeMotor"
+      ],
+      "requiredPointIds": [
+        "4AA0:charge-motor"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-protection",
+      "targetId": "4AA0",
+      "componentId": "protection",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "4AA0:protection"
+      ],
+      "sourceIds": [
+        "safety-local",
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-upstreamBoundary",
+      "targetId": "1AA0",
+      "componentId": "upstreamBoundary",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-source-a"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-localBoundary",
+      "targetId": "1AA0",
+      "componentId": "localBoundary",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-source-a"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-generatorReadiness",
+      "targetId": "1AA0",
+      "componentId": "generatorReadiness",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-generator-running"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-atsOutput",
+      "targetId": "1AA0",
+      "componentId": "atsOutput",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-generator-running"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "handoff-positionBoundary",
+      "targetId": "1AA0",
+      "componentId": "positionBoundary",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "isolated",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:actual-position"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-feedbackUnavailable",
+      "targetId": "1AA0",
+      "componentId": "feedbackUnavailable",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-isolation-agreement"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-mechanismBlocked",
+      "targetId": "1AA0",
+      "componentId": "mechanismBlocked",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-isolation-blocked"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-lotoPrerequisite",
+      "targetId": "1AA0",
+      "componentId": "lotoPrerequisite",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:loto"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-keyPrerequisite",
+      "targetId": "1AA0",
+      "componentId": "keyPrerequisite",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:key-slot"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-historicalIndication",
+      "targetId": "1AA0",
+      "componentId": "historicalIndication",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:protection-indication"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-branchBoundary",
+      "targetId": "1AA0",
+      "componentId": "branchBoundary",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-branch-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX09_DYNAMIC_INSUFFICIENT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_HIGH_SOURCE:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_INSUFFICIENT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_LOW_SOURCE:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX10_DYNAMIC_NORMAL:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX11_DYNAMIC_INSUFFICIENT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX12_DYNAMIC_INSUFFICIENT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX13_DYNAMIC_INSUFFICIENT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX14_DYNAMIC_INSUFFICIENT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX09_DYNAMIC_LOCAL_DEVICE:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-caseSafetyWorkflow",
+      "targetId": "1AA0",
+      "componentId": "caseSafetyWorkflow",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:actual-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-generatorStartFailed",
+      "targetId": "1AA0",
+      "componentId": "generatorStartFailed",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-generator-phase"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-normalATSIncomingInterlock",
+      "targetId": "1AA0",
+      "componentId": "normalATSIncomingInterlock",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-main3-position"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "repair-external-positionIndicator",
+      "targetId": "1AA0",
+      "componentId": "positionIndicator",
+      "kind": "REPAIR_INDICATOR",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-isolation-agreement"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "stop-mechanismIntermediate",
+      "targetId": "1AA0",
+      "componentId": "mechanismIntermediate",
+      "kind": "STOP_AND_HANDOFF",
+      "roles": [
+        "LEARNER",
+        "INSTRUCTOR"
+      ],
+      "requiredConditions": [
+        "safeStop",
+        "permit"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:basic:scope-isolation-position"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX13_EXT_SENSOR_BIAS:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX10_EXT_BRANCH_DROP:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX10_EXT_MEASUREMENT_FAULT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX11_EXT_MEASUREMENT_FAULT:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX11_EXT_UPSTREAM_UNVERIFIED:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX12_EXT_PHASE_DROP:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX12_EXT_MEASUREMENT_DISTORTION:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX14_EXT_MEASUREMENT_CONDITIONS:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    },
+    {
+      "id": "DX11_EXT_IDEAL_BANK_OPEN_PHASE:handoff",
+      "targetId": "1AA0",
+      "componentId": "professionalHandoff",
+      "kind": "HANDOFF",
+      "roles": [
+        "LEARNER"
+      ],
+      "requiredConditions": [
+        "permit",
+        "isolated"
+      ],
+      "faultKinds": [],
+      "requiredPointIds": [
+        "1AA0:observe-contact"
+      ],
+      "sourceIds": [
+        "teaching-topology"
+      ]
+    }
+  ]
+}

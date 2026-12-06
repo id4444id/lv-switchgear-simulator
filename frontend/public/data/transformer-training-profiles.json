@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1, "status": "PREPARED_NOT_RUNTIME_INTEGRATED",
+  "scope": "Virtual lumped teaching temperature; no verified real transformer settings, fan accessories or protection trip values",
+  "profiles": [{
+    "id":"virtual-transformer-thermal-v1","sourceId":"teaching:transformer-thermal-v1","provenance":"VIRTUAL_TEACHING_SETTING",
+    "ratedRiseC":50,"timeConstantSeconds":600,"fanCoolingFactor":1.5,"maxLoadPu":1.5,"ambientRangeC":[-20,50],
+    "fanOnC":70,"alarmC":90,"protectionC":110
+  }],
+  "bindings": [
+    {"virtualAssetId":"virtual-T1","regionId":"virtual-region-1","loadSourceId":"virtual-load-1","profileId":"virtual-transformer-thermal-v1"},
+    {"virtualAssetId":"virtual-T2","regionId":"virtual-region-2","loadSourceId":"virtual-load-2","profileId":"virtual-transformer-thermal-v1"},
+    {"virtualAssetId":"virtual-T3","regionId":"virtual-region-3","loadSourceId":"virtual-load-3","profileId":"virtual-transformer-thermal-v1"},
+    {"virtualAssetId":"virtual-T4","regionId":"virtual-region-4","loadSourceId":"virtual-load-4","profileId":"virtual-transformer-thermal-v1"}
+  ]
+}

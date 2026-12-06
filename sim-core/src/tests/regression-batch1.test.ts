@@ -11,6 +11,8 @@
 import { ConfigLoader } from '../config';
 import { BrowserSimulation } from '../browser';
 import { ScenarioRunner } from '../engine/ScenarioRunner';
+import { ManualClock } from '../engine/SimulationClock';
+import { recoverServices } from './helpers/serviceRecovery';
 import { StateStore } from '../state';
 import { RuleEngine } from '../engine/RuleEngine';
 import { ATSAction, BreakerAction, RulesConfig, Scenario, SourceType, SwitchAction, TopologyConfig } from '../types';
@@ -123,7 +125,7 @@ describe('Batch 1 Regression (P0 fixes)', () => {
 
     test('求值失败（RULE_CONFIG_ERROR）必须使 NO_RULE_VIOLATION 目标失败', () => {
       const scenario = configLoader.loadScenario('S1_T1_MAINT_TO_T2');
-      const runner = new ScenarioRunner({ topology, rules, scenario });
+      const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: configLoader.loadServiceMap() });
       (runner as any).violations.push({
         timestamp: Date.now(),
         ruleId: 'RULE_CONFIG_ERROR',
@@ -316,15 +318,15 @@ describe('Batch 1 Regression (P0 fixes)', () => {
   describe('P0-5 场景目标判定', () => {
     test('S1 零操作不得判定完成（原 P0 反例：初始即 isComplete）', () => {
       const scenario = configLoader.loadScenario('S1_T1_MAINT_TO_T2');
-      const runner = new ScenarioRunner({ topology, rules, scenario });
+      const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: configLoader.loadServiceMap() });
       expect(runner.isComplete()).toBe(false);
       const obj1 = runner.checkObjectives().find(o => o.id === 'OBJ1');
       expect(obj1?.passed).toBe(false); // BUS1 初始来自 T1，不满足"来源 T2"
     });
 
-    test('S1 转供完成后 isComplete=true，且恢复原状后保持完成（曾达成锁存）', () => {
+    test('S1 转供后尚未完成，恢复原状并完成检查/服务后通过（转供证据锁存）', () => {
       const scenario = configLoader.loadScenario('S1_T1_MAINT_TO_T2');
-      const runner = new ScenarioRunner({ topology, rules, scenario });
+      const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: configLoader.loadServiceMap() });
       runner.start();
 
       // 转供阶段（KEY_T1_LINK 为 block 档：分闸后拔钥匙 → 插入 1AA5 才能合闸）
@@ -333,8 +335,10 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
       execOK(runner, { type: 'KEY_INSERT', keyId: 'KEY_T1_LINK', deviceId: '1AA5' } as any);
+      expect(runner.submitCheck('STEP_ISOLATE_CHECK').accepted).toBe(true);
       connect(runner, '1AA5');
       execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' } as SwitchAction);
+      expect(runner.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'STEP_TRANSFER_CONFIRM' }).accepted).toBe(true);
       expect(runner.getState().nodes['BUS1'].source).toBe(SourceType.T2);
       // I3-01b：转供证据目标已锁存，但恢复终态未达成 → 尚未完成（V14b 语义）
       expect(runner.isComplete()).toBe(false);
@@ -349,6 +353,8 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       execOK(runner, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_CLOSE', breakerId: '1AA0' });
       expect(runner.getState().nodes['BUS1'].source).toBe(SourceType.T1);
+      expect(runner.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'STEP_RESTORE_CHECK' }).accepted).toBe(true);
+      recoverServices(runner);
       expect(runner.isComplete()).toBe(true);
 
       runner.stop();
@@ -357,14 +363,16 @@ describe('Batch 1 Regression (P0 fixes)', () => {
     test('S1 完成后的违规必须撤销完成状态（NO_RULE_VIOLATION 不锁存）', () => {
       const scenario = configLoader.loadScenario('S1_T1_MAINT_TO_T2');
       // 本测试验证"违规撤销"机制本身，用 warn 钥匙拓扑隔离钥匙分档（block 档下并列尝试会被 KEY_INTERLOCK 先拦截）
-      const runner = new ScenarioRunner({ topology: warnKeysTopology(), rules, scenario });
+      const runner = new ScenarioRunner({ topology: warnKeysTopology(), rules, scenario, clock: new ManualClock(), serviceMap: configLoader.loadServiceMap() });
       runner.start();
 
       execOK(runner, { type: 'BREAKER_OPEN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '1AA0' });
+      expect(runner.submitCheck('STEP_ISOLATE_CHECK').accepted).toBe(true);
       connect(runner, '1AA5');
       execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' } as SwitchAction);
+      expect(runner.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'STEP_TRANSFER_CONFIRM' }).accepted).toBe(true);
 
       // 完成恢复段（本测试用 warn 钥匙拓扑，无钥匙转移步骤）
       execOK(runner, { type: 'SWITCH_OPEN', switchId: '2AA5' });
@@ -373,6 +381,8 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_CHARGE', breakerId: '1AA0' });
       execOK(runner, { type: 'BREAKER_CLOSE', breakerId: '1AA0' });
+      expect(runner.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'STEP_RESTORE_CHECK' }).accepted).toBe(true);
+      recoverServices(runner);
       expect(runner.isComplete()).toBe(true);
 
       // 完成后的违规尝试：补储能后重合联络 → G1 规则拒绝并记为违规（同时触发扣分）
@@ -387,11 +397,11 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       runner.stop();
     });
 
-    test('S3 全流程（T+0 失电 → 油机反送 → 市电恢复 → 回切 T3）应能正确完成', async () => {
+    test('S3 全流程（T+0 失电 → 油机反送 → 市电恢复 → 回切 T3）应能正确完成', () => {
       const raw = configLoader.loadScenario('S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3');
-      // 缩短事件延时便于测试
-      const scenario: Scenario = { ...raw, parameters: { ...raw.parameters, gen_start_delay_ms: 30 } };
-      const runner = new ScenarioRunner({ topology, rules, scenario });
+      // 保留真实课程参数，通过ManualClock推进，不使用墙钟sleep。
+      const scenario: Scenario = raw;
+      const runner = new ScenarioRunner({ topology, rules, scenario, clock: new ManualClock(), serviceMap: configLoader.loadServiceMap() });
       runner.start();
       // T+0 双路失电事件应已生效
       expect(runner.getState().sources.utilityA_ok).toBe(false);
@@ -401,19 +411,21 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       execOK(runner, { type: 'BREAKER_OPEN', breakerId: '3AA0' });
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '3AA0' });
       execOK(runner, { type: 'BREAKER_RACK_OUT', breakerId: '3AA0' });
+      expect(runner.submitCheck('ISO_3AA0').accepted).toBe(true);
 
       // 等待 gen_start_delay_ms 后 EV_GEN_READY 生效
-      await new Promise(resolve => setTimeout(resolve, 120));
+      expect(runner.dispatchInput({ kind: 'ADVANCE_TIME', durationMs: scenario.generatorPolicy!.readyDelayMs! }).success).toBe(true);
       expect(runner.getState().gen.ready).toBe(true);
 
       // 投入油机并经 ATS 反送
       connect(runner, '3AA8');
       execOK(runner, { type: 'ATS_SET_SOURCE', atsId: '3AA7', requestedSource: 'EMERGENCY' } as ATSAction);
       execOK(runner, { type: 'ATS_CLOSE_OUTPUT', atsId: '3AA7' });
+      expect(runner.submitCheck('ATS_EMERG').accepted).toBe(true);
       expect(runner.getState().nodes['BUS3'].source).toBe(SourceType.GEN);
 
       // 市电恢复（外部事实）→ 断开 ATS 输出 → 回切 3AA0
-      runner.trigger('GRID_RESTORED');
+      expect(runner.submitCheck('RESTORE_NOTICE').accepted).toBe(true);
       expect(runner.getState().sources.utilityA_ok).toBe(true);
       execOK(runner, { type: 'ATS_OPEN_OUTPUT', atsId: '3AA7' });
       execOK(runner, { type: 'BREAKER_RACK_IN', breakerId: '3AA0' });
@@ -422,6 +434,8 @@ describe('Batch 1 Regression (P0 fixes)', () => {
       execOK(runner, { type: 'BREAKER_CLOSE', breakerId: '3AA0' });
 
       expect(runner.getState().nodes['BUS3'].source).toBe(SourceType.T3);
+      expect(runner.dispatchInput({ kind: 'SUBMIT_CHECK', checkId: 'RESTORE_3AA0' }).accepted).toBe(true);
+      recoverServices(runner);
       expect(runner.isComplete()).toBe(true);
 
       runner.stop();

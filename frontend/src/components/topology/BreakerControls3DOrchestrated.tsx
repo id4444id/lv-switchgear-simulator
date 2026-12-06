@@ -4,16 +4,22 @@
  * 使用 ActionOrchestrator 统一管理动画与状态提交
  */
 
+import { resolveCabinetMotion } from '../../config/cabinetMotion';
 import { useRef, useEffect, useCallback } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { MasterpactFace3D } from './MasterpactFace3D';
 import * as THREE from 'three';
 import type { BreakerState, Action, ActionType, ActionResult } from '../../types';
 import { useActionOrchestrator, type ActionValidation } from '../../hooks';
 import { useBreakerValidator } from '../../hooks/useActionValidator';
 import { getSimBridge } from '../../bridge/SimBridge';
+import { buildDeviceView } from '../../config/deviceView';
+import { canOwnPointer } from '../../hooks/cabinetGesture';
 
 interface BreakerControls3DProps {
+    bodyDepth?: React.RefObject<number>;
+    readyToClose?: boolean;
+    manualCharge?: { pulled: boolean; progress: number; onPull: (amount?: number) => void; onReturn: () => void; onCancel: () => void };
     state: BreakerState;
     deviceId: string;
     /** 
@@ -23,16 +29,14 @@ interface BreakerControls3DProps {
     onAction?: (action: Action) => ActionResult | void;
 }
 
-export function BreakerControls3DOrchestrated({ state, deviceId, onAction }: BreakerControls3DProps) {
+export function BreakerControls3DOrchestrated({ state, deviceId, onAction, manualCharge, readyToClose, bodyDepth }: BreakerControls3DProps) {
+    const motion = resolveCabinetMotion(getSimBridge().getDeviceProfile(deviceId));
     // 3D mesh refs
     const offButtonRef = useRef<THREE.Mesh>(null);
     const onButtonRef = useRef<THREE.Mesh>(null);
     const chargeHandleRef = useRef<THREE.Mesh>(null);
     const statusIndicatorRef = useRef<THREE.Mesh>(null);
     const rootRef = useRef<THREE.Group>(null);
-
-    // 储能动画状态 (保留原有逻辑，因为 CHARGE 是长动画)
-    const chargeState = useRef({ charging: false, progress: 0 });
 
     // 使用规则验证器
     const validation = useBreakerValidator(deviceId, state);
@@ -55,7 +59,7 @@ export function BreakerControls3DOrchestrated({ state, deviceId, onAction }: Bre
     const dispatchAction = useCallback((action: Action): ActionResult => {
         if (onAction) {
             const result = onAction(action);
-            return (result ?? { success: true, allowed: true }) as ActionResult;
+            return result ?? { success: false, message: '动作已提交，但调用入口未返回确认结果' };
         }
         return getSimBridge().dispatch({
             type: action.type,
@@ -83,25 +87,30 @@ export function BreakerControls3DOrchestrated({ state, deviceId, onAction }: Bre
         };
     });
 
-    const isClosed = state.contact === 'CLOSED';
-    const isConnected = state.pos === 'CONNECTED';
-    const isCharged = state.spring_energy !== 'DISCHARGED';
-    const hasLOTO = state.tag_LOTO === 'ON';
+    const manualChargeRef = useRef(manualCharge);
+    manualChargeRef.current = manualCharge;
+    const chargeDrag = useRef<{ id: number; distance: number; lastY: number } | null>(null);
+    const isCharged = buildDeviceView({ kind: 'ACB_DRAWOUT', state }).charged;
+    // 自动示范没有手工储能手势：储能完成时给手柄一次下压/回程的可见行程，不写内核状态。
+    const demoChargePulse = useRef(0);
+    const lastSpring = useRef(state.spring_energy);
+    useEffect(() => {
+        if (getSimBridge().getMode() === 'demo' && lastSpring.current !== state.spring_energy && state.spring_energy === 'CHARGED') demoChargePulse.current = 1;
+        lastSpring.current = state.spring_energy;
+    }, [state.spring_energy]);
 
     // 储能动画 (保留原有 useFrame 逻辑)
     useFrame((_, delta) => {
-        if (chargeState.current.charging && chargeHandleRef.current) {
-            chargeState.current.progress += delta * 3;
-            const phase = Math.sin(chargeState.current.progress * Math.PI * 2) * 0.5 + 0.5;
-            chargeHandleRef.current.position.y = 0.6 - phase * 0.15;
-
-            if (chargeState.current.progress > 2) {
-                chargeState.current.charging = false;
-                chargeState.current.progress = 0;
-                // 储能动画结束，派发 CHARGE action
-                dispatchAction({ type: 'CHARGE', deviceId });
-            }
+        if (getSimBridge().isPaused()) return;
+        if (demoChargePulse.current > 0 && chargeHandleRef.current) {
+            demoChargePulse.current = Math.max(0, demoChargePulse.current - delta * 1.4);
+            const t = 1 - demoChargePulse.current;
+            chargeHandleRef.current.rotation.x = Math.sin(t * Math.PI) * motion.chargeAngleRadians;
+            if (demoChargePulse.current === 0) chargeHandleRef.current.rotation.x = 0;
+        } else if (manualCharge && chargeHandleRef.current) {
+            chargeHandleRef.current.rotation.x += ((manualCharge.pulled ? motion.chargeAngleRadians * manualCharge.progress : 0) - chargeHandleRef.current.rotation.x) * Math.min(1, delta * 12);
         }
+
     });
 
     // 分闸操作 - 使用 orchestrator
@@ -116,228 +125,44 @@ export function BreakerControls3DOrchestrated({ state, deviceId, onAction }: Bre
         orchestrator.runAction('CLOSE');
     }, [orchestrator]);
 
-    // 储能操作 (保留原有逻辑，因为动画复杂)
+    // 快捷路径也走共享过程，不能在useFrame完成时绕过忙碌/取消直接提交。
     const handleCharge = useCallback(() => {
-        if (chargeState.current.charging || isCharged) return;
-        chargeState.current.charging = true;
-        chargeState.current.progress = 0;
-    }, [isCharged]);
+        if (manualCharge) { if (manualCharge.pulled) manualCharge.onReturn(); else manualCharge.onPull(); return; }
+        if (!isCharged) void orchestrator.runAction('CHARGE');
+    }, [isCharged, manualCharge, orchestrator]);
+    useEffect(() => {
+        const interrupt = () => { if (chargeDrag.current) { chargeDrag.current = null; manualChargeRef.current?.onCancel(); } };
+        window.addEventListener('blur', interrupt);
+        const bridge = getSimBridge(), epoch = bridge.getOperationEpoch();
+        const unsubscribe = bridge.subscribe(() => { if (bridge.isPaused() || bridge.getOperationEpoch() !== epoch) interrupt(); });
+        const visibility = () => { if (document.hidden) interrupt(); };
+        document.addEventListener('visibilitychange', visibility);
+        return () => { interrupt(); unsubscribe(); window.removeEventListener('blur', interrupt); document.removeEventListener('visibilitychange', visibility); };
+    }, [deviceId]);
 
-    return (
-        <group ref={rootRef} position={[0, 0.8, 0]}>
-            {/* 断路器本体框架 */}
-            <mesh castShadow>
-                <boxGeometry args={[0.6, 0.65, 0.35]} />
-                <meshStandardMaterial color="#2d3748" metalness={0.35} roughness={0.5} />
-            </mesh>
-
-            {/* MicroLogic 5.0 E 控制单元 */}
-            <group position={[-0.15, 0.12, 0.18]}>
-                <mesh>
-                    <boxGeometry args={[0.18, 0.22, 0.02]} />
-                    <meshStandardMaterial color="#1a1a24" />
-                </mesh>
-                {/* LCD 显示屏 */}
-                <mesh position={[0, 0.04, 0.012]}>
-                    <boxGeometry args={[0.14, 0.1, 0.005]} />
-                    <meshStandardMaterial
-                        color="#0a2818"
-                        emissive={isClosed ? '#22c55e' : '#444'}
-                        emissiveIntensity={0.4}
-                    />
-                </mesh>
-                {/* 电流值显示 */}
-                <Html position={[0, 0.04, 0.02]} center style={{ pointerEvents: 'none' }}>
-                    <div style={{
-                        fontSize: '6px',
-                        fontFamily: 'monospace',
-                        color: isClosed ? '#4ade80' : '#666',
-                        textShadow: isClosed ? '0 0 4px #22c55e' : 'none',
-                    }}>
-                        {isClosed ? '2.35 kA' : '0.00 kA'}
-                    </div>
-                </Html>
-                {/* 控制按钮组 */}
-                <group position={[0, -0.08, 0.01]}>
-                    {[-0.035, -0.012, 0.012, 0.035].map((x, i) => (
-                        <mesh key={i} position={[x, 0, 0]}>
-                            <boxGeometry args={[0.02, 0.02, 0.008]} />
-                            <meshStandardMaterial color="#333" />
-                        </mesh>
-                    ))}
-                </group>
-            </group>
-
-            {/* Push OFF 按钮 - 红色 */}
-            <group position={[0.12, 0.15, 0.18]}>
-                <mesh
-                    ref={offButtonRef}
-                    onClick={handleOpen}
-                    onPointerOver={(e) => {
-                        e.stopPropagation();
-                        document.body.style.cursor = validation.canOpen.allowed ? 'pointer' : 'not-allowed';
-                    }}
-                    onPointerOut={() => { document.body.style.cursor = 'auto'; }}
-                >
-                    <boxGeometry args={[0.08, 0.06, 0.02]} />
-                    <meshStandardMaterial
-                        color={isClosed ? '#dc2626' : '#7f1d1d'}
-                        emissive={isClosed ? '#dc2626' : '#000'}
-                        emissiveIntensity={isClosed ? 0.3 : 0}
-                    />
-                </mesh>
-                <Html position={[0, -0.05, 0]} center style={{ pointerEvents: 'none' }}>
-                    <div style={{ fontSize: '5px', color: '#fff', fontWeight: 600 }}>O OFF</div>
-                </Html>
-            </group>
-
-            {/* Push ON 按钮 - 绿色/黑色 */}
-            <group position={[0.12, 0.05, 0.18]}>
-                <mesh
-                    ref={onButtonRef}
-                    onClick={handleClose}
-                    onPointerOver={(e) => {
-                        e.stopPropagation();
-                        document.body.style.cursor = validation.canClose.allowed ? 'pointer' : 'not-allowed';
-                    }}
-                    onPointerOut={() => { document.body.style.cursor = 'auto'; }}
-                >
-                    <boxGeometry args={[0.08, 0.06, 0.02]} />
-                    <meshStandardMaterial
-                        color={!isClosed && isConnected && isCharged ? '#16a34a' : '#1f2937'}
-                        emissive={!isClosed && isConnected && isCharged ? '#16a34a' : '#000'}
-                        emissiveIntensity={!isClosed && isConnected && isCharged ? 0.3 : 0}
-                    />
-                </mesh>
-                <Html position={[0, -0.05, 0]} center style={{ pointerEvents: 'none' }}>
-                    <div style={{ fontSize: '5px', color: '#fff', fontWeight: 600 }}>I ON</div>
-                </Html>
-            </group>
-
-            {/* 状态指示窗 */}
-            <group position={[0.22, 0.1, 0.18]}>
-                <mesh ref={statusIndicatorRef}>
-                    <boxGeometry args={[0.03, 0.1, 0.01]} />
-                    <meshStandardMaterial
-                        color={isClosed ? '#22c55e' : '#ef4444'}
-                        emissive={isClosed ? '#22c55e' : '#ef4444'}
-                        emissiveIntensity={0.7}
-                    />
-                </mesh>
-                <Html position={[0, 0, 0.02]} center style={{ pointerEvents: 'none' }}>
-                    <div style={{
-                        fontSize: '6px',
-                        color: '#fff',
-                        fontWeight: 700,
-                        writingMode: 'vertical-rl',
-                    }}>
-                        {isClosed ? 'ON' : 'OFF'}
-                    </div>
-                </Html>
-            </group>
-
-            {/* CE/CT/CD 位置触点 LED */}
-            <group position={[-0.2, -0.2, 0.18]}>
-                <Html position={[0, 0.04, 0]} center style={{ pointerEvents: 'none' }}>
-                    <div style={{ fontSize: '5px', color: '#94a3b8' }}>位置触点</div>
-                </Html>
-                {['CE', 'CT', 'CD'].map((label, i) => {
-                    const isActive = state.position_contacts?.[label as 'CE' | 'CT' | 'CD'] ?? false;
-                    return (
-                        <group key={label} position={[(i - 1) * 0.06, 0, 0]}>
-                            <mesh>
-                                <sphereGeometry args={[0.012, 12, 12]} />
-                                <meshStandardMaterial
-                                    color={isActive ? '#22c55e' : '#333'}
-                                    emissive={isActive ? '#22c55e' : '#000'}
-                                    emissiveIntensity={isActive ? 0.8 : 0}
-                                />
-                            </mesh>
-                            <Html position={[0, -0.025, 0]} center style={{ pointerEvents: 'none' }}>
-                                <div style={{ fontSize: '4px', color: isActive ? '#4ade80' : '#666' }}>{label}</div>
-                            </Html>
-                        </group>
-                    );
-                })}
-            </group>
-
-            {/* 储能手柄 */}
-            <group position={[-0.25, 0.2, 0.1]}>
-                <mesh
-                    ref={chargeHandleRef}
-                    position={[0, 0.6, 0]}
-                    onClick={handleCharge}
-                    onPointerOver={(e) => { e.stopPropagation(); document.body.style.cursor = 'grab'; }}
-                    onPointerOut={() => { document.body.style.cursor = 'auto'; }}
-                >
-                    <cylinderGeometry args={[0.02, 0.015, 0.12, 8]} />
-                    <meshStandardMaterial color="#475569" metalness={0.6} roughness={0.3} />
-                </mesh>
-                {/* 储能状态指示 */}
-                <mesh position={[0, 0.68, 0.04]}>
-                    <boxGeometry args={[0.05, 0.03, 0.008]} />
-                    <meshStandardMaterial
-                        color={isCharged ? '#22c55e' : '#f97316'}
-                        emissive={isCharged ? '#22c55e' : '#f97316'}
-                        emissiveIntensity={0.5}
-                    />
-                </mesh>
-                <Html position={[0, 0.68, 0.05]} center style={{ pointerEvents: 'none' }}>
-                    <div style={{ fontSize: '4px', color: '#fff' }}>
-                        {isCharged ? 'CHG' : 'DIS'}
-                    </div>
-                </Html>
-            </group>
-
-            {/* 接入状态显示 */}
-            <group position={[0.15, -0.25, 0.18]}>
-                <Html center style={{ pointerEvents: 'none' }}>
-                    <div style={{
-                        fontSize: '5px',
-                        color: '#94a3b8',
-                        background: 'rgba(0,0,0,0.6)',
-                        padding: '2px 4px',
-                        borderRadius: '2px',
-                    }}>
-                        <div>一次: <span style={{ color: state.engagement?.primary_clusters === 'ENGAGED' ? '#4ade80' : '#f97316' }}>
-                            {state.engagement?.primary_clusters === 'ENGAGED' ? '接入' : '断开'}
-                        </span></div>
-                        <div>二次: <span style={{ color: state.engagement?.secondary_control === 'ENGAGED' ? '#4ade80' : '#f97316' }}>
-                            {state.engagement?.secondary_control === 'ENGAGED' ? '接入' : '断开'}
-                        </span></div>
-                    </div>
-                </Html>
-            </group>
-
-            {/* LOTO 挂牌 */}
-            {hasLOTO && (
-                <group position={[0, 0.35, 0.2]}>
-                    <mesh>
-                        <boxGeometry args={[0.15, 0.1, 0.01]} />
-                        <meshStandardMaterial color="#fbbf24" />
-                    </mesh>
-                    <Html center style={{ pointerEvents: 'none' }}>
-                        <div style={{ fontSize: '6px', color: '#000', fontWeight: 700 }}>⚠ 禁止合闸</div>
-                    </Html>
-                </group>
-            )}
-
-            {/* 忙碌状态指示 */}
-            {orchestrator.isBusy && (
-                <Html position={[0, 0.5, 0.2]} center style={{ pointerEvents: 'none' }}>
-                    <div style={{
-                        fontSize: '6px',
-                        color: '#60a5fa',
-                        background: 'rgba(0,0,0,0.8)',
-                        padding: '2px 6px',
-                        borderRadius: '4px',
-                    }}>
-                        ⏳ 操作中...
-                    </div>
-                </Html>
-            )}
-        </group>
-    );
+    return <MasterpactFace3D deviceId={deviceId} bodyDepth={bodyDepth} state={state} readyToClose={readyToClose ?? getSimBridge().checkActionAllowed({ type: 'CLOSE', deviceId }).allowed} offRef={offButtonRef} onRef={onButtonRef} chargeRef={chargeHandleRef} statusRef={statusIndicatorRef} rootRef={rootRef}
+        onOpen={handleOpen} onClose={handleClose}
+        onChargeDown={event => {
+            event.stopPropagation(); if (!manualCharge) { handleCharge(); return; }
+            if (isCharged || getSimBridge().isPaused() || orchestrator.isBusy || !canOwnPointer(chargeDrag.current?.id ?? null, event.pointerId)) return;
+            chargeDrag.current = { id: event.pointerId, distance: 0, lastY: event.nativeEvent.clientY };
+            (event.target as unknown as Element).setPointerCapture(event.pointerId); manualCharge.onPull(0);
+        }}
+        onChargeMove={(event: ThreeEvent<PointerEvent>) => {
+            const drag = chargeDrag.current; if (!drag || drag.id !== event.pointerId || !manualCharge || getSimBridge().isPaused()) return;
+            const dy = event.nativeEvent.clientY - drag.lastY;
+            drag.lastY = event.nativeEvent.clientY;
+            drag.distance = Math.max(0, drag.distance + dy);
+            manualCharge.onPull(Math.min(1, drag.distance / motion.chargeDragPixels));
+        }}
+        onChargeUp={event => {
+            event.stopPropagation(); if (!chargeDrag.current || chargeDrag.current.id !== event.pointerId) return;
+            chargeDrag.current = null; manualCharge?.onReturn();
+            try { (event.target as unknown as Element).releasePointerCapture(event.pointerId); } catch { /* 浏览器已释放 */ }
+        }}
+        onChargeCancel={event => { if (chargeDrag.current?.id !== event.pointerId) return; chargeDrag.current = null; manualCharge?.onCancel(); }}
+        onReset={() => { void orchestrator.runAction('RESET_TRIP'); }}
+        onProtectionReset={() => { void orchestrator.runAction('RESET_PROTECTION'); }} />;
 }
 
 export default BreakerControls3DOrchestrated;

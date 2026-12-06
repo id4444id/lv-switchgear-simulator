@@ -1,0 +1,1136 @@
+{
+  "version": "1.0",
+  "id": "S4B_PRIORITY_TRANSFER",
+  "family": "S4_UTILITY1_LOSS",
+  "name": "市电 I 失电：先保 BUS3 再转 BUS1（教学）",
+  "displayName": "市电 I 失电：先保 BUS3 再转 BUS1（教学）",
+  "difficulty": 2,
+  "description": "优先级转供：先隔离 3AA0 并保 BUS3（消防/高区/IT），再隔离 1AA0 转 BUS1。",
+  "source": "teaching",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": false,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "先保消防/高区/IT（BUS3），再处理低区（BUS1）",
+      "device": "3AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:01",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S4B_PRIORITY_CHECK"
+          },
+          "label": "S4B_PRIORITY_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+      "device": "3AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:02",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "3AA0",
+          "action": "KEY_REMOVE",
+          "label": "KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T3_LINK"
+          }
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "3AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_3AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S4B_ISO3_CHECK"
+          },
+          "label": "S4B_ISO3_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "合 3AA6/4AA6，确认 BUS3 由 T4 供电",
+      "device": "3AA6",
+      "action": "RACK_IN",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:03",
+      "subSteps": [
+        {
+          "device": "3AA6",
+          "action": "KEY_INSERT",
+          "label": "KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T3_LINK"
+          }
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA6",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "3AA6",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "4AA6",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "4AA6",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "3AA6",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S4B_BUS3_CHECK"
+          },
+          "label": "S4B_BUS3_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+      "device": "1AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:04",
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "1AA0",
+          "action": "KEY_REMOVE",
+          "label": "KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T1_LINK"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "1AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "1AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_1AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S4B_ISO1_CHECK"
+          },
+          "label": "S4B_ISO1_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "text": "合 1AA5/2AA5，确认 BUS1 由 T2 供电",
+      "device": "1AA5",
+      "action": "RACK_IN",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:05",
+      "subSteps": [
+        {
+          "device": "1AA5",
+          "action": "KEY_INSERT",
+          "label": "KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T1_LINK"
+          }
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA5",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "1AA5",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "2AA5",
+          "action": "SWITCH_ON",
+          "label": "SWITCH_CLOSE"
+        },
+        {
+          "device": "1AA5",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S4B_BUS1_CHECK"
+          },
+          "label": "S4B_BUS1_CHECK"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "DEVICE_STATE",
+      "deviceId": "3AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "3AA0 隔离",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:02"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS3",
+      "mustBe": true,
+      "source": "T4",
+      "note": "BUS3 优先由 T4 转供",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:04"
+    },
+    {
+      "id": "OBJ3",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "1AA0 隔离",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:05"
+    },
+    {
+      "id": "OBJ4",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS1",
+      "mustBe": true,
+      "source": "T2",
+      "note": "BUS1 由 T2 转供",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:05"
+    },
+    {
+      "id": "OBJ5",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "不得并列",
+      "courseStepId": "S4B_PRIORITY_TRANSFER:phase:05"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "S4B_PRIORITY_CHECK",
+      "S4B_ISO3_CHECK",
+      "S4B_BUS3_CHECK",
+      "S4B_ISO1_CHECK",
+      "S4B_BUS1_CHECK"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ1",
+      "OBJ2",
+      "OBJ3",
+      "OBJ4",
+      "OBJ5"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "S4B_PRIORITY_CHECK",
+        "title": "确认先保 BUS3（消防/高区/IT）再保 BUS1",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S4B_ISO3_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 3AA0 已隔离",
+        "requiresEvidence": true,
+        "deviceId": "3AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "3AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS3",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S4B_BUS3_CHECK",
+        "title": "确认 BUS3 已由 T4 转供",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S4B_ISO1_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 1AA0 已隔离",
+        "requiresEvidence": true,
+        "deviceId": "1AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "1AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS1",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S4B_BUS1_CHECK",
+        "title": "确认 BUS1 已由 T2 转供",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "S4B_PRIORITY_TRANSFER",
+    "steps": [
+      {
+        "id": "S4B_PRIORITY_TRANSFER:phase:01",
+        "title": "确认转供优先级",
+        "hint": "先保消防/高区/IT（BUS3），再处理低区（BUS1）",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:01:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S4B_PRIORITY_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S4B_PRIORITY_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S4B_PRIORITY_TRANSFER:phase:02",
+        "title": "隔离 3AA0",
+        "hint": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+        "requiresStepIds": [
+          "S4B_PRIORITY_TRANSFER:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:02:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:02:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "3AA0",
+                "keyId": "KEY_T3_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T3_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:02:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:02:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:02:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "3AA0",
+                "payload": {
+                  "workId": "WORK_3AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:02:input:06",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S4B_ISO3_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S4B_ISO3_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S4B_PRIORITY_TRANSFER:phase:03",
+        "title": "转供 BUS3",
+        "hint": "合 3AA6/4AA6，确认 BUS3 由 T4 供电",
+        "requiresStepIds": [
+          "S4B_PRIORITY_TRANSFER:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "3AA6",
+                "keyId": "KEY_T3_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T3_LINK",
+                "expect": {
+                  "location": "3AA6"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:07",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:08",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:09",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:03:input:10",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S4B_BUS3_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S4B_BUS3_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA6",
+        "actionHint": "RACK_IN"
+      },
+      {
+        "id": "S4B_PRIORITY_TRANSFER:phase:04",
+        "title": "隔离 1AA0",
+        "hint": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+        "requiresStepIds": [
+          "S4B_PRIORITY_TRANSFER:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:04:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:04:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "1AA0",
+                "keyId": "KEY_T1_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T1_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:04:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:04:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:04:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "1AA0",
+                "payload": {
+                  "workId": "WORK_1AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:04:input:06",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S4B_ISO1_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S4B_ISO1_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S4B_PRIORITY_TRANSFER:phase:05",
+        "title": "转供 BUS1",
+        "hint": "合 1AA5/2AA5，确认 BUS1 由 T2 供电",
+        "requiresStepIds": [
+          "S4B_PRIORITY_TRANSFER:phase:04"
+        ],
+        "instructions": [
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:05:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "1AA5",
+                "keyId": "KEY_T1_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T1_LINK",
+                "expect": {
+                  "location": "1AA5"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:05:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:05:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:05:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:05:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:05:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SWITCH_CLOSE",
+                "switchId": "2AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S4B_PRIORITY_TRANSFER:phase:05:input:07",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S4B_BUS1_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S4B_BUS1_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA5",
+        "actionHint": "RACK_IN"
+      }
+    ]
+  }
+}

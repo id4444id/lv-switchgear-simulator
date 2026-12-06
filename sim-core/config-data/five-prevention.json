@@ -1,0 +1,5347 @@
+{
+  "version": "1.0.0",
+  "voltageDomains": [
+    {
+      "id": "TEACHING_DOMAIN",
+      "label": "五防教学电压域（非现场电压校准）",
+      "kind": "VIRTUAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "TEACHING_SECONDARY_DOMAIN",
+      "label": "变压器另一侧教学电压域（不提供现场电压或变比）",
+      "kind": "VIRTUAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "双向变压器反送的显式教学电压域；不声明实际安装、额定电压、变比或短路参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "id": "terminal-cart-line-L1",
+      "regionId": "region-cart-line",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L1",
+      "nodeId": "SRC_T1"
+    },
+    {
+      "id": "terminal-cart-line-L2",
+      "regionId": "region-cart-line",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L2",
+      "nodeId": "SRC_T1"
+    },
+    {
+      "id": "terminal-cart-line-L3",
+      "regionId": "region-cart-line",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L3",
+      "nodeId": "SRC_T1"
+    },
+    {
+      "id": "terminal-cart-work-L1",
+      "regionId": "region-cart-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L1",
+      "nodeId": "teaching-load-cart"
+    },
+    {
+      "id": "terminal-cart-work-L2",
+      "regionId": "region-cart-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L2",
+      "nodeId": "teaching-load-cart"
+    },
+    {
+      "id": "terminal-cart-work-L3",
+      "regionId": "region-cart-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L3",
+      "nodeId": "teaching-load-cart"
+    },
+    {
+      "id": "terminal-fixed-line-L1",
+      "regionId": "region-fixed-line",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L1",
+      "nodeId": "SRC_T2"
+    },
+    {
+      "id": "terminal-fixed-line-L2",
+      "regionId": "region-fixed-line",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L2",
+      "nodeId": "SRC_T2"
+    },
+    {
+      "id": "terminal-fixed-line-L3",
+      "regionId": "region-fixed-line",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L3",
+      "nodeId": "SRC_T2"
+    },
+    {
+      "id": "terminal-fixed-work-L1",
+      "regionId": "region-fixed-work",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L1",
+      "nodeId": "teaching-load-fixed"
+    },
+    {
+      "id": "terminal-fixed-work-L2",
+      "regionId": "region-fixed-work",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L2",
+      "nodeId": "teaching-load-fixed"
+    },
+    {
+      "id": "terminal-fixed-work-L3",
+      "regionId": "region-fixed-work",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L3",
+      "nodeId": "teaching-load-fixed"
+    },
+    {
+      "id": "terminal-ring-line-L1",
+      "regionId": "region-ring-line",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L1",
+      "nodeId": "SRC_T3"
+    },
+    {
+      "id": "terminal-ring-line-L2",
+      "regionId": "region-ring-line",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L2",
+      "nodeId": "SRC_T3"
+    },
+    {
+      "id": "terminal-ring-line-L3",
+      "regionId": "region-ring-line",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L3",
+      "nodeId": "SRC_T3"
+    },
+    {
+      "id": "terminal-ring-work-L1",
+      "regionId": "region-ring-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L1",
+      "nodeId": "teaching-load-ring"
+    },
+    {
+      "id": "terminal-ring-work-L2",
+      "regionId": "region-ring-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L2",
+      "nodeId": "teaching-load-ring"
+    },
+    {
+      "id": "terminal-ring-work-L3",
+      "regionId": "region-ring-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L3",
+      "nodeId": "teaching-load-ring"
+    },
+    {
+      "id": "terminal-cart-main-output-L1",
+      "regionId": "region-cart-main-output",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L1",
+      "nodeId": "BUS1"
+    },
+    {
+      "id": "terminal-cart-main-output-L2",
+      "regionId": "region-cart-main-output",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L2",
+      "nodeId": "BUS1"
+    },
+    {
+      "id": "terminal-cart-main-output-L3",
+      "regionId": "region-cart-main-output",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L3",
+      "nodeId": "BUS1"
+    },
+    {
+      "id": "terminal-fixed-main-output-L1",
+      "regionId": "region-fixed-main-output",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L1",
+      "nodeId": "BUS2"
+    },
+    {
+      "id": "terminal-fixed-main-output-L2",
+      "regionId": "region-fixed-main-output",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L2",
+      "nodeId": "BUS2"
+    },
+    {
+      "id": "terminal-fixed-main-output-L3",
+      "regionId": "region-fixed-main-output",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phase": "L3",
+      "nodeId": "BUS2"
+    },
+    {
+      "id": "terminal-ring-main-output-L1",
+      "regionId": "region-ring-main-output",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L1",
+      "nodeId": "BUS3"
+    },
+    {
+      "id": "terminal-ring-main-output-L2",
+      "regionId": "region-ring-main-output",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L2",
+      "nodeId": "BUS3"
+    },
+    {
+      "id": "terminal-ring-main-output-L3",
+      "regionId": "region-ring-main-output",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phase": "L3",
+      "nodeId": "BUS3"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region-cart-line",
+      "label": "虚拟教学手车柜进线侧",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-cart-line-L1",
+        "terminal-cart-line-L2",
+        "terminal-cart-line-L3"
+      ],
+      "isolationDeviceIds": [],
+      "dependencyDeviceIds": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-cart-work",
+      "label": "虚拟教学手车柜作业侧",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-cart-work-L1",
+        "terminal-cart-work-L2",
+        "terminal-cart-work-L3"
+      ],
+      "isolationDeviceIds": [
+        "isolation-cart"
+      ],
+      "dependencyDeviceIds": [
+        "1AA0"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-fixed-line",
+      "label": "虚拟教学固定隔离柜进线侧",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "terminalIds": [
+        "terminal-fixed-line-L1",
+        "terminal-fixed-line-L2",
+        "terminal-fixed-line-L3"
+      ],
+      "isolationDeviceIds": [],
+      "dependencyDeviceIds": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-fixed-work",
+      "label": "虚拟教学固定隔离柜作业侧",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "terminalIds": [
+        "terminal-fixed-work-L1",
+        "terminal-fixed-work-L2",
+        "terminal-fixed-work-L3"
+      ],
+      "isolationDeviceIds": [
+        "isolation-fixed"
+      ],
+      "dependencyDeviceIds": [
+        "2AA0"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-ring-line",
+      "label": "虚拟教学环网柜进线侧",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-ring-line-L1",
+        "terminal-ring-line-L2",
+        "terminal-ring-line-L3"
+      ],
+      "isolationDeviceIds": [],
+      "dependencyDeviceIds": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-ring-work",
+      "label": "虚拟教学环网柜作业侧",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-ring-work-L1",
+        "terminal-ring-work-L2",
+        "terminal-ring-work-L3"
+      ],
+      "isolationDeviceIds": [
+        "isolation-ring"
+      ],
+      "dependencyDeviceIds": [
+        "3AA0"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-cart-main-output",
+      "label": "虚拟教学手车柜主开关负荷侧",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-cart-main-output-L1",
+        "terminal-cart-main-output-L2",
+        "terminal-cart-main-output-L3"
+      ],
+      "isolationDeviceIds": [
+        "isolation-cart"
+      ],
+      "dependencyDeviceIds": [
+        "1AA0"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-fixed-main-output",
+      "label": "虚拟教学固定隔离柜主开关负荷侧",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "terminalIds": [
+        "terminal-fixed-main-output-L1",
+        "terminal-fixed-main-output-L2",
+        "terminal-fixed-main-output-L3"
+      ],
+      "isolationDeviceIds": [
+        "isolation-fixed"
+      ],
+      "dependencyDeviceIds": [
+        "2AA0"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "region-ring-main-output",
+      "label": "虚拟教学环网柜主开关负荷侧",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-ring-main-output-L1",
+        "terminal-ring-main-output-L2",
+        "terminal-ring-main-output-L3"
+      ],
+      "isolationDeviceIds": [
+        "isolation-ring"
+      ],
+      "dependencyDeviceIds": [
+        "3AA0"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "virtual-cart-teaching",
+      "kind": "VIRTUAL_TRUCK",
+      "label": "虚拟教学手车柜",
+      "virtual": true,
+      "capabilities": {
+        "rackable": true,
+        "mainCanBreakLoad": true,
+        "isolationCanBreakLoad": false,
+        "earthingSwitch": true,
+        "portableEarth": false,
+        "compartmentAccess": true,
+        "keyExchange": true,
+        "closeAtTest": true,
+        "secondaryRequiredAtTest": true
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "virtual-fixed-teaching",
+      "kind": "VIRTUAL_FIXED",
+      "label": "虚拟教学固定隔离柜",
+      "virtual": true,
+      "capabilities": {
+        "rackable": false,
+        "mainCanBreakLoad": true,
+        "isolationCanBreakLoad": false,
+        "earthingSwitch": false,
+        "portableEarth": true,
+        "compartmentAccess": true,
+        "keyExchange": true,
+        "closeAtTest": false,
+        "secondaryRequiredAtTest": false
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "virtual-ring-teaching",
+      "kind": "VIRTUAL_RING",
+      "label": "虚拟教学环网柜",
+      "virtual": true,
+      "capabilities": {
+        "rackable": false,
+        "mainCanBreakLoad": true,
+        "isolationCanBreakLoad": true,
+        "earthingSwitch": true,
+        "portableEarth": false,
+        "compartmentAccess": true,
+        "keyExchange": false,
+        "closeAtTest": false,
+        "secondaryRequiredAtTest": false
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "devices": [
+    {
+      "id": "cabinet-cart",
+      "label": "虚拟教学手车柜",
+      "profileId": "virtual-cart-teaching",
+      "mainSwitchId": "1AA0",
+      "mainSwitchKind": "breaker",
+      "regionIds": [
+        "region-cart-line",
+        "region-cart-main-output",
+        "region-cart-work"
+      ],
+      "isolationDeviceIds": [
+        "isolation-cart"
+      ],
+      "earthingDeviceIds": [
+        "earthing-cart"
+      ],
+      "compartmentIds": [
+        "compartment-cart"
+      ],
+      "relatedControlIds": [
+        "1AA5",
+        "2AA5"
+      ]
+    },
+    {
+      "id": "cabinet-fixed",
+      "label": "虚拟教学固定隔离柜",
+      "profileId": "virtual-fixed-teaching",
+      "mainSwitchId": "2AA0",
+      "mainSwitchKind": "breaker",
+      "regionIds": [
+        "region-fixed-line",
+        "region-fixed-main-output",
+        "region-fixed-work"
+      ],
+      "isolationDeviceIds": [
+        "isolation-fixed"
+      ],
+      "earthingDeviceIds": [],
+      "compartmentIds": [
+        "compartment-fixed"
+      ]
+    },
+    {
+      "id": "cabinet-ring",
+      "label": "虚拟教学环网柜",
+      "profileId": "virtual-ring-teaching",
+      "mainSwitchId": "3AA0",
+      "mainSwitchKind": "breaker",
+      "regionIds": [
+        "region-ring-line",
+        "region-ring-main-output",
+        "region-ring-work"
+      ],
+      "isolationDeviceIds": [
+        "isolation-ring"
+      ],
+      "earthingDeviceIds": [
+        "earthing-ring"
+      ],
+      "compartmentIds": [
+        "compartment-ring"
+      ],
+      "relatedControlIds": [
+        "3AA8",
+        "3AA7"
+      ]
+    }
+  ],
+  "isolationDevices": [
+    {
+      "id": "isolation-cart",
+      "deviceId": "cabinet-cart",
+      "kind": "TRUCK_CONTACT",
+      "regionIds": [
+        "region-cart-main-output",
+        "region-cart-work"
+      ],
+      "associatedMainSwitchId": "1AA0",
+      "canBreakLoad": false,
+      "requiredKeyIds": [
+        "key-cart"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "isolation-fixed",
+      "deviceId": "cabinet-fixed",
+      "kind": "DISCONNECTOR",
+      "regionIds": [
+        "region-fixed-main-output",
+        "region-fixed-work"
+      ],
+      "associatedMainSwitchId": "2AA0",
+      "canBreakLoad": false,
+      "requiredKeyIds": [
+        "key-fixed"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "isolation-ring",
+      "deviceId": "cabinet-ring",
+      "kind": "LOAD_BREAK_SWITCH",
+      "regionIds": [
+        "region-ring-main-output",
+        "region-ring-work"
+      ],
+      "associatedMainSwitchId": "3AA0",
+      "canBreakLoad": true,
+      "requiredKeyIds": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "earthingDevices": [
+    {
+      "id": "earthing-cart",
+      "deviceId": "cabinet-cart",
+      "regionIds": [
+        "region-cart-work"
+      ],
+      "earthingPointIds": [
+        "earth-point-cart"
+      ],
+      "requiredIsolationDeviceIds": [
+        "isolation-cart"
+      ],
+      "requiresVoltageTest": true,
+      "motionMs": 500,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      },
+      "handleRequired": true
+    },
+    {
+      "id": "earthing-ring",
+      "deviceId": "cabinet-ring",
+      "regionIds": [
+        "region-ring-work"
+      ],
+      "earthingPointIds": [
+        "earth-point-ring"
+      ],
+      "requiredIsolationDeviceIds": [
+        "isolation-ring"
+      ],
+      "requiresVoltageTest": true,
+      "motionMs": 500,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      },
+      "handleRequired": true
+    }
+  ],
+  "earthingPoints": [
+    {
+      "id": "earth-point-cart",
+      "regionId": "region-cart-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "earth-point-fixed",
+      "regionId": "region-fixed-work",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "phases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "earth-point-ring",
+      "regionId": "region-ring-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "phases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "voltageTestPoints": [
+    {
+      "id": "test-point-cart",
+      "regionId": "region-cart-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-cart-work-L1",
+        "terminal-cart-work-L2",
+        "terminal-cart-work-L3"
+      ],
+      "phases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "defaultObservation": "UNKNOWN",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "test-point-fixed",
+      "regionId": "region-fixed-work",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "terminalIds": [
+        "terminal-fixed-work-L1",
+        "terminal-fixed-work-L2",
+        "terminal-fixed-work-L3"
+      ],
+      "phases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "defaultObservation": "UNKNOWN",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "test-point-ring",
+      "regionId": "region-ring-work",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "terminalIds": [
+        "terminal-ring-work-L1",
+        "terminal-ring-work-L2",
+        "terminal-ring-work-L3"
+      ],
+      "phases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "defaultObservation": "UNKNOWN",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "voltageTools": [
+    {
+      "id": "voltage-tool-shared",
+      "label": "三相教学验电工具（非现场器具）",
+      "voltageDomainIds": [
+        "TEACHING_DOMAIN",
+        "TEACHING_SECONDARY_DOMAIN"
+      ],
+      "requiredPhases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "requiresPreCheck": true,
+      "requiresPostCheck": true,
+      "testDurationMs": 500,
+      "evidenceValidityMs": 60000,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "voltage-tool-spare",
+      "label": "库存备用三相教学验电工具（虚拟健康校验）",
+      "voltageDomainIds": [
+        "TEACHING_DOMAIN",
+        "TEACHING_SECONDARY_DOMAIN"
+      ],
+      "requiredPhases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "requiresPreCheck": true,
+      "requiresPostCheck": true,
+      "testDurationMs": 500,
+      "evidenceValidityMs": 60000,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "portableEarths": [
+    {
+      "id": "portable-earth-shared",
+      "label": "教学便携地线套件",
+      "voltageDomainIds": [
+        "TEACHING_SECONDARY_DOMAIN"
+      ],
+      "phases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "earthingPointIds": [
+        "earth-point-fixed"
+      ],
+      "groundFirst": true,
+      "conductorsFirstOnRemoval": true,
+      "requiresVoltageTest": true,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "compartments": [
+    {
+      "id": "compartment-cart",
+      "deviceId": "cabinet-cart",
+      "label": "虚拟教学手车柜作业隔室",
+      "accessibleRegionIds": [
+        "region-cart-work"
+      ],
+      "doorId": "door-cart",
+      "requiresIsolationDeviceIds": [
+        "isolation-cart"
+      ],
+      "requiresEarthing": true,
+      "requiresVoltageTest": true,
+      "requiredKeyIds": [
+        "key-cart"
+      ],
+      "motionMs": 300,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "compartment-fixed",
+      "deviceId": "cabinet-fixed",
+      "label": "虚拟教学固定隔离柜作业隔室",
+      "accessibleRegionIds": [
+        "region-fixed-work"
+      ],
+      "doorId": "door-fixed",
+      "requiresIsolationDeviceIds": [
+        "isolation-fixed"
+      ],
+      "requiresEarthing": true,
+      "requiresVoltageTest": true,
+      "requiredKeyIds": [
+        "key-fixed"
+      ],
+      "motionMs": 300,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "compartment-ring",
+      "deviceId": "cabinet-ring",
+      "label": "虚拟教学环网柜作业隔室",
+      "accessibleRegionIds": [
+        "region-ring-work"
+      ],
+      "doorId": "door-ring",
+      "requiresIsolationDeviceIds": [
+        "isolation-ring"
+      ],
+      "requiresEarthing": true,
+      "requiresVoltageTest": true,
+      "requiredKeyIds": [],
+      "motionMs": 300,
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "doors": [
+    {
+      "id": "door-cart",
+      "compartmentId": "compartment-cart",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "door-fixed",
+      "compartmentId": "compartment-fixed",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "door-ring",
+      "compartmentId": "compartment-ring",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "keys": [
+    {
+      "id": "key-cart",
+      "initialLocation": "OPERATOR",
+      "lockIds": [
+        "isolation-cart",
+        "door-cart",
+        "exchange-cart-fixed"
+      ],
+      "releaseDependencies": [
+        {
+          "targetId": "isolation-cart",
+          "field": "position",
+          "equals": "OPEN"
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "key-fixed",
+      "initialLocation": "exchange-cart-fixed",
+      "lockIds": [
+        "isolation-fixed",
+        "door-fixed",
+        "exchange-cart-fixed"
+      ],
+      "releaseDependencies": [
+        {
+          "targetId": "isolation-fixed",
+          "field": "position",
+          "equals": "OPEN"
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "keyExchanges": [
+    {
+      "id": "exchange-cart-fixed",
+      "keyIds": [
+        "key-cart",
+        "key-fixed"
+      ],
+      "requiredKeyIds": [
+        "key-cart"
+      ],
+      "releasedKeyIds": [
+        "key-fixed"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "teaching-prevention-1",
+      "prevention": "FP1",
+      "deviceIds": [
+        "cabinet-cart",
+        "cabinet-fixed",
+        "cabinet-ring"
+      ],
+      "regionIds": [
+        "region-cart-work",
+        "region-fixed-work",
+        "region-ring-work"
+      ],
+      "requiresRuleIds": [],
+      "conditions": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false,
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP1.ATOMIC"
+      }
+    },
+    {
+      "id": "teaching-prevention-2",
+      "prevention": "FP2",
+      "deviceIds": [
+        "cabinet-fixed",
+        "cabinet-ring"
+      ],
+      "regionIds": [
+        "region-fixed-work",
+        "region-ring-work"
+      ],
+      "requiresRuleIds": [],
+      "conditions": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false,
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP2.ISOLATOR"
+      }
+    },
+    {
+      "id": "teaching-prevention-3",
+      "prevention": "FP3",
+      "deviceIds": [
+        "cabinet-cart",
+        "cabinet-fixed",
+        "cabinet-ring"
+      ],
+      "regionIds": [
+        "region-cart-work",
+        "region-fixed-work",
+        "region-ring-work"
+      ],
+      "requiresRuleIds": [],
+      "conditions": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false,
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP3.TEST"
+      }
+    },
+    {
+      "id": "teaching-prevention-4",
+      "prevention": "FP4",
+      "deviceIds": [
+        "cabinet-cart",
+        "cabinet-fixed",
+        "cabinet-ring"
+      ],
+      "regionIds": [
+        "region-cart-work",
+        "region-fixed-work",
+        "region-ring-work"
+      ],
+      "requiresRuleIds": [],
+      "conditions": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false,
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ENERGIZE"
+      }
+    },
+    {
+      "id": "teaching-prevention-5",
+      "prevention": "FP5",
+      "deviceIds": [
+        "cabinet-cart",
+        "cabinet-fixed",
+        "cabinet-ring"
+      ],
+      "regionIds": [
+        "region-cart-work",
+        "region-fixed-work",
+        "region-ring-work"
+      ],
+      "requiresRuleIds": [],
+      "conditions": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false,
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP5.COMPARTMENT"
+      }
+    },
+    {
+      "id": "teaching-prevention-2-cart",
+      "prevention": "FP2",
+      "deviceIds": [
+        "cabinet-cart"
+      ],
+      "regionIds": [
+        "region-cart-work"
+      ],
+      "requiresRuleIds": [],
+      "conditions": [],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false,
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP2.TRUCK"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "id": "ticket-fixed-isolation",
+      "version": "1.0",
+      "validForMs": 300000,
+      "steps": [
+        {
+          "id": "fixed-isolate",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE"
+          ],
+          "regionIds": [
+            "region-fixed-work"
+          ]
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "ticket-WF2_VIRTUAL_FIXED",
+      "version": "1.0",
+      "validForMs": 300000,
+      "steps": [
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_02",
+          "label": "分闸示意主开关2AA0",
+          "targetObjectId": "2AA0",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_03",
+          "label": "打开独立固定隔离器并确认到位",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_04",
+          "label": "释放已可靠隔离/关锁后的教学钥匙",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_05",
+          "label": "取出并持有本作业钥匙",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_06",
+          "label": "将钥匙插入下一指定锁位",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_07",
+          "label": "转动钥匙至捕获工作挡",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_08",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-fixed-work",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_09",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_10",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_11",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_12",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-fixed-work",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_13",
+          "label": "先连接本套地线接地端",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_GROUND_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_14",
+          "label": "连接L1导体端并保留阶段事实",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_PHASE_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_15",
+          "label": "连接L2导体端并保留阶段事实",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_PHASE_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_16",
+          "label": "连接L3导体端并保留阶段事实",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_PHASE_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_17",
+          "label": "解除隔室门锁",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_UNLOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_18",
+          "label": "打开已可靠隔离接地的隔室",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_19",
+          "label": "人员进入本作业隔室",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_ENTER"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_21",
+          "label": "确认无人后关闭隔室",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_22",
+          "label": "锁闭并核对隔室终态",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_LOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_27",
+          "label": "释放已可靠隔离/关锁后的教学钥匙",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_28",
+          "label": "取出并持有本作业钥匙",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_29",
+          "label": "将钥匙插入下一指定锁位",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_30",
+          "label": "转动钥匙至捕获工作挡",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_31",
+          "label": "关闭独立固定隔离器，钥匙保持捕获",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "ISOLATION_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_32",
+          "label": "为主开关手动储能",
+          "targetObjectId": "2AA0",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "BREAKER_CHARGE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF2_VIRTUAL_FIXED_ACTION_33",
+          "label": "复核无人无接地后恢复主开关",
+          "targetObjectId": "2AA0",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "BREAKER_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP1.PERMIT",
+        "statement": "虚拟五防逐动作教学授权；不作为现场操作票或硬件钥匙协议。",
+        "verified": false
+      }
+    },
+    {
+      "id": "ticket-WF1_VIRTUAL_TRUCK",
+      "version": "1.0",
+      "validForMs": 300000,
+      "steps": [
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_02",
+          "label": "分闸示意主开关1AA0",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_03",
+          "label": "分离独立虚拟手车一次接点",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_04",
+          "label": "释放已可靠隔离/关锁后的教学钥匙",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_05",
+          "label": "取出并持有本作业钥匙",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_06",
+          "label": "将钥匙插入下一指定锁位",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_07",
+          "label": "转动钥匙至捕获工作挡",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_08",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_09",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_10",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_11",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_12",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_13",
+          "label": "插入本柜教学地刀操作柄",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_14",
+          "label": "确认隔离及有效验电后合教学地刀",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_16",
+          "label": "解除隔室门锁",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_UNLOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_17",
+          "label": "打开已可靠隔离接地的隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_18",
+          "label": "人员进入本作业隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_ENTER"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_20",
+          "label": "确认无人后关闭隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_21",
+          "label": "锁闭并核对隔室终态",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_LOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_22",
+          "label": "撤地前重新插入本柜操作柄",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_23",
+          "label": "人员退出关门锁闭后分开教学地刀",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_25",
+          "label": "释放已可靠隔离/关锁后的教学钥匙",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_26",
+          "label": "取出并持有本作业钥匙",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_27",
+          "label": "将钥匙插入下一指定锁位",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_28",
+          "label": "转动钥匙至捕获工作挡",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_29",
+          "label": "无接地且无人后恢复独立隔离接点",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "ISOLATION_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_30",
+          "label": "主开关手动储能",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CHARGE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_ACTION_31",
+          "label": "恢复主开关并核对规定电源",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF1_VIRTUAL_TRUCK_REPLACE_TOOL",
+          "label": "停用故障验电工具并领取健康库存备件",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_REPLACE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP1.PERMIT",
+        "statement": "虚拟五防逐动作教学授权；不作为现场操作票或硬件钥匙协议。",
+        "verified": false
+      }
+    },
+    {
+      "id": "ticket-WF3_VIRTUAL_RING",
+      "version": "1.0",
+      "validForMs": 300000,
+      "steps": [
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_02",
+          "label": "仅按额定教学能力分断负荷隔离开关",
+          "targetObjectId": "isolation-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_03",
+          "label": "分闸示意主开关3AA0",
+          "targetObjectId": "3AA0",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_04",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-ring-work",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_05",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_06",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_07",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_08",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-ring-work",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_09",
+          "label": "插入本柜教学地刀操作柄",
+          "targetObjectId": "earthing-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_10",
+          "label": "确认隔离及有效验电后合教学地刀",
+          "targetObjectId": "earthing-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "EARTHING_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_12",
+          "label": "解除隔室门锁",
+          "targetObjectId": "compartment-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "COMPARTMENT_UNLOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_13",
+          "label": "打开已可靠隔离接地的隔室",
+          "targetObjectId": "compartment-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "COMPARTMENT_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_14",
+          "label": "人员进入本作业隔室",
+          "targetObjectId": "compartment-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "COMPARTMENT_ENTER"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_16",
+          "label": "确认无人后关闭隔室",
+          "targetObjectId": "compartment-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "COMPARTMENT_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_17",
+          "label": "锁闭并核对隔室终态",
+          "targetObjectId": "compartment-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "COMPARTMENT_LOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_18",
+          "label": "撤地前重新插入本柜操作柄",
+          "targetObjectId": "earthing-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_19",
+          "label": "人员退出关门锁闭后分开教学地刀",
+          "targetObjectId": "earthing-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "EARTHING_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_21",
+          "label": "无接地且无人后恢复独立隔离接点",
+          "targetObjectId": "isolation-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "ISOLATION_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_22",
+          "label": "主开关手动储能",
+          "targetObjectId": "3AA0",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "BREAKER_CHARGE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF3_VIRTUAL_RING_ACTION_23",
+          "label": "恢复主开关并核对规定电源",
+          "targetObjectId": "3AA0",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "BREAKER_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP1.PERMIT",
+        "statement": "虚拟五防逐动作教学授权；不作为现场操作票或硬件钥匙协议。",
+        "verified": false
+      }
+    },
+    {
+      "id": "ticket-WF4_BACKFEED",
+      "version": "1.0",
+      "validForMs": 300000,
+      "steps": [
+        {
+          "id": "WF4_BACKFEED_ACTION_02",
+          "label": "分闸失压进线1AA0并保留可靠断开",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_03",
+          "label": "分离手车教学一次接点",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_04",
+          "label": "按隔离/门锁/交换库存条件释放钥匙",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_05",
+          "label": "取出本作业钥匙并核对持有人",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_10",
+          "label": "将钥匙插入指定机构/门锁位",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_11",
+          "label": "将钥匙锁定并保持捕获",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_14",
+          "label": "从已分闸旧低压进线拔出联络钥匙",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_15",
+          "label": "将旧低压联络钥匙插入1AA5",
+          "targetObjectId": "1AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_16",
+          "label": "将旧低压联络1AA5移至TEST",
+          "targetObjectId": "1AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_RACK_IN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_17",
+          "label": "将旧低压联络1AA5移至CONNECTED",
+          "targetObjectId": "1AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_RACK_IN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_18",
+          "label": "为旧低压联络1AA5储能",
+          "targetObjectId": "1AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CHARGE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_19",
+          "label": "投入旧低压联络端1AA5",
+          "targetObjectId": "1AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_20",
+          "label": "闭合2AA5，证明BUS1由T2转供但作业区仍隔离",
+          "targetObjectId": "2AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SWITCH_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_24",
+          "label": "为已就位油机馈线3AA8储能",
+          "targetObjectId": "3AA8",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "BREAKER_CHARGE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_25",
+          "label": "投入油机馈线3AA8",
+          "targetObjectId": "3AA8",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "BREAKER_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_26",
+          "label": "ATS按教学模式选应急源",
+          "targetObjectId": "3AA7",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "ATS_SET_SOURCE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_27",
+          "label": "闭合ATS输出并证明BUS3由GEN供电",
+          "targetObjectId": "3AA7",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "ATS_CLOSE_OUTPUT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_28",
+          "label": "在无接地无人条件下验证GEN可经环网及双向教学变压器反送",
+          "targetObjectId": "isolation-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "ISOLATION_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_29",
+          "label": "断开有负荷开断能力的环网边界并消除反送路径",
+          "targetObjectId": "isolation-ring",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_31",
+          "label": "按隔离/门锁/交换库存条件释放钥匙",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_32",
+          "label": "取出本作业钥匙并核对持有人",
+          "targetObjectId": "isolation-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_38",
+          "label": "将钥匙插入指定机构/门锁位",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_39",
+          "label": "将钥匙锁定并保持捕获",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_40",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_41",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_42",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_43",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_44",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_45",
+          "label": "插入地刀教学操作柄",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_46",
+          "label": "合手车作业区教学地刀",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_49",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-fixed-work",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_50",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_51",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_52",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_53",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-fixed-work",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_54",
+          "label": "固定作业区先接地端",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_GROUND_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_55",
+          "label": "固定作业区连接L1导体端",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_PHASE_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_56",
+          "label": "固定作业区连接L2导体端",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_PHASE_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_57",
+          "label": "固定作业区连接L3导体端",
+          "targetObjectId": "earth-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "PORTABLE_EARTH_PHASE_CONNECT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_61",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_62",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_63",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_64",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_65",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_67",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-fixed-work",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_68",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_69",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_70",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_71",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-fixed-work",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_74",
+          "label": "解除隔室门锁",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_UNLOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_75",
+          "label": "打开已可靠隔离接地的隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_76",
+          "label": "人员进入本作业隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_ENTER"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_78",
+          "label": "确认无人后关闭隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_79",
+          "label": "锁闭并核对隔室终态",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_LOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_80",
+          "label": "按隔离/门锁/交换库存条件释放钥匙",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_81",
+          "label": "取出本作业钥匙并核对持有人",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_86",
+          "label": "将钥匙插入指定机构/门锁位",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_87",
+          "label": "将钥匙锁定并保持捕获",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_88",
+          "label": "解除隔室门锁",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_UNLOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_89",
+          "label": "打开已可靠隔离接地的隔室",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_90",
+          "label": "人员进入本作业隔室",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_ENTER"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_92",
+          "label": "确认无人后关闭隔室",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_93",
+          "label": "锁闭并核对隔室终态",
+          "targetObjectId": "compartment-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "COMPARTMENT_LOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_98",
+          "label": "按隔离/门锁/交换库存条件释放钥匙",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_99",
+          "label": "取出本作业钥匙并核对持有人",
+          "targetObjectId": "door-fixed",
+          "deviceId": "cabinet-fixed",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-fixed-line",
+            "region-fixed-main-output",
+            "region-fixed-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_103",
+          "label": "插入地刀教学操作柄",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_104",
+          "label": "分手车作业区教学地刀",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_108",
+          "label": "将钥匙插入指定机构/门锁位",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_109",
+          "label": "将钥匙锁定并保持捕获",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_110",
+          "label": "先断开2AA5撤除T2转供通道",
+          "targetObjectId": "2AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SWITCH_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_111",
+          "label": "分闸旧低压联络1AA5",
+          "targetObjectId": "1AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_112",
+          "label": "拔回已分闸1AA5的旧低压联络钥匙",
+          "targetObjectId": "1AA5",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_113",
+          "label": "将旧低压联络钥匙归还1AA0",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_114",
+          "label": "撤地无人后恢复手车教学一次接点",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "ISOLATION_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_115",
+          "label": "为目标进线1AA0重新储能",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CHARGE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_116",
+          "label": "恢复cart/fixed目标作业区T1供电，其他来电隔离保持",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_118",
+          "label": "断开ATS输出，退出本课GEN反送",
+          "targetObjectId": "3AA7",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "ATS_OPEN_OUTPUT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        },
+        {
+          "id": "WF4_BACKFEED_ACTION_119",
+          "label": "分闸油机馈线3AA8",
+          "targetObjectId": "3AA8",
+          "deviceId": "cabinet-ring",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-ring-line",
+            "region-ring-main-output",
+            "region-ring-work"
+          ]
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP1.PERMIT",
+        "statement": "虚拟五防逐动作教学授权；不作为现场操作票或硬件钥匙协议。",
+        "verified": false
+      }
+    },
+    {
+      "id": "ticket-DX04_AUTHORIZED",
+      "version": "1.0",
+      "validForMs": 300000,
+      "steps": [
+        {
+          "id": "DX04_AUTHORIZED_ACTION_02",
+          "label": "分闸示意主开关1AA0",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_03",
+          "label": "分离独立虚拟手车一次接点",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_04",
+          "label": "释放已可靠隔离/关锁后的教学钥匙",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_05",
+          "label": "取出并持有本作业钥匙",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_06",
+          "label": "将钥匙插入下一指定锁位",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_07",
+          "label": "转动钥匙至捕获工作挡",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_08",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_09",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_10",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_11",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_12",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_13",
+          "label": "插入本柜教学地刀操作柄",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_14",
+          "label": "确认隔离及有效验电后合教学地刀",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_16",
+          "label": "解除隔室门锁",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_UNLOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_17",
+          "label": "打开已可靠隔离接地的隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_18",
+          "label": "人员进入本作业隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_ENTER"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_20",
+          "label": "确认无人后关闭隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_21",
+          "label": "锁闭并核对隔室终态",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_LOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_22",
+          "label": "撤地前重新插入本柜操作柄",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_23",
+          "label": "人员退出关门锁闭后分开教学地刀",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_25",
+          "label": "释放已可靠隔离/关锁后的教学钥匙",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_26",
+          "label": "取出并持有本作业钥匙",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_27",
+          "label": "将钥匙插入下一指定锁位",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_28",
+          "label": "转动钥匙至捕获工作挡",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_29",
+          "label": "无接地且无人后恢复独立隔离接点",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "ISOLATION_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_30",
+          "label": "主开关手动储能",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CHARGE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_ACTION_31",
+          "label": "恢复主开关并核对规定电源",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX04_AUTHORIZED_MAINTENANCE",
+          "label": "虚拟教学控制电源维修",
+          "deviceId": "cabinet-cart",
+          "targetObjectId": "1AA0",
+          "allowedActions": [
+            "MAINTENANCE_ACTION"
+          ],
+          "allowedOperators": [
+            "SCRIPT",
+            "TRAINEE"
+          ],
+          "regionIds": [
+            "region-cart-work"
+          ]
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP1.PERMIT",
+        "statement": "虚拟五防逐动作教学授权；不作为现场操作票或硬件钥匙协议。",
+        "verified": false
+      }
+    },
+    {
+      "id": "ticket-DX05_SAFE_HANDOFF",
+      "version": "1.0",
+      "validForMs": 300000,
+      "steps": [
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_02",
+          "label": "分闸示意主开关1AA0",
+          "targetObjectId": "1AA0",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "BREAKER_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_03",
+          "label": "分离独立虚拟手车一次接点",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "ISOLATION_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_04",
+          "label": "释放已可靠隔离/关锁后的教学钥匙",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_05",
+          "label": "取出并持有本作业钥匙",
+          "targetObjectId": "isolation-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_REMOVE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_06",
+          "label": "将钥匙插入下一指定锁位",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_07",
+          "label": "转动钥匙至捕获工作挡",
+          "targetObjectId": "door-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "SAFETY_KEY_TURN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_08",
+          "label": "验电前独立完成工具自检",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_PRECHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_09",
+          "label": "在本区域检测L1",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_10",
+          "label": "在本区域检测L2",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_11",
+          "label": "在本区域检测L3",
+          "targetObjectId": "test-point-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TEST"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_12",
+          "label": "验电后复查工具并确认完整无电证据",
+          "targetObjectId": "region-cart-work",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "VOLTAGE_TOOL_POSTCHECK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_13",
+          "label": "插入本柜教学地刀操作柄",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_HANDLE_INSERT"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_14",
+          "label": "确认隔离及有效验电后合教学地刀",
+          "targetObjectId": "earthing-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "EARTHING_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_16",
+          "label": "解除隔室门锁",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_UNLOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_17",
+          "label": "打开已可靠隔离接地的隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_OPEN"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_18",
+          "label": "人员进入本作业隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_ENTER"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_20",
+          "label": "确认无人后关闭隔室",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_CLOSE"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_ACTION_21",
+          "label": "锁闭并核对隔室终态",
+          "targetObjectId": "compartment-cart",
+          "deviceId": "cabinet-cart",
+          "allowedActions": [
+            "COMPARTMENT_LOCK"
+          ],
+          "allowedOperators": [
+            "TRAINEE",
+            "SCRIPT"
+          ],
+          "regionIds": [
+            "region-cart-line",
+            "region-cart-main-output",
+            "region-cart-work"
+          ]
+        },
+        {
+          "id": "DX05_SAFE_HANDOFF_HANDOFF",
+          "label": "虚拟教学保护持续条件安全交接",
+          "deviceId": "cabinet-cart",
+          "targetObjectId": "1AA0",
+          "allowedActions": [
+            "MAINTENANCE_ACTION"
+          ],
+          "allowedOperators": [
+            "SCRIPT",
+            "TRAINEE"
+          ],
+          "regionIds": [
+            "region-cart-work"
+          ]
+        }
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP1.PERMIT",
+        "statement": "虚拟五防逐动作教学授权；不作为现场操作票或硬件钥匙协议。",
+        "verified": false
+      }
+    }
+  ],
+  "couplingEdges": [
+    {
+      "id": "safety-link-cart-L1",
+      "fromTerminalId": "terminal-cart-main-output-L1",
+      "toTerminalId": "terminal-cart-work-L1",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-cart"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-cart-L2",
+      "fromTerminalId": "terminal-cart-main-output-L2",
+      "toTerminalId": "terminal-cart-work-L2",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-cart"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-cart-L3",
+      "fromTerminalId": "terminal-cart-main-output-L3",
+      "toTerminalId": "terminal-cart-work-L3",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-cart"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-fixed-L1",
+      "fromTerminalId": "terminal-fixed-main-output-L1",
+      "toTerminalId": "terminal-fixed-work-L1",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-fixed"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-fixed-L2",
+      "fromTerminalId": "terminal-fixed-main-output-L2",
+      "toTerminalId": "terminal-fixed-work-L2",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-fixed"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-fixed-L3",
+      "fromTerminalId": "terminal-fixed-main-output-L3",
+      "toTerminalId": "terminal-fixed-work-L3",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-fixed"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-ring-L1",
+      "fromTerminalId": "terminal-ring-main-output-L1",
+      "toTerminalId": "terminal-ring-work-L1",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-ring"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-ring-L2",
+      "fromTerminalId": "terminal-ring-main-output-L2",
+      "toTerminalId": "terminal-ring-work-L2",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-ring"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "safety-link-ring-L3",
+      "fromTerminalId": "terminal-ring-main-output-L3",
+      "toTerminalId": "terminal-ring-work-L3",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "control": {
+        "kind": "safety_isolation",
+        "id": "isolation-ring"
+      },
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "transformer-cart-fixed-L1",
+      "fromTerminalId": "terminal-cart-work-L1",
+      "toTerminalId": "terminal-fixed-work-L1",
+      "kind": "TRANSFORMER",
+      "direction": "BIDIRECTIONAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "双向变压器反送的显式教学电压域；不声明实际安装、额定电压、变比或短路参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "coupling-ring-cart-L1",
+      "fromTerminalId": "terminal-ring-work-L1",
+      "toTerminalId": "terminal-cart-work-L1",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "transformer-cart-fixed-L2",
+      "fromTerminalId": "terminal-cart-work-L2",
+      "toTerminalId": "terminal-fixed-work-L2",
+      "kind": "TRANSFORMER",
+      "direction": "BIDIRECTIONAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "双向变压器反送的显式教学电压域；不声明实际安装、额定电压、变比或短路参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "coupling-ring-cart-L2",
+      "fromTerminalId": "terminal-ring-work-L2",
+      "toTerminalId": "terminal-cart-work-L2",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "transformer-cart-fixed-L3",
+      "fromTerminalId": "terminal-cart-work-L3",
+      "toTerminalId": "terminal-fixed-work-L3",
+      "kind": "TRANSFORMER",
+      "direction": "BIDIRECTIONAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "双向变压器反送的显式教学电压域；不声明实际安装、额定电压、变比或短路参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "coupling-ring-cart-L3",
+      "fromTerminalId": "terminal-ring-work-L3",
+      "toTerminalId": "terminal-cart-work-L3",
+      "kind": "CABLE",
+      "direction": "BIDIRECTIONAL",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "virtualNodes": [
+    {
+      "id": "teaching-load-cart",
+      "label": "虚拟教学手车柜隔离后独立教学节点",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "teaching-load-fixed",
+      "label": "虚拟教学固定隔离柜隔离后独立教学节点",
+      "voltageDomainId": "TEACHING_SECONDARY_DOMAIN",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    },
+    {
+      "id": "teaching-load-ring",
+      "label": "虚拟教学环网柜隔离后独立教学节点",
+      "voltageDomainId": "TEACHING_DOMAIN",
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "statement": "独立虚拟五防教学定义；复用示意电路节点不表示现场存在高压柜、地刀或实机参数。",
+        "applicability": "仅明确启用的WF教学课程；不适用于既有MT32实例。",
+        "verified": false
+      }
+    }
+  ],
+  "parallelPolicy": {
+    "default": "DENY",
+    "allowedSourceCombinations": [],
+    "basis": {
+      "source": "teaching",
+      "referenceId": "wf-plan",
+      "documentId": "wf-plan",
+      "evidenceRuleId": "FP4.ALL_SOURCES",
+      "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+      "verified": false
+    }
+  },
+  "sourceConflictRules": [
+    {
+      "id": "WF_NO_PARALLEL_T1_T2",
+      "sources": [
+        "T1",
+        "T2"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T1_T3",
+      "sources": [
+        "T1",
+        "T3"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T1_T4",
+      "sources": [
+        "T1",
+        "T4"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T1_GEN",
+      "sources": [
+        "T1",
+        "GEN"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T2_T3",
+      "sources": [
+        "T2",
+        "T3"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T2_T4",
+      "sources": [
+        "T2",
+        "T4"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T2_GEN",
+      "sources": [
+        "T2",
+        "GEN"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T3_T4",
+      "sources": [
+        "T3",
+        "T4"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T3_GEN",
+      "sources": [
+        "T3",
+        "GEN"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    },
+    {
+      "id": "WF_NO_PARALLEL_T4_GEN",
+      "sources": [
+        "T4",
+        "GEN"
+      ],
+      "basis": {
+        "source": "teaching",
+        "referenceId": "wf-plan",
+        "documentId": "wf-plan",
+        "evidenceRuleId": "FP4.ALL_SOURCES",
+        "statement": "本教学图不配置同期并列能力；任意未明确许可组合均拒绝，不推定实际变压器或机组可同期。",
+        "verified": false
+      }
+    }
+  ]
+}

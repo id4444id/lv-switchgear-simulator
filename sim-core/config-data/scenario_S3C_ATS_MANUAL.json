@@ -1,0 +1,963 @@
+{
+  "version": "1.0",
+  "id": "S3C_ATS_MANUAL",
+  "family": "S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3",
+  "name": "两路失电 + ATS 手动/旁路核对（教学）",
+  "displayName": "两路失电 + ATS 手动/旁路核对（教学）",
+  "difficulty": 2,
+  "description": "按手动方式选源、确认 BBM、合输出；退出反送后再恢复 3AA0。",
+  "source": "teaching",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": false,
+      "utilityB_ok": false,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "确认两路市电全失，T3/T4 与 BUS3/BUS4 状态",
+      "device": "3AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S3C_ATS_MANUAL:phase:01",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3C_BLACKOUT_CHECK"
+          },
+          "label": "S3C_BLACKOUT_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "分闸、逐档摇出，为 ATS 反送创造条件",
+      "device": "3AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S3C_ATS_MANUAL:phase:02",
+      "subSteps": [
+        {
+          "device": "3AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3C_ISO_CHECK"
+          },
+          "label": "S3C_ISO_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "启动并等待电压/频率就绪",
+      "device": "3AA8",
+      "action": "START_GEN",
+      "courseStepId": "S3C_ATS_MANUAL:phase:03",
+      "subSteps": [
+        {
+          "device": "3AA8",
+          "action": "START_GEN",
+          "label": "START_GENERATOR"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "摇入、储能、合闸，给 ATS 应急端送电",
+      "device": "3AA8",
+      "action": "RACK_IN",
+      "courseStepId": "S3C_ATS_MANUAL:phase:04",
+      "subSteps": [
+        {
+          "device": "3AA8",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA8",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA8",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "3AA8",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "text": "确认手动/旁路不会让常用与应急同时闭合",
+      "device": "3AA7",
+      "action": "ATS_SET_MODE",
+      "courseStepId": "S3C_ATS_MANUAL:phase:05",
+      "subSteps": [
+        {
+          "device": "3AA7",
+          "action": "ATS_SET_MODE",
+          "payload": {
+            "mode": "MANUAL"
+          },
+          "label": "ATS_SET_MODE"
+        },
+        {
+          "device": "3AA7",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3C_MANUAL_CHECK"
+          },
+          "label": "S3C_MANUAL_CHECK"
+        }
+      ],
+      "visual": {
+        "kind": "ATS_MANUAL",
+        "deviceId": "3AA7"
+      }
+    },
+    {
+      "step": 6,
+      "text": "选 EMERGENCY、确认 BBM、合输出",
+      "device": "3AA7",
+      "action": "ATS_SET_EMERGENCY",
+      "courseStepId": "S3C_ATS_MANUAL:phase:06",
+      "subSteps": [
+        {
+          "device": "3AA7",
+          "action": "ATS_SET_EMERGENCY",
+          "label": "ATS_SET_SOURCE"
+        },
+        {
+          "device": "3AA7",
+          "action": "ATS_CLOSE_OUTPUT",
+          "label": "ATS_CLOSE_OUTPUT"
+        },
+        {
+          "device": "3AA7",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3C_BUS3_CHECK"
+          },
+          "label": "S3C_BUS3_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "text": "断 ATS 输出、分 3AA8、摇入合 3AA0",
+      "device": "3AA0",
+      "action": "RACK_IN",
+      "courseStepId": "S3C_ATS_MANUAL:phase:07",
+      "subSteps": [
+        {
+          "device": "3AA7",
+          "action": "ATS_OPEN_OUTPUT",
+          "label": "ATS_OPEN_OUTPUT"
+        },
+        {
+          "device": "3AA8",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "3AA8",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA0",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA0",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "3AA0",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "3AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S3C_RESTORE_CHECK"
+          },
+          "label": "S3C_RESTORE_CHECK"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "DEVICE_STATE",
+      "deviceId": "3AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "3AA0 隔离",
+      "courseStepId": "S3C_ATS_MANUAL:phase:02"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS3",
+      "mustBe": true,
+      "source": "GEN",
+      "note": "油机反送 BUS3",
+      "courseStepId": "S3C_ATS_MANUAL:phase:06"
+    },
+    {
+      "id": "OBJ3",
+      "type": "DEVICE_STATE",
+      "deviceId": "3AA0",
+      "expect": {
+        "pos": "CONNECTED",
+        "contact": "CLOSED"
+      },
+      "requiresObjectiveIds": [
+        "OBJ1"
+      ],
+      "note": "3AA0 恢复",
+      "courseStepId": "S3C_ATS_MANUAL:phase:07"
+    },
+    {
+      "id": "OBJ5",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "R2_ATS_MUTUAL_EXCLUSION_BBM"
+      ],
+      "note": "不得并列/BBM 冲突",
+      "courseStepId": "S3C_ATS_MANUAL:phase:07"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "S3C_BLACKOUT_CHECK",
+      "S3C_ISO_CHECK",
+      "S3C_MANUAL_CHECK",
+      "S3C_BUS3_CHECK",
+      "S3C_RESTORE_CHECK"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ1",
+      "OBJ2",
+      "OBJ3",
+      "OBJ5"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "S3C_BLACKOUT_CHECK",
+        "title": "确认两路市电全失与四段母线状态",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S3C_ISO_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 3AA0 已隔离",
+        "requiresEvidence": true,
+        "deviceId": "3AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "3AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS3",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S3C_MANUAL_CHECK",
+        "title": "确认 ATS 已置手动、常用/应急触点不同时闭合",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S3C_BUS3_CHECK",
+        "title": "确认 BUS3 已由油机反送",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S3C_RESTORE_CHECK",
+        "title": "确认 BUS3 已回到 T3 供电",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "S3C_ATS_MANUAL",
+    "steps": [
+      {
+        "id": "S3C_ATS_MANUAL:phase:01",
+        "title": "确认全黑",
+        "hint": "确认两路市电全失，T3/T4 与 BUS3/BUS4 状态",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S3C_ATS_MANUAL:phase:01:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3C_BLACKOUT_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3C_BLACKOUT_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S3C_ATS_MANUAL:phase:02",
+        "title": "隔离 3AA0",
+        "hint": "分闸、逐档摇出，为 ATS 反送创造条件",
+        "requiresStepIds": [
+          "S3C_ATS_MANUAL:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S3C_ATS_MANUAL:phase:02:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:02:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:02:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:02:input:04",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3C_ISO_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3C_ISO_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S3C_ATS_MANUAL:phase:03",
+        "title": "启动油机",
+        "hint": "启动并等待电压/频率就绪",
+        "requiresStepIds": [
+          "S3C_ATS_MANUAL:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S3C_ATS_MANUAL:phase:03:input:01",
+            "input": {
+              "kind": "START_GENERATOR"
+            },
+            "until": [
+              {
+                "target": "generator",
+                "expect": {
+                  "ready": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA8",
+        "actionHint": "START_GEN"
+      },
+      {
+        "id": "S3C_ATS_MANUAL:phase:04",
+        "title": "合 3AA8",
+        "hint": "摇入、储能、合闸，给 ATS 应急端送电",
+        "requiresStepIds": [
+          "S3C_ATS_MANUAL:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S3C_ATS_MANUAL:phase:04:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:04:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:04:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:04:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA8",
+        "actionHint": "RACK_IN"
+      },
+      {
+        "id": "S3C_ATS_MANUAL:phase:05",
+        "title": "ATS 手动核对",
+        "hint": "确认手动/旁路不会让常用与应急同时闭合",
+        "requiresStepIds": [
+          "S3C_ATS_MANUAL:phase:04"
+        ],
+        "instructions": [
+          {
+            "kind": "COMMAND",
+            "action": {
+              "type": "ATS_SET_MODE",
+              "atsId": "3AA7",
+              "mode": "MANUAL"
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA7",
+                "expect": {
+                  "mode": "MANUAL"
+                }
+              }
+            ],
+            "id": "S3C_ATS_MANUAL:phase:05:input:01"
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:05:input:02",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3C_MANUAL_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3C_MANUAL_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA7",
+        "actionHint": "ATS_SET_MODE"
+      },
+      {
+        "id": "S3C_ATS_MANUAL:phase:06",
+        "title": "ATS 切应急并合输出",
+        "hint": "选 EMERGENCY、确认 BBM、合输出",
+        "requiresStepIds": [
+          "S3C_ATS_MANUAL:phase:05"
+        ],
+        "instructions": [
+          {
+            "id": "S3C_ATS_MANUAL:phase:06:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ATS_SET_SOURCE",
+                "atsId": "3AA7",
+                "requestedSource": "EMERGENCY"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA7",
+                "expect": {
+                  "selectedSource": "EMERGENCY"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:06:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ATS_CLOSE_OUTPUT",
+                "atsId": "3AA7"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA7",
+                "expect": {
+                  "contacts.OUTPUT_ISOLATOR": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:06:input:03",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3C_BUS3_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3C_BUS3_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA7",
+        "actionHint": "ATS_SET_EMERGENCY"
+      },
+      {
+        "id": "S3C_ATS_MANUAL:phase:07",
+        "title": "退出反送并复位 3AA0",
+        "hint": "断 ATS 输出、分 3AA8、摇入合 3AA0（市电仍失电，不宣称 BUS3 已恢复 T3）",
+        "requiresStepIds": [
+          "S3C_ATS_MANUAL:phase:06"
+        ],
+        "instructions": [
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ATS_OPEN_OUTPUT",
+                "atsId": "3AA7"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA7",
+                "expect": {
+                  "contacts.OUTPUT_ISOLATOR": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "3AA8"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA8",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:07",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA0",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S3C_ATS_MANUAL:phase:07:input:08",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S3C_RESTORE_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S3C_RESTORE_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA0",
+        "actionHint": "RACK_IN"
+      }
+    ]
+  },
+  "generatorPolicy": {
+    "startDelayMs": 0,
+    "readyDelayMs": 0,
+    "failStartAttempts": 0,
+    "failReadyAttempts": 0
+  }
+}

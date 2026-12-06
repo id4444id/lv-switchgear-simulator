@@ -6,7 +6,7 @@ export { ActionExecutor, scheduleElectricRecharge, stateFingerprint } from './Ac
 export { RealClock, ManualClock, SessionClock, type SimulationClock, type ClockHandle } from './SimulationClock';
 export { ServiceEngine, type ServiceView, type ServiceStatus, type ServiceMapConfig } from './ServiceEngine';
 export { AssessmentEngine, type AssessmentEvent, type AssessmentPolicy, type AssessmentResult } from './AssessmentEngine';
-export { ReplayEngine, type ReplayInput, type ReplayStep, type ReplaySummary } from './ReplayEngine';
+export { ReplayEngine, replayInputFromSnapshot, type ReplayComparison, type ReplayInput, type ReplayStep, type ReplaySummary } from './ReplayEngine';
 export { FaultEngine, type FaultDefinition, type FaultState, type VisibleSymptom } from './FaultEngine';
 export { ProcedureEngine } from './ProcedureEngine';
 export { TrainingSession, type TrainingSessionConfig, type SessionMode, type SessionRole } from './TrainingSession';

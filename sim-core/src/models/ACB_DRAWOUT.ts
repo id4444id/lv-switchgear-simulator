@@ -78,7 +78,7 @@ export class ACB_DRAWOUT {
   /**
    * Check if breaker can be closed（I2-01c/I2-03a：位置动作表 + 就绪条件）
    */
-  canClose(state: BreakerState, capabilities?: DeviceCapabilities): CheckResult {
+  canClose(state: BreakerState, capabilities?: Partial<DeviceCapabilities>): CheckResult {
     const pos = getPositionCapabilities(state.pos, capabilities);
     if (state.pos === 'DISCONNECTED') {
       return reject('POSITION_DISCONNECTED', `断路器 ${this.id} 处于分离位，无法合闸`);

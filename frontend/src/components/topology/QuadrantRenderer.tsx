@@ -1,13 +1,19 @@
+import type {SupplyObservationFocus} from './supplyObservationFocus';
+import { resolveCabinetMotion } from '../../config/cabinetMotion';
+import { runImmediateDeviceOperation } from '../../animation/deviceOperation';
+import { deviceViewForId, type DeviceView } from '../../config/deviceView';
 /**
  * 象限渲染器组件
  * 负责渲染单个变压器象限的所有柜体
  */
 
-import { useState, useRef } from 'react';
+import { memo, useCallback, useMemo, useState, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { QuadrantLabel } from './SceneHelpers';
+import {SupplyObservation3D} from './SupplyObservations3D';
+import {projectSupplyObservations,supplyObservationSelected,type SupplyObservation} from './supplyObservationProjection';
 import { Label3D } from './cabinets/Label3D';
 import type {
     CabinetConfig,
@@ -15,49 +21,63 @@ import type {
 } from '../../config';
 import { COLORS, getCabinetTopColor } from '../../config';
 import { getSimBridge } from '../../bridge/SimBridge';
-import type { BreakerState, NodeState, Action } from '../../types';
+import type { BreakerState, SwitchState, ATSState, NodeState, Action, TeachingVisual } from '../../types';
 
 // ============ 类型 ============
 export interface QuadrantRendererProps {
     quadrant: QuadrantConfig;
     cabinets: CabinetConfig[];
     breakers: Record<string, BreakerState>;
+    switches: Record<string, SwitchState>;
+    ats: Record<string, ATSState>;
     nodes: Record<string, NodeState>;
     selectedDeviceId: string | null;
     currentStepDevice: string | null;
     onDeviceSelect: (deviceId: string | null) => void;
     onCabinetClick: (deviceId: string, cabType: string) => void;
-    onAction: (action: Action) => void;
+    onAction: (action: Action) => import('../../types').ActionResult | void;
     rotationY?: number; // 象限旋转角度（弧度），用于实现面对面布局
-    hiddenCabinetId?: string | null; // 第一人称模式下隐藏的柜体ID
+    hiddenCabinetId?: string | null;
+    supplyObservationDocked?:boolean;
+    supplyObservation?:SupplyObservation;
+    supplyObservationScope?:string;
+    supplyFocusController?:SupplyObservationFocus;
+    teachingVisual?: TeachingVisual | null;
+    onSupplyObserve?:()=>void;
+    onSupplyDismiss?:()=>void; // 第一人称模式下隐藏的柜体ID
 }
 
 // ============ Masterpact 断路器柜（可操作设备）============
 interface MasterpactCabinetProps {
     position: [number, number, number];
     deviceId: string;
-    state: BreakerState;
+    view: DeviceView;
     cabinetType: 'main' | 'tie' | 'tie_loto' | 'switch' | 'ats' | 'gen';
     isSelected: boolean;
     isCurrentStep: boolean;
+    teachingVisual?: TeachingVisual | null;
     onClick: () => void;
-    onAction: (action: Action) => void;
+    onAction: (action: Action) => import('../../types').ActionResult | void;
 }
 
 function MasterpactCabinet({
-    position, deviceId, state, cabinetType,
-    isSelected, isCurrentStep, onClick, onAction,
+    position, deviceId, view, cabinetType,
+    isSelected, isCurrentStep, teachingVisual, onClick, onAction,
 }: MasterpactCabinetProps) {
     const [hovered, setHovered] = useState(false);
     const glowRef = React.useRef<THREE.Mesh>(null);
     const lotoRef = useRef<THREE.Group>(null);
+    const bypassRef = useRef<THREE.Mesh>(null);
     const breakerGroupRef = useRef<THREE.Group>(null);  // P2 性能优化: ref 驱动
 
-    const isClosed = state.contact === 'CLOSED';
-    const hasLOTO = state.tag_LOTO === 'ON';
+    const isClosed = view.closed === true;
+    const isOpen = view.closed === false;
+    const hasLOTO = view.kind === 'ACB_DRAWOUT' && view.tag_LOTO === 'ON';
+    const drawoutPosition = view.kind === 'ACB_DRAWOUT' ? view.pos : undefined;
 
     // === 阻尼平滑动画 - 使用 ref 驱动 (避免 React 重渲染) ===
-    const targetRackOffset = state.pos === 'DISCONNECTED' ? 0.25 : state.pos === 'TEST' ? 0.12 : 0;
+    const motion = resolveCabinetMotion(getSimBridge().getDeviceProfile(deviceId));
+    const targetRackOffset = drawoutPosition ? motion.bodyDepth[drawoutPosition] : 0;
     const currentRackOffset = useRef(targetRackOffset);
 
     useFrame((s, delta) => {
@@ -65,6 +85,15 @@ function MasterpactCabinet({
         if (glowRef.current && isCurrentStep) {
             (glowRef.current.material as THREE.MeshBasicMaterial).opacity =
                 0.1 + Math.sin(s.clock.elapsedTime * 4) * 0.05;
+        }
+
+        // ATS 旁路手柄：教学手动核对时转到中间位；不改变接点。
+        if (bypassRef.current) {
+            const targetBypass = teachingVisual?.kind === 'ATS_MANUAL' && teachingVisual.deviceId === deviceId ? -.35
+                : view.kind === 'ATS_ASCO_BYPASS' && view.mode === 'MANUAL' ? -.35
+                : view.kind === 'ATS_ASCO_BYPASS' && view.bypassHandle === 'BYPASS' ? -.6
+                : view.kind === 'ATS_ASCO_BYPASS' && view.bypassHandle === 'ISOLATE' ? .6 : 0;
+            bypassRef.current.rotation.z += (targetBypass - bypassRef.current.rotation.z) * Math.min(1, delta * 6);
         }
 
         // rackOffset 阻尼平滑 - 直接操作 Object3D (P2 性能优化)
@@ -111,7 +140,7 @@ function MasterpactCabinet({
             </mesh>
 
             {/* === Masterpact 断路器 - 使用 ref 控制位置 === */}
-            <group ref={breakerGroupRef} position={[0, 0.8, 0.1 + targetRackOffset]}>
+            {view.kind === 'ACB_DRAWOUT' && <group ref={breakerGroupRef} position={[0, 0.8, 0.1 + targetRackOffset]}>
                 <mesh castShadow>
                     <boxGeometry args={[0.5, 0.55, 0.28]} />
                     <meshStandardMaterial color={COLORS.breaker} metalness={0.35} roughness={0.5} />
@@ -119,7 +148,7 @@ function MasterpactCabinet({
                 {/* MicroLogic */}
                 <mesh position={[-0.1, 0.08, 0.15]}>
                     <boxGeometry args={[0.14, 0.16, 0.01]} />
-                    <meshStandardMaterial color="#0a0a14" emissive={isClosed ? '#22c55e' : '#444'} emissiveIntensity={0.5} />
+                    <meshStandardMaterial color="#0a0a14" emissive={view.displayPower === true ? '#22c55e' : '#000'} emissiveIntensity={0.5} />
                 </mesh>
                 {/* OFF/ON 按钮 */}
                 <mesh position={[0.1, 0.12, 0.15]}>
@@ -128,32 +157,51 @@ function MasterpactCabinet({
                 </mesh>
                 <mesh position={[0.1, 0.02, 0.15]}>
                     <boxGeometry args={[0.05, 0.05, 0.01]} />
-                    <meshStandardMaterial color={COLORS.buttonGreen} />
+                    <meshStandardMaterial color="#20252a" />
                 </mesh>
                 {/* 状态指示 */}
                 <mesh position={[0.18, 0.06, 0.15]}>
                     <boxGeometry args={[0.025, 0.08, 0.01]} />
-                    <meshStandardMaterial color={isClosed ? '#22c55e' : '#ef4444'} emissive={isClosed ? '#22c55e' : '#ef4444'} emissiveIntensity={0.6} />
+                    <meshStandardMaterial color={isClosed ? '#22c55e' : isOpen ? '#ef4444' : '#64748b'} emissive={isClosed ? '#22c55e' : isOpen ? '#ef4444' : '#000'} emissiveIntensity={0.6} />
                 </mesh>
-            </group>
+            </group>}
 
-            {/* 标签 - 当选中或当前步骤时隐藏，避免与面板重叠 */}
-            {!isSelected && !isCurrentStep && (
+            {view.kind === 'SWITCH_FIXED_ROTARY' && <group position={[0, 1.1, .28]}>
+                <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[.17,.17,.03,24]} /><meshStandardMaterial color="#263849" /></mesh>
+                <mesh position={[0,0,.04]} rotation={[0,0,view.closed === null ? -Math.PI / 4 : isClosed ? -Math.PI / 2 : 0]}><boxGeometry args={[.045,.25,.05]} /><meshStandardMaterial color="#d3b76a" /></mesh>
+            </group>}
+            {view.kind === 'ATS_ASCO_BYPASS' && <group position={[0,1.1,.28]}>
+                <mesh><boxGeometry args={[.62,.46,.04]} /><meshStandardMaterial color="#263849" /></mesh>
+                <Label3D position={[-.14,.13,.04]} text={`MODE ${view.mode ?? 'AUTO'}`} size="sm" color="#93c5fd" />
+                <Label3D position={[.12,.13,.04]} text={`源 ${view.selectedSource ?? 'NONE'}`} size="sm" color={view.selectedSource === 'EMERGENCY' ? '#fca5a5' : '#86efac'} />
+                <Label3D position={[0,-.02,.04]} text={`输出 ${view.contactMark}`} primary />
+                <mesh position={[-.2,-.13,.05]}><sphereGeometry args={[.018,10,10]} /><meshStandardMaterial color="#22c55e" emissive={view.selectedSource === 'NORMAL' ? '#22c55e' : '#000'} emissiveIntensity={.6} /></mesh>
+                <mesh position={[0,-.13,.05]}><sphereGeometry args={[.018,10,10]} /><meshStandardMaterial color="#ef4444" emissive={view.selectedSource === 'EMERGENCY' ? '#ef4444' : '#000'} emissiveIntensity={.6} /></mesh>
+                <mesh position={[.2,-.13,.05]}><sphereGeometry args={[.018,10,10]} /><meshStandardMaterial color="#22c55e" emissive={view.contact === 'CLOSED' ? '#22c55e' : '#000'} emissiveIntensity={.6} /></mesh>
+                {/* 蓝色旁路/隔离手柄：仅显示状态与教学手动核对，不改变接点 */}
+                <mesh ref={bypassRef} position={[.27,.02,.06]}>
+                    <boxGeometry args={[.035,.2,.035]} /><meshStandardMaterial color="#3b82f6" metalness={.45} roughness={.35} />
+                </mesh>
+                <Label3D position={[.27,-.16,.06]} text={`旁路 ${teachingVisual?.kind === 'ATS_MANUAL' && teachingVisual.deviceId === deviceId ? '手动核对' : view.bypassHandle ?? '未知'}${view.mode === 'MANUAL' ? ' · 手动' : ''}`} size="sm" color={teachingVisual?.kind === 'ATS_MANUAL' ? '#93c5fd' : '#94a3b8'} />
+            </group>}
+
+            {/* 全景仅保留进线与当前关注设备，其他编号在详细标签中查看。 */}
+            {(
                 <>
                     <mesh position={[0, h - 0.06, 0.26]}>
                         <planeGeometry args={[w - 0.08, 0.08]} />
                         <meshBasicMaterial color="#fff" />
                     </mesh>
-                    <Label3D position={[0, h - 0.06, 0.28]} text={deviceId} color="#1a1a1a" size="sm" />
+                    <Label3D position={[0, h + 0.55, 0]} text={deviceId} color="#d5e7fb" size={cabinetType === 'main' || hovered || isSelected || isCurrentStep ? 'md' : 'sm'} highlight={isSelected || isCurrentStep || hovered} primary />
                     {/* 类型标签 */}
-                    <Label3D position={[0, h + 0.18, 0]} text={typeLabel} color="#94a3b8" size="sm" />
+                    <Label3D position={[0, h + 0.18, 0]} text={`${typeLabel} · ${view.contactText}`} color="#94a3b8" size="sm" />
                 </>
             )}
 
             {/* 红绿灯 */}
             <mesh position={[-0.15, 1.7, 0.26]}>
                 <sphereGeometry args={[0.02, 10, 10]} />
-                <meshStandardMaterial color={COLORS.buttonRed} emissive={!isClosed ? COLORS.buttonRed : '#000'} emissiveIntensity={!isClosed ? 0.6 : 0} />
+                <meshStandardMaterial color={COLORS.buttonRed} emissive={isOpen ? COLORS.buttonRed : '#000'} emissiveIntensity={isOpen ? 0.6 : 0} />
             </mesh>
             <mesh position={[0, 1.7, 0.26]}>
                 <sphereGeometry args={[0.02, 10, 10]} />
@@ -180,7 +228,7 @@ function MasterpactCabinet({
             {/* 操作面板 */}
             {(isSelected || isCurrentStep) && (
                 <Html position={[w / 2 + 0.3, 1, 0]} distanceFactor={4}>
-                    <div style={{
+                    <div className="scene-quick-controls" style={{
                         background: isCurrentStep ? 'linear-gradient(135deg, #f59e0b, #d97706)' : 'rgba(15, 23, 42, 0.95)',
                         border: `2px solid ${isCurrentStep ? '#fbbf24' : '#475569'}`,
                         borderRadius: '6px', padding: '6px 8px', minWidth: '115px', pointerEvents: 'auto',
@@ -189,13 +237,13 @@ function MasterpactCabinet({
                             {isCurrentStep && '👉 '}{deviceId}
                         </div>
                         <div style={{ fontSize: '9px', color: isCurrentStep ? '#333' : '#94a3b8', marginBottom: '5px', lineHeight: 1.2 }}>
-                            {isClosed ? '✓合闸' : '✕分闸'} | {state.pos === 'CONNECTED' ? 'C' : state.pos === 'TEST' ? 'T' : 'D'}
+                            {view.contactText} | {view.kind === 'ACB_DRAWOUT' ? view.position : view.kind === 'UNKNOWN' ? '设备状态未知' : '固定式'}
                             {hasLOTO && <span style={{ color: '#dc2626' }}> ⚠挂牌</span>}
                         </div>
                         <div style={{ display: 'flex', gap: '2px', flexWrap: 'wrap' }}>
-                            {(cabinetType === 'switch'
+                            {(view.kind === 'UNKNOWN' ? [] : view.kind === 'SWITCH_FIXED_ROTARY'
                                 ? [{ type: isClosed ? 'SWITCH_OFF' : 'SWITCH_ON', text: isClosed ? '分闸' : '合闸' }]
-                                : [
+                                : view.kind === 'ATS_ASCO_BYPASS' ? [{ type: isClosed ? 'ATS_OPEN_OUTPUT' : 'ATS_CLOSE_OUTPUT', text: isClosed ? '输出分闸' : '输出合闸' }] : [
                                     { type: isClosed ? 'OPEN' : 'CLOSE', text: isClosed ? '分闸' : '合闸' },
                                     { type: 'CHARGE', text: '储能' },
                                     { type: 'RACK_IN', text: '摇入' },
@@ -206,7 +254,7 @@ function MasterpactCabinet({
                                         style={{ padding: '4px', fontSize: '8px', background: '#475569', color: '#fff',
                                             border: 'none', borderRadius: '3px', opacity: check.allowed ? 1 : 0.4,
                                             cursor: check.allowed ? 'pointer' : 'not-allowed' }}
-                                        onClick={e => { e.stopPropagation(); onAction({ type: control.type as Action['type'], deviceId }); }}>
+                                        onClick={e => { e.stopPropagation(); runImmediateDeviceOperation(deviceId, control.type, () => { const result = onAction({ type: control.type as Action['type'], deviceId }); return result ?? { success: false, message: '动作未返回确认结果' }; }); }}>
                                         {control.text}
                                     </button>;
                                 })}
@@ -232,26 +280,57 @@ import {
     MotorCabinet
 } from './cabinets';
 
+const STATIC_CABINET_TYPES = new Set(['drawer', 'capacitor', 'spare', 'buspass', 'chiller', 'filter', 'motor']);
+
+/** Unrelated electrical/safety publications do not rebuild static cabinet Html roots. */
+const StaticCabinet = memo(function StaticCabinet({ cabinet, x, isSelected, isCurrentStep, teachingVisual, onDeviceSelect }: {
+    cabinet: CabinetConfig; x: number; isSelected: boolean; isCurrentStep: boolean; teachingVisual?: TeachingVisual | null;
+    onDeviceSelect: (id: string | null) => void;
+}) {
+    const position = useMemo<[number, number, number]>(() => [x, 0, 0], [x]);
+    const onClick = useCallback(() => onDeviceSelect(cabinet.id), [cabinet.id, onDeviceSelect]);
+    const visualDeviceId = teachingVisual && 'deviceId' in teachingVisual ? teachingVisual.deviceId : undefined;
+    const visualBusId = teachingVisual && 'busId' in teachingVisual ? teachingVisual.busId : undefined;
+    const visualActive = visualDeviceId === cabinet.id || (!!visualBusId && visualBusId === `BUS${cabinet.id.charAt(0)}`);
+    const common = { position, deviceId: cabinet.id, label: cabinet.label, isSelected, onClick, isCurrentStep: isCurrentStep || visualActive, teachingVisual };
+    switch (cabinet.type) {
+        case 'drawer': return <DrawerCabinet {...common} drawerCount={cabinet.rows ?? 0} />;
+        case 'capacitor': return <CapacitorCabinet {...common} />;
+        case 'spare': return <SpareCabinet {...common} />;
+        case 'buspass': return <BusPassCabinet {...common} />;
+        case 'chiller': return <ChillerCabinet {...common} rating={cabinet.rating} />;
+        case 'filter': return <FilterCabinet {...common} />;
+        case 'motor': return <MotorCabinet {...common} />;
+        default: return null;
+    }
+});
+
 // ============ 象限渲染器主组件 ============
 export function QuadrantRenderer({
     quadrant,
     cabinets,
     breakers,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    nodes: _nodes,
+    switches,
+    ats,
+    nodes,
     selectedDeviceId,
     currentStepDevice,
     onDeviceSelect,
     onCabinetClick,
     onAction,
     rotationY = 0,
-    hiddenCabinetId,
+    hiddenCabinetId, supplyObservationDocked, supplyObservation,supplyObservationScope,supplyFocusController,teachingVisual,onSupplyObserve,onSupplyDismiss,
 }: QuadrantRendererProps) {
     const q = quadrant;
+    const observed=supplyObservation??projectSupplyObservations({nodes}).find(item=>item.nodeId===q.busLabel);
+    const surfaceColor=observed?.supply==='SUPPLIED'?'#164f53':observed?.supply==='NOT_SUPPLIED'?'#54482c':'#374151';
 
     return (
         <group position={[q.cx, 0, q.cz]} rotation={[0, rotationY, 0]}>
-            <QuadrantLabel position={[0, 0.1, -5]} text={q.label} color={q.labelColor} />
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
+                <planeGeometry args={[14, 6]} /><meshBasicMaterial color={surfaceColor} transparent opacity={0.65} />
+            </mesh>
+            {!supplyObservationDocked && (observed?<SupplyObservation3D focusController={supplyFocusController} scopeKey={supplyObservationScope??'unscoped'} observation={observed} position={[0,.1,-5]} selected={supplyObservationSelected(observed,selectedDeviceId)} onSelect={()=>onSupplyObserve?.()} onDismiss={()=>onSupplyDismiss?onSupplyDismiss():onDeviceSelect(null)}/>:<QuadrantLabel position={[0,.1,-5]} text={`${q.label} · 供电未知`} color="#cbd5e1"/>)}
 
             {/* 母线已取消显示
             <Busbar
@@ -270,48 +349,26 @@ export function QuadrantRenderer({
                 }
                 // 如果旋转了180度，反转dx以保持从左到右升序排列
                 const adjustedDx = rotationY === Math.PI ? -cab.dx : cab.dx;
-                const pos: [number, number, number] = [adjustedDx, 0, 0];
                 const isSelected = selectedDeviceId === cab.id;
-                const handleClick = () => onDeviceSelect(cab.id);
-
-                // 根据柜体类型渲染不同组件
+                if (STATIC_CABINET_TYPES.has(cab.type)) {
+                    return <StaticCabinet key={cab.id} cabinet={cab} x={adjustedDx} isSelected={isSelected}
+                        isCurrentStep={currentStepDevice === cab.id} teachingVisual={teachingVisual} onDeviceSelect={onDeviceSelect} />;
+                }
+                const pos: [number, number, number] = [adjustedDx, 0, 0];
                 switch (cab.type) {
-                    case 'drawer':
-                        return <DrawerCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            drawerCount={cab.rows ?? 0} label={cab.label}
-                            isSelected={isSelected} onClick={handleClick} />;
-
-                    case 'capacitor':
-                        return <CapacitorCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            label={cab.label} isSelected={isSelected} onClick={handleClick} />;
-
-                    case 'spare':
-                        return <SpareCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            label={cab.label} isSelected={isSelected} onClick={handleClick} />;
-
-                    case 'buspass':
-                        return <BusPassCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            label={cab.label} isSelected={isSelected} onClick={handleClick} />;
-
-                    case 'chiller':
-                        return <ChillerCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            label={cab.label} rating={cab.rating}
-                            isSelected={isSelected} onClick={handleClick} />;
-
-                    case 'filter':
-                        return <FilterCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            label={cab.label} isSelected={isSelected} onClick={handleClick} />;
-
-                    case 'motor':
-                        return <MotorCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            label={cab.label} isSelected={isSelected} onClick={handleClick} />;
-
                     // 可操作设备：main, tie, tie_loto, switch, ats, gen
                     default:
                         return <MasterpactCabinet key={cab.id} position={pos} deviceId={cab.id}
-                            state={breakers[cab.id] || { contact: 'OPEN', pos: 'DISCONNECTED', tag_LOTO: cab.type === 'tie_loto' ? 'ON' : undefined }}
+                            // This miniature renders contact/power/position only; visible controls
+                            // below still perform fresh core prechecks, without unused CLOSE previews.
+                            view={deviceViewForId(cab.id, { breakers, switches, ats }, {
+                                busEnergized: nodes[q.busLabel]?.energized ?? null,
+                                displayPower: breakers[cab.id] ? getSimBridge().getCabinet(cab.id).auxiliaryPower : null,
+                                faultActive: getSimBridge().getDeviceSymptoms(cab.id).length > 0,
+                                identity: getSimBridge().getDeviceProfile(cab.id),
+                            })}
                             cabinetType={cab.type as 'main' | 'tie' | 'tie_loto' | 'switch' | 'ats' | 'gen'}
-                            isSelected={isSelected} isCurrentStep={currentStepDevice === cab.id}
+                            isSelected={isSelected} isCurrentStep={currentStepDevice === cab.id} teachingVisual={teachingVisual}
                             onClick={() => onCabinetClick(cab.id, cab.type)} onAction={onAction} />;
                 }
             })}

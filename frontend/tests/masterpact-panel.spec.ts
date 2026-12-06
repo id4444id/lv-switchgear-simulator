@@ -1,143 +1,77 @@
-/**
- * Masterpact 面板交互测试
- */
+/** Visible equipment controls; Canvas picking and continuous gestures have separate acceptance. */
 import { test, expect } from '@playwright/test';
+import { s1Scenario, sourceScenario, openTraining, selectDevice, downloadReport } from './helpers/training';
 
-test.describe('Masterpact 面板交互测试', () => {
-
-    test.beforeEach(async ({ page }) => {
-        // 捕获页面错误
-        page.on('pageerror', error => {
-            console.log(`❌ 页面错误: ${error.message}`);
-        });
+test.describe('断路器操作面板', () => {
+    test('选择指定进线柜打开对应面板，切柜不误操作原设备', async ({ page }, info) => {
+        await openTraining(page, s1Scenario!.id, 'practice');
+        let inspector = await selectDevice(page, '1AA0');
+        await expect(inspector.locator('.masterpact-panel')).toBeVisible();
+        await expect(inspector.locator('.contact-status')).toHaveText('I');
+        await expect(inspector.locator('.pos-item.active')).toHaveText('Connected');
+        await expect(inspector.getByRole('button', { name: /Push OFF/ })).toBeVisible();
+        inspector = await selectDevice(page, '2AA0');
+        await expect(inspector.locator('.contact-status')).toHaveText('I');
+        await inspector.getByRole('button', { name: /Push OFF/ }).click();
+        await expect(inspector.locator('.contact-status')).toHaveText('O');
+        const report = await downloadReport(page, info, 'selected-breaker');
+        expect(report.snapshot.state.breakers['2AA0'].contact).toBe('OPEN');
+        expect(report.snapshot.state.breakers['1AA0'].contact).toBe('CLOSED');
     });
 
-    test('进线柜点击弹出 Masterpact 面板', async ({ page }) => {
-        // 导航到训练页面
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
+    test('分闸后面板、母线指示与下载报告显示同一设备事实', async ({ page }, info) => {
+        await openTraining(page, s1Scenario!.id, 'practice');
+        const inspector = await selectDevice(page, '1AA0');
+        await expect(inspector.locator('.contact-status')).toHaveText('I');
+        const bus = page.locator('.top-status-bar .compact-bus').filter({ hasText: 'BUS1' });
+        await expect(bus).toHaveClass(/\bon\b/);
+        await inspector.getByRole('button', { name: /Push OFF/ }).click();
+        await expect(inspector.locator('.contact-status')).toHaveText('O');
+        await expect(bus).toHaveClass(/\boff\b/);
+        await expect(page.locator('.top-status-bar .compact-breaker').filter({ hasText: '1AA0' })).toHaveClass(/\bopen\b/);
+        const report = await downloadReport(page, info, 'panel-hmi-consistency');
+        expect(report.snapshot.state.breakers['1AA0'].contact).toBe('OPEN');
+        expect(report.snapshot.state.nodes.BUS1.energized).toBe(false);
+        expect(report.assessment.score).toBe(100);
+        expect(report.complete).toBe(false);
+    });
 
-        const canvas = page.locator('canvas');
-        const box = await canvas.boundingBox();
-        if (!box) {
-            console.log('❌ Canvas 未找到');
-            return;
+    test('练习显示配置中的课程步骤和独立检查，不能因存在任意按钮判为通过', async ({ page }) => {
+        await openTraining(page, s1Scenario!.id, 'practice');
+        const source = sourceScenario(s1Scenario!);
+        const steps = page.locator('.task-panel .step-card');
+        await expect(steps).toHaveCount(source.course.steps.length);
+        const active = page.locator('.task-panel .step-card.active');
+        await expect(active).toHaveCount(1);
+        await expect(active).toContainText('1AA0');
+        await active.getByText('查看动作与独立检查', { exact: true }).click();
+        await expect(active.locator('.sub-steps-list li').filter({ hasText: '1AA0' })).not.toHaveCount(0);
+        for (const step of source.procedure.steps) {
+            const row = page.locator('.check-row').filter({ hasText: step.title });
+            await expect(row).toContainText('未检查');
+            await expect(row.getByRole('button', { name: '检查确认', exact: true })).toBeEnabled();
         }
-
-        // 计算场景中心区域
-        const centerX = box.x + box.width / 2;
-        const centerY = box.y + box.height / 2;
-
-        // 点击接近中心的位置（应该在柜体区域）
-        await page.mouse.click(centerX + 50, centerY);
-        await page.waitForTimeout(500);
-
-        // 检查是否有面板弹出
-        // Masterpact 面板的标识元素
-        const panelCheck = await page.evaluate(() => {
-            // 查找面板样式关键字
-            const panels = document.querySelectorAll('[class*="masterpact"], [class*="panel"], [class*="操作"]');
-            const buttons = Array.from(document.querySelectorAll('button'));
-            const hasCloseButton = buttons.some(btn =>
-                btn.textContent?.includes('分闸') || btn.textContent?.includes('合闸')
-            );
-            return {
-                panelCount: panels.length,
-                buttonCount: buttons.length,
-                hasCloseButton
-            };
-        });
-
-        console.log('📋 面板检测结果:', panelCheck);
-        await page.screenshot({ path: './test-results/masterpact-panel-click.png' });
+        await expect(page.locator('.score-badge')).toContainText('100');
+        await expect(page.getByRole('button', { name: '自动播放', exact: true })).toHaveCount(0);
     });
 
-
-    test('设备状态显示正确', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        // 检查母线状态面板是否存在
-        const busStatusPanel = page.locator('.bus-status-panel, .bus-status, [class*="bus"]');
-        const hasBusPanel = await busStatusPanel.count() > 0;
-        console.log(`📊 母线状态面板: ${hasBusPanel ? '存在' : '不存在'}`);
-
-        // 检查设备状态
-        const deviceInfo = await page.evaluate(() => {
-            // 查找所有设备相关的 HTML 元素
-            const labels = document.querySelectorAll('[class*="label"], [class*="device"], span');
-            const deviceLabels: string[] = [];
-            labels.forEach(el => {
-                const text = el.textContent?.trim();
-                if (text && /^[0-9A-Z]+AA[0-9]+$/.test(text)) {
-                    deviceLabels.push(text);
-                }
-            });
-            return {
-                deviceLabelsFound: deviceLabels.length,
-                sampleLabels: deviceLabels.slice(0, 5)
-            };
-        });
-
-        console.log('🏷️ 设备标签:', deviceInfo);
-        await page.screenshot({ path: './test-results/device-status-display.png' });
-    });
-
-    test('操作步骤面板测试', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        // 检查步骤列表
-        const stepItems = page.locator('.step-item, [class*="step"]');
-        const stepCount = await stepItems.count();
-        console.log(`📝 步骤项数量: ${stepCount}`);
-
-        if (stepCount > 0) {
-            // 获取第一个步骤的文本
-            const firstStep = await stepItems.first().textContent();
-            console.log(`📍 第一个步骤: ${firstStep?.substring(0, 50)}`);
-        }
-
-        // 检查分数徽章
-        const scoreBadge = page.locator('.score-badge, [class*="score"]');
-        const hasScore = await scoreBadge.count() > 0;
-        console.log(`🏆 分数显示: ${hasScore ? '存在' : '不存在'}`);
-
-        await page.screenshot({ path: './test-results/step-panel-test.png' });
-    });
-
-    test('完整操作流程测试 - 分闸操作', async ({ page }) => {
-        await page.goto('http://localhost:5173/training/S1_T1_MAINT_TO_T2?mode=practice');
-        await page.waitForTimeout(3000);
-
-        // 初始截图
-        await page.screenshot({ path: './test-results/operation-flow-initial.png' });
-
-        // 检查是否有操作按钮
-        const operationButtons = await page.evaluate(() => {
-            const buttons = document.querySelectorAll('button');
-            const btnInfo: { text: string; disabled: boolean }[] = [];
-            buttons.forEach(btn => {
-                const text = btn.textContent?.trim();
-                if (text && (text.includes('闸') || text.includes('摇') || text.includes('挂牌'))) {
-                    btnInfo.push({
-                        text: text,
-                        disabled: btn.disabled || btn.getAttribute('disabled') !== null
-                    });
-                }
-            });
-            return btnInfo;
-        });
-
-        console.log('🔘 操作按钮:', operationButtons);
-
-        // 如果有分闸按钮，尝试点击
-        const openButton = page.locator('button:has-text("分闸")').first();
-        if (await openButton.count() > 0 && await openButton.isEnabled()) {
-            await openButton.click();
-            await page.waitForTimeout(500);
-            console.log('✅ 点击了分闸按钮');
-            await page.screenshot({ path: './test-results/operation-flow-after-open.png' });
-        }
+    test('分闸、储能、合闸经可见控件实际提交并恢复供电', async ({ page }, info) => {
+        await openTraining(page, s1Scenario!.id, 'practice');
+        const inspector = await selectDevice(page, '1AA0');
+        await expect(inspector.locator('.contact-status')).toHaveText('I');
+        await inspector.getByRole('button', { name: /Push OFF/ }).click();
+        await expect(inspector.locator('.contact-status')).toHaveText('O');
+        await inspector.getByRole('button', { name: '手动储能', exact: true }).click();
+        await expect(inspector.locator('.charge-status .status-indicator')).toHaveClass(/\bcharged\b/);
+        const close = inspector.getByRole('button', { name: /Push ON/ });
+        await expect(close).not.toHaveClass(/disabled/);
+        await close.click();
+        await expect(inspector.locator('.contact-status')).toHaveText('I');
+        const report = await downloadReport(page, info, 'open-charge-close');
+        expect(report.snapshot.state.breakers['1AA0']).toMatchObject({ contact: 'CLOSED', pos: 'CONNECTED' });
+        expect(report.snapshot.state.nodes.BUS1).toMatchObject({ energized: true, source: 'T1' });
+        const committed = report.snapshot.operationLog?.filter(operation => operation.status === 'COMMITTED').map(operation => operation.action.type);
+        expect(committed).toEqual(['OPEN', 'BREAKER_CHARGE', 'CLOSE']);
+        expect(report.complete).toBe(false); // Independent checks and the transfer course were not performed.
     });
 });

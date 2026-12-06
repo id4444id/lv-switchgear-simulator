@@ -1,0 +1,843 @@
+{
+  "version": "1.0",
+  "id": "S2B_T4_ATS_CHECK",
+  "family": "S2_T4_MAINT_TO_T3",
+  "name": "T4 检修 + ATS 常用源核对 → T3 转供 BUS4（教学）",
+  "displayName": "T4 检修 + ATS 常用源核对 → T3 转供 BUS4（教学）",
+  "difficulty": 2,
+  "description": "转供前先核对 ATS 输出与 4AA4，避免母联与 ATS 双路径闭环；再隔离 4AA0 并合 3AA6/4AA6。",
+  "source": "teaching",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "确认 ATS 输出断开、4AA4 分闸，避免母联与 ATS 双路径",
+      "device": "3AA7",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:01",
+      "subSteps": [
+        {
+          "device": "3AA7",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S2B_ATS_CHECK"
+          },
+          "label": "S2B_ATS_CHECK"
+        }
+      ],
+      "visual": {
+        "kind": "ATS_MANUAL",
+        "deviceId": "3AA7"
+      }
+    },
+    {
+      "step": 2,
+      "text": "分闸、拔匙、逐档摇出、挂牌，并独立确认隔离",
+      "device": "4AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:02",
+      "subSteps": [
+        {
+          "device": "4AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "4AA0",
+          "action": "KEY_REMOVE",
+          "label": "KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "4AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_4AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "4AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S2B_ISO_CHECK"
+          },
+          "label": "S2B_ISO_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "电压表=0、灯全灭；查 ATS/发电机反送",
+      "device": "4AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:03",
+      "subSteps": [
+        {
+          "device": "4AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S2B_DEAD_CHECK"
+          },
+          "label": "S2B_DEAD_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "摘 3AA6 牌、摇入合闸；4AA6 插钥匙、摇入合闸",
+      "device": "3AA6",
+      "action": "RACK_IN",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:04",
+      "subSteps": [
+        {
+          "device": "3AA6",
+          "action": "LOTO_TAG_OFF",
+          "label": "LOTO_REMOVE",
+          "payload": {
+            "workId": "WORK_3AA6",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA6",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "3AA6",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "4AA6",
+          "action": "KEY_INSERT",
+          "label": "KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "4AA6",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "4AA6",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "3AA6",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S2B_TRANSFER_CHECK"
+          },
+          "label": "S2B_TRANSFER_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "text": "确认输出断开、4AA4 不误合；恢复时再按 ATS 程序处理",
+      "device": "3AA7",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:05",
+      "subSteps": [
+        {
+          "device": "3AA7",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S2B_ATS_RESTORE_CHECK"
+          },
+          "label": "S2B_ATS_RESTORE_CHECK"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "DEVICE_STATE",
+      "deviceId": "4AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "4AA0 隔离",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:02"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS4",
+      "mustBe": true,
+      "source": "T3",
+      "note": "BUS4 由 T3 转供",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:04"
+    },
+    {
+      "id": "OBJ3",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "不得 T3/T4 并列",
+      "courseStepId": "S2B_T4_ATS_CHECK:phase:05"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "S2B_ATS_CHECK",
+      "S2B_ISO_CHECK",
+      "S2B_DEAD_CHECK",
+      "S2B_TRANSFER_CHECK",
+      "S2B_ATS_RESTORE_CHECK"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ1",
+      "OBJ2",
+      "OBJ3"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "S2B_ATS_CHECK",
+        "title": "确认 ATS 输出断开、4AA4 分闸、模式正确",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S2B_ISO_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 4AA0 已隔离（分离位、已分闸）",
+        "requiresEvidence": true,
+        "deviceId": "4AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "4AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S2B_DEAD_CHECK",
+        "title": "确认 BUS4 失压双确认",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S2B_TRANSFER_CHECK",
+        "title": "确认 BUS4 已由 T3 转供",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S2B_ATS_RESTORE_CHECK",
+        "title": "确认 ATS 常用源/4AA4 状态已核对",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "S2B_T4_ATS_CHECK",
+    "steps": [
+      {
+        "id": "S2B_T4_ATS_CHECK:phase:01",
+        "title": "核对 ATS 与 4AA4",
+        "hint": "确认 ATS 输出断开、4AA4 分闸，避免母联与 ATS 双路径",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:01:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S2B_ATS_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S2B_ATS_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA7",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S2B_T4_ATS_CHECK:phase:02",
+        "title": "隔离 4AA0",
+        "hint": "分闸、拔匙、逐档摇出、挂牌，并独立确认隔离",
+        "requiresStepIds": [
+          "S2B_T4_ATS_CHECK:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:02:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:02:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "4AA0",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:02:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:02:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:02:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "4AA0",
+                "payload": {
+                  "workId": "WORK_4AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:02:input:06",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S2B_ISO_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S2B_ISO_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "4AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S2B_T4_ATS_CHECK:phase:03",
+        "title": "BUS4 失压双确认",
+        "hint": "电压表=0、灯全灭；查 ATS/发电机反送",
+        "requiresStepIds": [
+          "S2B_T4_ATS_CHECK:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:03:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S2B_DEAD_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S2B_DEAD_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "4AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S2B_T4_ATS_CHECK:phase:04",
+        "title": "合母联转供 BUS4",
+        "hint": "摘 3AA6 牌、摇入合闸；4AA6 插钥匙、摇入合闸",
+        "requiresStepIds": [
+          "S2B_T4_ATS_CHECK:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_REMOVE",
+                "breakerId": "3AA6",
+                "payload": {
+                  "workId": "WORK_3AA6",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "tag_LOTO": "OFF"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "4AA6",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "4AA6"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:07",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:08",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:09",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:10",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:04:input:11",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S2B_TRANSFER_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S2B_TRANSFER_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA6",
+        "actionHint": "RACK_IN"
+      },
+      {
+        "id": "S2B_T4_ATS_CHECK:phase:05",
+        "title": "核对 ATS 常用源",
+        "hint": "确认输出断开、4AA4 不误合；恢复时再按 ATS 程序处理",
+        "requiresStepIds": [
+          "S2B_T4_ATS_CHECK:phase:04"
+        ],
+        "instructions": [
+          {
+            "id": "S2B_T4_ATS_CHECK:phase:05:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S2B_ATS_RESTORE_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S2B_ATS_RESTORE_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA7",
+        "actionHint": "SUBMIT_CHECK"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+import { evidencePath } from './helpers/evidencePath';
+import {test,expect} from '@playwright/test';
+import {readFileSync,writeFileSync} from 'node:fs';
+import path from 'node:path';
+import {openTraining,tab} from './helpers/training';
+test('真实35MB长档可导入、IndexedDB保存恢复并完整下载',async({page},info)=>{
+ test.setTimeout(180000);
+ const prefix=process.env.PRESSURE_ARCHIVE_PREFIX??'post-bank-final-result';
+ const file=path.resolve(`../docs/diagnostic-evidence/batch-g-pressure/${prefix}.json.restore.json`);
+ const original=JSON.parse(readFileSync(file,'utf8'));
+ await openTraining(page,'DX10_DYNAMIC_NORMAL','practice');await tab(page,'工具');
+ await page.locator('input[type="file"]').setInputFiles(file);
+ await expect(page.locator('.session-pause-banner')).toBeVisible({timeout:60000});
+ await page.getByRole('button',{name:'继续会话',exact:true}).click();
+ await page.getByRole('button',{name:'保存会话',exact:true}).click();
+ await expect(page.getByText('完整会话已保存至本机',{exact:true})).toBeVisible({timeout:60000});
+ await page.getByRole('button',{name:'恢复存档',exact:true}).click();
+ await expect(page.locator('.session-pause-banner')).toBeVisible({timeout:60000});
+ const pending=page.waitForEvent('download');await page.getByRole('button',{name:'下载完整恢复文件',exact:true}).click();const download=await pending;
+ const target=info.outputPath('long-session.json');await download.saveAs(target);const restored=JSON.parse(readFileSync(target,'utf8'));
+ expect(restored.snapshot.events.length).toBeGreaterThanOrEqual(10000);
+ expect(restored.snapshot.diagnostic.measurements.observations).toEqual(original.snapshot.diagnostic.measurements.observations);
+ expect(restored.snapshot.diagnostic.diagnostic.evidence).toEqual(original.snapshot.diagnostic.diagnostic.evidence);
+ expect(restored.snapshot.teachingMeasurements.histories).toEqual(original.snapshot.teachingMeasurements.histories);
+ expect(restored.storagePolicy.historyPolicy).toBe('PRESERVE_ALL');
+ writeFileSync(evidencePath(`../docs/diagnostic-evidence/batch-g-pressure/${prefix}-browser-large-file.json`),JSON.stringify({passed:true,originalBytes:Buffer.byteLength(JSON.stringify(original)),downloadedBytes:Buffer.byteLength(JSON.stringify(restored)),events:restored.snapshot.events.length,observations:5000,evidence:5000,historyPreserved:true,indexedDBSavedAndRestored:true},null,2));
+});

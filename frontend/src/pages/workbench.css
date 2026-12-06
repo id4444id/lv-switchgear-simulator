@@ -1,0 +1,419 @@
+/* Training workbench: scoped layout keeps scene labels and device controls in separate regions. */
+.training-page.enhanced {
+    width: 100%; min-width: 0; overflow: hidden;
+    --work-surface: #121e2e;
+    --work-border: #2a394d;
+    height: 100dvh;
+    min-height: 0;
+    background: #0c1522;
+    color: #e2e8f0;
+}
+.training-page.enhanced [hidden] { display: none !important; }
+.training-page.enhanced button:focus-visible,
+.training-page.enhanced select:focus-visible,
+.training-page.enhanced summary:focus-visible { outline: 2px solid #67b7ff; outline-offset: 3px; }
+.training-page.enhanced button:disabled { cursor: not-allowed; opacity: .45; }
+.training-page.enhanced .training-header {
+    display: flex; flex: 0 0 auto; min-height: 60px; padding: 10px 20px; gap: 16px;
+    background: #111c2c; border-bottom: 1px solid var(--work-border);
+}
+.training-page.enhanced .training-header .header-left { display: flex; gap: 14px; min-width: 0; flex: 1; }
+.training-page.enhanced .training-header h1 { font-size: 16px; line-height: 1.4; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.training-page.enhanced .training-header .header-center { flex: 0 1 auto; }
+.training-page.enhanced .training-header .header-right { display: flex; gap: 8px; }
+.training-page.enhanced .back-link { font-size: 12px; white-space: nowrap; }
+.training-page.enhanced .mode-badge { flex-shrink: 0; font-size: 12px; padding: 5px 9px; }
+.training-page.enhanced .score-badge { font-size: 14px; white-space: nowrap; padding: 5px 10px; background: #203046; }
+.training-page.enhanced .top-status-bar { flex-shrink: 0; padding: 7px 20px; background: #0f1927; border-bottom: 1px solid var(--work-border); overflow-x: auto; }
+.training-page.enhanced .hmi-panel.horizontal { gap: 20px; padding: 0; justify-content: flex-start; width: max-content; min-width: 100%; }
+.training-page.enhanced .hmi-compact-section { gap: 8px; padding: 0; background: transparent; }
+.training-page.enhanced .compact-status,
+.training-page.enhanced .compact-bus,
+.training-page.enhanced .compact-breaker { padding: 4px 7px; font-size: 11px; white-space: nowrap; }
+.training-page.enhanced .training-content-enhanced { display: grid; grid-template-columns: 300px minmax(0, 1fr); flex: 1; min-height: 0; overflow: hidden; }
+.training-page.enhanced .left-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--work-surface); border-right: 1px solid var(--work-border); overflow: hidden; }
+.workspace-heading { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 16px 12px; font-size: 14px; font-weight: 650; }
+.workspace-caption { font-size: 11px; font-weight: 400; color: #8194ac; }
+.workspace-tabs { flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 12px 12px; padding: 4px; background: #0b1421; border-radius: 8px; }
+.workspace-tabs button { border: 0; color: #9aabc0; background: transparent; border-radius: 5px; padding: 8px 4px; cursor: pointer; font-size: 12px; }
+.workspace-tabs button[aria-selected="true"] { color: #f0f7ff; background: #26486a; }
+.workspace-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 14px; scrollbar-width: thin; scrollbar-color: #3b4d65 transparent; }
+.workspace-scroll h3 { font-size: 12px; color: #b5c4d7; margin: 16px 0 10px; font-weight: 600; }
+.workspace-note { font-size: 12px; line-height: 1.7; color: #91a4bc; margin: 8px 0 14px; }
+.safety-action-feedback { position: sticky; top: 0; z-index: 5; margin: 8px 0; padding: 10px 12px; max-height: min(8rem, 25vh); overflow-y: auto; overscroll-behavior: contain; overflow-wrap: anywhere; color: #e2efff; background: #172b43; border: 1px solid #6595c5; border-radius: 6px; font-size: 12px; line-height: 1.6; box-shadow: 0 3px 8px #0005; }
+
+.task-heading { display: flex; align-items: center; justify-content: space-between; padding: 8px 2px 12px; }
+.task-heading h2 { margin: 0; font-size: 13px; }
+.training-page.enhanced .step-progress { color: #80bdff; background: #1b3047; font-size: 12px; }
+.training-page.enhanced .steps-container { flex: none; overflow: visible; padding: 0; gap: 7px; }
+.training-page.enhanced .step-card { padding: 10px; background: #162436; border: 1px solid #26384d; border-radius: 7px; gap: 10px; }
+.training-page.enhanced .step-card.active { background: #1b344f; border-color: #508fc3; box-shadow: inset 3px 0 #73bfff; }
+.training-page.enhanced .step-card.pending { opacity: 1; }
+.training-page.enhanced .step-card.completed { opacity: .7; }
+.training-page.enhanced .step-number { flex: 0 0 23px; width: 23px; height: 23px; font-size: 11px; }
+.training-page.enhanced .step-text { font-size: 12px; line-height: 1.6; margin: 0; }
+.training-page.enhanced .step-card:not(.active) .step-device,
+.training-page.enhanced .step-card:not(.active) .step-action { display: none; }
+.training-page.enhanced .step-device,
+.training-page.enhanced .step-action { display: block; margin: 6px 0 0; font-size: 11px; }
+.training-page.enhanced .objectives-section { padding: 14px 0; margin-top: 14px; background: transparent; border-top: 1px solid var(--work-border); }
+.training-page.enhanced summary { cursor: pointer; color: #bcd0e6; font-size: 12px; line-height: 1.6; }
+.training-page.enhanced summary svg { vertical-align: middle; margin: 0 6px; }
+.training-page.enhanced summary span { float: right; color: #8fa4bc; }
+.training-page.enhanced .objective-row { margin: 10px 0 0; align-items: flex-start; gap: 8px; }
+.training-page.enhanced .obj-text { font-size: 12px; line-height: 1.6; }
+.training-page.enhanced .obj-check { padding-top: 2px; }
+.training-page.enhanced .demo-controls { flex-shrink: 0; padding: 12px; display: grid; grid-template-columns: 1fr auto; gap: 8px; background: #152338; border-top: 1px solid var(--work-border); }
+.training-page.enhanced .demo-controls h3 { grid-column: 1 / -1; margin: 0; font-size: 11px; color: #95b6d6; }
+.training-page.enhanced .demo-buttons { grid-column: 1 / -1; margin: 0; }
+.training-page.enhanced .demo-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; font-size: 12px; background: #253951; border: 1px solid #354b64; border-radius: 6px; }
+.training-page.enhanced .demo-btn.active { background: #2b608e; animation: none; }
+.training-page.enhanced .demo-btn.reset { margin: 0; padding: 5px 10px; width: auto; color: #b5c4d7; }
+.training-page.enhanced .speed-control { gap: 8px; }
+.training-page.enhanced .speed-btn { width: 30px; height: 30px; color: #a2bdd5; }
+.training-page.enhanced .speed-btn.active { background: #305d83; color: white; }
+.training-page.enhanced .session-tools { padding: 0; margin: 0 0 16px; }
+.session-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.session-actions > button:first-child { grid-column: 1 / -1; }
+.training-page.enhanced .sim-btn { padding: 10px; min-height: 36px; font-size: 12px; border: 1px solid #354a62; border-radius: 6px; background: #21354b; color: #cce0f4; }
+.training-page.enhanced .sim-btn:hover:not(:disabled) { background: #2b4662; transform: none; box-shadow: none; }
+.training-page.enhanced .sim-btn.danger { color: #f8b1b1; border-color: #64414c; background: #352633; }
+.training-page.enhanced .sim-btn.success { color: #98d4c5; }
+.session-import { padding: 12px 0; color: #93a8c1; font-size: 11px; line-height: 1.8; }
+.session-import input { display: block; width: 100%; font-size: 11px; margin-top: 6px; }
+.check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #26364a; padding: 10px 0; font-size: 12px; line-height: 1.6; }
+.check-row button { flex-shrink: 0; border: 1px solid #466483; background: #203950; color: #b9d9f6; border-radius: 5px; padding: 6px 8px; font-size: 11px; cursor: pointer; }
+.service-row { font-size: 12px; line-height: 1.7; padding: 10px; background: #172b36; border-left: 3px solid #4eac9b; border-radius: 4px; }
+.service-row.interrupted { background: #352631; border-color: #dc7b86; }
+.service-row.pending_recovery { border-color: #d1a454; }
+.training-page.enhanced .simulation-buttons { padding: 0; margin-top: 20px; background: transparent; gap: 8px; }
+.training-page.enhanced .simulation-buttons h3 { margin-bottom: 0; }
+.training-page.enhanced .simulation-buttons p { margin: 0 0 4px; }
+.workspace-events .state-change-container { position: static; max-width: none; max-height: none; overflow: visible; }
+.workspace-events .state-change-alert { padding: 10px; box-shadow: none; }
+.workspace-events .operation-history { margin: 0; border: 0; background: transparent; }
+.workspace-events .history-list { max-height: none; overflow: visible; padding: 0; }
+.teaching-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--work-border); }
+.training-page.enhanced .demo-hint-overlay { position: static; min-width: 0; width: 100%; max-width: none; padding: 12px 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; animation: none; }
+.teaching-note .hint-progress, .teaching-note .hint-keyboard, .teaching-note .action-animation { display: none; }
+.teaching-note .hint-device { flex-wrap: wrap; gap: 6px; }
+.teaching-note .device-id { font-size: 14px; }
+.teaching-note .action-label { font-size: 16px; }
+.teaching-note .hint-description, .teaching-note .hint-safety { font-size: 12px; }
+.training-page.enhanced .center-panel { min-width: 0; min-height: 0; overflow: hidden; background: #101b2b; }
+.training-page.enhanced .scene-container { display: flex; flex-direction: column; min-height: 0; width: 100%; height: 100%; position: relative; border-radius: 0; }
+.scene-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #152132; border-bottom: 1px solid var(--work-border); flex: 0 0 auto; }
+.scene-title { display: flex; align-items: center; gap: 8px; margin-right: auto; white-space: nowrap; font-size: 12px; }
+.scene-title > span:last-child { font-size: 10px; color: #8da1ba; border: 1px solid #3d4b60; border-radius: 4px; padding: 2px 5px; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #5bc4b5; }
+.device-picker { display: flex; align-items: center; gap: 8px; color: #9aacc2; font-size: 11px; white-space: nowrap; }
+.device-picker select { width: 205px; max-width: 100%; padding: 7px 8px; border: 1px solid #3b5069; border-radius: 5px; background: #101c2c; color: #d3e3f5; font-size: 12px; }
+.scene-view-actions { display: flex; gap: 6px; }
+.scene-view-actions button, .inspector-close { color: #a9bed5; background: #203147; border: 1px solid #344a63; border-radius: 5px; padding: 7px 9px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.scene-view-actions button[aria-pressed="true"] { color: #fff; background: #305d83; }
+.scene-workspace { position: relative; display: flex; min-height: 0; flex: 1; overflow: hidden; }
+.scene-viewport { flex: 1; position: relative; min-width: 0; min-height: 0; overflow: hidden; isolation: isolate; }
+.scene-viewport.labels-compact .scene-label-sm:not(.highlighted):not(.primary-label),
+.scene-viewport .scene-quick-controls { display: none; }
+.scene-container.panel-open canvas~div { visibility: visible; }
+.scene-caption { position: absolute; bottom: 12px; left: 12px; right: 12px; padding: 8px; background: #0c1725d9; color: #95adc7; font-size: 10px; text-align: center; border-radius: 5px; pointer-events: none; z-index: 25; }
+.device-inspector { width: 420px; flex: 0 0 420px; min-width: 0; overflow-y: auto; overscroll-behavior: contain; background: #152233; border-left: 1px solid #3b4e65; isolation: isolate; scrollbar-width: thin; scrollbar-color: #45617f transparent; }
+.inspector-heading { display: flex; justify-content: space-between; padding: 12px 14px; background: #1b2c41; font-size: 11px; color: #a1bad3; border-bottom: 1px solid #35465c; }
+.training-page.enhanced .masterpact-overlay { position: static; width: 100%; max-width: none; background: #18283b; border-radius: 0; box-shadow: none; overflow: visible; }
+.training-page.enhanced .masterpact-panel { position: relative; }
+.training-page.enhanced .masterpact-panel .panel-header { display: flex; flex-wrap: wrap; padding: 12px; gap: 8px; background: #18283b; border-bottom: 1px solid #33495e; }
+.training-page.enhanced .masterpact-panel .header-left { gap: 8px; }
+.training-page.enhanced .masterpact-panel .header-center { flex: 1; text-align: left; }
+.training-page.enhanced .masterpact-panel .schneider-logo { font-size: 12px; letter-spacing: 0; }
+.training-page.enhanced .masterpact-panel .device-id { font-size: 16px; padding: 3px 6px; text-shadow: none; }
+.training-page.enhanced .masterpact-panel .device-label { font-size: 12px; line-height: 1.4; }
+.training-page.enhanced .masterpact-panel .close-btn { width: 28px; height: 28px; font-size: 20px; }
+.training-page.enhanced .masterpact-panel .panel-body { display: grid; grid-template-columns: minmax(0, 1fr) 154px; padding: 16px 12px 12px; gap: 12px; min-height: 0; }
+.training-page.enhanced .breaker-section { grid-column: 1; grid-row: 1; min-width: 0; gap: 10px; }
+.training-page.enhanced .micrologic-section { width: auto; min-width: 0; grid-column: 2; grid-row: 1; gap: 10px; }
+.training-page.enhanced .control-buttons { gap: 8px; }
+.training-page.enhanced .push-btn { width: 76px; max-width: 50%; height: 54px; border-width: 2px; }
+.training-page.enhanced .push-btn .btn-icon { font-size: 23px; }
+.training-page.enhanced .push-btn .btn-label { font-size: 9px; }
+.training-page.enhanced .breaker-body { padding: 12px; border-width: 1px; box-shadow: none; }
+.training-page.enhanced .breaker-body.racked-out { transform: none; }
+.training-page.enhanced .breaker-frame { gap: 7px; }
+.training-page.enhanced .position-indicator { padding: 8px 5px; gap: 8px; flex-wrap: wrap; }
+.training-page.enhanced .pos-item { gap: 4px; }
+.training-page.enhanced .pos-item span { font-size: 9px; }
+.training-page.enhanced .nameplate-section { width: auto; grid-column: 1 / -1; }
+.training-page.enhanced .nameplate { padding: 10px; background: #1c3249; border: 1px solid #3b5871; }
+.training-page.enhanced .nameplate-header { display: flex; gap: 8px; align-items: center; padding-bottom: 6px; margin-bottom: 8px; }
+.training-page.enhanced .nameplate-header .model, .training-page.enhanced .nameplate-header .type { font-size: 12px; margin: 0; }
+.training-page.enhanced .nameplate-body { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; }
+.training-page.enhanced .nameplate-footer { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.training-page.enhanced .micrologic-unit { padding: 8px; flex: none; }
+.training-page.enhanced .lcd-display { padding: 7px; margin-bottom: 8px; }
+.training-page.enhanced .lcd-value { font-size: 14px; text-shadow: none; }
+.training-page.enhanced .key-interlock-area > div { flex-wrap: wrap; }
+.training-page.enhanced .masterpact-panel .panel-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 12px; border-top: 1px solid #3b5068; background: #142335; }
+.training-page.enhanced .charge-section { gap: 10px; }
+.training-page.enhanced .charge-handle { height: 66px; width: 42px; background: #21334a; border: 1px solid #4b5d73; border-radius: 5px; padding: 7px; }
+.training-page.enhanced .handle-shaft { height: 33px; }
+.training-page.enhanced .lock-section { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
+.training-page.enhanced .rack-buttons { gap: 4px; }
+.training-page.enhanced .rack-btn { padding: 7px; font-size: 11px; }
+.training-page.enhanced .device-documentation { padding: 12px; border-top: 1px solid #33495e; }
+.training-page.enhanced .device-help-panel { line-height: 1.8; }
+.training-page.enhanced .fp-entry-section { padding: 10px 12px; background: #142335; }
+.training-page.enhanced .enter-fp-btn { padding: 8px 14px; width: 100%; justify-content: center; font-size: 12px; border: 1px solid #456581; background: #20374e; }
+.training-page.enhanced .status-bar { gap: 14px; padding: 10px; }
+.training-page.enhanced .loto-tag { animation: none; padding: 8px; }
+.ats-inspector { padding: 12px; }
+.ats-inspector .inspector-close { display: block; margin-left: auto; margin-bottom: 12px; }
+.ats-inspector .device-card { width: 100%; margin: 0; }
+.training-page.enhanced .masterpact-panel .handle-grip { position: static; transform: none; width: 28px; height: 16px; flex-shrink: 0; }
+.training-page.enhanced .masterpact-panel .loto-tag { position: static; width: auto; height: auto; }
+.scene-label.primary-label { padding: 2px 5px; border-radius: 3px; background: #132234e6; border: 1px solid #42576e; font-size: 10px !important; }
+@media (max-width: 1600px) {
+    .training-page.enhanced .training-content-enhanced { grid-template-columns: 300px minmax(0, 1fr); }
+    .scene-title { width: 100%; }
+    .scene-toolbar { gap: 8px; padding: 10px 12px; }
+    .device-inspector { width: 380px; flex-basis: 380px; }
+    .training-page.enhanced .masterpact-panel .panel-body { grid-template-columns: minmax(0, 1fr) 140px; gap: 10px; }
+}
+@media (max-width: 1280px) {
+    .training-page.enhanced .training-content-enhanced { grid-template-columns: 280px minmax(0, 1fr); }
+    .device-inspector { width: 350px; flex-basis: 350px; }
+    .scene-view-actions { flex-wrap: wrap; }
+    .training-page.enhanced .training-header h1 { font-size: 14px; }
+}
+@media (max-width: 1024px) {
+    .scene-workspace { overflow-y: auto; flex-direction: column; }
+    .scene-viewport { flex: 1 0 340px; min-height: 340px; }
+    .device-inspector { width: 100%; flex: 0 0 auto; overflow: visible; border-left: 0; border-top: 1px solid #3b4e65; }
+    .training-page.enhanced .masterpact-panel .panel-body { grid-template-columns: minmax(0, 1fr) minmax(150px, .75fr); }
+    .training-page.enhanced .training-header .header-center { display: none; }
+}
+@media (max-width: 720px) {
+    .training-page.enhanced { height: auto; min-height: 100dvh; overflow: visible; }
+    .training-page.enhanced .training-header { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+    .training-page.enhanced .training-header .header-left { flex-wrap: wrap; gap: 8px; }
+    .training-page.enhanced .training-header h1 { font-size: 13px; white-space: normal; flex: 1 1 180px; }
+    .training-page.enhanced .top-status-bar { padding: 7px 12px; }
+    .training-page.enhanced .training-content-enhanced { display: flex; flex-direction: column; overflow: visible; }
+    .training-page.enhanced .left-panel { display: flex; border-right: 0; max-height: 520px; flex-shrink: 0; }
+    .workspace-scroll { max-height: 270px; flex: 1 1 auto; }
+    .workspace-heading { padding: 12px; }
+    .training-page.enhanced .center-panel { overflow: visible; }
+    .training-page.enhanced .scene-container { height: auto; }
+    .scene-workspace { overflow: visible; flex: none; }
+    .scene-viewport { flex: none; height: 360px; }
+    .scene-toolbar { padding: 12px; }
+    .scene-view-actions { flex-wrap: wrap; }
+    .device-picker { flex: 1 1 100%; }
+    .device-picker select { width: 100%; min-width: 0; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .training-page.enhanced *, .training-page.enhanced *::before, .training-page.enhanced *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.scene-view-actions select { background: #142338; color: #c9d9eb; border: 1px solid #344a63; border-radius: 5px; padding: 6px; }
+.rotary-panel { padding: 18px; font-size: 13px; }
+.rotary-panel header { display: flex; justify-content: space-between; align-items: flex-start; }
+.rotary-panel header strong { font-size: 20px; }
+.rotary-panel header button { background: #253951; border: 0; color: white; border-radius: 5px; padding: 5px 12px; font-size: 20px; }
+.rotary-state { padding: 35px 16px; text-align: center; margin: 20px 0; border: 1px solid #536c86; border-radius: 8px; font-size: 26px; background: #203247; }
+.rotary-state.on { border-color: #dd8181; }
+
+.power-area { padding: 12px; margin: 10px 0; background: #1a2c3e; border: 1px solid #376457; border-left-width: 4px; border-radius: 6px; font-size: 12px; line-height: 1.7; }
+.power-area strong, .power-area > span { display: block; }
+.power-area > span { color: #81d6bb; }
+.power-area p { color: #a2b4c9; margin: 6px 0; }
+.power-area.outage { border-color: #76505a; }
+.power-area.outage > span { color: #f0a2a9; }
+
+.racking-detail-controls { width: 310px; padding: 10px; border: 1px solid #46617a; background: #132335f2; border-radius: 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.racking-detail-controls p { grid-column: 1 / -1; font-size: 11px; color: #adc3da; margin: 0 0 5px; }
+.racking-detail-controls button { background: #26435e; color: #e6f2ff; border: 1px solid #526d87; border-radius: 4px; padding: 7px; font-size: 11px; cursor: pointer; }
+
+.first-person .room-zone-label, .first-person .scene-label { display: none; }
+.fp-look-button { padding: 9px 12px; color: #d7e9fb; background: #1c3752; border: 1px solid #526e88; border-radius: 5px; }
+.cabinet-gesture-controls { width: 300px; display: grid; gap: 6px; padding: 12px; border-radius: 7px; border: 1px solid #4b6883; background: #152638f5; color: #c7dbed; font-size: 11px; }
+.cabinet-gesture-controls button, .cabinet-gesture-controls select { width: 100%; padding: 7px; color: #dfedfa; background: #28435e; border: 1px solid #4b6883; border-radius: 4px; font-size: 11px; cursor: pointer; }
+.cabinet-gesture-controls p { line-height: 1.6; margin: 2px 0; }
+/* Cabinet console: DOM sections are stacked in a dedicated dock, independent of camera projection. */
+.cabinet-console { flex-basis: 400px; width: 400px; }
+.cabinet-console-body { padding: 14px; }
+.cabinet-dom-section { position: static !important; transform: none !important; width: 100% !important; height: auto; }
+.cabinet-dom-section > div { position: static !important; transform: none !important; width: 100% !important; }
+.cabinet-micro-label { display: none !important; }
+.cabinet-status-panel, .cabinet-console .cabinet-gesture-controls, .cabinet-console .racking-detail-controls { width: 100%; min-width: 0; padding: 0 0 16px; margin: 0 0 16px; border: 0; border-bottom: 1px solid #34465e; border-radius: 0; background: transparent; font-size: 12px; }
+.cabinet-console h3 { font-size: 13px; margin: 0 0 12px; color: #d8e7f5; }
+.cabinet-identity { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.cabinet-identity strong { font-size: 22px; color: #edf6ff; }
+.cabinet-identity span { font-size: 13px; color: #a9bfd5; }
+.console-note { font-size: 11px; line-height: 1.7; color: #91a7bf; margin: 8px 0; }
+.cabinet-parameter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #2b4056; border: 1px solid #2b4056; border-radius: 6px; overflow: hidden; margin: 14px 0; }
+.cabinet-parameter-grid > div { padding: 10px; background: #192c40; }
+.cabinet-parameter-grid dt { color: #8fa9c3; font-size: 11px; margin-bottom: 4px; }
+.cabinet-parameter-grid dd { color: #e2effb; font-size: 13px; margin: 0; line-height: 1.5; }
+.console-main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+.console-main-actions button { width: 100%; border: 1px solid #48627b; background: #27435e; color: #dfedfa; border-radius: 5px; padding: 9px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.cabinet-console .cabinet-gesture-controls { display: grid; gap: 10px; }
+.cabinet-gesture-group { display: grid; gap: 8px; padding: 10px; border: 1px solid #2b4056; border-radius: 6px; background: #14283b; }
+.cabinet-gesture-group h4 { margin: 0; color: #fbbf24; font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+.cabinet-gesture-group .console-note { margin: 0; font-size: 10px; line-height: 1.5; }
+.cabinet-gesture-group > button, .cabinet-gesture-group select { width: 100%; }
+.cabinet-gesture-group select { padding: 7px 8px; border: 1px solid #3b536c; border-radius: 4px; background: #0f1e2d; color: #e2effb; font-size: 12px; }
+.cabinet-button-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cabinet-button-grid button { width: 100%; }
+.cabinet-field { display: grid; gap: 4px; color: #91a7bf; font-size: 10px; }
+.cabinet-field input { width: 100%; padding: 7px 8px; border: 1px solid #3b536c; border-radius: 4px; background: #0f1e2d; color: #e2effb; font-size: 12px; }
+.cabinet-gesture-cancel { width: 100%; border: 1px solid #3b536c; background: #1a2c3f; color: #cbd5e1; }
+.cabinet-gesture-feedback { margin: 0; padding: 8px 10px; border: 1px solid #2b4056; border-radius: 4px; background: #132335; color: #a6c6e0; font-size: 11px; line-height: 1.5; }
+.cabinet-console .cabinet-gesture-controls button, .cabinet-console .racking-detail-controls button { font-size: 12px; min-height: 36px; }
+.cabinet-console .racking-detail-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cabinet-console .racking-detail-controls h3, .cabinet-console .racking-detail-controls p { grid-column: 1 / -1; }
+.racking-stage { font-size: 12px; line-height: 1.6; color: #a9d0ef; margin: 0 0 8px; }
+.cabinet-console .device-help-panel { overflow-wrap: anywhere; }
+@media (max-width: 1024px) { .cabinet-console { width: 100%; flex-basis: auto; } }
+.cabinet-console-body { display: flex; flex-direction: column; }
+.console-status { order: 0; }
+.console-gestures { order: 1; }
+.console-racking { order: 2; }
+.cabinet-hotspot-label { pointer-events: none; }
+.console-door-action { width: 100%; padding: 9px 10px; color: #e7f2ff; background: #295274; border: 1px solid #6096bb; border-radius: 5px; cursor: pointer; font-size: 12px; margin: 0 0 4px; }
+.console-condition { font-size: 11px; line-height: 1.6; padding: 8px 10px; color: #a6c6e0; background: #132335; border-left: 3px solid #48627b; border-radius: 3px; overflow-wrap: anywhere; }
+.cabinet-position-contacts { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 7px 9px; background: #132335; border-left: 3px solid #3b82f6; border-radius: 3px; }
+.cabinet-position-contacts .cabinet-contact-title { color: #8fa9c3; font-size: 10px; letter-spacing: .04em; margin-right: 2px; }
+.cabinet-position-contacts span:not(.cabinet-contact-title) { min-width: 28px; text-align: center; padding: 2px 6px; border-radius: 999px; background: #1e293b; color: #64748b; font-size: 11px; font-weight: 700; border: 1px solid #334155; }
+.cabinet-position-contacts span.on { background: #14532d; color: #86efac; border-color: #22c55e; }
+.cabinet-ready-reasons { margin: 0 0 10px; padding: 8px 10px; background: #2a1518; border-left: 3px solid #ef4444; border-radius: 3px; color: #fecaca; font-size: 11px; line-height: 1.55; }
+.cabinet-ready-reasons strong { display: block; margin-bottom: 3px; color: #fca5a5; }
+.cabinet-ready-reasons ul { margin: 0 0 0 16px; padding: 0; }
+.cabinet-ownership { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+.cabinet-ownership-block { min-width: 0; padding: 8px 9px; background: #132335; border-left: 3px solid #fbbf24; border-radius: 3px; }
+.cabinet-ownership-block > strong { display: block; margin-bottom: 5px; color: #fcd34d; font-size: 11px; }
+.cabinet-ownership-block .console-note { margin: 2px 0; font-size: 10px; }
+.cabinet-key-row { display: flex; justify-content: space-between; gap: 8px; color: #cbd5e1; font-size: 11px; line-height: 1.6; }
+.cabinet-key-row span:last-child { color: #94a3b8; text-align: right; overflow-wrap: anywhere; }
+.cabinet-key-row.active span:first-child { color: #86efac; font-weight: 700; }
+.cabinet-trip-history { margin: 0 0 10px; padding: 8px 10px; background: #1b1720; border-left: 3px solid #ef4444; border-radius: 3px; }
+.cabinet-trip-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 5px; }
+.cabinet-trip-head strong { color: #fca5a5; font-size: 11px; }
+.cabinet-trip-head span { color: #94a3b8; font-size: 10px; }
+.cabinet-trip-history ol { margin: 0 0 4px 18px; padding: 0; color: #cbd5e1; font-size: 11px; line-height: 1.6; }
+.cabinet-trip-history li { display: flex; justify-content: space-between; gap: 8px; }
+.cabinet-trip-history li span:last-child { color: #fca5a5; }
+.cabinet-trip-history .console-note { margin: 2px 0; font-size: 10px; }
+.teaching-visual-badge { margin: 0 0 8px; padding: 7px 10px; border-left: 3px solid #22c55e; border-radius: 3px; background: #102a22; color: #86efac; font-size: 11px; font-weight: 700; line-height: 1.5; }
+.teaching-visual-badge[data-visual-kind="BUS_DEAD_VERIFY"] { border-left-color: #f59e0b; background: #2a2210; color: #fcd34d; }
+.teaching-visual-badge[data-visual-kind="DRAWER_SHED"] { border-left-color: #ef4444; background: #2a1518; color: #fca5a5; }
+.photo-reference img { display: block; width: 100%; height: auto; margin: 12px 0; border-radius: 5px; }
+.micrologic-console,.device-training-tools{padding:12px 0;line-height:1.7;font-size:12px;min-width:0}
+.meter-screen{background:#27312b;color:#a1aea0;padding:12px;border:2px solid #43554a;border-radius:5px;min-height:75px;display:grid;gap:8px;white-space:pre-line}.meter-screen.powered{background:#b9c9a0;color:#213523}.meter-screen strong{font-size:14px}
+.micrologic-console label{display:block;margin:9px 0}.micrologic-console select,.device-training-tools button{padding:8px;color:#deecfa;background:#263d56;border:1px solid #536c87;border-radius:4px;min-height:38px}.micrologic-console>button{padding:9px;min-height:40px;background:#294760;color:#e5f1ff;border:1px solid #587692;border-radius:4px}
+.check-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.fault-symptom{color:#ffc4b3;background:#482d34;padding:9px;border-radius:5px}.mechanism-history{padding-left:22px;max-height:320px;overflow:auto}.mechanism-history li{margin:10px 0}.mechanism-history span,.mechanism-history strong,.mechanism-history small{display:block;overflow-wrap:anywhere}.mechanism-history small{color:#9fb5cb}button:disabled{cursor:not-allowed}
+.cabinet-gesture-controls input{width:100%;box-sizing:border-box;padding:8px;background:#152b41;color:#d9eafa;border:1px solid #526d86;border-radius:4px}.cabinet-gesture-controls label{display:block}
+.cabinet-console .cabinet-gesture-controls .cabinet-field{display:grid;gap:4px}
+.racking-drag-pad{grid-column:1/-1;border:1px dashed #7294af;padding:18px 10px;min-height:64px;text-align:center;line-height:1.8;touch-action:none;user-select:none;cursor:ew-resize;border-radius:6px;background:#1b3348;color:#d9eaf9}.racking-drag-pad[aria-disabled=true]{opacity:.45;cursor:not-allowed}.scene-viewport canvas{touch-action:none}.scene-view-actions{flex-wrap:wrap;min-width:0}.scene-toolbar{flex-wrap:wrap}.scene-view-actions select{max-width:170px}
+@media(max-width:720px){.cabinet-console .console-main-actions button,.cabinet-console .cabinet-gesture-controls button,.cabinet-console .racking-detail-controls button{min-height:44px}.check-actions{grid-template-columns:1fr}.device-inspector{max-width:100%}.masterpact-panel .micrologic-console{max-width:100%;overflow-wrap:anywhere}}
+
+/* 三维场景图例（J-03）：颜色 + 字母/符号/文字三重区分 */
+.scene-legend{position:relative;font-size:12px}
+.scene-legend>summary{cursor:pointer;padding:2px 8px;border:1px solid #475569;border-radius:4px;list-style:none}
+.scene-legend>summary::-webkit-details-marker{display:none}
+.scene-legend-body{position:absolute;right:0;top:28px;z-index:30;display:grid;gap:5px;padding:8px 10px;background:rgba(15,23,42,.97);border:1px solid #475569;border-radius:6px;width:300px;color:#dbeafe;line-height:1.4}
+.scene-legend-body span{display:flex;align-items:center;gap:6px}
+.scene-legend-body i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.scene-legend-body em{opacity:.75;font-style:normal;font-size:10px}
+
+/* J-05 二维单线图：只读联动覆盖层，不持有状态 */
+.single-line-2d{position:absolute;left:16px;top:16px;z-index:25;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:rgba(10,18,32,.95);border:1px solid #3b4d63;border-radius:8px;padding:10px 12px;color:#dbeafe;font-size:12px}
+.single-line-2d header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #24384f;padding-bottom:6px;margin-bottom:8px}
+.sl-note{font-size:11px;opacity:.75;flex:1;min-width:180px}
+.sl-close{margin-left:auto;background:#22334a;color:#cfe3ff;border:1px solid #3b4d63;border-radius:4px;padding:2px 8px;cursor:pointer}
+.sl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sl-column{display:grid;gap:4px}
+.sl-title{font-size:11px;opacity:.8}
+.sl-device{display:grid;gap:1px;text-align:left;background:#152238;color:#e6f1ff;border:1px solid #3b4d63;border-left-width:3px;border-radius:4px;padding:4px 6px;cursor:pointer;font-size:11px}
+.sl-device.closed{border-left-color:#22c55e}
+.sl-device.open{border-left-color:#ef4444}
+.sl-device.selected{outline:1px solid #fbbf24}
+.sl-id{font-weight:600}
+.sl-state{font-size:10px}
+.sl-extra{font-size:10px;opacity:.75}
+.sl-bus{margin-top:4px;border-radius:4px;padding:3px 6px;display:flex;justify-content:space-between;font-size:11px}
+.sl-bus.energized{background:#123a5a;border:1px solid #2563eb}
+.sl-bus.dead{background:#1f2937;border:1px solid #4b5563;color:#cbd5e1}
+.sl-ties{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;border-top:1px solid #24384f;padding-top:8px}
+.single-line-2d footer{margin-top:8px;font-size:10px;opacity:.8}
+
+.session-pause-banner { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; padding:8px 12px; background:#4a3517; color:#ffe4a4; border-bottom:1px solid #886a34; font-size:13px; }
+.session-pause-banner button { padding:6px 14px; border:1px solid #dfb864; border-radius:4px; background:#60491e; color:#fff1c6; cursor:pointer; min-height:36px; }
+
+/* Workbench owns responsive layout; training3d.css only owns presentation. */
+.training-page.enhanced .center-panel { position: relative; }
+.task-panel, .review-panel, .step-content { min-width: 0; overflow-wrap: anywhere; }
+.task-panel .task-heading h2, .task-panel .demo-controls h3, .task-panel .demo-btn { display: flex; align-items: center; gap: 6px; }
+.task-panel .demo-controls { margin-top: 16px; border-radius: 6px; }
+.course-speed { margin: 0; padding: 6px; border: 1px solid var(--work-border); display: flex; gap: 6px; }
+.course-speed legend { font-size: 11px; color: #9aacc0; }
+.course-speed button { min-height: 34px; padding: 5px 10px; border: 1px solid #405974; border-radius: 4px; color: #c7d9ec; background: #20374f; cursor: pointer; }
+.course-speed button[aria-pressed=true] { background: #315f86; color: white; }
+.assessment-report { margin-top: 18px; padding: 12px; background: #162b3d; border: 1px solid #35536b; border-radius: 6px; font-size: 12px; line-height: 1.7; }
+.assessment-report ul, .assessment-report ol { padding-left: 20px; }
+.service-row button { display: block; margin: 6px 0 0; padding: 7px 10px; background: #24435a; color: #e1f1ff; border: 1px solid #50738d; border-radius: 4px; cursor: pointer; }
+@media (max-width: 480px) {
+    .training-page.enhanced .training-header { padding: 8px; }
+    .training-page.enhanced .training-header .header-left { flex: 1 1 100%; }
+    .training-page.enhanced .training-header .header-right { margin-left: auto; }
+    .training-page.enhanced .workspace-tabs button, .training-page.enhanced .demo-btn, .course-speed button, .scene-view-actions button, .check-row button { min-height: 44px; }
+    .scene-view-actions { width: 100%; }
+    .scene-view-actions select { flex: 1 1 100%; width: 100%; max-width: 100%; min-width: 0; }
+    .scene-view-actions button { flex: 1 1 auto; }
+    .check-row { align-items: flex-start; flex-wrap: wrap; }
+    .scene-legend-body { width: min(300px, calc(100vw - 48px)); }
+    .sl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.single-line-2d .sl-bus.conflict { background: #49351b; border-color: #f59e0b; color: #fcd38c; }
+/* Redundant teaching-name plates follow the label toggle; mechanism and hazard plates remain visible. */
+.scene-viewport .safety-plate-detail { width: 210px; max-width: 210px; line-height: 1.35; }
+
+.training-main-content {height:100%;min-height:0;}
+.training-page.enhanced .model-lab-main {display:flex;flex-direction:column;}
+.model-lab-toolbar {display:flex;gap:8px;padding:8px 12px;flex:0 0 auto;border-bottom:1px solid #456078;}
+.model-lab-toolbar button {padding:7px 12px;background:#20354c;color:#e4edf5;border:1px solid #52718d;border-radius:5px;cursor:pointer;}
+.model-lab-toolbar button[aria-pressed=true] {background:#245e7c;}
+.model-lab-main>.training-main-content {height:auto;flex:1;overflow:auto;}
+.model-lab-main .teaching-measurements {height:100%;box-sizing:border-box;overflow:auto;border-radius:0;}
+
+/* 右侧设备/柜前面板的子动作悬浮编号；与三维悬浮编号同号。 */
+.inspector-heading { position: relative; align-items: center; gap: 8px; }
+.inspector-step-badge { display: inline-flex; align-items: center; gap: 1px; padding: 2px 7px 2px 2px; border: 1px solid #fbbf24; border-radius: 999px; background: #3b2a06; color: #fde68a; font-size: 10px; font-weight: 800; line-height: 1; white-space: nowrap; box-shadow: 0 0 0 2px #fbbf2422; }
+.inspector-step-badge b { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #fbbf24; color: #1f2937; font-size: 10px; }
+.inspector-step-badge span { opacity: .9; }
+
+/* 右侧设备面板标题和子动作编号固定在顶部，滚动到锁牌/抽架控件后仍能看见当前编号。 */
+.device-inspector .inspector-heading { position: sticky; top: 0; z-index: 8; }
+.device-inspector .highlight, .device-inspector .key-interlock-area.highlight { scroll-margin-top: 48px; }
+
+/* 柜前状态：紧凑的两项摘要，和三维钥匙孔上方显示同源；接触状态留在参数表。 */
+.cabinet-console .cabinet-live-status { display: flex; align-items: center; gap: 10px; margin: 8px 0 10px; padding: 7px 9px; border: 0; border-left: 3px solid #fbbf24; border-radius: 3px; background: #12263a; color: #cbd5e1; }
+.cabinet-live-status .cabinet-live-item { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; }
+.cabinet-live-status .cabinet-live-label { color: #91a7bf; font-size: 10px; letter-spacing: .04em; }
+.cabinet-live-status .live-key, .cabinet-live-status .live-drawer { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.cabinet-live-status .live-key.inserted { color: #86efac; }
+.cabinet-live-status .live-key.release { color: #fbbf24; }
+.cabinet-live-status .live-key.away { color: #cbd5e1; }
+.cabinet-live-status .live-drawer.connected { color: #86efac; }
+.cabinet-live-status .live-drawer.test { color: #fbbf24; }
+.cabinet-live-status .live-drawer.disconnected { color: #fca5a5; }
+.cabinet-live-status .live-tool.inserted { color: #86efac; }
+.cabinet-live-status .live-tool.away { color: #fca5a5; }
+.cabinet-live-status .live-tool.stored { color: #cbd5e1; }
+.cabinet-live-status .cabinet-live-sep { width: 1px; height: 16px; background: #34465e; }
+
+/* 非第一视角的柜前参数面板：覆盖早期的两栏高度，改为单栏分区。 */
+.training-page.enhanced .masterpact-panel .panel-body { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+.training-page.enhanced .masterpact-panel .panel-footer { grid-template-columns: 1fr; }
+.training-page.enhanced .masterpact-panel .breaker-section,
+.training-page.enhanced .masterpact-panel .micrologic-section,
+.training-page.enhanced .masterpact-panel .nameplate-section { grid-column: 1; grid-row: auto; }

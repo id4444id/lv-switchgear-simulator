@@ -40,12 +40,16 @@
 
     0%,
     100% {
-        transform: scale(1);
         box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
     }
 
     50% {
-        transform: scale(1.08);
         box-shadow: 0 0 20px 8px rgba(251, 191, 36, 0.4);
     }
 }
+
+@media (prefers-reduced-motion: reduce) { .push-btn.highlight, .rack-btn.highlight, .loto-btn.highlight, .charge-handle.highlight { animation:none; box-shadow:0 0 0 3px #fbbf24; } }
+
+/* 钥匙联锁整区高亮：示范到“拔出钥匙/插入钥匙”时，滚动定位和描边都落到钥匙区。 */
+.key-interlock-area.highlight{padding:6px;border-radius:6px;box-shadow:0 0 0 2px #fbbf24,0 0 14px #fbbf2455;animation:demo-highlight 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.key-interlock-area.highlight{animation:none;box-shadow:0 0 0 3px #fbbf24}}

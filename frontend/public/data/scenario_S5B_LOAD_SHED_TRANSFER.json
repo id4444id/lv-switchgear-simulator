@@ -1,0 +1,1179 @@
+{
+  "version": "1.0",
+  "id": "S5B_LOAD_SHED_TRANSFER",
+  "family": "S5_UTILITY2_LOSS",
+  "name": "市电 II 失电：先减载再双转供（教学）",
+  "displayName": "市电 II 失电：先减载再双转供（教学）",
+  "difficulty": 2,
+  "description": "T1 容量最小：先切 L2 保 L0/L1，再隔离 2AA0/4AA0 并分别转供 BUS2/BUS4；持续监视过载。",
+  "source": "teaching",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "OFF"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": false,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [
+    {
+      "step": 1,
+      "text": "切 L2（宴会厅厨房/泳池/洗衣/锅炉），保 L0/L1；核算 T1",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:01",
+      "visual": {
+        "kind": "DRAWER_SHED",
+        "deviceId": "1AA8",
+        "circuits": [
+          "1AA8",
+          "1AA10"
+        ]
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S5B_SHED_CHECK"
+          },
+          "label": "S5B_SHED_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+      "device": "2AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:02",
+      "subSteps": [
+        {
+          "device": "2AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "2AA0",
+          "action": "KEY_REMOVE",
+          "label": "KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T2"
+          }
+        },
+        {
+          "device": "2AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "2AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "2AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_2AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "2AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S5B_ISO2_CHECK"
+          },
+          "label": "S5B_ISO2_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "合 1AA5/2AA5，确认 BUS2 由 T1 供电",
+      "device": "1AA5",
+      "action": "RACK_IN",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:03",
+      "subSteps": [
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA5",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "1AA5",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "1AA5",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "2AA5",
+          "action": "SWITCH_ON",
+          "label": "SWITCH_CLOSE"
+        },
+        {
+          "device": "1AA5",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S5B_BUS2_CHECK"
+          },
+          "label": "S5B_BUS2_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "text": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+      "device": "4AA0",
+      "action": "RACK_OUT",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:04",
+      "subSteps": [
+        {
+          "device": "4AA0",
+          "action": "OPEN",
+          "label": "BREAKER_OPEN"
+        },
+        {
+          "device": "4AA0",
+          "action": "KEY_REMOVE",
+          "label": "KEY_REMOVE",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "4AA0",
+          "action": "RACK_OUT",
+          "label": "BREAKER_RACK_OUT"
+        },
+        {
+          "device": "4AA0",
+          "action": "LOTO_TAG_ON",
+          "label": "LOTO_ATTACH",
+          "payload": {
+            "workId": "WORK_4AA0",
+            "role": "TRAINEE"
+          }
+        },
+        {
+          "device": "4AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S5B_ISO4_CHECK"
+          },
+          "label": "S5B_ISO4_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "text": "合 3AA6/4AA6，确认 BUS4 由 T3 供电",
+      "device": "3AA6",
+      "action": "RACK_IN",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:05",
+      "subSteps": [
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "3AA6",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "3AA6",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "4AA6",
+          "action": "KEY_INSERT",
+          "label": "KEY_INSERT",
+          "payload": {
+            "keyId": "KEY_T4_LINK"
+          }
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "4AA6",
+          "action": "RACK_IN",
+          "label": "BREAKER_RACK_IN"
+        },
+        {
+          "device": "4AA6",
+          "action": "CHARGE",
+          "label": "BREAKER_CHARGE"
+        },
+        {
+          "device": "4AA6",
+          "action": "CLOSE",
+          "label": "BREAKER_CLOSE"
+        },
+        {
+          "device": "3AA6",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S5B_BUS4_CHECK"
+          },
+          "label": "S5B_BUS4_CHECK"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "text": "看 T1/T3 电流；仍过载则继续切 L2；恢复按 L0/L1→L2",
+      "device": "1AA0",
+      "action": "SUBMIT_CHECK",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:06",
+      "visual": {
+        "kind": "DRAWER_RESTORE",
+        "deviceId": "1AA8",
+        "circuits": [
+          "1AA8",
+          "1AA10"
+        ]
+      },
+      "subSteps": [
+        {
+          "device": "1AA0",
+          "action": "SUBMIT_CHECK",
+          "payload": {
+            "checkId": "S5B_OVERLOAD_CHECK"
+          },
+          "label": "S5B_OVERLOAD_CHECK"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ1",
+      "type": "DEVICE_STATE",
+      "deviceId": "2AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "2AA0 隔离",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:02"
+    },
+    {
+      "id": "OBJ2",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS2",
+      "mustBe": true,
+      "source": "T1",
+      "note": "BUS2 由 T1 转供",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:03"
+    },
+    {
+      "id": "OBJ3",
+      "type": "DEVICE_STATE",
+      "deviceId": "4AA0",
+      "expect": {
+        "pos": "DISCONNECTED"
+      },
+      "note": "4AA0 隔离",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:04"
+    },
+    {
+      "id": "OBJ4",
+      "type": "NODE_ENERGIZED",
+      "nodeId": "BUS4",
+      "mustBe": true,
+      "source": "T3",
+      "note": "BUS4 由 T3 转供",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:05"
+    },
+    {
+      "id": "OBJ5",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34"
+      ],
+      "note": "不得并列",
+      "courseStepId": "S5B_LOAD_SHED_TRANSFER:phase:06"
+    }
+  ],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "passScore": 60,
+    "criticalRuleIds": [
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 40,
+      "mechanical": 20,
+      "procedure": 30,
+      "teaching": 20,
+      "system": 0
+    },
+    "requiredCheckIds": [
+      "S5B_SHED_CHECK",
+      "S5B_ISO2_CHECK",
+      "S5B_BUS2_CHECK",
+      "S5B_ISO4_CHECK",
+      "S5B_BUS4_CHECK",
+      "S5B_OVERLOAD_CHECK"
+    ],
+    "requiredObjectiveIds": [
+      "OBJ1",
+      "OBJ2",
+      "OBJ3",
+      "OBJ4",
+      "OBJ5"
+    ]
+  },
+  "procedure": {
+    "steps": [
+      {
+        "id": "S5B_SHED_CHECK",
+        "title": "确认已切 L2、保留 L0/L1，核算 T1 负载率",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S5B_ISO2_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 2AA0 已隔离",
+        "requiresEvidence": true,
+        "deviceId": "2AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "2AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS2",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S5B_BUS2_CHECK",
+        "title": "确认 BUS2 已由 T1 转供",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S5B_ISO4_CHECK",
+        "evidencePolicy": "history",
+        "title": "确认 4AA0 已隔离",
+        "requiresEvidence": true,
+        "deviceId": "4AA0",
+        "expect": {
+          "pos": "DISCONNECTED",
+          "contact": "OPEN"
+        },
+        "evidenceDependencies": [
+          {
+            "target": "device",
+            "id": "4AA0",
+            "fields": [
+              "pos",
+              "contact",
+              "trip_state",
+              "protection_indication",
+              "position_contacts",
+              "engagement"
+            ]
+          },
+          {
+            "target": "node",
+            "id": "BUS4",
+            "fields": [
+              "energized",
+              "source",
+              "activePath"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S5B_BUS4_CHECK",
+        "title": "确认 BUS4 已由 T3 转供",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      },
+      {
+        "id": "S5B_OVERLOAD_CHECK",
+        "title": "确认 T1/T3 电流未超限，必要时继续减载",
+        "requiresEvidence": false,
+        "evidencePolicy": "history",
+        "evidenceDependencies": []
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "S5B_LOAD_SHED_TRANSFER",
+    "steps": [
+      {
+        "id": "S5B_LOAD_SHED_TRANSFER:phase:01",
+        "title": "先减载、再转供",
+        "hint": "切 L2（宴会厅厨房/泳池/洗衣/锅炉），保 L0/L1；核算 T1",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:01:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S5B_SHED_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S5B_SHED_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "SUBMIT_CHECK"
+      },
+      {
+        "id": "S5B_LOAD_SHED_TRANSFER:phase:02",
+        "title": "隔离 2AA0",
+        "hint": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+        "requiresStepIds": [
+          "S5B_LOAD_SHED_TRANSFER:phase:01"
+        ],
+        "instructions": [
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:02:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:02:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "2AA0",
+                "keyId": "KEY_T2"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T2",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:02:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:02:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "2AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:02:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "2AA0",
+                "payload": {
+                  "workId": "WORK_2AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:02:input:06",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S5B_ISO2_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S5B_ISO2_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "2AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S5B_LOAD_SHED_TRANSFER:phase:03",
+        "title": "转供 BUS2",
+        "hint": "合 1AA5/2AA5，确认 BUS2 由 T1 供电",
+        "requiresStepIds": [
+          "S5B_LOAD_SHED_TRANSFER:phase:02"
+        ],
+        "instructions": [
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:03:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:03:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:03:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:03:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "1AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:03:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SWITCH_CLOSE",
+                "switchId": "2AA5"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "2AA5",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:03:input:06",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S5B_BUS2_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S5B_BUS2_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA5",
+        "actionHint": "RACK_IN"
+      },
+      {
+        "id": "S5B_LOAD_SHED_TRANSFER:phase:04",
+        "title": "隔离 4AA0",
+        "hint": "分闸、拔匙、逐档摇出、挂牌，并独立确认",
+        "requiresStepIds": [
+          "S5B_LOAD_SHED_TRANSFER:phase:03"
+        ],
+        "instructions": [
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:04:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:04:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_REMOVE",
+                "deviceId": "4AA0",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "OPERATOR"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:04:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:04:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_OUT",
+                "breakerId": "4AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "pos": "DISCONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:04:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "LOTO_ATTACH",
+                "breakerId": "4AA0",
+                "payload": {
+                  "workId": "WORK_4AA0",
+                  "role": "TRAINEE"
+                }
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA0",
+                "expect": {
+                  "tag_LOTO": "ON"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:04:input:06",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S5B_ISO4_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S5B_ISO4_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "4AA0",
+        "actionHint": "RACK_OUT"
+      },
+      {
+        "id": "S5B_LOAD_SHED_TRANSFER:phase:05",
+        "title": "转供 BUS4",
+        "hint": "合 3AA6/4AA6，确认 BUS4 由 T3 供电",
+        "requiresStepIds": [
+          "S5B_LOAD_SHED_TRANSFER:phase:04"
+        ],
+        "instructions": [
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:01",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:02",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:03",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:04",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "3AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "3AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:05",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "KEY_INSERT",
+                "deviceId": "4AA6",
+                "keyId": "KEY_T4_LINK"
+              }
+            },
+            "until": [
+              {
+                "target": "key",
+                "id": "KEY_T4_LINK",
+                "expect": {
+                  "location": "4AA6"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:06",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "TEST"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:07",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RACK_IN",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "pos": "CONNECTED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:08",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CHARGE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "spring_energy": "CHARGED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:09",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_CLOSE",
+                "breakerId": "4AA6"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "4AA6",
+                "expect": {
+                  "contact": "CLOSED"
+                }
+              }
+            ]
+          },
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:05:input:10",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S5B_BUS4_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S5B_BUS4_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "3AA6",
+        "actionHint": "RACK_IN"
+      },
+      {
+        "id": "S5B_LOAD_SHED_TRANSFER:phase:06",
+        "title": "核对过载与恢复顺序",
+        "hint": "看 T1/T3 电流；仍过载则继续切 L2；恢复按 L0/L1→L2",
+        "requiresStepIds": [
+          "S5B_LOAD_SHED_TRANSFER:phase:05"
+        ],
+        "instructions": [
+          {
+            "id": "S5B_LOAD_SHED_TRANSFER:phase:06:input:01",
+            "input": {
+              "kind": "SUBMIT_CHECK",
+              "checkId": "S5B_OVERLOAD_CHECK"
+            },
+            "until": [
+              {
+                "target": "check",
+                "id": "S5B_OVERLOAD_CHECK"
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "设计资料/断路器mt32/倒闸资料.md",
+          "note": "变体教学步骤；电容/抽屉/许可类操作为教学确认。"
+        },
+        "deviceId": "1AA0",
+        "actionHint": "SUBMIT_CHECK"
+      }
+    ]
+  }
+}

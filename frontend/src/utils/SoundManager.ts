@@ -3,103 +3,81 @@
  * 预加载和播放操作音效
  */
 
-// 音效 URL 映射
-const SOUND_URLS: Record<string, string> = {
-    // 按钮音效
-    button_click: '/sounds/button-click.mp3',
+import { soundAssets } from './soundAssets';
 
-    // 断路器音效
-    breaker_close: '/sounds/breaker-close.mp3',
-    breaker_open: '/sounds/breaker-open.mp3',
+// This build's explicit inventory, not a list of hoped-for filenames.
+const SOUND_URLS = soundAssets;
+const audioCache = new Map<string, HTMLAudioElement>();
+const loading = new Map<string, Promise<HTMLAudioElement | null>>();
+const failed = new Set<string>();
+let preloadPromise: Promise<void> | undefined;
 
-    // 储能音效
-    charge_pump: '/sounds/charge-pump.mp3',
-    charge_complete: '/sounds/charge-complete.mp3',
-
-    // 摇柄音效
-    rack_slide: '/sounds/rack-slide.mp3',
-    rack_click: '/sounds/rack-click.mp3',
-
-    // 旋转开关
-    switch_rotate: '/sounds/switch-rotate.mp3',
-
-    // LOTO
-    loto_attach: '/sounds/loto-attach.mp3',
-    loto_detach: '/sounds/loto-detach.mp3',
-
-    // 失败/警告
-    failure_buzz: '/sounds/failure-buzz.mp3',
-    warning_beep: '/sounds/warning-beep.mp3',
-};
-
-// 音效缓存
-const audioCache: Map<string, HTMLAudioElement> = new Map();
-
-// 是否已预加载
-let preloaded = false;
-
-/**
- * 预加载所有音效
- * 应在应用初始化时调用
- */
-export async function preloadAllSounds(): Promise<void> {
-    if (preloaded) return;
-
-    const loadPromises = Object.entries(SOUND_URLS).map(async ([key, url]) => {
-        try {
-            const audio = new Audio();
-            audio.preload = 'auto';
-
-            // 创建一个加载完成的 Promise
-            await new Promise<void>((resolve, reject) => {
-                audio.oncanplaythrough = () => resolve();
-                audio.onerror = () => reject(new Error(`Failed to load ${url}`));
-                audio.src = url;
-                audio.load();
-
-                // 超时保护
-                setTimeout(resolve, 3000);
-            });
-
-            audioCache.set(key, audio);
-        } catch {
-            // 音效文件缺失时静默处理（生产环境不必要有音效）
-            // 如需调试，可取消下面注释
-            // console.debug(`[SoundManager] Skipped ${key}:`, error);
-        }
+function loadSound(key: string): Promise<HTMLAudioElement | null> {
+    if (!Object.hasOwn(SOUND_URLS, key) || failed.has(key)) return Promise.resolve(null);
+    const cached = audioCache.get(key);
+    if (cached) return Promise.resolve(cached);
+    const pending = loading.get(key);
+    if (pending) return pending;
+    const promise = new Promise<HTMLAudioElement | null>(resolve => {
+        let audio: HTMLAudioElement;
+        try { audio = new Audio(); }
+        catch { failed.add(key); resolve(null); return; }
+        audio.preload = 'auto';
+        let settled = false;
+        const finish = (ready: boolean) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            audio.oncanplaythrough = null;
+            audio.onerror = null;
+            if (ready) audioCache.set(key, audio);
+            else {
+                failed.add(key);
+                try {
+                    audio.pause();
+                    audio.removeAttribute('src');
+                    audio.load();
+                } catch { /* Optional media cleanup must not prevent settlement. */ }
+            }
+            resolve(ready ? audio : null);
+        };
+        const timeout = setTimeout(() => finish(false), 3000);
+        audio.oncanplaythrough = () => finish(true);
+        audio.onerror = () => finish(false);
+        try { audio.src = SOUND_URLS[key]; audio.load(); }
+        catch { finish(false); }
     });
-
-    await Promise.allSettled(loadPromises);
-    preloaded = true;
-    console.log('[SoundManager] Preloaded', audioCache.size, 'sounds');
+    loading.set(key, promise);
+    void promise.finally(() => loading.delete(key));
+    return promise;
 }
 
-/**
- * 播放音效
- * @param soundKey 音效键名
- * @param volume 音量 0-1
- */
+/** Preload only installed recordings; concurrent callers share the same work. */
+export function preloadAllSounds(): Promise<void> {
+    preloadPromise ??= Promise.all(Object.keys(SOUND_URLS).map(loadSound)).then(() => undefined);
+    return preloadPromise;
+}
+
+/** Existing action keys remain valid even when this build has no recording. */
 export function playSound(soundKey: string, volume: number = 0.5): void {
-    const audio = audioCache.get(soundKey);
-
-    if (!audio) {
-        // 尝试直接播放（如果未预加载）
-        const url = SOUND_URLS[soundKey];
-        if (url) {
-            const newAudio = new Audio(url);
-            newAudio.volume = Math.max(0, Math.min(1, volume));
-            newAudio.play().catch(() => {
-                // 忽略自动播放限制错误
-            });
-        }
-        return;
-    }
-
-    // 克隆音频以支持重叠播放
-    const clone = audio.cloneNode() as HTMLAudioElement;
-    clone.volume = Math.max(0, Math.min(1, volume));
-    clone.play().catch(() => {
-        // 忽略自动播放限制错误
+    if (!Object.hasOwn(SOUND_URLS, soundKey) || failed.has(soundKey)) return;
+    void loadSound(soundKey).then(audio => {
+        if (!audio || failed.has(soundKey)) return;
+        const clone = audio.cloneNode() as HTMLAudioElement;
+        clone.volume = Math.max(0, Math.min(1, volume));
+        const cleanup = () => { clone.onerror = null; clone.onended = null; };
+        const unavailable = () => {
+            failed.add(soundKey);
+            audioCache.delete(soundKey);
+            cleanup();
+        };
+        clone.onerror = unavailable;
+        clone.onended = cleanup;
+        void clone.play().catch(error => {
+            // A gesture/autoplay denial is retryable; a missing/invalid recording is not.
+            if (clone.error || error instanceof DOMException && error.name === 'NotSupportedError') unavailable();
+            else cleanup();
+        });
     });
 }
 

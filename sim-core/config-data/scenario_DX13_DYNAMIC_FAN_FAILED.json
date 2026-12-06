@@ -1,0 +1,505 @@
+{
+  "version": "1.0",
+  "id": "DX13_DYNAMIC_FAN_FAILED",
+  "name": "DX13 运行温升调查 · 情境02",
+  "description": "明确虚拟受限模型；三相为理想源纯电阻星形TN-S，不外推真实高压或现场定值；连接处理禁止带电紧固。 本分支fanRunning=false仅代表声明冷却未投入，可用虚拟风机投入是运行控制，不代表检修风机硬件故障。",
+  "difficulty": 2,
+  "source": "明确虚拟教学记录；非现场录波或实机试验；数值仅用于课程比较，不构成标准限值或操作定值。",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX13_DYNAMIC_FAN_FAILED",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "DEVICE_READY"
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "DX13_DYNAMIC_FAN_FAILED:course",
+    "steps": [
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:step:0",
+        "title": "读取当前新证据 DX13:temperature",
+        "hint": "读取当前新证据 DX13:temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:step:0:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX13:temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX13-thermal",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:diag:1",
+        "title": "读取声明虚拟交叉证据 loadPu",
+        "hint": "读取声明虚拟交叉证据 loadPu",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:step:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:diag:1:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX13:input:loadPu",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:diag:2",
+        "title": "读取声明虚拟交叉证据 fanRunning",
+        "hint": "读取声明虚拟交叉证据 fanRunning",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:diag:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:diag:2:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX13:input:fanRunning",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:diag:3",
+        "title": "读取声明虚拟交叉证据 ambientC",
+        "hint": "读取声明虚拟交叉证据 ambientC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:diag:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:diag:3:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX13:input:ambientC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 4
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:diag:4",
+        "title": "提交根因、范围与反证判断；不足则保持安全交接",
+        "hint": "提交根因、范围与反证判断；不足则保持安全交接",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:diag:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:diag:4:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "coolingControl",
+                "conclusion": "DEVICE_FAULT",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3",
+                  "evidence:4"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按声明授权纠正后以新证据复核",
+                "scope": "明确虚拟模型；参数遥测与现场实测不可互换"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:step:2",
+        "title": "投入声明虚拟风机并核对冷却响应",
+        "hint": "投入声明虚拟风机并核对冷却响应",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:diag:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:step:2:action",
+            "input": {
+              "kind": "TEACHING_SETTING",
+              "modelId": "DX13-thermal",
+              "settingId": "restore-cooling"
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX13-thermal",
+                "expect": {
+                  "selectedSetting": "restore-cooling"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:step:3",
+        "title": "等待虚拟热惯性600秒",
+        "hint": "等待虚拟热惯性600秒",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:step:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:step:3:action",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 600000
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX13-thermal",
+                "expect": {
+                  "observationAgeMs": {
+                    "gte": 600000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:step:4",
+        "title": "读取当前新证据 DX13:temperature",
+        "hint": "读取当前新证据 DX13:temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:step:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:step:4:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX13:temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX13-thermal",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:step:5",
+        "title": "确认温度下降趋势和新证据",
+        "hint": "确认温度下降趋势和新证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:step:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:step:5:action",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 1
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX13-thermal",
+                "expect": {
+                  "cooling": true,
+                  "readingQuality": "VALID"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX13_DYNAMIC_FAN_FAILED:endpoint:9",
+        "title": "以新观测、模型实际响应和服务状态复核设备就绪",
+        "hint": "以新观测、模型实际响应和服务状态复核设备就绪",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_DYNAMIC_FAN_FAILED:step:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_DYNAMIC_FAN_FAILED:endpoint:9:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:5"
+              ],
+              "endpoint": "DEVICE_READY"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "DEVICE_READY"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      }
+    ]
+  },
+  "teachingMeasurements": {
+    "enabled": true,
+    "controls": [
+      {
+        "modelId": "DX13-thermal",
+        "settingIds": [
+          "reduce-load",
+          "restore-cooling"
+        ],
+        "targetId": "1AA0",
+        "kind": "OPERATING"
+      }
+    ]
+  },
+  "procedure": {
+    "steps": []
+  }
+}

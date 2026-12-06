@@ -1,0 +1,1075 @@
+{
+  "version": "1.0",
+  "id": "DX12_DYNAMIC_NORMAL",
+  "name": "DX12 相电压变化调查 · 情境04",
+  "description": "明确虚拟受限模型；三相为理想源纯电阻星形TN-S，不外推真实高压或现场定值；连接处理禁止带电紧固。",
+  "difficulty": 2,
+  "source": "明确虚拟教学记录；非现场录波或实机试验；数值仅用于课程比较，不构成标准限值或操作定值。",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX12_DYNAMIC_NORMAL",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "NORMAL_OBSERVED"
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "DX12_DYNAMIC_NORMAL:course",
+    "steps": [
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:0",
+        "title": "读取当前新证据 DX12:A",
+        "hint": "读取当前新证据 DX12:A",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:0:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:A",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-A",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:1",
+        "title": "读取当前新证据 DX12:B",
+        "hint": "读取当前新证据 DX12:B",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:1:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:B",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-B",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:2",
+        "title": "读取当前新证据 DX12:C",
+        "hint": "读取当前新证据 DX12:C",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:2:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:C",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-C",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:3",
+        "title": "读取当前新证据 DX12:AB",
+        "hint": "读取当前新证据 DX12:AB",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:3:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:AB",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-AB",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:4",
+        "title": "读取当前新证据 DX12:BC",
+        "hint": "读取当前新证据 DX12:BC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:4:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:BC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-BC",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:5",
+        "title": "读取当前新证据 DX12:CA",
+        "hint": "读取当前新证据 DX12:CA",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:5:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:CA",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-CA",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:6",
+        "title": "读取当前新证据 DX12:IA",
+        "hint": "读取当前新证据 DX12:IA",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:6:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IA",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-IA",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:7",
+        "title": "读取当前新证据 DX12:IB",
+        "hint": "读取当前新证据 DX12:IB",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:7:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IB",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-IB",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:8",
+        "title": "读取当前新证据 DX12:IC",
+        "hint": "读取当前新证据 DX12:IC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:8:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-IC",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:step:9",
+        "title": "读取当前新证据 DX12:IN",
+        "hint": "读取当前新证据 DX12:IN",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:step:9:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IN",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-IN",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:diag:10",
+        "title": "读取声明虚拟交叉证据 neutralResistanceOhm",
+        "hint": "读取声明虚拟交叉证据 neutralResistanceOhm",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:step:9"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:diag:10:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:input:neutralResistanceOhm",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 11
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:diag:11",
+        "title": "读取声明虚拟交叉证据 loadResistanceOhm.0",
+        "hint": "读取声明虚拟交叉证据 loadResistanceOhm.0",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:diag:10"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:diag:11:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:input:loadResistanceOhm.0",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 12
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:diag:12",
+        "title": "提交根因、范围与反证判断；不足则保持安全交接",
+        "hint": "提交根因、范围与反证判断；不足则保持安全交接",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:diag:11"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:diag:12:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalObservation",
+                "conclusion": "TRANSIENT_CLEARED",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3",
+                  "evidence:4",
+                  "evidence:5",
+                  "evidence:6",
+                  "evidence:7",
+                  "evidence:8",
+                  "evidence:9",
+                  "evidence:10",
+                  "evidence:11",
+                  "evidence:12"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按声明授权纠正后以新证据复核",
+                "scope": "明确虚拟模型；参数遥测与现场实测不可互换"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/runtime-patch.md",
+          "note": "声明虚拟参数交叉证据；未知观测不等于正常。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:13",
+        "title": "正常对照判断后等待新的正式时钟观测窗口",
+        "hint": "正常对照判断后等待新的正式时钟观测窗口",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:diag:12"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:13:action",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 1000
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "DX12-A",
+                "expect": {
+                  "observationAgeMs": {
+                    "gte": 1000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:14",
+        "title": "正常判断后重新读取 DX12:A",
+        "hint": "正常判断后重新读取 DX12:A",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:13"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:14:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:A",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 13
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:15",
+        "title": "正常判断后重新读取 DX12:B",
+        "hint": "正常判断后重新读取 DX12:B",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:14"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:15:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:B",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 14
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:16",
+        "title": "正常判断后重新读取 DX12:C",
+        "hint": "正常判断后重新读取 DX12:C",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:15"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:16:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:C",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 15
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:17",
+        "title": "正常判断后重新读取 DX12:AB",
+        "hint": "正常判断后重新读取 DX12:AB",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:16"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:17:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:AB",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 16
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:18",
+        "title": "正常判断后重新读取 DX12:BC",
+        "hint": "正常判断后重新读取 DX12:BC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:17"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:18:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:BC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 17
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:19",
+        "title": "正常判断后重新读取 DX12:CA",
+        "hint": "正常判断后重新读取 DX12:CA",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:18"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:19:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:CA",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 18
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:20",
+        "title": "正常判断后重新读取 DX12:IA",
+        "hint": "正常判断后重新读取 DX12:IA",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:19"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:20:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IA",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 19
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:21",
+        "title": "正常判断后重新读取 DX12:IB",
+        "hint": "正常判断后重新读取 DX12:IB",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:20"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:21:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IB",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 20
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:22",
+        "title": "正常判断后重新读取 DX12:IC",
+        "hint": "正常判断后重新读取 DX12:IC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:21"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:22:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 21
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:23",
+        "title": "正常判断后重新读取 DX12:IN",
+        "hint": "正常判断后重新读取 DX12:IN",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:22"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:23:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "DX12:IN",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 22
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      },
+      {
+        "id": "DX12_DYNAMIC_NORMAL:normal:24",
+        "title": "新观测与实际模型及原始服务正常复核，不写维修或恢复记录",
+        "hint": "新观测与实际模型及原始服务正常复核，不写维修或恢复记录",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX12_DYNAMIC_NORMAL:normal:23"
+        ],
+        "instructions": [
+          {
+            "id": "DX12_DYNAMIC_NORMAL:normal:24:action",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:13",
+                "evidence:14",
+                "evidence:15",
+                "evidence:16",
+                "evidence:17",
+                "evidence:18",
+                "evidence:19",
+                "evidence:20",
+                "evidence:21",
+                "evidence:22"
+              ],
+              "endpoint": "NORMAL_OBSERVED"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "NORMAL_OBSERVED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic/matrix.json",
+          "note": "仅明确虚拟教学模型；独立验电安全链不能由教学数值替代。"
+        }
+      }
+    ]
+  },
+  "teachingMeasurements": {
+    "enabled": true,
+    "controls": []
+  },
+  "procedure": {
+    "steps": []
+  }
+}

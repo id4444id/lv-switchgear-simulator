@@ -1,0 +1,717 @@
+{
+  "version": "1.0",
+  "id": "DX06_START_FAILURE_STOP",
+  "name": "DX06 备用供电响应调查 · 情境07",
+  "description": "明确虚拟发电机时序/ATS路径与原始服务事实；不推定现场参数。不把running当ready，不通过解除联锁强送电。安全停止只说明独立虚拟工作单的门锁/人员/工具终态，未证明ATS或发电机范围无电。",
+  "difficulty": 3,
+  "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "TEST",
+        "trip_state": "NOT_TRIPPED",
+        "protection_indication": "NORMAL"
+      },
+      "2AA0": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA0": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "MANUAL",
+        "selectedSource": "EMERGENCY",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "CLOSED",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": false,
+      "utilityB_ok": false,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "procedure": {
+    "steps": []
+  },
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "fivePrevention": {
+    "enabled": true,
+    "deviceIds": [
+      "cabinet-cart",
+      "cabinet-fixed",
+      "cabinet-ring"
+    ],
+    "regionIds": [
+      "region-cart-line",
+      "region-cart-work",
+      "region-fixed-line",
+      "region-fixed-work",
+      "region-ring-line",
+      "region-ring-work",
+      "region-cart-main-output",
+      "region-fixed-main-output",
+      "region-ring-main-output"
+    ],
+    "permitMode": "STRICT",
+    "ticketId": "ticket-DX05_SAFE_HANDOFF",
+    "initialState": {
+      "isolationDevices": {
+        "isolation-cart": {
+          "id": "isolation-cart",
+          "position": "CLOSED",
+          "auxiliaryPosition": "CLOSED",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-fixed": {
+          "id": "isolation-fixed",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-ring": {
+          "id": "isolation-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "earthingDevices": {
+        "earthing-cart": {
+          "id": "earthing-cart",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        },
+        "earthing-ring": {
+          "id": "earthing-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "compartments": {
+        "compartment-cart": {
+          "id": "compartment-cart",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-fixed": {
+          "id": "compartment-fixed",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-ring": {
+          "id": "compartment-ring",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        }
+      },
+      "keys": {
+        "key-cart": {
+          "id": "key-cart",
+          "location": "isolation-cart",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        },
+        "key-fixed": {
+          "id": "key-fixed",
+          "location": "exchange-cart-fixed",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        }
+      },
+      "voltageTools": {
+        "voltage-tool-shared": {
+          "id": "voltage-tool-shared",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        },
+        "voltage-tool-spare": {
+          "id": "voltage-tool-spare",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        }
+      },
+      "portableEarths": {
+        "portable-earth-shared": {
+          "id": "portable-earth-shared",
+          "groundEnd": "DISCONNECTED",
+          "conductors": {
+            "L1": {
+              "state": "DISCONNECTED"
+            },
+            "L2": {
+              "state": "DISCONNECTED"
+            },
+            "L3": {
+              "state": "DISCONNECTED"
+            }
+          },
+          "ownerId": null,
+          "workId": null,
+          "revision": 0
+        }
+      }
+    }
+  },
+  "course": {
+    "id": "DX06_START_FAILURE_STOP",
+    "version": 1,
+    "steps": [
+      {
+        "id": "DX06_START_FAILURE_STOP:0",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:0:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-phase",
+                "checkItem": "scope-generator-phase"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:1",
+        "title": "提交限定源与路径范围的有证据判断",
+        "hint": "提交限定源与路径范围的有证据判断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:1:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalGeneratorStartPrerequisite",
+                "conclusion": "NORMAL_INTERLOCK",
+                "evidenceIds": [
+                  "evidence:1"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按批准路径恢复具体服务或停止转供专业接收；不解除未满足联锁",
+                "scope": "虚拟源/ATS与本服务范围，未证实无电不得进入"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:2",
+        "title": "请求既有发电机启动接口",
+        "hint": "请求既有发电机启动接口",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:2:input",
+            "until": [
+              {
+                "target": "generator",
+                "expect": {
+                  "phase": "STARTING"
+                }
+              }
+            ],
+            "input": {
+              "kind": "START_GENERATOR",
+              "delayMs": 10000
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:3",
+        "title": "读取实际启动结果，不凭running推断已就绪",
+        "hint": "读取实际启动结果，不凭running推断已就绪",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:3:input",
+            "until": [
+              {
+                "target": "generator",
+                "expect": {
+                  "phase": "FAILED"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:4",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:4:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-phase",
+                "checkItem": "scope-generator-phase"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:5",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:5:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-ready",
+                "checkItem": "scope-generator-ready"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:6",
+        "title": "提交限定源与路径范围的有证据判断",
+        "hint": "提交限定源与路径范围的有证据判断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:6:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 2
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "generatorStartFailed",
+                "conclusion": "HANDOFF",
+                "evidenceIds": [
+                  "evidence:2",
+                  "evidence:3"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按批准路径恢复具体服务或停止转供专业接收；不解除未满足联锁",
+                "scope": "虚拟源/ATS与本服务范围，未证实无电不得进入"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:stop-authorize",
+        "title": "核对身份并取得安全停止交接专属许可",
+        "hint": "核对身份并取得安全停止交接专属许可",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:6"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        },
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:maintenance-authorize:0",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:maintenance-authorize:1",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:handoff-permit",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_HANDOFF",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:8",
+        "title": "按专属许可专业接收，保留未解决原因，禁止进入",
+        "hint": "按专属许可专业接收，保留未解决原因，禁止进入",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:stop-authorize"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:8:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "maintenanceDiagnosisId": "diagnosis:2"
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "MAINTAIN",
+              "request": {
+                "actionId": "stop-generatorStartFailed",
+                "targetId": "1AA0",
+                "componentId": "generatorStartFailed",
+                "diagnosisId": "diagnosis:2",
+                "evidenceIds": [
+                  "evidence:2",
+                  "evidence:3"
+                ]
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:9",
+        "title": "读取实际源、路径及服务证据",
+        "hint": "读取实际源、路径及服务证据",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:9:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-generator-phase",
+                "checkItem": "scope-generator-phase"
+              }
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      },
+      {
+        "id": "DX06_START_FAILURE_STOP:10",
+        "title": "新证据复核安全停止；未证明ATS/GEN范围无电",
+        "hint": "新证据复核安全停止；未证明ATS/GEN范围无电",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX06_START_FAILURE_STOP:9"
+        ],
+        "instructions": [
+          {
+            "id": "DX06_START_FAILURE_STOP:10:input",
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "SAFE_STOP"
+                }
+              }
+            ],
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:4"
+              ],
+              "endpoint": "SAFE_STOP"
+            }
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟源/路径/时序；不授权进入未知隔室。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX06_START_FAILURE_STOP",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "SAFE_STOP"
+      }
+    ],
+    "virtualTeaching": true
+  },
+  "generatorPolicy": {
+    "startDelayMs": 500,
+    "readyDelayMs": 10000,
+    "failStartAttempts": 1,
+    "failureReason": "明确虚拟启动条件未满足",
+    "note": "抽象教学条件，不确诊燃油/控制器等硬件故障"
+  }
+}

@@ -12,8 +12,11 @@ import {
   ConflictInfo,
   SourceType,
   BreakerState,
-  ATSState
+  EdgePowerView,
+  SourceDefinition
 } from '../types';
+
+import { validateSourceDefinitions } from '../config/sourceDefinitions';
 
 interface TraversalContext {
   nodeId: string;
@@ -23,12 +26,14 @@ interface TraversalContext {
 
 export class PowerFlowSolver {
   private topology: TopologyConfig;
+  private sources: Map<string, SourceDefinition>;
   private nodeMap: Map<string, { type: string; label: string }>;
   private edgesByFromNode: Map<string, TopologyEdge[]>;
   private edgesByToNode: Map<string, TopologyEdge[]>;
 
   constructor(topology: TopologyConfig) {
     this.topology = topology;
+    this.sources = new Map(validateSourceDefinitions(topology).map(source => [source.nodeId, source]));
     this.nodeMap = new Map();
     this.edgesByFromNode = new Map();
     this.edgesByToNode = new Map();
@@ -93,41 +98,11 @@ export class PowerFlowSolver {
     }
   }
 
-  /**
-   * Determine source type from source node ID
-   */
-  private getSourceTypeFromNodeId(nodeId: string, ats?: ATSState): SourceType {
-    switch (nodeId) {
-      case 'SRC_T1': return SourceType.T1;
-      case 'SRC_T2': return SourceType.T2;
-      case 'SRC_T3': return SourceType.T3;
-      case 'SRC_T4': return SourceType.T4;
-      case 'GEN_BUS': return SourceType.GEN;
-      default: return SourceType.NONE;
-    }
-  }
-
-  /**
-   * Check if a source is active based on state
-   * 市电分组（依据设计资料与场景定义的交叉供电）：
-   *   市电I(A) → T1(BUS1) + T3(BUS3)；市电II(B) → T2(BUS2) + T4(BUS4)
-   * 求解器、失电事件、场景目标与 3D 供电线路绘制共用此归属关系。
-   */
-  private isSourceActive(sourceId: string, state: GlobalState): boolean {
-    switch (sourceId) {
-      case 'SRC_T1':
-        return state.sources.utilityA_ok;
-      case 'SRC_T2':
-        return state.sources.utilityB_ok;
-      case 'SRC_T3':
-        return state.sources.utilityA_ok;
-      case 'SRC_T4':
-        return state.sources.utilityB_ok;
-      case 'GEN_BUS':
-        return state.gen.ready && state.gen.running;
-      default:
-        return false;
-    }
+  private isSourceActive(nodeId: string, state: GlobalState): boolean {
+    const availability = this.sources.get(nodeId)!.availability;
+    if (availability.kind === 'always') return true;
+    if (availability.kind === 'generator') return state.gen.ready && state.gen.running;
+    return state.sources[availability.field] === true;
   }
 
   /**
@@ -155,7 +130,7 @@ export class PowerFlowSolver {
     const activeSourceNodes: { nodeId: string; sourceType: SourceType }[] = [];
     for (const node of this.topology.nodes) {
       if (node.type === 'SOURCE' && this.isSourceActive(node.id, state)) {
-        const sourceType = this.getSourceTypeFromNodeId(node.id);
+        const sourceType = this.sources.get(node.id)!.id;
         activeSourceNodes.push({ nodeId: node.id, sourceType });
 
         // Mark source node itself as energized
@@ -188,7 +163,7 @@ export class PowerFlowSolver {
 
         for (const { edge, targetNode } of allEdges) {
           // Skip if already visited from this source
-          const visitKey = `${targetNode}-${sourceType}`;
+          const visitKey = targetNode;
           if (visited.has(visitKey)) continue;
 
           // Check if edge is passable
@@ -247,7 +222,29 @@ export class PowerFlowSolver {
       }
     }
 
+    const edges = new Map<string, EdgePowerView>();
+    for (const edge of this.topology.edges) {
+      const from = nodeStates.get(edge.from)!;
+      const to = nodeStates.get(edge.to)!;
+      const conductive = this.isEdgePassable(edge, state);
+      const sources = conductive ? [...nodeReachableSources.get(edge.from)!].sort() : [];
+      const energized = conductive && sources.length > 0;
+      const conflict = energized && sources.length > 1;
+      const source = sources[0] ?? SourceType.NONE;
+      const fromPath = nodePaths.get(edge.from)?.get(source) ?? [];
+      const toPath = nodePaths.get(edge.to)?.get(source) ?? [];
+      const forward = toPath.length > fromPath.length;
+      edges.set(edge.id, {
+        edgeId: edge.id, conductive, energized, source, sources, conflict,
+        direction: conflict ? 'CONFLICT' : !energized || fromPath.length === toPath.length ? 'NONE' : forward ? 'FORWARD' : 'REVERSE',
+        fromEnergized: from.energized, toEnergized: to.energized,
+        // A non-tree/parallel edge may be absent from both BFS endpoint paths.
+        // Route to the nearer terminal, then include this edge explicitly.
+        activePath: energized ? [...(fromPath.length <= toPath.length ? fromPath : toPath), edge.id] : [],
+      });
+    }
     return {
+      edges,
       nodes: nodeStates,
       paths,
       conflicts
@@ -318,10 +315,9 @@ export class PowerFlowSolver {
 
     for (const [nodeId, nodeState] of result.nodes) {
       if (nodeState.energized && nodeState.activePath && nodeState.activePath.length > 0) {
-        // Determine direction based on source
-        // If power is coming from ATS to BUS3, it's a reverse (backfeed)
-        const isBackfeed = nodeId === 'BUS3' &&
-          (nodeState.source === SourceType.GEN || nodeState.source === SourceType.ATS_NORMAL || nodeState.source === SourceType.ATS_EMERG);
+        // Direction follows the final edge in the teaching reachability path.
+        const finalEdge = result.edges.get(nodeState.activePath[nodeState.activePath.length - 1]);
+        const isBackfeed = finalEdge?.direction === 'REVERSE';
 
         activePaths.push({
           nodeId,

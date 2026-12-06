@@ -1,0 +1,21 @@
+import { evidencePath } from './helpers/evidencePath';
+import {test,expect} from '@playwright/test';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';import path from 'node:path';
+import {tab} from './helpers/training';
+const runtime=JSON.parse(readFileSync(path.resolve('public/data/manifest.json'),'utf8'));
+const publicCatalog=JSON.parse(readFileSync(path.resolve('public/data/course-catalog.json'),'utf8'));
+const dir=evidencePath('../docs/diagnostic-evidence/batch-g-public');
+test('首页只请求公开症状目录，情境选择通过公开ID进入考核且摘要不含引擎真值',async({page},info)=>{
+ test.setTimeout(90000);const requests:string[]=[],logs:string[]=[];
+ page.on('request',request=>{if(new URL(request.url()).pathname.startsWith('/data/'))requests.push(new URL(request.url()).pathname)});page.on('console',message=>logs.push(message.text()));
+ await page.goto('/?category=all');await expect(page.locator('.scenario-card')).toHaveCount(new Set(publicCatalog.scenarios.map((entry:{family:string;id:string})=>entry.family??entry.id)).size);
+ expect(requests).toEqual(['/data/course-catalog.json']);expect(publicCatalog.scenarios).toHaveLength(runtime.scenarios.length);
+ for(const entry of publicCatalog.scenarios){expect(entry).not.toHaveProperty('file');expect(entry).not.toHaveProperty('aliases');expect(entry).not.toHaveProperty('deviceIds');if(/^(DX|CA)/.test(entry.family)){expect(entry.id).toMatch(/^course-[a-f0-9]{12}$/);expect(entry.id).toBe(entry.publicId);}}
+ const target=runtime.scenarios.find((entry:{id:string})=>entry.id==='DX04_COMBINED');expect(target).toBeTruthy();await page.getByRole('searchbox').fill('DX04');const card=page.locator('.scenario-card');await expect(card).toHaveCount(1);await expect(card).toContainText('先修课程');await expect(card).not.toContainText(/COMBINED|控制电源异常|电机故障/);await card.getByRole('combobox').selectOption(target.publicId);await card.getByRole('button',{name:'考核',exact:true}).click();await expect(page).toHaveURL(new RegExp(`/training/${target.publicId}\\?mode=exam$`));await expect(page.locator('.mode-badge.exam')).toBeVisible();await expect(page.locator('.task-panel .step-card')).toHaveCount(0);await tab(page,'工具');await expect(page.getByRole('button',{name:'导出完整审查档',exact:true})).toBeDisabled();
+ const pending=page.waitForEvent('download');await page.getByRole('button',{name:'导出复盘报告',exact:true}).click();const download=await pending;const saved=info.outputPath('ongoing-exam-summary.json');await download.saveAs(saved);const report=JSON.parse(readFileSync(saved,'utf8'));expect(report.purpose).toBe('LEARNER_SUMMARY');expect(report.containsEngineTruth).toBe(false);expect(report.assessment).toBeUndefined();expect(report.snapshot).toBeUndefined();expect(report.replay.status).toBe('NOT_VERIFIED');
+ const inspect=(value:unknown):void=>{if(value&&typeof value==='object')for(const [key,child]of Object.entries(value)){expect(['snapshot','faults','faultDefinitions','activeFaults','diagnosisRules','initialState','initState','acceptable','variantId'].includes(key),`摘要泄露${key}`).toBe(false);inspect(child);}};inspect(report);expect(logs.some(message=>message.includes('COMBINED')||message.includes(target.name+' Session started'))).toBe(false);
+ mkdirSync(dir,{recursive:true});await page.screenshot({path:path.join(dir,'ongoing-exam.png'),fullPage:true});writeFileSync(path.join(dir,'catalog-and-exam.json'),JSON.stringify({publicEntries:publicCatalog.scenarios.length,homeRequests:requests.slice(0,1),opaqueUrl:page.url(),summary:report,claim:'public home catalog separated; full local runtime bundles remain inspectable after entry, not secure exam anti-cheat'},null,2));
+});
+test('公开目录损坏时明确阻止课程选择，不回退带答案的运行目录',async({page})=>{
+ const requests:string[]=[];page.on('request',request=>{if(request.url().includes('/data/'))requests.push(request.url())});await page.route('**/data/course-catalog.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({kind:'PUBLIC_COURSE_CATALOG',schemaVersion:1,kernelVersion:'1',configVersion:'1',scenarios:[{id:'hidden-answer',file:'private.json'}]})}));await page.goto('/');await expect(page.getByRole('alert')).toContainText('公开课程目录');await expect(page.locator('.scenario-card')).toHaveCount(0);expect(requests.some(url=>url.endsWith('/manifest.json'))).toBe(false);
+});

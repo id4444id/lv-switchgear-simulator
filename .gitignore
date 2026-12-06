@@ -2,3 +2,18 @@ node_modules/
 dist/
 *.tsbuildinfo
 .DS_Store
+
+# Generated browser test outputs and local session storage
+**/test-results/
+**/playwright-report/
+**/tool-storage-*/
+frontend/complete-release-g/
+frontend/tool-*/
+frontend/complete-*/
+
+# Large, reproducible diagnostic evidence archives
+docs/diagnostic-evidence/
+docs/ui-dense-evidence-20261105/
+docs/**/*evidence*/
+docs/**/performance-artifacts/
+docs/**/*.log

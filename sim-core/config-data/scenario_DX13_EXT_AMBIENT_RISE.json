@@ -1,0 +1,584 @@
+{
+  "version": "1.0",
+  "id": "DX13_EXT_AMBIENT_RISE",
+  "name": "DX13 运行温升调查 · 情境06",
+  "description": "明确虚拟教学纯电阻星形TN-S及集中参数热模型；串联相线电阻只在声明范围求解；未知上游组别不映射低压某相。参数遥测不是现场独立测量，不能带电紧固或修上级电网。",
+  "difficulty": 3,
+  "source": "明确虚拟教学范围，无实机定值或制造商接线推断",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "procedure": {
+    "steps": []
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX13_EXT_AMBIENT_RISE",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "DEVICE_READY"
+      }
+    ]
+  },
+  "teachingMeasurements": {
+    "enabled": true,
+    "controls": [
+      {
+        "modelId": "model-dcbbb122cf10:0",
+        "settingIds": [
+          "reduce-load"
+        ],
+        "targetId": "1AA0",
+        "kind": "OPERATING"
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "DX13_EXT_AMBIENT_RISE:course",
+    "steps": [
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:0",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:temperature",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:0:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:1",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:input:loadPu",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:input:loadPu",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:1:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:input:loadPu",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:2",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:input:fanRunning",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:input:fanRunning",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:2:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:input:fanRunning",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:3",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:input:ambientC",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:input:ambientC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:3:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:input:ambientC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:4",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:input:ventilationFactor",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:input:ventilationFactor",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:4:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:input:ventilationFactor",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:5",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:input:sensor.biasC",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:input:sensor.biasC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:5:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:input:sensor.biasC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 6
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:6",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:input:sensor.quality",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:input:sensor.quality",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:6:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:input:sensor.quality",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 7
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:7",
+        "title": "提交范围、交叉证据与安全建议",
+        "hint": "提交范围、交叉证据与安全建议",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:7:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "ambientCondition",
+                "conclusion": "DEVICE_FAULT",
+                "evidenceIds": [
+                  "evidence:2",
+                  "evidence:3",
+                  "evidence:4",
+                  "evidence:5",
+                  "evidence:6",
+                  "evidence:7"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "按明确授权处置后以新趋势复核",
+                "scope": "仅声明虚拟模型，不以温度/单个指示推断机械损伤或真实HV-LV关系"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:8",
+        "title": "提交有边界的授权处置",
+        "hint": "提交有边界的授权处置",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:8:input",
+            "input": {
+              "kind": "TEACHING_SETTING",
+              "modelId": "model-dcbbb122cf10:0",
+              "settingId": "reduce-load"
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "model-dcbbb122cf10:0",
+                "expect": {
+                  "selectedSetting": "reduce-load"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:9",
+        "title": "等待足够仿真热惯性",
+        "hint": "等待足够仿真热惯性",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:9:input",
+            "input": {
+              "kind": "ADVANCE_TIME",
+              "durationMs": 600000
+            },
+            "until": [
+              {
+                "target": "teaching",
+                "id": "model-dcbbb122cf10:0",
+                "expect": {
+                  "observationAgeMs": {
+                    "gte": 600000
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:10",
+        "title": "读取当前交叉证据 point-dcbbb122cf10:temperature",
+        "hint": "读取当前交叉证据 point-dcbbb122cf10:temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:9"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:10:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-dcbbb122cf10:temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 8
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_AMBIENT_RISE:step:11",
+        "title": "新趋势、温控状态及实际模型就绪复核",
+        "hint": "新趋势、温控状态及实际模型就绪复核",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_AMBIENT_RISE:step:10"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_AMBIENT_RISE:step:11:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:8"
+              ],
+              "endpoint": "DEVICE_READY"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "DEVICE_READY"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      }
+    ]
+  }
+}

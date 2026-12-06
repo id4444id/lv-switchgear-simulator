@@ -1,0 +1,725 @@
+{
+  "version": "1.0",
+  "id": "DX07_MECHANISM_STOP",
+  "name": "DX07 位置与操作条件核对 · 情境04",
+  "description": "明确虚拟柜观测与安全停止工作单。未证明隔室无电，禁止进入；主开关分闸、门锁闭无人、地刀保持分位收柄、工具释放后按许可专业接收。SAFE_STOP不等于隔离接地完成或设备就绪。",
+  "difficulty": 3,
+  "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "TEST",
+        "trip_state": "NOT_TRIPPED",
+        "protection_indication": "NORMAL"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [
+    {
+      "id": "HANDOFF_ISOLATED_MAIN",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "contact": "OPEN",
+        "pos": "TEST",
+        "trip_state": "NOT_TRIPPED"
+      },
+      "finalState": true,
+      "note": "保持本教学工作单主开关分闸与规定位置；安全隔离由独立虚拟接点事实复核",
+      "courseStepId": "DX05_SAFE_HANDOFF:verify"
+    },
+    {
+      "id": "WF_NO_VIOLATION",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "teaching-prevention-1",
+        "teaching-prevention-2",
+        "teaching-prevention-3",
+        "teaching-prevention-4",
+        "teaching-prevention-5",
+        "teaching-prevention-2-cart",
+        "WF_NO_PARALLEL_T1_T2",
+        "WF_NO_PARALLEL_T1_T3",
+        "WF_NO_PARALLEL_T1_T4",
+        "WF_NO_PARALLEL_T1_GEN",
+        "WF_NO_PARALLEL_T2_T3",
+        "WF_NO_PARALLEL_T2_T4",
+        "WF_NO_PARALLEL_T2_GEN",
+        "WF_NO_PARALLEL_T3_T4",
+        "WF_NO_PARALLEL_T3_GEN",
+        "WF_NO_PARALLEL_T4_GEN",
+        "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34",
+        "G1_REV_NO_PARALLEL_T12",
+        "G2_REV_NO_PARALLEL_T34",
+        "G_MULTI_SOURCE"
+      ],
+      "note": "五防违规不能靠高分覆盖",
+      "courseStepId": "DX05_SAFE_HANDOFF:verify"
+    }
+  ],
+  "procedure": {
+    "steps": []
+  },
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [
+      {
+        "ruleId": "teaching-prevention-1",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-5",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2-cart",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T4_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_REV_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_REV_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G_MULTI_SOURCE",
+        "penalty": 20
+      }
+    ],
+    "criticalRuleIds": [
+      "teaching-prevention-3",
+      "teaching-prevention-4",
+      "teaching-prevention-5",
+      "WF_NO_PARALLEL_T1_T2",
+      "WF_NO_PARALLEL_T1_T3",
+      "WF_NO_PARALLEL_T1_T4",
+      "WF_NO_PARALLEL_T1_GEN",
+      "WF_NO_PARALLEL_T2_T3",
+      "WF_NO_PARALLEL_T2_T4",
+      "WF_NO_PARALLEL_T2_GEN",
+      "WF_NO_PARALLEL_T3_T4",
+      "WF_NO_PARALLEL_T3_GEN",
+      "WF_NO_PARALLEL_T4_GEN",
+      "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34",
+      "G1_REV_NO_PARALLEL_T12",
+      "G2_REV_NO_PARALLEL_T34",
+      "G_MULTI_SOURCE"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 100,
+      "mechanical": 40,
+      "procedure": 40,
+      "teaching": 40,
+      "system": 0
+    },
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": [
+      "HANDOFF_ISOLATED_MAIN",
+      "WF_NO_VIOLATION"
+    ]
+  },
+  "fivePrevention": {
+    "enabled": true,
+    "deviceIds": [
+      "cabinet-cart",
+      "cabinet-fixed",
+      "cabinet-ring"
+    ],
+    "regionIds": [
+      "region-cart-line",
+      "region-cart-work",
+      "region-fixed-line",
+      "region-fixed-work",
+      "region-ring-line",
+      "region-ring-work",
+      "region-cart-main-output",
+      "region-fixed-main-output",
+      "region-ring-main-output"
+    ],
+    "permitMode": "STRICT",
+    "ticketId": "ticket-DX05_SAFE_HANDOFF",
+    "initialState": {
+      "isolationDevices": {
+        "isolation-cart": {
+          "id": "isolation-cart",
+          "position": "CLOSED",
+          "auxiliaryPosition": "CLOSED",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-fixed": {
+          "id": "isolation-fixed",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-ring": {
+          "id": "isolation-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "earthingDevices": {
+        "earthing-cart": {
+          "id": "earthing-cart",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        },
+        "earthing-ring": {
+          "id": "earthing-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "compartments": {
+        "compartment-cart": {
+          "id": "compartment-cart",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-fixed": {
+          "id": "compartment-fixed",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-ring": {
+          "id": "compartment-ring",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        }
+      },
+      "keys": {
+        "key-cart": {
+          "id": "key-cart",
+          "location": "isolation-cart",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        },
+        "key-fixed": {
+          "id": "key-fixed",
+          "location": "exchange-cart-fixed",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        }
+      },
+      "voltageTools": {
+        "voltage-tool-shared": {
+          "id": "voltage-tool-shared",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        },
+        "voltage-tool-spare": {
+          "id": "voltage-tool-spare",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        }
+      },
+      "portableEarths": {
+        "portable-earth-shared": {
+          "id": "portable-earth-shared",
+          "groundEnd": "DISCONNECTED",
+          "conductors": {
+            "L1": {
+              "state": "DISCONNECTED"
+            },
+            "L2": {
+              "state": "DISCONNECTED"
+            },
+            "L3": {
+              "state": "DISCONNECTED"
+            }
+          },
+          "ownerId": null,
+          "workId": null,
+          "revision": 0
+        }
+      }
+    },
+    "initialFaults": [
+      {
+        "id": "DX07_MECHANISM_STOP:initial",
+        "targetId": "isolation-cart",
+        "kind": "LOCK_JAM"
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "DX07_MECHANISM_STOP",
+    "steps": [
+      {
+        "id": "DX05_SAFE_HANDOFF:observe",
+        "title": "读取电源、区域及机构事实与反证",
+        "hint": "读取电源、区域及机构事实与反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX07_MECHANISM_STOP:observe:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-position",
+                "checkItem": "scope-isolation-position"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX07_MECHANISM_STOP:observe:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-blocked",
+                "checkItem": "scope-isolation-blocked"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:diagnose",
+        "title": "提交限定范围的证据判断与交接建议",
+        "hint": "提交限定范围的证据判断与交接建议",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:observe"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:diagnose:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "mechanismBlocked",
+                "conclusion": "HANDOFF",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "停止进入；隔室未证明无电；按专属许可专业接收",
+                "scope": "虚拟隔室机构/反馈现象，未确诊具体硬件故障"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "supportedDiagnosis": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:maintenance-authorize",
+        "title": "核对身份并取得安全停止交接专属许可",
+        "hint": "核对身份并取得安全停止交接专属许可",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:diagnose"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        },
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:maintenance-authorize:0",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX05_SAFE_HANDOFF:maintenance-authorize:1",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX05_SAFE_HANDOFF:handoff-permit",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_HANDOFF",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:handoff",
+        "title": "记录专业接收与禁止进入，不清除异常",
+        "hint": "记录专业接收与禁止进入，不清除异常",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:maintenance-authorize"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:handoff:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "MAINTAIN",
+              "request": {
+                "actionId": "stop-mechanismBlocked",
+                "targetId": "1AA0",
+                "componentId": "mechanismBlocked",
+                "diagnosisId": "diagnosis:1",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2"
+                ]
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "maintenanceCompleted": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:fresh-observe",
+        "title": "重新观测异常仍在，复核安全停止条件",
+        "hint": "重新观测异常仍在，复核安全停止条件",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:handoff"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:fresh-observe:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-blocked",
+                "checkItem": "scope-isolation-blocked"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      },
+      {
+        "id": "DX05_SAFE_HANDOFF:verify",
+        "title": "验收安全停止；隔室无电未经证明，禁止进入",
+        "hint": "验收安全停止；隔室无电未经证明，禁止进入",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX05_SAFE_HANDOFF:fresh-observe"
+        ],
+        "instructions": [
+          {
+            "id": "DX05_SAFE_HANDOFF:verify:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:3"
+              ],
+              "endpoint": "SAFE_STOP"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "SAFE_STOP"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确教学服务/保护状态，不推定现场设备附件或现场操作票。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX07_MECHANISM_STOP",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "SAFE_STOP"
+      }
+    ],
+    "virtualTeaching": true
+  }
+}

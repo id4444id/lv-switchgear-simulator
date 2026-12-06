@@ -10,16 +10,17 @@ interface Label3DProps {
     color?: string;
     size?: 'sm' | 'md' | 'lg';
     highlight?: boolean;
+    primary?: boolean;
 }
 
-export function Label3D({ position, text, color = '#fff', size = 'md', highlight = false }: Label3DProps) {
+export function Label3D({ position, text, color = '#fff', size = 'md', highlight = false, primary = false }: Label3DProps) {
     const fontSize = size === 'sm' ? '8px' : size === 'lg' ? '13px' : '10px';
     return (
         <Html position={position} center style={{ pointerEvents: 'none' }}>
-            <div style={{
+            <div className={`scene-label scene-label-${size} ${highlight ? 'highlighted' : ''} ${primary ? 'primary-label' : ''}`} style={{
                 color: highlight ? '#fbbf24' : color, fontSize, fontWeight: 600,
                 textShadow: highlight ? '0 0 6px #fbbf24' : '0 1px 2px rgba(0,0,0,0.8)',
-                whiteSpace: 'pre-line', textAlign: 'center', lineHeight: 1.1,
+                whiteSpace: 'pre', textAlign: 'center', lineHeight: 1.1,
             }}>{text}</div>
         </Html>
     );

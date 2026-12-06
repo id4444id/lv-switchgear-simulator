@@ -1,26 +1,11 @@
 /**
  * 增强版 3D 训练页面样式
- * 三栏布局：左侧操作步骤 | 中间3D场景 | 右侧实时数据
+ * 内容展示样式；工作区布局与响应式规则由 workbench.css 统一管理
  */
 
 /* ========== 增强版训练页面 ========== */
-.training-page.enhanced {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    overflow: hidden;
-}
 
 /* Header 增强 */
-.training-page.enhanced .training-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: var(--spacing-lg);
-    padding: var(--spacing-sm) var(--spacing-lg);
-    background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
-    border-bottom: 1px solid var(--color-border);
-}
 
 .header-center {
     display: flex;
@@ -51,28 +36,10 @@
 }
 
 /* ========== 两栏布局 ========== */
-.training-content-enhanced {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    flex: 1;
-    overflow: hidden;
-}
 
 /* 顶部状态栏 */
-.top-status-bar {
-    padding: var(--spacing-xs) var(--spacing-lg);
-    background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
-    border-bottom: 1px solid var(--color-border);
-}
 
 /* 左侧面板 - 操作步骤 */
-.left-panel {
-    background: var(--color-bg-secondary);
-    border-right: 1px solid var(--color-border);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
 
 .panel-header {
     display: flex;
@@ -358,15 +325,6 @@
 }
 
 /* ========== 中间面板 - 3D 场景 ========== */
-.center-panel {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(180deg, #0c1222 0%, #1a2744 100%);
-}
-
-.center-panel .scene-container {
-    height: 100%;
-}
 
 .scene-hint {
     position: absolute;
@@ -401,22 +359,6 @@
 }
 
 /* ========== 响应式调整 ========== */
-@media (max-width: 1200px) {
-    .training-content-enhanced {
-        grid-template-columns: 240px 1fr 280px;
-    }
-}
-
-@media (max-width: 900px) {
-    .training-content-enhanced {
-        grid-template-columns: 1fr;
-    }
-
-    .left-panel,
-    .right-panel {
-        display: none;
-    }
-}
 
 /* ========== 动画效果 ========== */
 @keyframes pulse {
@@ -496,3 +438,44 @@
 .sub-step-item .sub-action {
     color: var(--color-text-primary);
 }
+
+/* 演示状态条：油机自动流程与“被课程提前完成”的步骤说明；不改变内核状态。 */
+.demo-status-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 12px; background: #0b1b2a; border-bottom: 1px solid #2f4a61; flex: 0 0 auto; }
+.demo-generator-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; border: 1px solid #475569; background: #152233; color: #cbd5e1; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.demo-generator-chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+.demo-generator-chip.running { border-color: #a16207; background: #2a1e05; color: #fde68a; }
+.demo-generator-chip.running::before { background: #f59e0b; animation: demo-generator-pulse 1s ease-in-out infinite; }
+.demo-generator-chip.ready { border-color: #166534; background: #052e16; color: #bbf7d0; }
+.demo-generator-chip.ready::before { background: #22c55e; box-shadow: 0 0 0 3px #22c55e33; }
+.demo-skip-notice { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 5px 9px; border-radius: 6px; border: 1px solid #a16207; background: #2a1e05; color: #fde68a; font-size: 11px; line-height: 1.45; }
+.demo-skip-notice strong { color: #fef3c7; font-size: 11px; white-space: nowrap; }
+.demo-skip-notice span { color: #fcd34d; }
+.demo-skip-notice button { min-height: 28px; padding: 3px 8px; border-radius: 5px; border: 1px solid #fbbf24; background: #3b2a06; color: #fef3c7; font: inherit; font-size: 10px; cursor: pointer; }
+.demo-skip-notice button:focus-visible { outline: 3px solid #d9f99d; outline-offset: 2px; }
+@keyframes demo-generator-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.55;transform:scale(1.25)} }
+@media (prefers-reduced-motion: reduce) { .demo-generator-chip.running::before { animation: none; } }
+@media (max-width: 700px) { .demo-status-strip { padding: 6px 8px; } .demo-skip-notice { width: 100%; } }
+
+/* 柜前钥匙孔状态：单行高亮文字，不占大块面积；与右侧状态条同源。 */
+.cabinet-key-status { display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; border: 0; border-radius: 3px; background: rgba(8, 18, 26, .68); color: #e5eef7; font-size: 11px; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 3px #000; box-shadow: none; }
+.cabinet-key-status-key { font-weight: 800; }
+.cabinet-key-status-key.inserted { color: #86efac; }
+.cabinet-key-status-key.release { color: #fbbf24; }
+.cabinet-key-status-key.away { color: #cbd5e1; }
+.cabinet-key-status-sep { color: #64748b; }
+.cabinet-key-status-drawer { font-weight: 800; }
+.cabinet-key-status-drawer.connected { color: #86efac; }
+.cabinet-key-status-drawer.test { color: #fbbf24; }
+.cabinet-key-status-drawer.disconnected { color: #fca5a5; }
+
+/* 四台变压器上方的市电来源悬浮标：两款市电色，失电统一红色闪烁。 */
+.transformer-supply-label { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 999px; background: rgba(8, 20, 32, .92); font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; box-shadow: 0 0 12px currentColor, 0 2px 8px #000; letter-spacing: .02em; }
+.transformer-supply-label.utility-a { color: #60a5fa; }
+.transformer-supply-label.utility-b { color: #fb923c; }
+.transformer-supply-label.transfer { color: #fbbf24; }
+.transformer-supply-label.lost { color: #ef4444; animation: transformer-supply-flash .9s steps(2, end) infinite; }
+.transformer-supply-id { padding-right: 5px; border-right: 1px solid rgba(251, 191, 36, .45); color: #fde68a; font-size: 14px; font-weight: 900; letter-spacing: .06em; }
+.transformer-supply-label.lost .transformer-supply-id { border-color: currentColor; color: inherit; }
+.transformer-supply-state { font-size: 10px; font-weight: 700; }
+@keyframes transformer-supply-flash { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .transformer-supply-label.lost { animation: none; opacity: 1; } }

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_NOT_RUNTIME_INTEGRATED",
+  "scope": "VIRTUAL_TEACHING_SETTING_ONLY",
+  "profiles": [
+    {
+      "id": "virtual-voltage-dip-v1",
+      "sourceId": "teaching:pq-dip-v1",
+      "provenance": "VIRTUAL_TEACHING_SETTING",
+      "pointId": "virtual-lv-bus-A-N",
+      "phase": "A-N",
+      "unit": "V",
+      "referenceV": 230,
+      "conditionId": "virtual-fixed-topology-load-v1",
+      "startMs": 0,
+      "endMs": 10000,
+      "maxSamples": 64,
+      "samples": [
+        {
+          "timeMs": 0,
+          "value": 230,
+          "quality": "VALID"
+        },
+        {
+          "timeMs": 2000,
+          "value": 115,
+          "quality": "VALID"
+        },
+        {
+          "timeMs": 2200,
+          "value": 230,
+          "quality": "VALID"
+        }
+      ],
+      "normalRangeV": [
+        207.0,
+        253.0
+      ]
+    }
+  ],
+  "loadResponses": [
+    {
+      "id": "virtual-sensitive-load",
+      "minimumPu": 0.8,
+      "holdMs": 100,
+      "restart": "MANUAL"
+    },
+    {
+      "id": "virtual-tolerant-load",
+      "minimumPu": 0.7,
+      "holdMs": 500,
+      "restart": "AUTOMATIC"
+    }
+  ]
+}

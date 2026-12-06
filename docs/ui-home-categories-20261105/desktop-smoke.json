@@ -1,0 +1,7 @@
+{
+  "url": "http://127.0.0.1:5184/?category=switching",
+  "initial": 5,
+  "interlocks": 4,
+  "passed": true,
+  "assertion": "wait for React render with toHaveCount; initial one-off script sampled immediate count before render"
+}

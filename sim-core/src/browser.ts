@@ -17,7 +17,8 @@ export { ScenarioRunner } from './engine/ScenarioRunner';
 export { LoadManager } from './engine/LoadManager';
 
 // Export device models (browser-safe)
-export { DeviceModelManager } from './models/DeviceModelManager';
+export { DeviceModelManager, resolveEffectiveDeviceProfile } from './models/DeviceModelManager';
+export type { EffectiveDeviceProfile } from './models/DeviceModelManager';
 export { ACB_DRAWOUT } from './models/ACB_DRAWOUT';
 export { ACB_DRAWOUT_WITH_LOTO } from './models/ACB_DRAWOUT_WITH_LOTO';
 export { SWITCH_FIXED_ROTARY } from './models/SWITCH_FIXED_ROTARY';
@@ -35,7 +36,7 @@ function stateFingerprint(s: GlobalState): string {
 import { reduce, isKnownActionType } from './state/reducers';
 import { RuleEngine } from './engine/RuleEngine';
 import { PowerFlowSolver } from './engine/PowerFlowSolver';
-import { ActionExecutor, scheduleElectricRecharge } from './engine/ActionExecutor';
+import { ActionExecutor, electricalFingerprint, scheduleElectricRecharge } from './engine/ActionExecutor';
 import { RealClock, SimulationClock } from './engine/SimulationClock';
 import { ScenarioRunner } from './engine/ScenarioRunner';
 import { DeviceModelManager } from './models/DeviceModelManager';
@@ -75,6 +76,7 @@ export class BrowserSimulation {
         // Initialize components
         this.stateStore = new StateStore();
         this.stateStore.initFromTopology(this.topology);
+        this.stateStore.initCabinets();
 
         this.ruleEngine = new RuleEngine(this.rules, { topology: this.topology });
         this.powerFlowSolver = new PowerFlowSolver(this.topology);
@@ -112,6 +114,9 @@ export class BrowserSimulation {
         return this.stateStore.getState();
     }
 
+    /** Stable frozen view for display subscriptions; getState remains an editable copy. */
+    getReadonlyState(): Readonly<GlobalState> { return this.stateStore.getReadonlyState(); }
+
     /**
      * Set state (for applying scenario initial state)
      */
@@ -130,6 +135,7 @@ export class BrowserSimulation {
         if (initState) {
             this.stateStore.applyScenarioState(initState);
         }
+        this.stateStore.initCabinets();
         this.recalculatePowerFlow();
     }
 
@@ -186,7 +192,7 @@ export class BrowserSimulation {
         return {
             clock: this.clock,
             getBreakerState: (id: string) => this.stateStore.getState().breakers[id],
-            getVersion: () => this.stateStore.getVersion(),
+            getFingerprint: () => electricalFingerprint(this.stateStore.getState()),
             commitSpringCharged: (id: string) => {
                 const state = this.stateStore.getState();
                 const breaker = state.breakers[id];
@@ -245,6 +251,8 @@ export class BrowserSimulation {
     /**
      * Get topology
      */
+    getPowerFlowView() { return this.powerFlowSolver.solve(this.stateStore.getState()); }
+
     getTopology(): TopologyConfig {
         return this.topology;
     }
@@ -262,3 +270,38 @@ export class BrowserSimulation {
 }
 
 export default BrowserSimulation;
+
+export { TrainingSession } from './engine/TrainingSession';
+export { SessionClock, ManualClock } from './engine/SimulationClock';
+
+export { CABINET_SPEC, getCabinetMechanismSpec, cabinetFor, initialCabinet, initialRacking, planCabinet } from './models/CabinetMechanism';
+export type { CabinetMechanismSpec, CabinetState, CabinetOperation, CabinetControlAction, RackingState, RackingPhase } from './models/CabinetMechanism';
+
+// Pure configuration boundaries only; never export ConfigLoader/fs here.
+export { validateScenario, validateDeviceProfiles, validateConfigBundle, validateOperationEvidence, validateFivePreventionConfig } from './config/validate';
+export type { ConfigBundleValidationInput, ProfileValidationContext } from './config/validate';
+export { adaptConfigProvider, bundleProvider, canonicalJson, sha256, configDigest, fivePreventionForScenario, diagnosticsForScenario } from './config/ConfigProvider';
+export type { ConfigBundle, ConfigProvider, LegacyConfigSource, DiagnosticConfig, DiagnosticCatalogConfig, DiagnosticEvidenceConfig, MeasurementPointsConfig } from './config/ConfigProvider';
+
+export { ReplayEngine, replayInputFromSnapshot } from './engine/ReplayEngine';
+export type { ReplayComparison, ReplayInput, ReplaySummary } from './engine/ReplayEngine';
+
+export { CourseRunner, conditionSatisfied, validateCourseRunnerState } from './engine/CourseRunner';
+export type { CourseRuntime } from './engine/CourseRunner';
+
+export { validateLoadCatalog } from './config/loadCatalog';
+export type { LoadCatalog } from './config/loadCatalog';
+
+export { validateDiagnosticConfig } from './config/diagnosticValidation';
+
+export { profilesForScenario } from './config/ConfigProvider';
+
+export {requireTeachingMeasurements,requireCaseMaterials} from './config/ConfigProvider';
+
+export {learnerDiagnosticJournal} from './engine/LearnerDiagnosticReport';
+
+export {serviceMapForDiagnosticScenario} from './config/virtualServiceOverrides';
+
+export {planExternalIndicatorRepair} from './engine/ExternalIndicatorRepair';
+
+export * from './public/SupplyObservationProjection';

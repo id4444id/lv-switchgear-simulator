@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_NOT_RUNTIME_INTEGRATED",
+  "scope": "Virtual lumped I-squared-R heating plus bulk rise; no bolt torque, image-based diagnosis or real connection rating",
+  "profiles": [
+    {
+      "id": "virtual-local-connection-v1",
+      "sourceId": "teaching:local-connection-v1",
+      "provenance": "VIRTUAL_TEACHING_SETTING",
+      "thermalResistanceCPerW": 2,
+      "timeConstantSeconds": 300,
+      "maxCurrentA": 1000,
+      "maxContactResistanceOhm": 0.01,
+      "normalMaximumTemperatureC": 80
+    }
+  ]
+}

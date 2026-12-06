@@ -1,8 +1,14 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { getCabinetMechanismSpec } from 'lv-switchgear-sim-core';
+import { runImmediateDeviceOperation } from '../../animation/deviceOperation';
+import { devicePresentation } from '../../config/devicePresentation';
+import React, { useState, useEffect, useRef } from 'react';
 import { useBreakerValidator } from '../../hooks/useActionValidator';
+import { buildDeviceView } from '../../config/deviceView';
 import { getSimBridge } from '../../bridge/SimBridge';
+import { MicrologicConsole } from './MicrologicConsole';
+import { DeviceTrainingTools } from './DeviceTrainingTools';
 import { DeviceHelpPanel } from './DeviceHelpPanel';
-import type { BreakerState, Action, KeyState } from '../../types';
+import type { BreakerState, Action, ActionResult, KeyState } from '../../types';
 import './MasterpactPanel.css';
 import './DemoHighlight.css';
 interface MasterpactPanelProps {
@@ -12,7 +18,7 @@ interface MasterpactPanelProps {
     rating?: string;
     cabinetType?: string; // 设备类型: main, tie, switch, ats, gen 等
     electricalData?: { I1: number; I2: number; I3: number };
-    onAction: (action: Action) => void;
+    onAction: (action: Action) => ActionResult | void;
     onClose: () => void;
     onEnterFirstPerson?: () => void;
     highlightAction?: string; // 当前需要高亮的操作 (demo模式)
@@ -24,7 +30,7 @@ interface MasterpactPanelProps {
  * 
  * 主要组件:
  * - MicroLogic 5.0 E 控制单元
- * - 红色 Push OFF / 绿色 Push ON 按钮
+ * - 红色 Push OFF / 黑色 Push ON 按钮
  * - 储能手柄及状态指示
  * - 位置指示器 (Connected/Test/Disconnected)
  * - 机械复位按钮
@@ -33,17 +39,34 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
     deviceId,
     state,
     label,
-    rating = '3200A',
     cabinetType = 'main',
-    electricalData,
-    onAction,
+    onAction: submitAction,
     onClose,
     onEnterFirstPerson,
     highlightAction
 }) => {
-    const [isCharging, setIsCharging] = useState(false);
-    const [chargeProgress, setChargeProgress] = useState(0);
+    const [operationFeedback, setOperationFeedback] = useState('');
+    const onAction = (action: Action): ActionResult => {
+        const result = runImmediateDeviceOperation(deviceId, action.type,
+            () => submitAction(action) ?? { success: false, message: '动作已提交，但调用入口未返回确认结果' });
+        setOperationFeedback(result.noChange ? '设备状态未变化，请核对当前指示' : result.success ? '动作已由内核确认' : result.message ?? '动作未完成');
+        return result;
+    };
+    const isCharging = false;
+    const chargeProgress = 0;
+    const chargeTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+    const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const shakeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    useEffect(() => () => {
+        if (chargeTimer.current) clearInterval(chargeTimer.current);
+        if (pressTimer.current) clearTimeout(pressTimer.current);
+        if (shakeTimer.current) clearTimeout(shakeTimer.current);
+        if (flashTimer.current) clearTimeout(flashTimer.current);
+    }, []);
 
+    const mechanism = getSimBridge().getCabinet(deviceId);
+    const presentation = devicePresentation(deviceId);
     // 钥匙联锁：本设备关联的钥匙及当前位置（block 档钥匙未插入时合闸会被内核 KEY_INTERLOCK 拒绝）
     const linkedKeys: KeyState[] = Object.values(getSimBridge().getState().keys ?? {})
         .filter(k => k.linkedDevices.includes(deviceId));
@@ -51,14 +74,22 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
     // 规则预检查 - 包含本地条件和规则引擎检查
     const validation = useBreakerValidator(deviceId, state);
 
-    // 状态计算 (用于 UI 显示)
-    const isOn = state.contact === 'CLOSED';
-    const isConnected = state.pos === 'CONNECTED';
-    const isTest = state.pos === 'TEST';
-    const isDisconnected = state.pos === 'DISCONNECTED';
-    const isLocked = state.tag_LOTO === 'ON';
-    const isCharged = state.charged !== false;
-    const isTripped = state.trip_state === 'TRIPPED';
+    // 仅投影权威状态与内核许可；触头、保护指示和持续故障独立表达。
+    const profile = getSimBridge().getDeviceProfile(deviceId);
+    const mechanismSpec = getCabinetMechanismSpec(profile);
+    const indicators = buildDeviceView({ kind: 'ACB_DRAWOUT', state,
+        closeAllowed: validation.canClose.allowed, displayPower: mechanism.auxiliaryPower,
+        battery: mechanism.battery, indicatorTest: mechanism.indicatorTest,
+        faultActive: getSimBridge().getDeviceSymptoms(deviceId).length > 0,
+        identity: profile ? { title: profile.title, teaching: profile.teaching } : undefined });
+    const isOn = indicators.closed === true;
+    const isConnected = indicators.pos === 'CONNECTED';
+    const isTest = indicators.pos === 'TEST';
+    const isDisconnected = indicators.pos === 'DISCONNECTED';
+    const positionText = isConnected ? '连接位' : isTest ? '试验位' : '分离/退出位';
+    const isLocked = indicators.tag_LOTO === 'ON';
+    const isCharged = indicators.charged;
+    const isTripped = indicators.resetRaised;
 
     // 按钮动画状态
     const [pressedButton, setPressedButton] = useState<string | null>(null);
@@ -69,83 +100,80 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
     const prevStateRef = useRef<BreakerState | null>(null);
 
     // 检测状态变化并播放成功动画
+    // 这些定时器只控制 UI 闪烁，统一登记并在卸载时清理，不参与任何设备状态提交。
     useEffect(() => {
+        const flash = (name: string, ms: number) => {
+            setFlashSuccess(name);
+            if (flashTimer.current) clearTimeout(flashTimer.current);
+            flashTimer.current = setTimeout(() => setFlashSuccess(null), ms);
+        };
         const prevState = prevStateRef.current;
         if (prevState) {
             // 触点状态变化（setState 延后到微任务，避免渲染期同步级联）
             if (prevState.contact !== state.contact) {
-                queueMicrotask(() => {
-                    setFlashSuccess('contact');
-                    setTimeout(() => setFlashSuccess(null), 600);
-                });
+                queueMicrotask(() => flash('contact', 600));
             }
             // 位置变化（延后到微任务）
             if (prevState.pos !== state.pos) {
-                queueMicrotask(() => {
-                    setFlashSuccess('position');
-                    setTimeout(() => setFlashSuccess(null), 500);
-                });
+                queueMicrotask(() => flash('position', 500));
             }
             // 储能完成（延后到微任务）
             if (prevState.charged === false && state.charged !== false) {
-                queueMicrotask(() => {
-                    setFlashSuccess('charged');
-                    setTimeout(() => setFlashSuccess(null), 800);
-                });
+                queueMicrotask(() => flash('charged', 800));
             }
         }
         prevStateRef.current = state;
-    }, [state.contact, state.pos, state.charged]);
+    }, [state]);
 
-    // 手动储能动画
+    // 快捷储能通过相同内核约束提交；细行程训练在柜前进行。
     const handleCharge = () => {
-        if (isCharging) return;
-        setIsCharging(true);
-        setChargeProgress(0);
-
-        const interval = setInterval(() => {
-            setChargeProgress(prev => {
-                if (prev >= 100) {
-                    clearInterval(interval);
-                    setIsCharging(false);
-                    // 派发 CHARGE 事件到仿真内核
-                    onAction({ type: 'CHARGE', deviceId });
-                    return 100;
-                }
-                return prev + 15; // 模拟6-8次下拉
-            });
-        }, 200);
+        if (!getSimBridge().checkActionAllowed({type:'CHARGE',deviceId}).allowed) return;
+        onAction({type:'CHARGE',deviceId});
     };
 
-    // 合闸操作 - 带动画
-    const handleClose = useCallback(() => {
-        if (!validation.canClose.allowed) {
-            // 失败时抖动
-            setShakingButton('close');
-            setTimeout(() => setShakingButton(null), 400);
-            return;
-        }
-        // 按下动画
-        setPressedButton('close');
-        setTimeout(() => {
-            setPressedButton(null);
-            onAction({ type: 'CLOSE', deviceId });
-        }, 150);
-    }, [validation.canClose.allowed, deviceId, onAction]);
+    /**
+     * 按钮按下/回弹反馈。
+     * 只影响外观：设备动作在点击当拍提交，150ms 定时器仅负责清除 pressed 状态，
+     * 这样暂停、切柜、退出时不存在“延迟回调向新会话提交”的窗口。
+     */
+    const flashPressed = (name: string) => {
+        setPressedButton(name);
+        if (pressTimer.current) clearTimeout(pressTimer.current);
+        pressTimer.current = setTimeout(() => setPressedButton(null), 150);
+    };
 
-    // 分闸操作 - 带动画
-    const handleOpen = useCallback(() => {
-        if (!validation.canOpen.allowed) {
-            setShakingButton('open');
-            setTimeout(() => setShakingButton(null), 400);
+    // 规则拒绝时的抖动反馈（纯 UI）
+    const shakeButton = (name: string) => {
+        setShakingButton(name);
+        if (shakeTimer.current) clearTimeout(shakeTimer.current);
+        shakeTimer.current = setTimeout(() => setShakingButton(null), 400);
+    };
+
+    // 合闸操作 - 按下即提交，回弹动画独立
+    const handleClose = () => {
+        if (!validation.canClose.allowed) {
+            shakeButton('close');
             return;
         }
-        setPressedButton('open');
-        setTimeout(() => {
-            setPressedButton(null);
-            onAction({ type: 'OPEN', deviceId });
-        }, 150);
-    }, [validation.canOpen.allowed, deviceId, onAction]);
+        flashPressed('close');
+        onAction({ type: 'CLOSE', deviceId });
+    };
+
+    // 分闸操作 - 按下即提交，回弹动画独立
+    const handleOpen = () => {
+        if (!validation.canOpen.allowed) {
+            shakeButton('open');
+            return;
+        }
+        flashPressed('open');
+        onAction({ type: 'OPEN', deviceId });
+    };
+
+    // 固定式旋转开关（无摇出/储能）：同样点击当拍提交，仅保留外观反馈
+    const handleSwitch = (next: 'on' | 'off') => {
+        flashPressed(next === 'on' ? 'close' : 'open');
+        onAction({ type: next === 'on' ? 'SWITCH_ON' : 'SWITCH_OFF', deviceId });
+    };
 
     // 摇进/摇出操作 - 使用规则预检查
     const handleRack = (direction: 'in' | 'out') => {
@@ -165,25 +193,49 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
         });
     };
 
+    if (cabinetType === 'switch') {
+        const actionType = isOn ? 'SWITCH_OFF' : 'SWITCH_ON';
+        const allowed = getSimBridge().checkActionAllowed({ type: actionType, deviceId });
+        return <div className="rotary-panel">
+            <header><div><strong>{deviceId}</strong><p>{label}</p></div><button aria-label="关闭设备面板" onClick={onClose}>×</button></header>
+            <p className="workspace-note">固定式旋转开关 · 教学模型</p>
+            <div className={`rotary-state ${isOn ? 'on' : 'off'}`}>{isOn ? 'I · 闭合' : 'O · 断开'}</div>
+            <p>安装方式：固定式</p>
+            {operationFeedback && <p role="status">{operationFeedback}</p>}
+            <button className="sim-btn info" disabled={!allowed.allowed} onClick={() => onAction({ type: actionType, deviceId })}>{isOn ? '断开开关' : '闭合开关'}</button>
+            {!allowed.allowed && <p className="workspace-note" role="status">{allowed.message}</p>}
+            <details className="device-documentation"><summary>操作说明与配置依据</summary><DeviceHelpPanel deviceId={deviceId} /></details>
+        </div>;
+    }
+
     return (
         <div className="masterpact-overlay" onClick={onClose}>
             <div className="masterpact-panel" onClick={e => e.stopPropagation()}>
                 {/* 顶部标题栏 */}
                 <div className="panel-header">
                     <div className="header-left">
-                        <span className="schneider-logo">Schneider</span>
+                        <span className="schneider-logo">{presentation.brandLabel}</span>
                         <span className="device-id">{deviceId}</span>
                     </div>
                     <div className="header-center">
                         <span className="device-label">{label}</span>
                     </div>
-                    <button className="close-btn" onClick={onClose}>×</button>
+                    <button className="close-btn" aria-label="关闭设备面板" onClick={onClose}>×</button>
                 </div>
 
+                <div className="orbit-device-summary">
+                    <div><span>主触头</span><strong className={isOn ? 'closed' : 'open'}>{isOn ? '合闸 I' : indicators.closed === false ? '分闸 O' : '未知'}</strong></div>
+                    <div><span>抽架位置</span><strong>{positionText}</strong></div>
+                    <div><span>合闸弹簧</span><strong>{isCharged ? '已储能' : '未储能'}</strong></div>
+                    <div><span>保护指示</span><strong>{indicators.protection ? '动作' : '正常'}</strong></div>
+                </div>
+
+                {operationFeedback && <p role="status" className="console-note">{operationFeedback}</p>}
                 {/* 主面板区域 */}
                 <div className="panel-body">
                     {/* 左侧 - MicroLogic 控制单元 */}
                     <div className="micrologic-section">
+                        <button className="console-door-action" disabled={getSimBridge().isPaused()} onClick={() => getSimBridge().cabinetControl(deviceId, mechanism.door ? 'DOOR_CLOSE' : 'DOOR_OPEN')}>{mechanism.door ? '收拢教学柜门' : '展开教学柜门'}</button>
                         <div className="reset-button-area">
                             <button
                                 className={`reset-btn ${isTripped ? 'active' : ''}`}
@@ -195,11 +247,12 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                             </button>
                             <div className={`reset-indicator ${isTripped ? 'tripped' : ''}`} />
                         </div>
+                        <p className="console-note" data-testid="device-protection-status">保护指示：{indicators.protection ? '保留' : '正常'}；本设备持续故障：{indicators.faultActive === null ? '未知' : indicators.faultActive ? '存在' : '无活动记录'}</p>
 
-                        <DeviceHelpPanel deviceId={deviceId} />
+
 
                         {linkedKeys.length > 0 && (
-                            <div className="key-interlock-area" style={{ marginTop: 8, fontSize: 11 }}>
+                            <div className={`key-interlock-area ${highlightAction === 'KEY_INSERT' || highlightAction === 'KEY_REMOVE' ? 'highlight' : ''}`} style={{ marginTop: 8, fontSize: 11 }}>
                                 <div style={{ color: '#94a3b8', marginBottom: 4 }}>钥匙联锁</div>
                                 {linkedKeys.map(k => {
                                     const inserted = k.location === deviceId;
@@ -210,12 +263,14 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                                             <span style={{ color: inserted ? '#22c55e' : '#f97316' }}>
                                                 {inserted ? '已插入' : atOperator ? '在操作员手中' : `在 ${k.location}`}
                                             </span>
+                                            {inserted && !isOn && mechanism.keyStage === 'idle' && <button className="key-btn" onClick={() => getSimBridge().cabinetControl(deviceId,'KEY_RELEASE',{keyId:k.keyId})}>转至拔出位</button>}
+                                            {atOperator && mechanism.keyStage === 'idle' && <button className="key-btn" onClick={() => getSimBridge().cabinetControl(deviceId,'KEY_ALIGN',{keyId:k.keyId})}>钥匙对位</button>}
                                             {inserted && (
                                                 <button
                                                     className="key-btn"
                                                     style={{ fontSize: 10, padding: '2px 6px', cursor: isOn ? 'not-allowed' : 'pointer' }}
                                                     title={isOn ? '合闸状态下不能拔出钥匙' : '拔出钥匙'}
-                                                    disabled={isOn}
+                                                    disabled={isOn || !getSimBridge().checkActionAllowed({type:'KEY_REMOVE',deviceId,payload:{keyId:k.keyId}}).allowed}
                                                     onClick={() => onAction({ type: 'KEY_REMOVE', deviceId, payload: { keyId: k.keyId } } as Action)}
                                                 >
                                                     拔出
@@ -236,33 +291,10 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                             </div>
                         )}
 
-                        <div className="micrologic-unit">
-                            <div className="micrologic-header">MicroLogic 5.0 E<span style={{ fontSize: 9, color: '#64748b', marginLeft: 6 }}>（读数为教学示意值）</span></div>
-                            <div className="lcd-display">
-                                <div className="lcd-row">
-                                    <span className="lcd-label">I1</span>
-                                    <span className="lcd-value">{isOn ? (electricalData?.I1?.toFixed(2) || '2.35') : '0.00'}</span>
-                                    <span className="lcd-unit">kA</span>
-                                </div>
-                                <div className="lcd-row">
-                                    <span className="lcd-label">I2</span>
-                                    <span className="lcd-value">{isOn ? (electricalData?.I2?.toFixed(2) || '2.31') : '0.00'}</span>
-                                    <span className="lcd-unit">kA</span>
-                                </div>
-                                <div className="lcd-row">
-                                    <span className="lcd-label">I3</span>
-                                    <span className="lcd-value">{isOn ? (electricalData?.I3?.toFixed(2) || '2.28') : '0.00'}</span>
-                                    <span className="lcd-unit">kA</span>
-                                </div>
-                            </div>
-                            <div className="micrologic-buttons">
-                                <button className="ml-btn">◀</button>
-                                <button className="ml-btn">▲</button>
-                                <button className="ml-btn">▼</button>
-                                <button className="ml-btn">▶</button>
-                            </div>
-                        </div>
                     </div>
+
+                    <details className="device-diagnostics-section"><summary>Micrologic 仪表与电池</summary><MicrologicConsole deviceId={deviceId} /></details>
+                    <details className="device-diagnostics-section"><summary>设备检查与动作复盘</summary><DeviceTrainingTools deviceId={deviceId} /></details>
 
                     {/* 中央 - 断路器本体 */}
                     <div className="breaker-section">
@@ -273,11 +305,7 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                                 <>
                                     <button
                                         className={`push-btn off-btn ${isOn ? '' : 'active'} ${highlightAction === 'SWITCH_OFF' ? 'highlight' : ''} ${pressedButton === 'open' ? 'pressed' : ''}`}
-                                        onClick={() => {
-                                            onAction({ type: 'SWITCH_OFF', deviceId });
-                                            setPressedButton('open');
-                                            setTimeout(() => setPressedButton(null), 200);
-                                        }}
+                                        onClick={() => handleSwitch('off')}
                                         disabled={!isOn}
                                     >
                                         <span className="btn-icon">○</span>
@@ -285,11 +313,7 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                                     </button>
                                     <button
                                         className={`push-btn on-btn ${isOn ? 'active' : ''} ${highlightAction === 'SWITCH_ON' ? 'highlight' : ''} ${pressedButton === 'close' ? 'pressed' : ''}`}
-                                        onClick={() => {
-                                            onAction({ type: 'SWITCH_ON', deviceId });
-                                            setPressedButton('close');
-                                            setTimeout(() => setPressedButton(null), 200);
-                                        }}
+                                        onClick={() => handleSwitch('on')}
                                         disabled={isOn}
                                     >
                                         <span className="btn-icon">●</span>
@@ -323,14 +347,13 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                         <div className={`breaker-body ${isOn ? 'closed' : 'open'} ${isDisconnected ? 'racked-out' : ''}`}>
                             <div className="breaker-frame">
                                 <div className="contact-indicator">
-                                    <div className={`contact-status ${isTripped ? 'tripped' : (isOn ? 'on' : 'off')} ${flashSuccess === 'contact' ? 'flash-success' : ''}`}>
-                                        {isTripped ? '!' : (isOn ? 'I' : 'O')}
+                                    <div className={`contact-status ${isOn ? 'on' : indicators.closed === false ? 'off' : 'unknown'} ${flashSuccess === 'contact' ? 'flash-success' : ''}`}>
+                                        {indicators.contactMark}
                                     </div>
-                                    <span className="contact-label">{isTripped ? 'TRIP' : (isOn ? 'ON' : 'OFF')}</span>
+                                    <span className="contact-label">{indicators.contactText}</span>
                                 </div>
                                 <div className="schneider-brand">
-                                    <span>Schneider</span>
-                                    <span className="brand-sub">Electric</span>
+                                    <span>{presentation.brandLabel}</span>
                                 </div>
                             </div>
                         </div>
@@ -355,13 +378,13 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                         <div className="position-contacts">
                             <span className="contacts-label">位置触点:</span>
                             <div className="contact-leds">
-                                <div className={`contact-led ${state.position_contacts?.CE ? 'active' : ''}`} title="CE:Connected">
+                                <div className={`contact-led ${indicators.positionContacts?.CE ? 'active' : ''}`} title="CE:Connected">
                                     CE
                                 </div>
-                                <div className={`contact-led ${state.position_contacts?.CT ? 'active' : ''}`} title="CT:Test">
+                                <div className={`contact-led ${indicators.positionContacts?.CT ? 'active' : ''}`} title="CT:Test">
                                     CT
                                 </div>
-                                <div className={`contact-led ${state.position_contacts?.CD ? 'active' : ''}`} title="CD:Disconnected">
+                                <div className={`contact-led ${indicators.positionContacts?.CD ? 'active' : ''}`} title="CD:Disconnected">
                                     CD
                                 </div>
                             </div>
@@ -369,60 +392,27 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
 
                         {/* 接入状态 */}
                         <div className="engagement-status">
-                            <div className={`engage-item ${state.engagement?.primary_clusters === 'ENGAGED' ? 'engaged' : ''}`}>
+                            <div className={`engage-item ${indicators.primaryEngaged === true ? 'engaged' : ''}`}>
                                 <span className="engage-label">一次:</span>
-                                <span className="engage-value">{state.engagement?.primary_clusters === 'ENGAGED' ? '接入' : '断开'}</span>
+                                <span className="engage-value">{indicators.primaryEngaged === null ? '未知' : indicators.primaryEngaged ? '接入' : '断开'}</span>
                             </div>
-                            <div className={`engage-item ${state.engagement?.secondary_control === 'ENGAGED' ? 'engaged' : ''}`}>
+                            <div className={`engage-item ${indicators.secondaryEngaged === true ? 'engaged' : ''}`}>
                                 <span className="engage-label">二次:</span>
-                                <span className="engage-value">{state.engagement?.secondary_control === 'ENGAGED' ? '接入' : '断开'}</span>
+                                <span className="engage-value">{indicators.secondaryEngaged === null ? '未知' : indicators.secondaryEngaged ? '接入' : '断开'}</span>
                             </div>
                         </div>
                     </div>
 
                     {/* 右侧 - 技术铭牌 */}
                     <div className="nameplate-section">
-                        <div className="nameplate">
-                            <div className="nameplate-header">
-                                <span className="model">Masterpact</span>
-                                <span className="type">MT32 H1</span>
-                            </div>
-                            <div className="nameplate-body">
-                                <div className="spec-row">
-                                    <span className="spec-label">Ui</span>
-                                    <span className="spec-value">1000V</span>
-                                </div>
-                                <div className="spec-row">
-                                    <span className="spec-label">Uimp</span>
-                                    <span className="spec-value">12kV</span>
-                                </div>
-                                <div className="spec-row">
-                                    <span className="spec-label">In</span>
-                                    <span className="spec-value">{rating}</span>
-                                </div>
-                                <div className="spec-row">
-                                    <span className="spec-label">Icu</span>
-                                    <span className="spec-value">65kA</span>
-                                </div>
-                                <div className="spec-row">
-                                    <span className="spec-label">Ics</span>
-                                    <span className="spec-value">100%Icu</span>
-                                </div>
-                                <div className="spec-row">
-                                    <span className="spec-label">Icw</span>
-                                    <span className="spec-value">50kA(3s)</span>
-                                </div>
-                                <div className="spec-row">
-                                    <span className="spec-label">Cat.</span>
-                                    <span className="spec-value">B</span>
-                                </div>
-                            </div>
-                            <div className="nameplate-footer">
-                                <span>IEC 60947-2</span>
-                                <span>GB 14048.2</span>
-                                <span>50/60Hz</span>
-                            </div>
-                        </div>
+                        <details className="nameplate"><summary>{presentation.nameplateLabel} · {presentation.model}</summary>
+                            <div className="nameplate-header"><span>{presentation.family}</span><span>{presentation.model}</span></div>
+                            <div className="nameplate-body">{presentation.specs.map(([label,value]) => <div className="spec-row" key={label}><span className="spec-label">{label}</span><span className="spec-value">{value}</span></div>)}</div>
+                            <p>{presentation.identityLabel}。{presentation.source}</p>
+                            {presentation.fields.filter(field => ['Ui', 'Uimp', 'In', 'Icu', 'Ics', 'Icw'].includes(field.key)).map(field => <p key={field.key}>{field.label}：{field.sourceLabel} · {field.statusLabel}；{field.conditions.join('；')}</p>)}
+                            <p className="console-note">{presentation.source}</p>
+                            <div className="nameplate-footer">{presentation.footer}</div>
+                        </details>
 
                         {/* LOTO 挂牌区域 */}
                         {isLocked && (
@@ -440,16 +430,18 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                 <div className="panel-footer">
                     {/* 储能手柄 */}
                     <div className={`charge-section ${highlightAction === 'CHARGE' ? 'highlight' : ''}`}>
-                        <div
+                        <button
+                            aria-label="手动储能"
+                            type="button"
                             className={`charge-handle ${isCharging ? 'charging' : ''} ${highlightAction === 'CHARGE' ? 'highlight' : ''}`}
                             onClick={handleCharge}
                         >
                             <div className="handle-grip" />
                             <div className="handle-shaft" />
-                        </div>
+                        </button>
                         <div className="charge-status">
                             <div className={`status-indicator ${isCharged ? 'charged' : 'discharged'} ${flashSuccess === 'charged' && isCharged ? 'flash-success' : ''}`}>
-                                {isCharged ? 'Charged OK' : 'Discharged'}
+                                {indicators.spring.split('\n').join(' · ')}
                             </div>
                             {isCharging && (
                                 <div className="charge-progress">
@@ -459,6 +451,7 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                                     />
                                 </div>
                             )}
+                            <p className="console-note" style={{ margin: 0, maxWidth: 132 }}>教学简化：当前 {mechanismSpec.chargeStrokes} 次完整往复，实机行程次数待匹配确认</p>
                         </div>
                     </div>
 
@@ -508,6 +501,8 @@ export const MasterpactPanel: React.FC<MasterpactPanelProps> = ({
                         </div>
                     </div>
                 </div>
+
+                <details className="device-documentation"><summary>部件说明与资料依据</summary><DeviceHelpPanel deviceId={deviceId} /></details>
 
                 {/* 进入第一人称按钮 */}
                 {onEnterFirstPerson && (

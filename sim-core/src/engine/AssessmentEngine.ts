@@ -8,6 +8,7 @@
  * - 恢复会话不得二次扣分（证据记录带版本）。
  */
 
+import type { ResultStatus } from '../types/events';
 import { ConstraintCategory, RuleViolation, CheckEvidence } from '../types';
 
 export type AssessmentEventType = 'VALID_OPERATION' | 'VIOLATION' | 'CHECK_EVIDENCE' | 'FINAL_RESULT' | 'NO_CHANGE';
@@ -15,6 +16,7 @@ export type AssessmentEventType = 'VALID_OPERATION' | 'VIOLATION' | 'CHECK_EVIDE
 export interface AssessmentEvent {
   /** 事件唯一 ID（去重键）：同一物理事件重复送达只计一次 */
   eventId: string;
+  outcome?: ResultStatus;
   type: AssessmentEventType;
   category?: ConstraintCategory;
   /** 关联规则/步骤引用 */
@@ -26,6 +28,8 @@ export interface AssessmentEvent {
 
 export interface AssessmentPolicy {
   startScore: number;
+  requiredCheckIds?: string[];
+  requiredObjectiveIds?: string[];
   /** 各类别单类扣分上限（0 表示不设上限） */
   categoryPenaltyCaps?: Partial<Record<ConstraintCategory, number>>;
   /** 无变化操作是否计入（默认否） */
@@ -45,6 +49,8 @@ export interface AssessmentEntry {
 export interface AssessmentResult {
   score: number;
   passed: boolean;
+  missingCheckIds: string[];
+  missingObjectiveIds: string[];
   /** 不通过的具体原因（关键错误/分数不足/必要条件未满足） */
   failureReasons: string[];
   entries: AssessmentEntry[];
@@ -68,6 +74,9 @@ export class AssessmentEngine {
 
   constructor(policy?: Partial<AssessmentPolicy>) {
     this.policy = { ...DEFAULT_POLICY, ...policy };
+    for (const value of [this.policy.startScore, this.policy.passScore ?? 60, ...Object.values(this.policy.categoryPenaltyCaps ?? {})]) {
+      if (!Number.isFinite(value) || value < 0) throw new Error('评分策略数值必须为有限非负数');
+    }
     this.score = this.policy.startScore;
   }
 
@@ -76,6 +85,9 @@ export class AssessmentEngine {
    */
   submit(event: AssessmentEvent): boolean {
     if (this.seenEventIds.has(event.eventId)) return false;
+    if (event.penalty !== undefined && (!Number.isFinite(event.penalty) || event.penalty < 0)) {
+      throw new Error('事件扣分必须为有限非负数');
+    }
     this.seenEventIds.add(event.eventId);
 
     let applied = 0;
@@ -86,7 +98,7 @@ export class AssessmentEngine {
       return true;
     }
 
-    if (event.type === 'VIOLATION') {
+    if (event.type === 'VIOLATION' && event.category !== 'system' && event.outcome !== 'ERROR' && event.outcome !== 'CANCELLED') {
       // 关键错误：记录命中（不通过），同时按 penalty 扣分
       if (event.refId && this.policy.criticalRuleIds?.includes(event.refId)) {
         if (!this.criticalHits.includes(event.refId)) this.criticalHits.push(event.refId);
@@ -95,9 +107,8 @@ export class AssessmentEngine {
       if (applied > 0) {
         this.score = Math.max(0, this.score - applied);
         reason = `违规 ${event.refId ?? ''}`;
-        if (event.category) {
-          this.categoryPenalty.set(event.category, (this.categoryPenalty.get(event.category) ?? 0) + applied);
-        }
+        const category = event.category ?? 'interlock';
+        this.categoryPenalty.set(category, (this.categoryPenalty.get(category) ?? 0) + applied);
         this.penaltyTrail.push({ eventId: event.eventId, refId: event.refId, penalty: applied, reason });
       }
     }
@@ -149,8 +160,12 @@ export class AssessmentEngine {
    * 汇总结果：分数 + 通过判定。
    * necessaryConditionsMet=false 时（终态目标未全达成等）即使满分也不通过。
    */
-  result(necessaryConditionsMet: boolean): AssessmentResult {
+  result(necessaryConditionsMet: boolean, conditions: { validCheckIds?: string[]; passedObjectiveIds?: string[] } = {}): AssessmentResult {
     const failureReasons: string[] = [];
+    const missingCheckIds = (this.policy.requiredCheckIds ?? []).filter(id => !conditions.validCheckIds?.includes(id));
+    const missingObjectiveIds = (this.policy.requiredObjectiveIds ?? []).filter(id => !conditions.passedObjectiveIds?.includes(id));
+    if (missingCheckIds.length) failureReasons.push(`必要检查未满足: ${missingCheckIds.join('、')}`);
+    if (missingObjectiveIds.length) failureReasons.push(`必要目标未满足: ${missingObjectiveIds.join('、')}`);
     if (this.criticalHits.length > 0) {
       failureReasons.push(`关键错误: ${this.criticalHits.join(', ')}`);
     }
@@ -163,6 +178,7 @@ export class AssessmentEngine {
     }
     return {
       score: this.score,
+      missingCheckIds, missingObjectiveIds,
       passed: failureReasons.length === 0,
       failureReasons,
       entries: [...this.entries],
@@ -182,6 +198,7 @@ export class AssessmentEngine {
 
   restoreState(state: ReturnType<AssessmentEngine['exportState']>): void {
     this.score = state.score;
+    this.penaltyTrail.length = 0;
     this.seenEventIds.clear();
     for (const id of state.seenEventIds) this.seenEventIds.add(id);
     this.entries.length = 0;
@@ -190,8 +207,10 @@ export class AssessmentEngine {
     // 重算类别累计（从条目）
     this.categoryPenalty.clear();
     for (const e of state.entries) {
-      if (e.appliedPenalty > 0 && e.event.category) {
-        this.categoryPenalty.set(e.event.category, (this.categoryPenalty.get(e.event.category) ?? 0) + e.appliedPenalty);
+      if (e.appliedPenalty > 0) {
+        const category = e.event.category ?? 'interlock';
+        this.categoryPenalty.set(category, (this.categoryPenalty.get(category) ?? 0) + e.appliedPenalty);
+        this.penaltyTrail.push({ eventId: e.event.eventId, refId: e.event.refId, penalty: e.appliedPenalty, reason: `违规 ${e.event.refId ?? ''}` });
       }
     }
   }

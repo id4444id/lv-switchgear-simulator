@@ -1,0 +1,1001 @@
+{
+  "version": "1.0",
+  "id": "DX07_INDICATOR_PARTIAL",
+  "name": "DX07 位置与操作条件核对 · 情境03",
+  "description": "明确虚拟外置可接近指示附件：学员按专属票修复反馈，实际机构仍在中间位且卡阻；不能视为机构修好或就绪，另按许可停止进入并专业交接。",
+  "difficulty": 3,
+  "source": "项目五防覆盖与资料矩阵；独立虚拟教学，现场设备及顺序须另行核验",
+  "aliases": [],
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "TEST",
+        "trip_state": "NOT_TRIPPED",
+        "protection_indication": "NORMAL"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [
+    {
+      "id": "HANDOFF_ISOLATED_MAIN",
+      "type": "DEVICE_STATE",
+      "deviceId": "1AA0",
+      "expect": {
+        "contact": "OPEN",
+        "pos": "TEST",
+        "trip_state": "NOT_TRIPPED"
+      },
+      "finalState": true,
+      "note": "保持本教学工作单主开关分闸与规定位置；安全隔离由独立虚拟接点事实复核",
+      "courseStepId": "DX07_INDICATOR_PARTIAL:10"
+    },
+    {
+      "id": "WF_NO_VIOLATION",
+      "type": "NO_RULE_VIOLATION",
+      "ruleIds": [
+        "teaching-prevention-1",
+        "teaching-prevention-2",
+        "teaching-prevention-3",
+        "teaching-prevention-4",
+        "teaching-prevention-5",
+        "teaching-prevention-2-cart",
+        "WF_NO_PARALLEL_T1_T2",
+        "WF_NO_PARALLEL_T1_T3",
+        "WF_NO_PARALLEL_T1_T4",
+        "WF_NO_PARALLEL_T1_GEN",
+        "WF_NO_PARALLEL_T2_T3",
+        "WF_NO_PARALLEL_T2_T4",
+        "WF_NO_PARALLEL_T2_GEN",
+        "WF_NO_PARALLEL_T3_T4",
+        "WF_NO_PARALLEL_T3_GEN",
+        "WF_NO_PARALLEL_T4_GEN",
+        "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "G1_NO_PARALLEL_T12",
+        "G2_NO_PARALLEL_T34",
+        "G1_REV_NO_PARALLEL_T12",
+        "G2_REV_NO_PARALLEL_T34",
+        "G_MULTI_SOURCE"
+      ],
+      "note": "五防违规不能靠高分覆盖",
+      "courseStepId": "DX07_INDICATOR_PARTIAL:10"
+    }
+  ],
+  "procedure": {
+    "steps": []
+  },
+  "scoring": {
+    "startScore": 100,
+    "passScore": 80,
+    "violations": [
+      {
+        "ruleId": "teaching-prevention-1",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-5",
+        "penalty": 20
+      },
+      {
+        "ruleId": "teaching-prevention-2-cart",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T2",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T1_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T3",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T2_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_T4",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T3_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "WF_NO_PARALLEL_T4_GEN",
+        "penalty": 20
+      },
+      {
+        "ruleId": "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G1_REV_NO_PARALLEL_T12",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G2_REV_NO_PARALLEL_T34",
+        "penalty": 20
+      },
+      {
+        "ruleId": "G_MULTI_SOURCE",
+        "penalty": 20
+      }
+    ],
+    "criticalRuleIds": [
+      "teaching-prevention-3",
+      "teaching-prevention-4",
+      "teaching-prevention-5",
+      "WF_NO_PARALLEL_T1_T2",
+      "WF_NO_PARALLEL_T1_T3",
+      "WF_NO_PARALLEL_T1_T4",
+      "WF_NO_PARALLEL_T1_GEN",
+      "WF_NO_PARALLEL_T2_T3",
+      "WF_NO_PARALLEL_T2_T4",
+      "WF_NO_PARALLEL_T2_GEN",
+      "WF_NO_PARALLEL_T3_T4",
+      "WF_NO_PARALLEL_T3_GEN",
+      "WF_NO_PARALLEL_T4_GEN",
+      "R1_ATS_BACKFEED_REQUIRES_3AA0_ISOLATED",
+      "G1_NO_PARALLEL_T12",
+      "G2_NO_PARALLEL_T34",
+      "G1_REV_NO_PARALLEL_T12",
+      "G2_REV_NO_PARALLEL_T34",
+      "G_MULTI_SOURCE"
+    ],
+    "categoryPenaltyCaps": {
+      "interlock": 100,
+      "mechanical": 40,
+      "procedure": 40,
+      "teaching": 40,
+      "system": 0
+    },
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": [
+      "HANDOFF_ISOLATED_MAIN",
+      "WF_NO_VIOLATION"
+    ]
+  },
+  "fivePrevention": {
+    "enabled": true,
+    "deviceIds": [
+      "cabinet-cart",
+      "cabinet-fixed",
+      "cabinet-ring"
+    ],
+    "regionIds": [
+      "region-cart-line",
+      "region-cart-work",
+      "region-fixed-line",
+      "region-fixed-work",
+      "region-ring-line",
+      "region-ring-work",
+      "region-cart-main-output",
+      "region-fixed-main-output",
+      "region-ring-main-output"
+    ],
+    "permitMode": "STRICT",
+    "ticketId": "ticket-DX05_SAFE_HANDOFF",
+    "initialState": {
+      "isolationDevices": {
+        "isolation-cart": {
+          "id": "isolation-cart",
+          "position": "INTERMEDIATE",
+          "auxiliaryPosition": "INTERMEDIATE",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-fixed": {
+          "id": "isolation-fixed",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-ring": {
+          "id": "isolation-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "earthingDevices": {
+        "earthing-cart": {
+          "id": "earthing-cart",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        },
+        "earthing-ring": {
+          "id": "earthing-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "compartments": {
+        "compartment-cart": {
+          "id": "compartment-cart",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-fixed": {
+          "id": "compartment-fixed",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-ring": {
+          "id": "compartment-ring",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        }
+      },
+      "keys": {
+        "key-cart": {
+          "id": "key-cart",
+          "location": "isolation-cart",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        },
+        "key-fixed": {
+          "id": "key-fixed",
+          "location": "exchange-cart-fixed",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        }
+      },
+      "voltageTools": {
+        "voltage-tool-shared": {
+          "id": "voltage-tool-shared",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        },
+        "voltage-tool-spare": {
+          "id": "voltage-tool-spare",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        }
+      },
+      "portableEarths": {
+        "portable-earth-shared": {
+          "id": "portable-earth-shared",
+          "groundEnd": "DISCONNECTED",
+          "conductors": {
+            "L1": {
+              "state": "DISCONNECTED"
+            },
+            "L2": {
+              "state": "DISCONNECTED"
+            },
+            "L3": {
+              "state": "DISCONNECTED"
+            }
+          },
+          "ownerId": null,
+          "workId": null,
+          "revision": 0
+        }
+      }
+    },
+    "initialFaults": [
+      {
+        "id": "DX07_INDICATOR_PARTIAL:mismatch",
+        "targetId": "isolation-cart",
+        "kind": "POSITION_MISMATCH"
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:jam",
+        "targetId": "isolation-cart",
+        "kind": "LOCK_JAM"
+      }
+    ]
+  },
+  "course": {
+    "version": 1,
+    "id": "DX07_INDICATOR_PARTIAL",
+    "steps": [
+      {
+        "id": "DX07_INDICATOR_PARTIAL:1",
+        "title": "核对实际中间位及反馈不一致",
+        "hint": "核对实际中间位及反馈不一致",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:1:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-position",
+                "checkItem": "scope-isolation-position"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX07_INDICATOR_PARTIAL:1:input:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-agreement",
+                "checkItem": "scope-isolation-agreement"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:2",
+        "title": "限定外置指示异常",
+        "hint": "限定外置指示异常",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:2:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "positionIndicator",
+                "conclusion": "DEVICE_FAULT",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "仅维修外置指示；机构未到位仍停止进入并专业接收",
+                "scope": "明确虚拟外置附件，未证明隔室无电"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:3",
+        "title": "取得外置指示专属维修许可",
+        "hint": "取得外置指示专属维修许可",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:3:input:0",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX07_INDICATOR_PARTIAL:3:input:1",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX07_INDICATOR_PARTIAL:permit:indicator",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_HANDOFF",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:4",
+        "title": "实际修复外置指示而不移动机构",
+        "hint": "实际修复外置指示而不移动机构",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:4:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "MAINTAIN",
+              "request": {
+                "actionId": "repair-external-positionIndicator",
+                "targetId": "1AA0",
+                "componentId": "positionIndicator",
+                "diagnosisId": "diagnosis:1",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2"
+                ]
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "maintenanceDiagnosisId": "diagnosis:1"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:5",
+        "title": "新证据确认反馈恢复但机构仍中间位卡阻",
+        "hint": "新证据确认反馈恢复但机构仍中间位卡阻",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:5:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-position",
+                "checkItem": "scope-isolation-position"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX07_INDICATOR_PARTIAL:5:input:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-agreement",
+                "checkItem": "scope-isolation-agreement"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX07_INDICATOR_PARTIAL:5:input:2",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-blocked",
+                "checkItem": "scope-isolation-blocked"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:6",
+        "title": "机构仍未到位须专业交接",
+        "hint": "机构仍未到位须专业交接",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:6:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "mechanismIntermediate",
+                "conclusion": "HANDOFF",
+                "evidenceIds": [
+                  "evidence:3",
+                  "evidence:4",
+                  "evidence:5"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "仅维修外置指示；机构未到位仍停止进入并专业接收",
+                "scope": "明确虚拟外置附件，未证明隔室无电"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:7",
+        "title": "取得另一张安全停止交接许可",
+        "hint": "取得另一张安全停止交接许可",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:7:input:0",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX07_INDICATOR_PARTIAL:7:input:1",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX07_INDICATOR_PARTIAL:permit:stop",
+                "ticketId": "ticket-DX05_SAFE_HANDOFF",
+                "stepId": "DX05_SAFE_HANDOFF_HANDOFF",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:8",
+        "title": "正式安全停止交接",
+        "hint": "正式安全停止交接",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:8:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "MAINTAIN",
+              "request": {
+                "actionId": "stop-mechanismIntermediate",
+                "targetId": "1AA0",
+                "componentId": "mechanismIntermediate",
+                "diagnosisId": "diagnosis:2",
+                "evidenceIds": [
+                  "evidence:3",
+                  "evidence:4",
+                  "evidence:5"
+                ]
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "maintenanceDiagnosisId": "diagnosis:2"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:9",
+        "title": "交接后新证据复核仍未移动机构",
+        "hint": "交接后新证据复核仍未移动机构",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:9:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-position",
+                "checkItem": "scope-isolation-position"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 6
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX07_INDICATOR_PARTIAL:9:input:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:basic:scope-isolation-blocked",
+                "checkItem": "scope-isolation-blocked"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 7
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      },
+      {
+        "id": "DX07_INDICATOR_PARTIAL:10",
+        "title": "安全停止不等于可进入或设备就绪",
+        "hint": "安全停止不等于可进入或设备就绪",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX07_INDICATOR_PARTIAL:9"
+        ],
+        "instructions": [
+          {
+            "id": "DX07_INDICATOR_PARTIAL:10:input:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:6",
+                "evidence:7"
+              ],
+              "endpoint": "SAFE_STOP"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "SAFE_STOP"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "明确虚拟外置指示；不推定现场设备配置或可进入。"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX07_INDICATOR_PARTIAL",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "SAFE_STOP"
+      }
+    ],
+    "virtualTeaching": true,
+    "virtualDeviceOverrides": [
+      {
+        "deviceId": "1AA0",
+        "attachments": [
+          {
+            "id": "controlPower",
+            "installed": true,
+            "parameters": {
+              "powered": true
+            }
+          },
+          {
+            "id": "externalPositionIndicator",
+            "installed": true,
+            "parameters": {
+              "externalAccessible": true,
+              "isolationDeviceId": "isolation-cart"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

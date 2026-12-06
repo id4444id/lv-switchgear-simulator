@@ -1,0 +1,2374 @@
+{
+  "version": "1.0",
+  "id": "DX13_EXT_SENSOR_BIAS",
+  "name": "DX13 运行温升调查 · 情境07",
+  "description": "明确虚拟教学纯电阻星形TN-S及集中参数热模型；串联相线电阻只在声明范围求解；未知上游组别不映射低压某相。参数遥测不是现场独立测量，不能带电紧固或修上级电网。",
+  "difficulty": 3,
+  "source": "明确虚拟教学范围，无实机定值或制造商接线推断",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "procedure": {
+    "steps": []
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX13_EXT_SENSOR_BIAS",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "SAFE_HANDOFF"
+      }
+    ]
+  },
+  "teachingMeasurements": {
+    "enabled": true,
+    "controls": []
+  },
+  "fivePrevention": {
+    "enabled": true,
+    "deviceIds": [
+      "cabinet-cart",
+      "cabinet-fixed",
+      "cabinet-ring"
+    ],
+    "regionIds": [
+      "region-cart-line",
+      "region-cart-work",
+      "region-fixed-line",
+      "region-fixed-work",
+      "region-ring-line",
+      "region-ring-work",
+      "region-cart-main-output",
+      "region-fixed-main-output",
+      "region-ring-main-output"
+    ],
+    "permitMode": "STRICT",
+    "ticketId": "ticket-DX04_AUTHORIZED",
+    "initialState": {
+      "isolationDevices": {
+        "isolation-cart": {
+          "id": "isolation-cart",
+          "position": "CLOSED",
+          "auxiliaryPosition": "CLOSED",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-fixed": {
+          "id": "isolation-fixed",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        },
+        "isolation-ring": {
+          "id": "isolation-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "earthingDevices": {
+        "earthing-cart": {
+          "id": "earthing-cart",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        },
+        "earthing-ring": {
+          "id": "earthing-ring",
+          "position": "OPEN",
+          "auxiliaryPosition": "OPEN",
+          "handle": "STOWED",
+          "handleOwnerId": null,
+          "jammed": false,
+          "revision": 0
+        }
+      },
+      "compartments": {
+        "compartment-cart": {
+          "id": "compartment-cart",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-fixed": {
+          "id": "compartment-fixed",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        },
+        "compartment-ring": {
+          "id": "compartment-ring",
+          "door": "CLOSED",
+          "locked": true,
+          "occupantIds": [],
+          "revision": 0
+        }
+      },
+      "keys": {
+        "key-cart": {
+          "id": "key-cart",
+          "location": "isolation-cart",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        },
+        "key-fixed": {
+          "id": "key-fixed",
+          "location": "exchange-cart-fixed",
+          "position": "LOCKED",
+          "lost": false,
+          "revision": 0
+        }
+      },
+      "voltageTools": {
+        "voltage-tool-shared": {
+          "id": "voltage-tool-shared",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        },
+        "voltage-tool-spare": {
+          "id": "voltage-tool-spare",
+          "condition": "SERVICEABLE",
+          "ownerId": null,
+          "regionId": null,
+          "preCheck": "NOT_DONE",
+          "postCheck": "NOT_DONE",
+          "conditionRevision": 0,
+          "inspectionSequence": 0,
+          "revision": 0
+        }
+      },
+      "portableEarths": {
+        "portable-earth-shared": {
+          "id": "portable-earth-shared",
+          "groundEnd": "DISCONNECTED",
+          "conductors": {
+            "L1": {
+              "state": "DISCONNECTED"
+            },
+            "L2": {
+              "state": "DISCONNECTED"
+            },
+            "L3": {
+              "state": "DISCONNECTED"
+            }
+          },
+          "ownerId": null,
+          "workId": null,
+          "revision": 0
+        }
+      }
+    }
+  },
+  "course": {
+    "version": 1,
+    "id": "DX13_EXT_SENSOR_BIAS:course",
+    "steps": [
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:0",
+        "title": "读取当前交叉证据 point-71b954599115:temperature",
+        "hint": "读取当前交叉证据 point-71b954599115:temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:0:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:1",
+        "title": "读取当前交叉证据 point-71b954599115:reference-temperature",
+        "hint": "读取当前交叉证据 point-71b954599115:reference-temperature",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:0"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:1:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:reference-temperature",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:2",
+        "title": "读取当前交叉证据 point-71b954599115:input:loadPu",
+        "hint": "读取当前交叉证据 point-71b954599115:input:loadPu",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:1"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:2:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:input:loadPu",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 3
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:3",
+        "title": "读取当前交叉证据 point-71b954599115:input:fanRunning",
+        "hint": "读取当前交叉证据 point-71b954599115:input:fanRunning",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:2"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:3:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:input:fanRunning",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:4",
+        "title": "读取当前交叉证据 point-71b954599115:input:ambientC",
+        "hint": "读取当前交叉证据 point-71b954599115:input:ambientC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:3"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:4:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:input:ambientC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 5
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:5",
+        "title": "读取当前交叉证据 point-71b954599115:input:ventilationFactor",
+        "hint": "读取当前交叉证据 point-71b954599115:input:ventilationFactor",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:4"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:5:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:input:ventilationFactor",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 6
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:6",
+        "title": "读取当前交叉证据 point-71b954599115:input:sensor.biasC",
+        "hint": "读取当前交叉证据 point-71b954599115:input:sensor.biasC",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:5"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:6:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:input:sensor.biasC",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 7
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:7",
+        "title": "读取当前交叉证据 point-71b954599115:input:sensor.quality",
+        "hint": "读取当前交叉证据 point-71b954599115:input:sensor.quality",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:6"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:7:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "point-71b954599115:input:sensor.quality",
+                "checkItem": "dynamic-observe"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 8
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:8",
+        "title": "提交范围、交叉证据与安全建议",
+        "hint": "提交范围、交叉证据与安全建议",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:7"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:8:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "measurementQuality",
+                "conclusion": "HANDOFF",
+                "evidenceIds": [
+                  "evidence:3",
+                  "evidence:4",
+                  "evidence:5",
+                  "evidence:6",
+                  "evidence:7",
+                  "evidence:8"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "保持停运并专业交接",
+                "scope": "仅声明虚拟模型，不以温度/单个指示推断机械损伤或真实HV-LV关系"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 1
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:01",
+        "title": "显式核对虚拟手车柜身份",
+        "hint": "显式核对虚拟手车柜身份；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VERIFY_DEVICE",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:8"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:01:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "verification",
+              "id": "cabinet-cart",
+              "expect": {
+                "verified": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:02",
+        "title": "分闸示意主开关1AA0",
+        "hint": "分闸示意主开关1AA0；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "BREAKER_OPEN",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:01"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:02:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:02",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_02",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:02:action",
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "contact": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_OPEN",
+                "breakerId": "1AA0"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "device",
+              "id": "1AA0",
+              "expect": {
+                "contact": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:03",
+        "title": "分离独立虚拟手车一次接点",
+        "hint": "分离独立虚拟手车一次接点；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "ISOLATION_OPEN",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:02"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:03:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:03",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_03",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:03:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "isolation",
+                "id": "isolation-cart",
+                "expect": {
+                  "position": "OPEN",
+                  "auxiliaryPosition": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "ISOLATION_OPEN",
+                "isolationDeviceId": "isolation-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "isolation",
+              "id": "isolation-cart",
+              "expect": {
+                "position": "OPEN",
+                "auxiliaryPosition": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:04",
+        "title": "释放已可靠隔离/关锁后的教学钥匙",
+        "hint": "释放已可靠隔离/关锁后的教学钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:03"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:04:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:04",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_04",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:04:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "position": "RELEASED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-cart",
+                "lockId": "isolation-cart",
+                "target": "RELEASED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "position": "RELEASED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:05",
+        "title": "取出并持有本作业钥匙",
+        "hint": "取出并持有本作业钥匙；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_REMOVE",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:04"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:05:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:05",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_05",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:05:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "held": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_REMOVE",
+                "keyId": "key-cart",
+                "lockId": "isolation-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "held": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:06",
+        "title": "将钥匙插入下一指定锁位",
+        "hint": "将钥匙插入下一指定锁位；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_INSERT",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:05"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:06:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:06",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_06",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:06:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "location": "door-cart"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_INSERT",
+                "keyId": "key-cart",
+                "lockId": "door-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "location": "door-cart"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:07",
+        "title": "转动钥匙至捕获工作挡",
+        "hint": "转动钥匙至捕获工作挡；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "SAFETY_KEY_TURN",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:06"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:07:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:07",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_07",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:07:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "key",
+                "id": "key-cart",
+                "expect": {
+                  "position": "LOCKED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "SAFETY_KEY_TURN",
+                "keyId": "key-cart",
+                "lockId": "door-cart",
+                "target": "LOCKED"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "key",
+              "id": "key-cart",
+              "expect": {
+                "position": "LOCKED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:08",
+        "title": "验电前独立完成工具自检",
+        "hint": "验电前独立完成工具自检；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TOOL_PRECHECK",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:07"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:08:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:08",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_08",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:08:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "tool",
+                "id": "voltage-tool-shared",
+                "expect": {
+                  "preCheck": "PASSED",
+                  "postCheck": "NOT_DONE",
+                  "regionId": "region-cart-work"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TOOL_PRECHECK",
+                "toolId": "voltage-tool-shared",
+                "regionId": "region-cart-work"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "tool",
+              "id": "voltage-tool-shared",
+              "expect": {
+                "preCheck": "PASSED",
+                "postCheck": "NOT_DONE",
+                "regionId": "region-cart-work"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:09",
+        "title": "在本区域检测L1",
+        "hint": "在本区域检测L1；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:08"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:09:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:09",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_09",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:09:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L1": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-cart",
+                "phase": "L1"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L1": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:10",
+        "title": "在本区域检测L2",
+        "hint": "在本区域检测L2；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:09"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:10:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:10",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_10",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:10:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L2": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-cart",
+                "phase": "L2"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L2": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:11",
+        "title": "在本区域检测L3",
+        "hint": "在本区域检测L3；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TEST",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:10"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:11:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:11",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_11",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:11:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "status": "IN_PROGRESS",
+                  "phaseResults.L3": "DEAD"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TEST",
+                "toolId": "voltage-tool-shared",
+                "pointId": "test-point-cart",
+                "phase": "L3"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "status": "IN_PROGRESS",
+                "phaseResults.L3": "DEAD"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:12",
+        "title": "验电后复查工具并确认完整无电证据",
+        "hint": "验电后复查工具并确认完整无电证据；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "VOLTAGE_TOOL_POSTCHECK",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:11"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:12:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:12",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_12",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:12:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "voltageTest",
+                "id": "region-cart-work",
+                "expect": {
+                  "valid": true
+                }
+              },
+              {
+                "target": "safety",
+                "kind": "tool",
+                "id": "voltage-tool-shared",
+                "expect": {
+                  "postCheck": "PASSED",
+                  "ownerId": null,
+                  "regionId": null
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VOLTAGE_TOOL_POSTCHECK",
+                "toolId": "voltage-tool-shared",
+                "regionId": "region-cart-work"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "voltageTest",
+              "id": "region-cart-work",
+              "expect": {
+                "valid": true
+              }
+            },
+            {
+              "target": "safety",
+              "kind": "tool",
+              "id": "voltage-tool-shared",
+              "expect": {
+                "postCheck": "PASSED",
+                "ownerId": null,
+                "regionId": null
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:13",
+        "title": "插入本柜教学地刀操作柄",
+        "hint": "插入本柜教学地刀操作柄；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "EARTHING_HANDLE_INSERT",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:12"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:13:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:13",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_13",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:13:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "earthing",
+                "id": "earthing-cart",
+                "expect": {
+                  "handle": "INSERTED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "EARTHING_HANDLE_INSERT",
+                "earthingDeviceId": "earthing-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "earthing",
+              "id": "earthing-cart",
+              "expect": {
+                "handle": "INSERTED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:14",
+        "title": "确认隔离及有效验电后合教学地刀",
+        "hint": "确认隔离及有效验电后合教学地刀；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "EARTHING_CLOSE",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:13"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:14:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:14",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_14",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:14:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "earthing",
+                "id": "earthing-cart",
+                "expect": {
+                  "position": "CLOSED",
+                  "auxiliaryPosition": "CLOSED"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "EARTHING_CLOSE",
+                "earthingDeviceId": "earthing-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "earthing",
+              "id": "earthing-cart",
+              "expect": {
+                "position": "CLOSED",
+                "auxiliaryPosition": "CLOSED"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:15",
+        "title": "地刀到位后回收操作柄",
+        "hint": "地刀到位后回收操作柄；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "EARTHING_HANDLE_REMOVE",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:14"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:15:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "earthing",
+                "id": "earthing-cart",
+                "expect": {
+                  "handle": "STOWED",
+                  "handleOwnerId": null
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "EARTHING_HANDLE_REMOVE",
+                "earthingDeviceId": "earthing-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "earthing",
+              "id": "earthing-cart",
+              "expect": {
+                "handle": "STOWED",
+                "handleOwnerId": null
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:16",
+        "title": "解除隔室门锁",
+        "hint": "解除隔室门锁；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_UNLOCK",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:15"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:16:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:16",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_16",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:16:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "locked": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_UNLOCK",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "locked": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:17",
+        "title": "打开已可靠隔离接地的隔室",
+        "hint": "打开已可靠隔离接地的隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_OPEN",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:16"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:17:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:17",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_17",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:17:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "door": "OPEN"
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_OPEN",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "door": "OPEN"
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:18",
+        "title": "人员进入本作业隔室",
+        "hint": "人员进入本作业隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_ENTER",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:17"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:18:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:18",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_18",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:18:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "inside": true
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_ENTER",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "inside": true
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:19",
+        "title": "人员退出作业隔室",
+        "hint": "人员退出作业隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_EXIT",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:18"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:19:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "inside": false
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_EXIT",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "inside": false
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:20",
+        "title": "确认无人后关闭隔室",
+        "hint": "确认无人后关闭隔室；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_CLOSE",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:19"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:20:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:20",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_20",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:20:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "door": "CLOSED",
+                  "occupancyCount": 0
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_CLOSE",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "door": "CLOSED",
+                "occupancyCount": 0
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX04_AUTHORIZED:step:21",
+        "title": "锁闭并核对隔室终态",
+        "hint": "锁闭并核对隔室终态；按本教学定义核对条件，位置/指示不能代替独立验电。",
+        "deviceId": "cabinet-cart",
+        "actionHint": "COMPARTMENT_LOCK",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:20"
+        ],
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:step:21:authorize",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX04_AUTHORIZED:permit:21",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_ACTION_21",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:step:21:action",
+            "until": [
+              {
+                "target": "safety",
+                "kind": "compartment",
+                "id": "compartment-cart",
+                "expect": {
+                  "locked": true,
+                  "door": "CLOSED",
+                  "occupancyCount": 0
+                }
+              }
+            ],
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "COMPARTMENT_LOCK",
+                "compartmentId": "compartment-cart"
+              }
+            }
+          }
+        ],
+        "equivalentCompletion": [
+          [
+            {
+              "target": "safety",
+              "kind": "compartment",
+              "id": "compartment-cart",
+              "expect": {
+                "locked": true,
+                "door": "CLOSED",
+                "occupancyCount": 0
+              }
+            }
+          ]
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:30",
+        "title": "交接前核对主开关保持断开",
+        "hint": "交接前核对主开关保持断开",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX04_AUTHORIZED:step:21"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:30:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:observe-contact",
+                "checkItem": "observe-contact",
+                "toolId": "visual"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 9
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:31",
+        "title": "提交范围、交叉证据与安全建议",
+        "hint": "提交范围、交叉证据与安全建议",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:30"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:31:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "professionalHandoff",
+                "conclusion": "HANDOFF",
+                "evidenceIds": [
+                  "evidence:9"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "保持停运并专业交接",
+                "scope": "仅声明虚拟模型，不以温度/单个指示推断机械损伤或真实HV-LV关系"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "diagnosisCount": 2
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:maintenance-authorize",
+        "title": "核对身份并取得专属维修许可",
+        "hint": "核对身份并取得专属维修许可",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:31"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/五防联锁覆盖与资料矩阵-20261104.md",
+          "note": "虚拟教学动作；复用示意主触点，不宣称低压MT32具有高压接地/隔室机构。"
+        },
+        "instructions": [
+          {
+            "id": "DX04_AUTHORIZED:maintenance-authorize:0",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "VERIFY_DEVICE",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "verification",
+                "id": "cabinet-cart",
+                "expect": {
+                  "verified": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX04_AUTHORIZED:maintenance-authorize:1",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "AUTHORIZE_OPERATION",
+                "permitId": "DX13_EXT_SENSOR_BIAS:maintenance-permit",
+                "ticketId": "ticket-DX04_AUTHORIZED",
+                "stepId": "DX04_AUTHORIZED_MAINTENANCE",
+                "deviceId": "cabinet-cart"
+              }
+            },
+            "until": [
+              {
+                "target": "safety",
+                "kind": "permit",
+                "id": "cabinet-cart",
+                "expect": {
+                  "active": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:33",
+        "title": "正式安全交接，不将未知或失真测量当正常",
+        "hint": "正式安全交接，不将未知或失真测量当正常",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:maintenance-authorize"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:33:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "MAINTAIN",
+              "request": {
+                "actionId": "DX13_EXT_SENSOR_BIAS:handoff",
+                "targetId": "1AA0",
+                "componentId": "professionalHandoff",
+                "diagnosisId": "diagnosis:2",
+                "evidenceIds": [
+                  "evidence:9"
+                ]
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "maintenanceCompleted": true
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:34",
+        "title": "交接后重新核对断开状态",
+        "hint": "交接后重新核对断开状态",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:33"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:34:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:observe-contact",
+                "checkItem": "observe-contact",
+                "toolId": "visual"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 10
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      },
+      {
+        "id": "DX13_EXT_SENSOR_BIAS:step:35",
+        "title": "新证据与既有隔离接地终态复核",
+        "hint": "新证据与既有隔离接地终态复核",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX13_EXT_SENSOR_BIAS:step:34"
+        ],
+        "instructions": [
+          {
+            "id": "DX13_EXT_SENSOR_BIAS:step:35:input",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:10"
+              ],
+              "endpoint": "SAFE_HANDOFF"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "SAFE_HANDOFF"
+                }
+              }
+            ]
+          }
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "docs/diagnostic-evidence/batch-g-dynamic-extension/matrix.json",
+          "note": "未知观测保留未知；现象需相互比较，现场安全仍以独立五防证据为准。"
+        }
+      }
+    ]
+  }
+}

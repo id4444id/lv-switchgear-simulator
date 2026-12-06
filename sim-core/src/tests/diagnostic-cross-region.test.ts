@@ -1,0 +1,24 @@
+import {diagnosticFixture} from './helpers/diagnosticFixture';import {ScenarioRunner,type TeachingResult} from '../engine/ScenarioRunner';import {ManualClock} from '../engine/SimulationClock';import {conditionSatisfied} from '../engine/CourseRunner';import {ReplayEngine,replayInputFromSnapshot} from '../engine/ReplayEngine';import {bundleProvider} from '../config/ConfigProvider';
+test('public two-region fixture: authorized region A repair preserves B fault and A evidence cannot authorize B',()=>{
+ const seed=diagnosticFixture('normal'),b=structuredClone(seed.bundle);seed.runner.stop();
+ const instance=b.deviceProfiles!.instances.find(x=>x.id==='2AA0')!;instance.overrides={...instance.overrides,attachments:[{id:'controlPower',installed:true,parameters:{powered:true}}]};
+ const original=b.diagnostics!.measurement.points.find(p=>p.id==='1AA0:control-power')!;b.diagnostics!.measurement.points.push({...original,id:'2AA0:cross-control-power',targetId:'2AA0'});
+ const rule=structuredClone(b.diagnostics!.catalog.diagnosisRules.find(r=>r.id==='1AA0:controlPower')!);rule.id='cross-region-B:controlPower';rule.targetId='2AA0';for(const alt of rule.alternatives)for(const p of alt)if(p.pointId==='1AA0:control-power')p.pointId='2AA0:cross-control-power';b.diagnostics!.catalog.diagnosisRules=b.diagnostics!.catalog.diagnosisRules.filter(x=>!(x.targetId==='2AA0'&&x.causeCategory==='controlPower'&&x.conclusion==='DEVICE_FAULT'));b.diagnostics!.catalog.diagnosisRules.push(rule);
+ const maintenance=structuredClone(b.diagnostics!.catalog.maintenanceDefinitions.find(x=>x.id==='repair-controlPower'&&x.targetId==='1AA0')!);maintenance.id='cross-region-B:repair';maintenance.targetId='2AA0';maintenance.requiredPointIds=['2AA0:cross-control-power'];b.diagnostics!.catalog.maintenanceDefinitions.push(maintenance);
+ const clock=new ManualClock(),r=new ScenarioRunner({...b,clock,mode:'practice'});let restored:ScenarioRunner|undefined;
+ const dispatch=(input:any,actor:'TRAINEE'|'SYSTEM'='TRAINEE')=>r.dispatchInput(input,actor) as unknown as TeachingResult;
+ const observe=(targetId:string,pointId:string)=>{const result=dispatch({kind:'DIAGNOSTIC',operation:'OBSERVE',request:{targetId,pointId,checkItem:'control-power'}});expect(result.success).toBe(true);return (result.data as any).evidence.id as string;};
+ const submit=(targetId:string,id:string)=>dispatch({kind:'DIAGNOSTIC',operation:'SUBMIT',submission:{targetId,causeCategory:'controlPower',conclusion:'DEVICE_FAULT',evidenceIds:[id],counterEvidenceIds:[],missingInformation:[],recommendation:'仅获准目标可维护',scope:targetId+'控制供电'}});
+ try{r.start();expect(r.injectDeviceFault('1AA0','controlPower','SYSTEM').success).toBe(true);expect(r.injectDeviceFault('2AA0','controlPower','SYSTEM').success).toBe(true);
+ const rt={getState:()=>r.getState(),getSafetyFields:(kind:Parameters<ScenarioRunner['getSafetyFields']>[0],id:string)=>r.getSafetyFields(kind,id,'TRAINEE'),getServiceFields:()=>undefined,isCheckValid:()=>false,dispatchInput:()=>({}),isComplete:()=>r.isComplete()};
+ for(const step of b.scenario.course!.steps.slice(0,18))for(const ins of step.instructions){if(ins.input){const result=dispatch(ins.input);expect(result.success).toBe(true);}for(let n=0;n<2000&&!ins.until.every(c=>conditionSatisfied(c,rt));n++)clock.advance(100);expect(ins.until.every(c=>conditionSatisfied(c,rt))).toBe(true);}
+ const a=observe('1AA0','1AA0:control-power'),da=submit('1AA0',a);expect(da.success).toBe(true);expect(submit('2AA0',a).success).toBe(false);
+ expect(dispatch({kind:'COMMAND',action:{type:'AUTHORIZE_OPERATION',permitId:'cross-region-A:permit',ticketId:seed.ticket.id,stepId:'diagnostic-repair',deviceId:'cabinet-cart'}}).success).toBe(true);
+ expect(dispatch({kind:'DIAGNOSTIC',operation:'MAINTAIN',request:{targetId:'1AA0',componentId:'controlPower',actionId:'repair-controlPower',diagnosisId:(da.data as any).id,evidenceIds:[a]}}).success).toBe(true);
+ expect(r.faults!.hasActiveTarget('1AA0','controlPower')).toBe(false);expect(r.faults!.hasActiveTarget('2AA0','controlPower')).toBe(true);
+ const freshB=observe('2AA0','2AA0:cross-control-power'),db=submit('2AA0',freshB);expect(db.success).toBe(true);const before=r.exportSession();
+ expect(dispatch({kind:'DIAGNOSTIC',operation:'MAINTAIN',request:{targetId:'2AA0',componentId:'controlPower',actionId:'cross-region-B:repair',diagnosisId:(db.data as any).id,evidenceIds:[a]}}).success).toBe(false);
+ expect(r.exportSession().faults).toEqual(before.faults);expect(r.getDiagnosticView('2AA0')!.progress.verified).toBe(false);
+ const saved=r.exportSession();restored=new ScenarioRunner({...b,clock:new ManualClock(),mode:'practice'});restored.start();restored.restoreSession(saved);expect(restored.faults!.hasActiveTarget('2AA0','controlPower')).toBe(true);expect(new ReplayEngine(bundleProvider(b)).compareWithRecordedSession(replayInputFromSnapshot(b.scenario.id,saved)).status).toBe('VERIFIED');
+ }finally{r.stop();restored?.stop();}
+});

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.2.0",
   "behaviors": [
     {
       "id": "teaching-acb-drawout-basic",
@@ -17,7 +17,23 @@
         "keyInterlock": false
       },
       "attachments": [],
-      "parameters": {},
+      "parameters": {
+        "referenceManufacturer": "Schneider Electric",
+        "referenceFamily": "Masterpact",
+        "referenceModel": "MT32 H1",
+        "referenceTripUnit": "Micrologic 5.0 E",
+        "referenceUi": "1000 V",
+        "referenceUimp": "12 kV",
+        "referenceIn": "3200 A",
+        "referenceIcu": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+        "referenceIcs": "100% Icu（同一铭牌Ue/Icu条件）",
+        "referenceCategory": "B",
+        "referenceStandard": "IEC 60947-2 / GB 14048.2",
+        "referenceFrequency": "50/60 Hz",
+        "referenceSource": "本地刀闸.jpg照片参考；未对应逐台柜号，实例铭牌与附件待核",
+        "referenceIcw": "65 kA / 1 s（照片参考）",
+        "identityKind": "virtual-teaching"
+      },
       "evidence": {
         "rackIn": {
           "source": "teaching",
@@ -26,9 +42,218 @@
         },
         "manualCharge": {
           "source": "teaching",
-          "quote": "手动储能一次到位，储能时间建模在批次 B 的延时事件中",
-          "verified": false
+          "quote": "按有效mechanism.chargeStrokes完成完整往复，默认4次为教学值；二次文本6–8次未经实机校准",
+          "verified": false,
+          "confirmation": "reference",
+          "documentId": "project-corrections",
+          "conditions": [
+            "CONNECTED/TEST按配置可用；不宣称原厂次数"
+          ]
+        },
+        "referenceNameplate": {
+          "source": "teaching",
+          "quote": "外观及参考参数按本地照片和修订结论表达；实例铭牌、适用电压及附件待核，不是现场实测值",
+          "verified": false,
+          "confirmation": "reference",
+          "documentId": "site-photo"
+        },
+        "referenceManufacturer": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "Schneider Electric；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceFamily": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "Masterpact；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceModel": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "MT32 H1；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceTripUnit": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "Micrologic 5.0 E；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceUi": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "1000 V；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "Ui为额定绝缘电压，不等同运行电压"
+          ]
+        },
+        "referenceUimp": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "12 kV；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceIn": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "3200 A为既有型号教学参考；照片铭牌下部可见3200，但不据此确认每台实例传感器/额定电流",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "额定电流/传感器配置与框架参考须逐台核对"
+          ]
+        },
+        "referenceIcu": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+          ]
+        },
+        "referenceIcs": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "100% Icu（同一铭牌Ue/Icu条件）；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+          ]
+        },
+        "referenceCategory": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "B；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceStandard": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "IEC 60947-2 / GB 14048.2；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceFrequency": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "50/60 Hz；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceIcw": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "65 kA / 1 s（照片参考）；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "65 kA / 1 s；时间条件不可省略"
+          ]
+        },
+        "attachmentsAndControl": {
+          "source": "site",
+          "quote": "MN/MX/XF/MCH、IBPO、抽架、位置触点与控制电压/二次接线逐台待核；未知项沿用显式虚拟配置",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "不因MT32型号名称假定附件全装"
+          ]
+        },
+        "mechanism": {
+          "source": "teaching",
+          "quote": "次数、每档转动量与啮合阈值为可配置教学逻辑；读取有效mechanism，默认4次/180°/6；不表示现场行程、真实圈数或毫米校准",
+          "verified": false,
+          "confirmation": "reference",
+          "documentId": "project-corrections",
+          "conditions": [
+            "逻辑判定来自mechanism；visual.motion仅用于输入映射和外观，不改变接点/一次接入规则"
+          ]
+        },
+        "visualMotion": {
+          "source": "teaching",
+          "quote": "钥匙转角、手柄动画、像素手势与相对本体深度均为教学视觉参数；与逻辑行程分开",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "参考照片布局；没有真实动作力、行程或毫米标定"
+          ]
         }
+      },
+      "visual": {
+        "helpVariant": "mt32",
+        "operationEvidenceId": "mt32",
+        "motion": {
+          "keyTurnRadians": 1.5707963267948966,
+          "chargeAngleRadians": 0.85,
+          "chargeDragPixels": 100,
+          "rackPullPixels": 60,
+          "rotationDegreesPerPixel": 0.8,
+          "bodyDepth": {
+            "CONNECTED": 0,
+            "TEST": 0.1,
+            "DISCONNECTED": 0.24
+          }
+        }
+      },
+      "mechanism": {
+        "chargeStrokes": 4,
+        "rackStageDegrees": 180,
+        "engageThreshold": 6
       }
     },
     {
@@ -47,13 +272,243 @@
         "keyInterlock": false
       },
       "attachments": [],
-      "parameters": {},
+      "parameters": {
+        "referenceManufacturer": "Schneider Electric",
+        "referenceFamily": "Masterpact",
+        "referenceModel": "MT32 H1",
+        "referenceTripUnit": "Micrologic 5.0 E",
+        "referenceUi": "1000 V",
+        "referenceUimp": "12 kV",
+        "referenceIn": "3200 A",
+        "referenceIcu": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）",
+        "referenceIcs": "100% Icu（同一铭牌Ue/Icu条件）",
+        "referenceCategory": "B",
+        "referenceStandard": "IEC 60947-2 / GB 14048.2",
+        "referenceFrequency": "50/60 Hz",
+        "referenceSource": "本地刀闸.jpg照片参考；未对应逐台柜号，实例铭牌与附件待核",
+        "referenceIcw": "65 kA / 1 s（照片参考）",
+        "identityKind": "virtual-teaching"
+      },
       "evidence": {
         "loto": {
           "source": "teaching",
           "quote": "挂牌/摘牌为教学动作；与真实挂牌闭锁回路的对应关系待现场确认",
           "verified": false
+        },
+        "referenceNameplate": {
+          "source": "teaching",
+          "quote": "外观及参考参数按本地照片和修订结论表达；实例铭牌、适用电压及附件待核，不是现场实测值",
+          "verified": false,
+          "confirmation": "reference",
+          "documentId": "site-photo"
+        },
+        "referenceManufacturer": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "Schneider Electric；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceFamily": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "Masterpact；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceModel": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "MT32 H1；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceTripUnit": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "Micrologic 5.0 E；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceUi": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "1000 V；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "Ui为额定绝缘电压，不等同运行电压"
+          ]
+        },
+        "referenceUimp": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "12 kV；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceIn": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "3200 A为既有型号教学参考；照片铭牌下部可见3200，但不据此确认每台实例传感器/额定电流",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "额定电流/传感器配置与框架参考须逐台核对"
+          ]
+        },
+        "referenceIcu": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "65 kA（Ue 220/440 V~、480/690 V~；照片参考）；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+          ]
+        },
+        "referenceIcs": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "100% Icu（同一铭牌Ue/Icu条件）；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "Ue 220/440 V~、480/690 V~；只登记照片铭牌条件，不外推其他电压"
+          ]
+        },
+        "referenceCategory": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "B；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceStandard": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "IEC 60947-2 / GB 14048.2；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceFrequency": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "50/60 Hz；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核"
+          ]
+        },
+        "referenceIcw": {
+          "source": "document",
+          "documentId": "site-photo",
+          "quote": "65 kA / 1 s（照片参考）；仅照片参考，不作为本实例现场确认",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "本地照片参考对象，未建立柜号对应",
+            "安装方式及实例铭牌逐台待核",
+            "65 kA / 1 s；时间条件不可省略"
+          ]
+        },
+        "manualCharge": {
+          "source": "teaching",
+          "quote": "按有效mechanism.chargeStrokes完成完整往复，默认4次为教学值；二次文本6–8次未经实机校准",
+          "verified": false,
+          "confirmation": "reference",
+          "documentId": "project-corrections",
+          "conditions": [
+            "CONNECTED/TEST按配置可用；不宣称原厂次数"
+          ]
+        },
+        "attachmentsAndControl": {
+          "source": "site",
+          "quote": "MN/MX/XF/MCH、IBPO、抽架、位置触点与控制电压/二次接线逐台待核；未知项沿用显式虚拟配置",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "不因MT32型号名称假定附件全装"
+          ]
+        },
+        "mechanism": {
+          "source": "teaching",
+          "quote": "次数、每档转动量与啮合阈值为可配置教学逻辑；读取有效mechanism，默认4次/180°/6；不表示现场行程、真实圈数或毫米校准",
+          "verified": false,
+          "confirmation": "reference",
+          "documentId": "project-corrections",
+          "conditions": [
+            "逻辑判定来自mechanism；visual.motion仅用于输入映射和外观，不改变接点/一次接入规则"
+          ]
+        },
+        "visualMotion": {
+          "source": "teaching",
+          "quote": "钥匙转角、手柄动画、像素手势与相对本体深度均为教学视觉参数；与逻辑行程分开",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "参考照片布局；没有真实动作力、行程或毫米标定"
+          ]
         }
+      },
+      "visual": {
+        "helpVariant": "mt32",
+        "operationEvidenceId": "mt32",
+        "motion": {
+          "keyTurnRadians": 1.5707963267948966,
+          "chargeAngleRadians": 0.85,
+          "chargeDragPixels": 100,
+          "rackPullPixels": 60,
+          "rotationDegreesPerPixel": 0.8,
+          "bodyDepth": {
+            "CONNECTED": 0,
+            "TEST": 0.1,
+            "DISCONNECTED": 0.24
+          }
+        }
+      },
+      "mechanism": {
+        "chargeStrokes": 4,
+        "rackStageDegrees": 180,
+        "engageThreshold": 6
       }
     },
     {
@@ -72,20 +527,35 @@
         "keyInterlock": false
       },
       "attachments": [],
-      "parameters": {},
+      "parameters": {
+        "identityKind": "virtual-teaching",
+        "identitySource": "虚拟教学固定开关；现场品牌、型号和旋转行程未确认"
+      },
       "evidence": {
         "rackIn": {
           "source": "teaching",
           "quote": "旋转开关为固定安装，不提供摇入摇出动作",
           "verified": true
+        },
+        "identity": {
+          "source": "teaching",
+          "quote": "只模拟OPEN/CLOSED触头，不配置抽架、弹簧、MT32铭牌或ATS旁路能力",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "OFF逆时针、ON顺时针为当前教学约定，现场方向待核"
+          ]
         }
+      },
+      "visual": {
+        "helpVariant": "rotary"
       }
     },
     {
       "id": "teaching-ats",
       "kind": "ATS_ASCO_BYPASS",
       "version": "1.0.0",
-      "title": "教学 ATS（ASCO 旁路型）",
+      "title": "教学ATS（原子切换型）",
       "teaching": true,
       "capabilities": {
         "rackIn": false,
@@ -98,53 +568,167 @@
       },
       "attachments": [],
       "parameters": {
-        "transferDelayMs": 500
+        "transferDelayMs": 500,
+        "transferTimingRole": "teaching-display",
+        "identityKind": "virtual-teaching",
+        "identitySource": "虚拟教学ATS；现场品牌、型号、旁路接线与控制电源待核"
       },
       "evidence": {
         "transferDelayMs": {
           "source": "teaching",
-          "quote": "ATS 切换延时 500ms 为教学值（S3 场景参数 ats_transfer_ms 同值）",
+          "quote": "500ms仅为教学显示/课程观察等待；电气触点由内核原子先断后合迁移，不宣称实机电气转换延时。",
           "verified": false
+        },
+        "identity": {
+          "source": "teaching",
+          "quote": "ASCO_BYPASS仅为兼容内部设备kind，不代表本实例已核为ASCO或7000系列；未实现真实旁路供电路径",
+          "verified": false,
+          "confirmation": "reference",
+          "conditions": [
+            "仅已配置选源、输出隔离和原子先断后合行为；无资料不添加真实品牌能力"
+          ]
         }
+      },
+      "visual": {
+        "helpVariant": "ats"
       }
     }
   ],
   "instances": [
     {
       "id": "1AA0",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "1AA0尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "2AA0",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "2AA0尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "3AA0",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "3AA0尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "4AA0",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "4AA0尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "1AA5",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "1AA5尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "3AA6",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "3AA6尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "4AA6",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "4AA6尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "4AA4",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "4AA4尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "3AA8",
-      "profileId": "teaching-acb-drawout-loto"
+      "profileId": "teaching-acb-drawout-loto",
+      "evidence": {
+        "siteNameplate": {
+          "source": "site",
+          "quote": "3AA8尚未取得与柜号对应的铭牌/安装方式/脱扣单元及附件证据，参考照片不能当实例已核",
+          "verified": false,
+          "confirmation": "pending",
+          "conditions": [
+            "需柜号、铭牌、安装方式、适用电压和接线证据关联"
+          ]
+        }
+      }
     },
     {
       "id": "2AA5",
@@ -165,6 +749,61 @@
           "source": "teaching",
           "quote": "旁路手柄仅展示与模式记录，旁路供电行为未建模（本阶段范围外）",
           "verified": false
+        }
+      }
+    },
+    {
+      "id": "VBR_1AA4",
+      "profileId": "teaching-rotary-switch",
+      "evidence": {
+        "identity": {
+          "source": "teaching",
+          "verified": false,
+          "quote": "依据倒闸资料中的支路复位事项建立虚拟复电开关；不表示现场断路器型号、接线或故障复位机制。"
+        }
+      }
+    },
+    {
+      "id": "VBR_1AA10",
+      "profileId": "teaching-rotary-switch",
+      "evidence": {
+        "identity": {
+          "source": "teaching",
+          "verified": false,
+          "quote": "依据倒闸资料中的支路复位事项建立虚拟复电开关；不表示现场断路器型号、接线或故障复位机制。"
+        }
+      }
+    },
+    {
+      "id": "VBR_3AA4",
+      "profileId": "teaching-rotary-switch",
+      "evidence": {
+        "identity": {
+          "source": "teaching",
+          "verified": false,
+          "quote": "依据倒闸资料中的支路复位事项建立虚拟复电开关；不表示现场断路器型号、接线或故障复位机制。"
+        }
+      }
+    },
+    {
+      "id": "VBR_2AA4",
+      "profileId": "teaching-rotary-switch",
+      "evidence": {
+        "identity": {
+          "source": "teaching",
+          "verified": false,
+          "quote": "依据倒闸资料中的支路复位事项建立虚拟复电开关；不表示现场断路器型号、接线或故障复位机制。"
+        }
+      }
+    },
+    {
+      "id": "VBR_4AA4",
+      "profileId": "teaching-rotary-switch",
+      "evidence": {
+        "identity": {
+          "source": "teaching",
+          "verified": false,
+          "quote": "依据倒闸资料中的支路复位事项建立虚拟复电开关；不表示现场断路器型号、接线或故障复位机制。"
         }
       }
     }

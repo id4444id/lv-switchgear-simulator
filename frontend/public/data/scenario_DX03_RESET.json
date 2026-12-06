@@ -1,0 +1,373 @@
+{
+  "version": "1.0",
+  "id": "DX03_RESET",
+  "name": "DX03 设备操作条件核对 · 情境05",
+  "description": "真实观测、正常条件诊断、真实操作及新证据复核；仅教学条件，不代表附件故障维修。",
+  "difficulty": 2,
+  "source": "本地资料与明确教学状态；完整寻障闭环待验",
+  "modeOptions": {
+    "demo": true,
+    "practice": true,
+    "exam": true
+  },
+  "parameters": {},
+  "initState": {
+    "breakers": {
+      "1AA0": {
+        "contact": "OPEN",
+        "pos": "CONNECTED",
+        "spring_energy": "CHARGED",
+        "trip_state": "TRIPPED"
+      },
+      "2AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "1AA5": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "4AA0": {
+        "contact": "CLOSED",
+        "pos": "CONNECTED"
+      },
+      "3AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED",
+        "tag_LOTO": "ON"
+      },
+      "4AA6": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "4AA4": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      },
+      "3AA8": {
+        "contact": "OPEN",
+        "pos": "DISCONNECTED"
+      }
+    },
+    "ats": {
+      "3AA7": {
+        "mode": "AUTO",
+        "selectedSource": "NONE",
+        "bypassHandle": "AUTO",
+        "contacts": {
+          "NORMAL_CONTACT": "OPEN",
+          "EMERG_CONTACT": "OPEN",
+          "OUTPUT_ISOLATOR": "OPEN"
+        }
+      }
+    },
+    "sources": {
+      "utilityA_ok": true,
+      "utilityB_ok": true,
+      "gen": {
+        "running": false,
+        "ready": false
+      }
+    },
+    "switches": {
+      "2AA5": {
+        "contact": "OPEN"
+      },
+      "VBR_1AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_1AA10": {
+        "contact": "CLOSED"
+      },
+      "VBR_2AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_3AA4": {
+        "contact": "CLOSED"
+      },
+      "VBR_4AA4": {
+        "contact": "CLOSED"
+      }
+    }
+  },
+  "events": [],
+  "scriptHints": [],
+  "objectives": [],
+  "scoring": {
+    "startScore": 100,
+    "violations": [],
+    "requiredCheckIds": [],
+    "requiredObjectiveIds": []
+  },
+  "procedure": {
+    "steps": []
+  },
+  "course": {
+    "version": 1,
+    "id": "DX03_RESET",
+    "steps": [
+      {
+        "id": "DX03_RESET:1",
+        "title": "读取实际操作条件与反证",
+        "hint": "读取实际操作条件与反证",
+        "deviceId": "1AA0",
+        "requiresStepIds": [],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "显式虚拟教学附件配置；不宣称现场附件已安装。"
+        },
+        "instructions": [
+          {
+            "id": "DX03_RESET:1:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:trip-state",
+                "checkItem": "trip-state"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX03_RESET:1:1",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:spring-energy",
+                "checkItem": "spring-energy"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "DX03_RESET:1:2",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:protection",
+                "checkItem": "protection"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "validEvidenceCount": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX03_RESET:2",
+        "title": "提交有证据的正常操作条件诊断",
+        "hint": "提交有证据的正常操作条件诊断",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX03_RESET:1"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "显式虚拟教学附件配置；不宣称现场附件已安装。"
+        },
+        "instructions": [
+          {
+            "id": "DX03_RESET:2:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "SUBMIT",
+              "submission": {
+                "targetId": "1AA0",
+                "causeCategory": "normalInterlock",
+                "conclusion": "NORMAL_INTERLOCK",
+                "evidenceIds": [
+                  "evidence:1",
+                  "evidence:2",
+                  "evidence:3"
+                ],
+                "counterEvidenceIds": [],
+                "missingInformation": [],
+                "recommendation": "复位机械脱扣",
+                "scope": "当前教学操作条件"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "supportedDiagnosis": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX03_RESET:3",
+        "title": "执行真实机械复位",
+        "hint": "执行真实机械复位",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX03_RESET:2"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "显式虚拟教学附件配置；不宣称现场附件已安装。"
+        },
+        "instructions": [
+          {
+            "id": "DX03_RESET:3:0",
+            "input": {
+              "kind": "COMMAND",
+              "action": {
+                "type": "BREAKER_RESET",
+                "breakerId": "1AA0"
+              }
+            },
+            "until": [
+              {
+                "target": "device",
+                "id": "1AA0",
+                "expect": {
+                  "trip_state": "NOT_TRIPPED"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX03_RESET:4",
+        "title": "操作后重新观测",
+        "hint": "操作后重新观测",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX03_RESET:3"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "显式虚拟教学附件配置；不宣称现场附件已安装。"
+        },
+        "instructions": [
+          {
+            "id": "DX03_RESET:4:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "OBSERVE",
+              "request": {
+                "targetId": "1AA0",
+                "pointId": "1AA0:trip-state",
+                "checkItem": "trip-state"
+              }
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "observationCount": 4
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DX03_RESET:5",
+        "title": "使用新证据复核设备就绪",
+        "hint": "使用新证据复核设备就绪",
+        "deviceId": "1AA0",
+        "requiresStepIds": [
+          "DX03_RESET:4"
+        ],
+        "source": {
+          "kind": "teaching",
+          "reference": "diagnostic-evidence.json#teaching-topology",
+          "note": "显式虚拟教学附件配置；不宣称现场附件已安装。"
+        },
+        "instructions": [
+          {
+            "id": "DX03_RESET:5:0",
+            "input": {
+              "kind": "DIAGNOSTIC",
+              "operation": "VERIFY",
+              "targetId": "1AA0",
+              "evidenceIds": [
+                "evidence:4"
+              ],
+              "endpoint": "DEVICE_READY"
+            },
+            "until": [
+              {
+                "target": "diagnostic",
+                "id": "1AA0",
+                "expect": {
+                  "verified": true,
+                  "endpoint": "DEVICE_READY"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostics": {
+    "enabled": true,
+    "templateId": "DX03_RESET",
+    "requiredVerifications": [
+      {
+        "targetId": "1AA0",
+        "endpoint": "DEVICE_READY"
+      }
+    ],
+    "virtualTeaching": true,
+    "virtualDeviceOverrides": [
+      {
+        "deviceId": "1AA0",
+        "attachments": [
+          {
+            "id": "controlPower",
+            "installed": true,
+            "parameters": {
+              "powered": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

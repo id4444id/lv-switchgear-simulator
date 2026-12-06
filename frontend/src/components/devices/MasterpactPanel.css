@@ -1037,3 +1037,40 @@
         opacity: 0.7;
     }
 }
+/* 非第一视角（全景右侧）紧凑版：保留操作与状态，去掉重复外观/大幅示意，避免 420px 面板内三栏挤压。 */
+.training-page.enhanced .masterpact-panel .schneider-logo { display: none; }
+.training-page.enhanced .masterpact-panel .panel-header { padding: 8px 10px; background: #18283b; border-bottom: 1px solid #33495e; }
+.training-page.enhanced .masterpact-panel .header-left { gap: 8px; }
+.training-page.enhanced .masterpact-panel .device-id { font-size: 14px; padding: 2px 7px; }
+.training-page.enhanced .masterpact-panel .header-center { flex: 1; text-align: left; }
+.training-page.enhanced .masterpact-panel .device-label { font-size: 12px; text-align: left; }
+.training-page.enhanced .masterpact-panel .close-btn { width: 28px; height: 28px; font-size: 18px; }
+.orbit-device-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #2b4056; border-bottom: 1px solid #2b4056; }
+.orbit-device-summary > div { min-width: 0; padding: 8px 10px; background: #14283b; }
+.orbit-device-summary span { display: block; margin-bottom: 2px; color: #8fa9c3; font-size: 10px; }
+.orbit-device-summary strong { color: #e2effb; font-size: 12px; }
+.orbit-device-summary strong.closed { color: #fca5a5; }
+.orbit-device-summary strong.open { color: #86efac; }
+.training-page.enhanced .masterpact-panel .panel-body { display: grid; grid-template-columns: 1fr; padding: 12px; gap: 10px; min-height: 0; }
+.training-page.enhanced .masterpact-panel .breaker-section { order: 1; gap: 8px; }
+.training-page.enhanced .masterpact-panel .micrologic-section { order: 2; width: 100%; display: grid; gap: 8px; }
+.training-page.enhanced .masterpact-panel .device-diagnostics-section { order: 3; }
+.training-page.enhanced .masterpact-panel .nameplate-section { order: 4; width: 100%; }
+.training-page.enhanced .masterpact-panel .nameplate-section .loto-tag { display: none; }
+.training-page.enhanced .masterpact-panel .breaker-body,
+.training-page.enhanced .masterpact-panel .position-indicator,
+.training-page.enhanced .masterpact-panel .position-contacts,
+.training-page.enhanced .masterpact-panel .engagement-status,
+.training-page.enhanced .masterpact-panel .status-bar { display: none; }
+.training-page.enhanced .masterpact-panel .control-buttons { justify-content: stretch; gap: 10px; }
+.training-page.enhanced .masterpact-panel .control-buttons .push-btn { flex: 1; }
+.training-page.enhanced .masterpact-panel .micrologic-section .key-interlock-area { padding: 8px; border: 1px solid #2b4056; border-radius: 5px; background: #14283b; }
+.training-page.enhanced .masterpact-panel .panel-footer { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 12px; }
+.training-page.enhanced .masterpact-panel .charge-section { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
+.training-page.enhanced .masterpact-panel .charge-section .console-note { max-width: none; }
+.training-page.enhanced .masterpact-panel .rack-section { width: 100%; align-items: stretch; }
+.training-page.enhanced .masterpact-panel .rack-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.training-page.enhanced .masterpact-panel .rack-btn { width: 100%; padding: 8px 4px; }
+.training-page.enhanced .masterpact-panel .lock-section { width: 100%; align-items: stretch; }
+.training-page.enhanced .masterpact-panel .loto-btn { width: 100%; }
+.training-page.enhanced .masterpact-panel .key-slot { justify-content: center; }

@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test';
+import { openTraining, tab } from './helpers/training';
+import { legacyCompleteScenario, performLegacyCompleteInput } from './helpers/legacyComplete';
+const id='S1_T1_MAINT_TO_T2';
+test('练习定位只导航；实际分闸后引导转为钥匙，不再高亮旧按钮',async({page},info)=>{
+ await openTraining(page,id,'practice');
+ const guide=page.getByRole('region',{name:'当前操作引导'});
+ await expect(guide).toContainText('动作 1/6');
+ await guide.getByRole('button',{name:'前往操作位置',exact:true}).click();
+ const panel=page.getByRole('complementary',{name:'设备操作面板',exact:true});
+ await expect(panel).toHaveAttribute('data-device-id','1AA0');
+ await expect(panel.locator('.contact-status')).toHaveText('I');
+ await expect(panel.getByRole('button',{name:/Push OFF/})).toHaveClass(/highlight/);
+ await panel.getByRole('button',{name:/Push OFF/}).click();
+ await expect(guide).toContainText('动作 2/6');await expect(guide).toContainText('拔出钥匙');
+ await expect(panel.getByRole('button',{name:/Push OFF/})).not.toHaveClass(/highlight/);
+ await page.screenshot({path:info.outputPath('after-open-next-key.png')});
+});
+test('实际五个动作完成后明确引导独立检查，并导航到可提交控件',async({page},info)=>{
+ test.setTimeout(120000);await openTraining(page,id,'practice');
+ const {scenario}=legacyCompleteScenario(id);const first=scenario.course.steps[0];
+ for(const instruction of first.instructions.slice(0,5))if(instruction.input)await performLegacyCompleteInput(page,instruction.input,first.deviceId??'1AA0');
+ const guide=page.getByRole('region',{name:'当前操作引导'});await expect(guide).toContainText('提交独立检查');
+ await tab(page,'工具');await guide.getByRole('button',{name:'前往本项检查'}).click();
+ const row=page.locator('[data-check-id="STEP_ISOLATE_CHECK"]');await expect(row).toBeInViewport();
+ await expect(row.getByRole('button',{name:'检查确认'})).toBeFocused();
+ await row.getByRole('button',{name:'检查确认'}).click();await expect(guide).toContainText('步骤 2/7');
+ await page.screenshot({path:info.outputPath('after-independent-check.png')});
+});
+test('示范自动定位正确面板，完成本步后暂停且保持当前新设备一致',async({page})=>{
+ test.setTimeout(90000);await openTraining(page,id,'demo');
+ const guide=page.getByRole('region',{name:'当前操作引导'});
+ await expect(page.getByRole('complementary',{name:'设备操作面板',exact:true})).toHaveAttribute('data-device-id','1AA0');
+ await page.getByRole('button',{name:'快速演示',exact:true}).click();
+ await guide.getByRole('button',{name:'示范本步后暂停'}).click();
+ await expect(guide).toContainText('步骤 2/7',{timeout:60000});
+ await expect(guide.getByRole('button',{name:'连续示范'})).toBeVisible();
+ await expect(page.getByRole('complementary',{name:'设备操作面板',exact:true})).toHaveAttribute('data-device-id','1AA5');
+ await page.locator('.task-panel .demo-btn.reset').click();
+ await expect(guide).toContainText('步骤 1/7');
+ await expect(page.getByRole('button',{name:'正常速度演示',exact:true})).toHaveAttribute('aria-pressed','true');
+ await guide.getByRole('button',{name:'前往操作位置',exact:true}).click();
+ await expect(page.getByRole('complementary',{name:'设备操作面板',exact:true})).toHaveAttribute('data-device-id','1AA0');
+});
+test('考试不暴露指令提示或定位答案，窄屏练习可达',async({page},info)=>{
+ await openTraining(page,id,'exam');await expect(page.getByRole('region',{name:'当前操作引导'})).toHaveCount(0);
+ await expect(page.locator('.scene-guide-bar')).toHaveCount(0);
+ await page.setViewportSize({width:390,height:844});await openTraining(page,id,'practice');
+ const guide=page.getByRole('region',{name:'当前操作引导'});await guide.scrollIntoViewIfNeeded();
+ await expect(guide.getByRole('button',{name:'前往操作位置',exact:true})).toBeInViewport();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.screenshot({path:info.outputPath('mobile-guide.png'),fullPage:true});
+});

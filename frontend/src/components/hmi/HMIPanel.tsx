@@ -81,10 +81,10 @@ export function HMIPanel({ nodes, breakers, switches: _switches, ats: _ats, sour
                 <div className="hmi-compact-section">
                     <span className="section-label">电源:</span>
                     <span className={`compact-status ${sources.utilityA_ok ? 'ok' : 'lost'}`}>
-                        A{sources.utilityA_ok ? '✔' : '✖'}
+                        市电 I {sources.utilityA_ok ? '正常' : '失电'}
                     </span>
                     <span className={`compact-status ${sources.utilityB_ok ? 'ok' : 'lost'}`}>
-                        B{sources.utilityB_ok ? '✔' : '✖'}
+                        市电 II {sources.utilityB_ok ? '正常' : '失电'}
                     </span>
                     <span className={`compact-status ${gen.running ? 'running' : 'standby'}`}>
                         发电{gen.running ? (gen.ready ? '✔' : '...') : '待命'}
@@ -98,7 +98,7 @@ export function HMIPanel({ nodes, breakers, switches: _switches, ats: _ats, sour
                         const isEnergized = nodes[busId]?.energized ?? false;
                         return (
                             <span key={busId} className={`compact-bus ${isEnergized ? 'on' : 'off'}`}>
-                                {busId.replace('BUS', '')}{isEnergized ? <Zap size={12} style={{ marginLeft: 2 }} /> : '○'}
+                                {busId}{isEnergized ? <Zap size={12} style={{ marginLeft: 2 }} /> : '○'}
                             </span>
                         );
                     })}

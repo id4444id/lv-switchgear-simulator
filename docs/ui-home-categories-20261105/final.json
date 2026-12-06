@@ -1,0 +1,1268 @@
+{
+  "config": {
+    "configFile": "/mnt/windows/md/配电/frontend/playwright.config.ts",
+    "rootDir": "/mnt/windows/md/配电/frontend/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/mnt/windows/md/配电/frontend/test-results/home-categories-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/mnt/windows/md/配电/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 2,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 5173 --strictPort",
+      "url": "http://127.0.0.1:5173",
+      "reuseExistingServer": true,
+      "timeout": 30000
+    }
+  },
+  "suites": [
+    {
+      "title": "home-categories.spec.ts",
+      "file": "home-categories.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "分类完整且互斥，默认突出倒闸课程",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1070,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:42.736Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/home-categories-分类完整且互斥，默认突出倒闸课程-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb1b76f2f17d2f7ceb9c-b0b674e89d48faeae2b4",
+          "file": "home-categories.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "搜索跨类别，空结果可恢复，返回首页保留类别和搜索",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1101,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:43.933Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/home-categories-搜索跨类别，空结果可恢复，返回首页保留类别和搜索-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb1b76f2f17d2f7ceb9c-95609a2768bb74b59d1e",
+          "file": "home-categories.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "首页 1440px 分类可点且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:45.044Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/home-categories-首页-1440px-分类可点且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb1b76f2f17d2f7ceb9c-ccb7a146b808963448d3",
+          "file": "home-categories.spec.ts",
+          "line": 46,
+          "column": 40
+        },
+        {
+          "title": "首页 1024px 分类可点且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 648,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:45.684Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/home-categories-首页-1024px-分类可点且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb1b76f2f17d2f7ceb9c-0c2a575d5e166aa6ffa0",
+          "file": "home-categories.spec.ts",
+          "line": 46,
+          "column": 40
+        },
+        {
+          "title": "首页 390px 分类可点且无横向溢出",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:46.340Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/home-categories-首页-390px-分类可点且无横向溢出-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb1b76f2f17d2f7ceb9c-163534ee0f7476bc2a83",
+          "file": "home-categories.spec.ts",
+          "line": 46,
+          "column": 40
+        },
+        {
+          "title": "分类支持键盘，刷新保留选择，文字放大不遮挡",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:46.945Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/home-categories-分类支持键盘，刷新保留选择，文字放大不遮挡-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb1b76f2f17d2f7ceb9c-d5b67d365578d0ec31af",
+          "file": "home-categories.spec.ts",
+          "line": 61,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "public-catalog.spec.ts",
+      "file": "public-catalog.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "首页只请求公开症状目录，情境选择通过公开ID进入考核且摘要不含引擎真值",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:42.777Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/public-catalog-首页只请求公开症状目录，情境选择通过公开ID进入考核且摘要不含引擎真值-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1afde529be61d5ecc7-c95b7495ecc946e4f4b5",
+          "file": "public-catalog.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "公开目录损坏时明确阻止课程选择，不回退带答案的运行目录",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 321,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:45.507Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/public-catalog-公开目录损坏时明确阻止课程选择，不回退带答案的运行目录-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4f1afde529be61d5ecc7-aaeaf426b148d2097704",
+          "file": "public-catalog.spec.ts",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "scenario-buttons.spec.ts",
+      "file": "scenario-buttons.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CA01 demo: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:45.870Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-CA01-demo-e3415-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-e567082b338bb87250a3",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "CA01 practice: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:46.711Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-CA01-prac-33f3d-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-e4d1195dff9f1bf1b276",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "CA01 exam: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1033,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:47.575Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-CA01-exam-2d46b-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-df7a2b1ee829e669c363",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX04 demo: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 790,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:48.615Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX04-demo-22a7f-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-a802b083aef35d189411",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX04 practice: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:49.412Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX04-prac-40d34-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-0980209af3278fe2ee92",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX04 exam: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1173,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:50.187Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX04-exam-6f1f4-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-8fc840c3d7978869b952",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX09 demo: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 782,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:51.368Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX09-demo-5cf7b-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-65694d66d3c361f6ed34",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX09 practice: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:52.156Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX09-prac-45c58-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-d8a0f5b3e42923564e55",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX09 exam: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 868,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:52.978Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX09-exam-1d389-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-8cce95e0885bd5bcd0b3",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX_MODEL_LAB demo: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:53.856Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX-MODEL--575ae-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-4ce9a014068b205a2c8e",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX_MODEL_LAB practice: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 628,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:54.553Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX-MODEL--abe3d-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-4e43fa583c8b6be3871b",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "DX_MODEL_LAB exam: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 278,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:55.190Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-DX-MODEL--47e16-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-f35079d89e24b9ecb9b1",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "S1_T1_MAINT_TO_T2 demo: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:55.477Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-S1-T1-MAI-472f7-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-3b79a67bfb01fb09a119",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "S1_T1_MAINT_TO_T2 practice: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 479,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:56.050Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-S1-T1-MAI-1f1cb-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-47f6a130020d69767629",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "S1_T1_MAINT_TO_T2 exam: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:56.538Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-S1-T1-MAI-4410b-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-ab94eb941224cf160ca0",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "WF1_VIRTUAL_TRUCK demo: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 655,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:57.210Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-WF1-VIRTU-4d267-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-e3dba416fe840b1216c8",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "WF1_VIRTUAL_TRUCK practice: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 562,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:57.874Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-WF1-VIRTU-4b4ee-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-576c5c9520e0fb9fa779",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "WF1_VIRTUAL_TRUCK exam: directory matches config and opens selected mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-05T02:57:58.442Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/scenario-buttons-WF1-VIRTU-a28ae-fig-and-opens-selected-mode-chromium/test-finished-1.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f8e03f34bf3e91056b5e-d37178b8224b281a5638",
+          "file": "scenario-buttons.spec.ts",
+          "line": 9,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "ui.spec.ts",
+      "file": "ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "配电室倒闸仿真系统 UI 测试",
+          "file": "ui.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "首页加载测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 844,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "✅ 首页标题: 配电室倒闸仿真系统\n"
+                        },
+                        {
+                          "text": "✅ 场景卡片数量: \u001b[33m5\u001b[39m\n"
+                        },
+                        {
+                          "text": "✅ 练习按钮数量: \u001b[33m5\u001b[39m\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:57:47.569Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/ui-配电室倒闸仿真系统-UI-测试-首页加载测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-7988fe19940886d7ec7d",
+              "file": "ui.spec.ts",
+              "line": 9,
+              "column": 5
+            },
+            {
+              "title": "UI 参数记录测试",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 762,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n📊 CSS 设计令牌:\n"
+                        },
+                        {
+                          "text": "  主色调: #2563eb\n"
+                        },
+                        {
+                          "text": "  背景色: #0f172a\n"
+                        },
+                        {
+                          "text": "  字体: 未定义\n"
+                        },
+                        {
+                          "text": "  间距 MD: 16px\n"
+                        },
+                        {
+                          "text": "\n📐 视口尺寸: { width: \u001b[33m1280\u001b[39m, height: \u001b[33m720\u001b[39m }\n"
+                        },
+                        {
+                          "text": "Hero Section 高度: \u001b[33m182.390625\u001b[39m px\n"
+                        },
+                        {
+                          "text": "场景卡片尺寸: \u001b[33m400\u001b[39m x \u001b[33m308.609375\u001b[39m px\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-05T02:57:48.420Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/windows/md/配电/frontend/test-results/home-categories-final/ui-配电室倒闸仿真系统-UI-测试-UI-参数记录测试-chromium/test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d425444c687fa36b5882-f9d57d632cf5c03585ba",
+              "file": "ui.spec.ts",
+              "line": 53,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-05T02:57:42.029Z",
+    "duration": 17585.828999999998,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

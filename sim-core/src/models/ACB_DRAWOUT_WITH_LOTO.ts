@@ -41,7 +41,7 @@ export class ACB_DRAWOUT_WITH_LOTO extends ACB_DRAWOUT {
   /**
    * Override canClose to check LOTO status
    */
-  canClose(state: BreakerState, capabilities?: DeviceCapabilities): { canDo: boolean; reason?: string; reasonCode?: string; category?: import('../types').ConstraintCategory } {
+  canClose(state: BreakerState, capabilities?: Partial<DeviceCapabilities>): { canDo: boolean; reason?: string; reasonCode?: string; category?: import('../types').ConstraintCategory } {
     // First check parent class conditions（含位置动作表与储能判断）
     const parentResult = super.canClose(state, capabilities);
     if (!parentResult.canDo) {

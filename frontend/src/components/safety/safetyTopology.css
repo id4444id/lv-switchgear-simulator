@@ -1,0 +1,12 @@
+.safety-topology-panel { min-width: 0; overflow-wrap: anywhere; }
+.safety-topology-panel h3, .safety-topology-panel h4 { font-size: .9rem; }
+.safety-region-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .7rem; }
+.safety-region { padding: .6rem; border: 1px solid #6b7280; border-inline-start-width: 4px; }
+.safety-region-unknown { border-inline-start-color: #c084fc; }
+.safety-region-energized, .safety-region-grounded { border-inline-start-color: #fbbf24; }
+.safety-region-danger { border-inline-start-color: #f87171; }
+.safety-region-unverified { border-inline-start-color: #9ca3af; }
+.safety-topology-panel article { margin-block: 1rem; }
+.safety-topology-panel article[data-selected="true"] { outline: 2px solid #60a5fa; outline-offset: 3px; }
+.safety-topology-panel button { min-height: 44px; }
+.safety-topology-panel button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }

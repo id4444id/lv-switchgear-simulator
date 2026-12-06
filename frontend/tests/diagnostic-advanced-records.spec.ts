@@ -1,0 +1,43 @@
+import { evidencePath } from './helpers/evidencePath';
+import { test, expect } from '@playwright/test';
+import { readFileSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { openTraining, downloadReport, tab } from './helpers/training';
+const evidenceRoot=evidencePath('../docs/diagnostic-evidence/batch-d-ui/advanced');
+for(const id of ['DX09_RECORDS','DX13_RECORDS']) test(`${id}正常页面完成记录解读与恢复，不冒称动态修复`,async({page},info)=>{
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+ await page.setViewportSize({width:1280,height:900});
+ await openTraining(page,id,'practice');
+ const view=page.getByRole('region',{name:'资料解读诊断'});
+ await expect(view).toContainText('未接入实时处置');
+ const materials=JSON.parse(readFileSync(path.resolve(`public/data/case_${id.replace('_RECORDS','')}_materials.json`),'utf8'));
+ const v=materials.variants[0] as {evidence:Array<{id:string;supports:string[];contradicts:string[]}>;acceptable:string[];requiredControls:string[]};
+ for(const e of v.evidence)await view.getByText(`报告 ${e.id} · 展开阅读`,{exact:true}).click();
+ for(const h of v.acceptable)await view.getByLabel(h,{exact:true}).check();
+ for(const e of v.evidence){
+  if(e.supports.some(h=>v.acceptable.includes(h)))await view.getByRole('group',{name:'支持证据',exact:true}).getByLabel(`${e.id}（已读）`,{exact:true}).check();
+  else if(e.contradicts.some(h=>!v.acceptable.includes(h)))await view.getByRole('group',{name:'反证与排除比较',exact:true}).getByLabel(`${e.id}（已读）`,{exact:true}).check();
+ }
+ await view.getByLabel('结论覆盖范围').fill('虚拟报告所列区域、测点及记录时间窗');
+ for(const control of v.requiredControls)await view.getByRole('group',{name:'风险控制',exact:true}).getByLabel(control,{exact:true}).check();
+ await view.getByLabel('交接内容与接收角色').fill('向授权专业人员上报原始记录，保持安全边界；本课未实施动态维修或验证复役');
+ await view.getByRole('button',{name:'提交结构化结论'}).click();
+ await expect(view).toContainText('核心判定：已通过');
+ await tab(page,'工具');
+ await page.getByRole('button',{name:'保存会话',exact:true}).click();
+ await page.getByRole('button',{name:'恢复存档',exact:true}).click();
+ await expect(view).toContainText('核心判定：已通过');
+ await page.getByRole('button',{name:'继续会话',exact:true}).click();
+ await tab(page,'任务');
+ await expect(view.getByRole('group',{name:'风险控制',exact:true}).getByRole('checkbox',{checked:true})).toHaveCount(v.requiredControls.length);
+ const report=await downloadReport(page,info,`${id}-record-lesson`);
+ expect(report.complete).toBe(true);expect(report.assessment.passed).toBe(true);
+ expect(report.snapshot.diagnosticCase?.passed).toBe(true);
+ mkdirSync(evidenceRoot,{recursive:true});
+ copyFileSync(info.outputPath(`${id}-record-lesson.json`),path.join(evidenceRoot,`${id}-report.json`));
+ await view.getByRole('heading').scrollIntoViewIfNeeded();
+ await page.screenshot({path:path.join(evidenceRoot,`${id}-completed.png`),fullPage:true});
+ expect(errors).toEqual([]);writeFileSync(path.join(evidenceRoot,`${id}-browser-errors.json`),JSON.stringify(errors));
+});

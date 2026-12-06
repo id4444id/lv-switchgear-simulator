@@ -1,0 +1,14 @@
+.current-operation-guide { display:flex; flex:0 0 auto; gap:12px; align-items:center; padding:10px 14px; border-bottom:1px solid #426477; background:#132c3b; min-width:0; max-height:32vh; overflow:auto; }
+.operation-guide-copy { min-width:0; flex:1; }
+.operation-guide-progress { display:block; color:#94d9e9; font-size:12px; margin-bottom:4px; }
+.operation-guide-copy strong { display:block; font-size:16px; overflow-wrap:anywhere; }
+.operation-guide-copy p { margin:4px 0 0; color:#d3e2ed; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+.operation-guide-actions { display:flex; flex-wrap:wrap; gap:8px; max-width:300px; }
+.operation-guide-actions button { padding:9px 12px; min-height:40px; border:1px solid #5b829a; border-radius:6px; background:#203c50; color:#fff; cursor:pointer; }
+.operation-guide-actions .guide-locate { background:#087d91; border-color:#6cd7df; font-weight:650; }
+.training-page .sub-steps li[aria-current="step"] { color:#80edf3; font-weight:650; border-left:3px solid #60dae5; padding-left:6px; }
+@media(max-width:700px) { .current-operation-guide { flex-wrap:wrap; gap:7px; padding:8px 10px; max-height:28vh; } .operation-guide-actions { max-width:none; } .operation-guide-copy { flex-basis:100%; } }
+@media(prefers-reduced-motion:reduce) { .current-operation-guide * { scroll-behavior:auto; } }
+
+.training-page.enhanced .center-panel { display:flex; flex-direction:column; }
+.training-page.enhanced .center-panel>.training-main-content { height:auto; flex:1; min-height:0; }

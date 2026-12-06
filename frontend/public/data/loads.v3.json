@@ -1,0 +1,1890 @@
+{
+  "version": "3.0",
+  "name": "loads.v3",
+  "description": "OCR整理的抽屉柜回路清单（不完整项允许uncertain或空缺，后续可补录去向/受电端）。",
+  "updatedAt": "2026-01-12",
+  "panels": {
+    "1AA12": {
+      "label": "1#变 1AA12",
+      "circuits": [
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L1",
+          "name": "北楼裙房应急照明配电箱(一)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "EMERGENCY_LIGHTING"
+          ],
+          "loadId": "1AA12:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L2",
+          "name": "宴会厅AV机房配电箱(主)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "100/5",
+          "tags": [
+            "AV"
+          ],
+          "loadId": "1AA12:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L3",
+          "name": "北楼消防动力配电箱(一)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "FIRE_POWER"
+          ],
+          "loadId": "1AA12:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L4",
+          "name": "生活水泵房/排污泵",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "PUMP",
+            "SEWAGE_PUMP"
+          ],
+          "loadId": "1AA12:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L5",
+          "name": "北楼一层大堂总服务台",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "150/5",
+          "loadId": "1AA12:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L6",
+          "name": "公共区域照明配电箱(一)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "400/5",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "1AA12:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L7",
+          "name": "泛光照明配电箱(一)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "400/5",
+          "tags": [
+            "FLOOD_LIGHTING"
+          ],
+          "loadId": "1AA12:1L7",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA12",
+          "circuitId": "1L8",
+          "name": "备用",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "150/5",
+          "tags": [
+            "SPARE"
+          ],
+          "loadId": "1AA12:1L8",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS1"
+    },
+    "1AA11": {
+      "label": "1#变 1AA11",
+      "circuits": [
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L1",
+          "name": "北楼裙房应急照明配电箱(二)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "EMERGENCY_LIGHTING"
+          ],
+          "loadId": "1AA11:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L2",
+          "name": "宴会厅AV机房配电箱(备)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "100/5",
+          "tags": [
+            "AV"
+          ],
+          "loadId": "1AA11:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L3",
+          "name": "宴会厅大屏电源",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "AV",
+            "LED_WALL"
+          ],
+          "loadId": "1AA11:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L4",
+          "name": "中餐厅/全日餐厅/宴会厅AV",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "AV"
+          ],
+          "loadId": "1AA11:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L5",
+          "name": "北楼裙房公共区域照明配电箱(二)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "1AA11:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L6",
+          "name": "二层/四层泛光照明",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "75/5",
+          "tags": [
+            "FLOOD_LIGHTING"
+          ],
+          "loadId": "1AA11:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L7",
+          "name": "消防控制中心(主)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "FIRE_CONTROL_MAIN",
+            "CRITICAL"
+          ],
+          "loadId": "1AA11:1L7",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L8",
+          "name": "弱电机房(主)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "IT_MAIN",
+            "CRITICAL"
+          ],
+          "loadId": "1AA11:1L8",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA11",
+          "circuitId": "1L9",
+          "name": "客房层配电箱(1-6层)(主)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "GUESTROOM_DIST"
+          ],
+          "loadId": "1AA11:1L9",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS1"
+    },
+    "1AA10": {
+      "label": "1#变 1AA10",
+      "circuits": [
+        {
+          "panelId": "1AA10",
+          "circuitId": "1L1",
+          "name": "冷冻冷却泵",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "800/5",
+          "tags": [
+            "CHILLER_AUX"
+          ],
+          "loadId": "1AA10:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA10",
+          "circuitId": "1L2",
+          "name": "冷水机组2",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "800/5",
+          "tags": [
+            "CHILLER"
+          ],
+          "loadId": "1AA10:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA10",
+          "circuitId": "1L3",
+          "name": "水处理/冷却塔",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "COOLING_TOWER"
+          ],
+          "loadId": "1AA10:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA10",
+          "circuitId": "1L4",
+          "name": "1#冷却塔风机",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "400/5",
+          "tags": [
+            "COOLING_TOWER_FAN"
+          ],
+          "loadId": "1AA10:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA10",
+          "circuitId": "1L5",
+          "name": "办公区/大会议室空调",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "400/5",
+          "tags": [
+            "HVAC"
+          ],
+          "loadId": "1AA10:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA10",
+          "circuitId": "1L6",
+          "name": "备用",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "400/5",
+          "tags": [
+            "SPARE"
+          ],
+          "loadId": "1AA10:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS1"
+    },
+    "1AA8": {
+      "label": "1#变 1AA8",
+      "circuits": [
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L1",
+          "name": "宴会厅LED大屏",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "100/5",
+          "tags": [
+            "LED_WALL"
+          ],
+          "loadId": "1AA8:1L1",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L2",
+          "name": "宴会厅音响",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "100/5",
+          "tags": [
+            "AV"
+          ],
+          "loadId": "1AA8:1L2",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L3",
+          "name": "厨房排烟(一)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "KITCHEN_EXHAUST"
+          ],
+          "loadId": "1AA8:1L3",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L4",
+          "name": "2#冷却塔风机",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "100/5",
+          "tags": [
+            "COOLING_TOWER_FAN"
+          ],
+          "loadId": "1AA8:1L4",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L5",
+          "name": "备用",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "150/5",
+          "tags": [
+            "SPARE"
+          ],
+          "loadId": "1AA8:1L5",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L6",
+          "name": "宴会厅新风机组",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "400/5",
+          "tags": [
+            "HVAC_AHU"
+          ],
+          "loadId": "1AA8:1L6",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L7",
+          "name": "3#冷却塔风机",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "400/5",
+          "tags": [
+            "COOLING_TOWER_FAN"
+          ],
+          "loadId": "1AA8:1L7",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L8",
+          "name": "1号楼客梯1-3",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "400/5",
+          "tags": [
+            "ELEVATOR",
+            "PASSENGER_ELEVATOR"
+          ],
+          "loadId": "1AA8:1L8",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "1AA8",
+          "circuitId": "1L9",
+          "name": "冷冻冷却泵(备)",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "400/5",
+          "tags": [
+            "CHILLER_AUX"
+          ],
+          "loadId": "1AA8:1L9",
+          "busId": "BUS1",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS1"
+    },
+    "2AA12": {
+      "label": "2#变 2AA12",
+      "circuits": [
+        {
+          "panelId": "2AA12",
+          "circuitId": "1L1",
+          "name": "北楼裙房应急照明配电箱(三)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "140/5",
+          "tags": [
+            "EMERGENCY_LIGHTING"
+          ],
+          "loadId": "2AA12:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA12",
+          "circuitId": "1L2",
+          "name": "宴会厅公共区域照明",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "80/5",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "2AA12:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA12",
+          "circuitId": "1L3",
+          "name": "宴会厅空调专用",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "140/5",
+          "tags": [
+            "HVAC"
+          ],
+          "loadId": "2AA12:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA12",
+          "circuitId": "1L4",
+          "name": "五层/六层泛光照明",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "140/5",
+          "tags": [
+            "FLOOD_LIGHTING"
+          ],
+          "loadId": "2AA12:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA12",
+          "circuitId": "1L5",
+          "name": "（未拍清）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "2AA12:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA12",
+          "circuitId": "1L6",
+          "name": "（未拍清）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "2AA12:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA12",
+          "circuitId": "1L7",
+          "name": "南侧裙房B1/B2干线",
+          "tier": "L1",
+          "uncertain": true,
+          "rating": "268A",
+          "tags": [
+            "FEEDER"
+          ],
+          "note": "CT/变比未看清",
+          "loadId": "2AA12:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS2"
+    },
+    "2AA11": {
+      "label": "2#变 2AA11",
+      "circuits": [
+        {
+          "panelId": "2AA11",
+          "circuitId": "1L1",
+          "name": "北楼裙房公共区域照明干线",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "200A",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "2AA11:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA11",
+          "circuitId": "1L2",
+          "name": "宴会厅升降吊点照明",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "70A",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "2AA11:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA11",
+          "circuitId": "1L3",
+          "name": "宴会厅AV控制室",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "140A",
+          "tags": [
+            "AV"
+          ],
+          "loadId": "2AA11:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA11",
+          "circuitId": "1L4",
+          "name": "中餐厅/全日餐厅空调风机",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "114A",
+          "tags": [
+            "HVAC_FANCOIL"
+          ],
+          "loadId": "2AA11:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA11",
+          "circuitId": "1L5",
+          "name": "全日餐厅/大堂吧空调风机",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "170A",
+          "tags": [
+            "HVAC_FANCOIL"
+          ],
+          "loadId": "2AA11:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA11",
+          "circuitId": "1L6",
+          "name": "宴会厅/前厅空调风机",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "250A",
+          "tags": [
+            "HVAC_FANCOIL"
+          ],
+          "loadId": "2AA11:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA11",
+          "circuitId": "1L7",
+          "name": "宴会厅照明配电箱",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "170A",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "2AA11:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS2"
+    },
+    "2AA10": {
+      "label": "2#变 2AA10",
+      "circuits": [
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L1",
+          "name": "水疗/SPA照明",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "90A",
+          "tags": [
+            "LIGHTING",
+            "SPA"
+          ],
+          "loadId": "2AA10:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L2",
+          "name": "宴会厅插座",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "80A",
+          "tags": [
+            "SOCKET"
+          ],
+          "loadId": "2AA10:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L3",
+          "name": "厨房排烟(二)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "125A",
+          "tags": [
+            "KITCHEN_EXHAUST"
+          ],
+          "loadId": "2AA10:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L4",
+          "name": "污衣井排风(主)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "60A",
+          "tags": [
+            "VENTILATION"
+          ],
+          "loadId": "2AA10:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L5",
+          "name": "（未拍到）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "2AA10:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L6",
+          "name": "（未拍到）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "2AA10:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L7",
+          "name": "（未拍到）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "2AA10:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA10",
+          "circuitId": "1L8",
+          "name": "消防电梯(主)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "180A",
+          "tags": [
+            "FIRE_ELEVATOR",
+            "CRITICAL"
+          ],
+          "loadId": "2AA10:1L8",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS2"
+    },
+    "2AA9": {
+      "label": "2#变 2AA9",
+      "circuits": [
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L1",
+          "name": "洗衣房",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "115A",
+          "tags": [
+            "LAUNDRY"
+          ],
+          "loadId": "2AA9:1L1",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L2",
+          "name": "泳池SPA照明",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "180A",
+          "tags": [
+            "SPA",
+            "LIGHTING"
+          ],
+          "loadId": "2AA9:1L2",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L3",
+          "name": "SPA动力",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "190A",
+          "tags": [
+            "SPA"
+          ],
+          "loadId": "2AA9:1L3",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L4",
+          "name": "泳池空调",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "280A",
+          "tags": [
+            "HVAC",
+            "POOL"
+          ],
+          "loadId": "2AA9:1L4",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L5",
+          "name": "全日餐厅厨房动力(一)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "150A",
+          "tags": [
+            "KITCHEN"
+          ],
+          "loadId": "2AA9:1L5",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L6",
+          "name": "全日餐厅厨房动力(二)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "370A",
+          "tags": [
+            "KITCHEN"
+          ],
+          "loadId": "2AA9:1L6",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L7",
+          "name": "中餐厅厨房动力",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "370A",
+          "tags": [
+            "KITCHEN"
+          ],
+          "loadId": "2AA9:1L7",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "2AA9",
+          "circuitId": "1L8",
+          "name": "泳池机房",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "150A",
+          "tags": [
+            "POOL_MECH"
+          ],
+          "loadId": "2AA9:1L8",
+          "busId": "BUS2",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS2"
+    },
+    "3AA12": {
+      "label": "3#变 3AA12",
+      "circuits": [
+        {
+          "panelId": "3AA12",
+          "circuitId": "1L1",
+          "name": "南侧客房照明配电箱1",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "75/5",
+          "tags": [
+            "GUESTROOM_LIGHTING"
+          ],
+          "loadId": "3AA12:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA12",
+          "circuitId": "1L2",
+          "name": "南侧客房照明配电箱2",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "GUESTROOM_LIGHTING"
+          ],
+          "loadId": "3AA12:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA12",
+          "circuitId": "1L3",
+          "name": "消防水泵(备)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "FIRE_PUMP_BACKUP",
+            "CRITICAL"
+          ],
+          "note": "与4AA6主泵容量标注存在差异，建议后续复核",
+          "loadId": "3AA12:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS3"
+    },
+    "3AA11": {
+      "label": "3#变 3AA11",
+      "circuits": [
+        {
+          "panelId": "3AA11",
+          "circuitId": "1L1",
+          "name": "酒店大堂照明(主)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "75/5",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "3AA11:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA11",
+          "circuitId": "1L2",
+          "name": "酒店大堂照明(备)",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "75/5",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "3AA11:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA11",
+          "circuitId": "1L3",
+          "name": "消防控制中心(备)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "FIRE_CONTROL_BACKUP",
+            "CRITICAL"
+          ],
+          "loadId": "3AA11:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA11",
+          "circuitId": "1L4",
+          "name": "弱电机房(备)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "IT_BACKUP",
+            "CRITICAL"
+          ],
+          "loadId": "3AA11:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA11",
+          "circuitId": "1L5",
+          "name": "客房层配电箱(7-14层)(主)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "GUESTROOM_DIST"
+          ],
+          "loadId": "3AA11:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS3"
+    },
+    "3AA10": {
+      "label": "3#变 3AA10",
+      "circuits": [
+        {
+          "panelId": "3AA10",
+          "circuitId": "1L1",
+          "name": "生活水泵房(主)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "LIFE_PUMP_MAIN",
+            "CRITICAL"
+          ],
+          "loadId": "3AA10:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA10",
+          "circuitId": "1L2",
+          "name": "生活热水泵(主)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "HOT_WATER_PUMP_MAIN",
+            "CRITICAL"
+          ],
+          "loadId": "3AA10:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA10",
+          "circuitId": "1L3",
+          "name": "全日餐厅大堂空调",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "100/5",
+          "tags": [
+            "HVAC"
+          ],
+          "loadId": "3AA10:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA10",
+          "circuitId": "1L4",
+          "name": "德国餐厅空调",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "HVAC"
+          ],
+          "loadId": "3AA10:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA10",
+          "circuitId": "1L5",
+          "name": "德国餐厅厨房动力",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "KITCHEN"
+          ],
+          "loadId": "3AA10:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA10",
+          "circuitId": "1L6",
+          "name": "客房广电/大堂空调",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "400/5",
+          "tags": [
+            "HVAC"
+          ],
+          "loadId": "3AA10:1L6",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS3"
+    },
+    "3AA9": {
+      "label": "3#变 3AA9",
+      "circuits": [
+        {
+          "panelId": "3AA9",
+          "circuitId": "1L1",
+          "name": "洗衣房动力(主)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "LAUNDRY"
+          ],
+          "loadId": "3AA9:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA9",
+          "circuitId": "1L2",
+          "name": "泳池加热(主)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "POOL_HEATING"
+          ],
+          "loadId": "3AA9:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA9",
+          "circuitId": "1L3",
+          "name": "SPA空调",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "150/5",
+          "tags": [
+            "SPA",
+            "HVAC"
+          ],
+          "loadId": "3AA9:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA9",
+          "circuitId": "1L4",
+          "name": "德国餐厅照明",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "250/5",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "3AA9:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA9",
+          "circuitId": "1L5",
+          "name": "客房层配电箱(1-6层)(备)",
+          "tier": "L1",
+          "uncertain": true,
+          "rating": "250/5",
+          "tags": [
+            "GUESTROOM_DIST"
+          ],
+          "loadId": "3AA9:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS3"
+    },
+    "3AA5": {
+      "label": "3#变 3AA5",
+      "circuits": [
+        {
+          "panelId": "3AA5",
+          "circuitId": "1L1",
+          "name": "北侧客梯1",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "ELEVATOR",
+            "PASSENGER_ELEVATOR"
+          ],
+          "loadId": "3AA5:1L1",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA5",
+          "circuitId": "1L2",
+          "name": "北侧客梯2",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "250/5",
+          "tags": [
+            "ELEVATOR",
+            "PASSENGER_ELEVATOR"
+          ],
+          "loadId": "3AA5:1L2",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA5",
+          "circuitId": "1L3",
+          "name": "南侧客房照明干线",
+          "tier": "L1",
+          "uncertain": true,
+          "rating": "100/5",
+          "tags": [
+            "GUESTROOM_LIGHTING"
+          ],
+          "loadId": "3AA5:1L3",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA5",
+          "circuitId": "1L4",
+          "name": "地下室点型感烟探测(推测)",
+          "tier": "L0",
+          "uncertain": true,
+          "rating": "250/5",
+          "tags": [
+            "FIRE_ALARM"
+          ],
+          "loadId": "3AA5:1L4",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA5",
+          "circuitId": "1L5",
+          "name": "（未拍到）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "3AA5:1L5",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "3AA5",
+          "circuitId": "1L6",
+          "name": "南侧空调干线",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "400/5",
+          "tags": [
+            "HVAC"
+          ],
+          "loadId": "3AA5:1L6",
+          "busId": "BUS3",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS3"
+    },
+    "4AA5": {
+      "label": "4#变 4AA5",
+      "circuits": [
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L1",
+          "name": "地下室照明(备)",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "370A",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "4AA5:1L1",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L2",
+          "name": "地下室厨房配电箱",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "370A",
+          "tags": [
+            "KITCHEN"
+          ],
+          "loadId": "4AA5:1L2",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L3",
+          "name": "洗衣房",
+          "tier": "L2",
+          "uncertain": false,
+          "rating": "280A",
+          "tags": [
+            "LAUNDRY"
+          ],
+          "loadId": "4AA5:1L3",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L4",
+          "name": "德国餐厅及大堂空调",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "300A",
+          "tags": [
+            "HVAC"
+          ],
+          "loadId": "4AA5:1L4",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L5",
+          "name": "（未拍到）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "4AA5:1L5",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L6",
+          "name": "（未拍到）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "4AA5:1L6",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L7",
+          "name": "（未拍到）",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "",
+          "loadId": "4AA5:1L7",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA5",
+          "circuitId": "1L8",
+          "name": "锅炉房控制柜",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "570A",
+          "tags": [
+            "BOILER_CONTROL",
+            "CRITICAL"
+          ],
+          "loadId": "4AA5:1L8",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS4"
+    },
+    "4AA6": {
+      "label": "4#变 4AA6",
+      "circuits": [
+        {
+          "panelId": "4AA6",
+          "circuitId": "1L1",
+          "name": "北侧客梯(备)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "216A",
+          "tags": [
+            "ELEVATOR",
+            "PASSENGER_ELEVATOR"
+          ],
+          "loadId": "4AA6:1L1",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA6",
+          "circuitId": "1L2",
+          "name": "北侧货梯(主)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "216A",
+          "tags": [
+            "ELEVATOR",
+            "FREIGHT_ELEVATOR"
+          ],
+          "loadId": "4AA6:1L2",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA6",
+          "circuitId": "1L3",
+          "name": "厨房排烟(三)",
+          "tier": "L1",
+          "uncertain": false,
+          "rating": "80A",
+          "tags": [
+            "KITCHEN_EXHAUST"
+          ],
+          "loadId": "4AA6:1L3",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA6",
+          "circuitId": "1L4",
+          "name": "消防稳压泵/控制电源",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "55A",
+          "tags": [
+            "FIRE_PUMP_CONTROL",
+            "JOCKEY_PUMP",
+            "CRITICAL"
+          ],
+          "note": "根据电气设计说明复核：55A容量为稳压泵或消防控制电源，主消防泵动力见3AA12-1L3(250A)",
+          "loadId": "4AA6:1L4",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA6",
+          "circuitId": "1L5",
+          "name": "生活水泵(备)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "240A",
+          "tags": [
+            "LIFE_PUMP_BACKUP",
+            "CRITICAL"
+          ],
+          "loadId": "4AA6:1L5",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA6",
+          "circuitId": "1L6",
+          "name": "生活热水泵(备)",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "300A",
+          "tags": [
+            "HOT_WATER_PUMP_BACKUP",
+            "CRITICAL"
+          ],
+          "loadId": "4AA6:1L6",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA6",
+          "circuitId": "1L7",
+          "name": "消防排水泵",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "300A",
+          "tags": [
+            "FIRE_DRAIN_PUMP",
+            "CRITICAL"
+          ],
+          "loadId": "4AA6:1L7",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS4"
+    },
+    "4AA10": {
+      "label": "4#变 4AA10",
+      "circuits": [
+        {
+          "panelId": "4AA10",
+          "circuitId": "1L1",
+          "name": "酒店消控",
+          "tier": "L0",
+          "uncertain": true,
+          "rating": "50A",
+          "tags": [
+            "FIRE_CONTROL_LOCAL",
+            "CRITICAL"
+          ],
+          "loadId": "4AA10:1L1",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA10",
+          "circuitId": "1L2",
+          "name": "北侧裙房消防照明干线",
+          "tier": "L0",
+          "uncertain": true,
+          "rating": "110A",
+          "tags": [
+            "FIRE_LIGHTING",
+            "CRITICAL"
+          ],
+          "loadId": "4AA10:1L2",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA10",
+          "circuitId": "1L3",
+          "name": "消防排水泵",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "210A",
+          "tags": [
+            "FIRE_DRAIN_PUMP",
+            "CRITICAL"
+          ],
+          "loadId": "4AA10:1L3",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA10",
+          "circuitId": "1L4",
+          "name": "北侧裙房照明干线",
+          "tier": "L2",
+          "uncertain": true,
+          "rating": "210A",
+          "tags": [
+            "LIGHTING"
+          ],
+          "loadId": "4AA10:1L4",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA10",
+          "circuitId": "1L5",
+          "name": "南侧消防照明干线",
+          "tier": "L0",
+          "uncertain": true,
+          "rating": "240A",
+          "tags": [
+            "FIRE_LIGHTING",
+            "CRITICAL"
+          ],
+          "loadId": "4AA10:1L5",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        },
+        {
+          "panelId": "4AA10",
+          "circuitId": "1L6",
+          "name": "弱电机房UPS输入",
+          "tier": "L0",
+          "uncertain": false,
+          "rating": "100A",
+          "tags": [
+            "UPS_INPUT",
+            "IT_CRITICAL"
+          ],
+          "loadId": "4AA10:1L6",
+          "busId": "BUS4",
+          "origin": "document",
+          "evidence": "loads.v3 原有 OCR 回路；受电端与开关接线待现场核验"
+        }
+      ],
+      "busId": "BUS4"
+    },
+    "TEACHING_BUS1": {
+      "label": "教学服务映射",
+      "busId": "BUS1",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "BR_LIGHT_1",
+          "loadId": "LOAD_LIGHT_1",
+          "name": "公共照明（教学）",
+          "busId": "BUS1",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "照明支路挂接 1AA3 为教学假设，现场回路未核验",
+          "tags": [
+            "lighting"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "BR_ELEV_1",
+          "loadId": "LOAD_ELEV_1",
+          "name": "客梯（教学）",
+          "busId": "BUS1",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "电梯双电源末端互投为教学简化",
+          "tags": [
+            "elevator"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "VLOAD_1AA4",
+          "loadId": "VLOAD_1AA4",
+          "nodeId": "VLOAD_1AA4",
+          "busId": "BUS1",
+          "switchIds": [
+            "VBR_1AA4"
+          ],
+          "name": "1AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        },
+        {
+          "panelId": "TEACHING_BUS1",
+          "circuitId": "VLOAD_1AA10",
+          "loadId": "VLOAD_1AA10",
+          "nodeId": "VLOAD_1AA10",
+          "busId": "BUS1",
+          "switchIds": [
+            "VBR_1AA10"
+          ],
+          "name": "1AA10 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
+    },
+    "TEACHING_BUS3": {
+      "label": "教学服务映射",
+      "busId": "BUS3",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS3",
+          "circuitId": "BR_PUMP_1",
+          "loadId": "LOAD_PUMP_1",
+          "name": "生活水泵（教学）",
+          "busId": "BUS3",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "水泵挂接 BUS3（应急母线）为教学假设",
+          "tags": [
+            "water"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS3",
+          "circuitId": "BR_IT_1",
+          "loadId": "LOAD_IT_1",
+          "name": "IT 机房 UPS（教学）",
+          "busId": "BUS3",
+          "tier": "L1",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "IT 机房双电源为教学假设",
+          "tags": [
+            "it"
+          ],
+          "switchIds": []
+        },
+        {
+          "panelId": "TEACHING_BUS3",
+          "circuitId": "VLOAD_3AA4",
+          "loadId": "VLOAD_3AA4",
+          "nodeId": "VLOAD_3AA4",
+          "busId": "BUS3",
+          "switchIds": [
+            "VBR_3AA4"
+          ],
+          "name": "3AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
+    },
+    "TEACHING_BUS2": {
+      "label": "教学支路映射",
+      "busId": "BUS2",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS2",
+          "circuitId": "VLOAD_2AA4",
+          "loadId": "VLOAD_2AA4",
+          "nodeId": "VLOAD_2AA4",
+          "busId": "BUS2",
+          "switchIds": [
+            "VBR_2AA4"
+          ],
+          "name": "2AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
+    },
+    "TEACHING_BUS4": {
+      "label": "教学支路映射",
+      "busId": "BUS4",
+      "circuits": [
+        {
+          "panelId": "TEACHING_BUS4",
+          "circuitId": "VLOAD_4AA4",
+          "loadId": "VLOAD_4AA4",
+          "nodeId": "VLOAD_4AA4",
+          "busId": "BUS4",
+          "switchIds": [
+            "VBR_4AA4"
+          ],
+          "name": "4AA4 虚拟支路",
+          "tier": "L2",
+          "origin": "teaching",
+          "uncertain": true,
+          "evidence": "倒闸课程虚拟支路；不代表现场具体接线"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "未识别/未拍到的回路允许为空或uncertain=true；后续可补录“去向/受电端/房间号/配电箱编号”。",
+    "容量/CT标注存在个别不一致（如消防泵主备），建议结合原图纸与现场铭牌复核后更新。"
+  ]
+}

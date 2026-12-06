@@ -1,12 +1,11 @@
 /**
  * State Change Alert Component
- * 状态变化提示组件 - 持久显示设备状态变化，完成后自动变绿色
+ * 状态变化提示组件 - 持久显示设备状态变化，保留原始事件含义
  */
 
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-    CheckCircle,
     Zap,
     ZapOff,
     CircleDot,
@@ -24,7 +23,7 @@ export interface StateChange {
     description: string;
     isPositive: boolean;  // true = 得电/合闸, false = 失压/分闸
     timestamp: number;
-    completed?: boolean; // 是否已完成（自动变绿）
+    completed?: boolean; // 历史事件是否已呈现（不表示设备恢复）
 }
 
 interface StateChangeAlertProps {
@@ -36,9 +35,6 @@ interface StateChangeAlertProps {
 
 // 获取状态变化图标
 const getChangeIcon = (change: StateChange) => {
-    if (change.completed) {
-        return <CheckCircle size={18} />;
-    }
     switch (change.changeType) {
         case 'bus':
             return change.isPositive ? <Zap size={18} /> : <ZapOff size={18} />;
@@ -60,7 +56,7 @@ export function StateChangeAlert({
     autoCompleteDelay = 2000
 }: StateChangeAlertProps) {
 
-    // 自动将新状态变化标记为已完成（变绿）
+    // 自动将新状态变化标记为已完成（仅内部呈现标记）
     useEffect(() => {
         if (!onComplete) return;
 
@@ -85,7 +81,7 @@ export function StateChangeAlert({
                 {changes.map((change, index) => (
                     <motion.div
                         key={change.id}
-                        className={`state-change-alert ${change.isPositive ? 'positive' : 'negative'} ${change.completed ? 'completed' : ''}`}
+                        className={`state-change-alert ${change.isPositive ? 'positive' : 'negative'}`}
                         initial={{ opacity: 0, x: 100, scale: 0.8 }}
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         exit={{ opacity: 0, x: 100, scale: 0.8 }}

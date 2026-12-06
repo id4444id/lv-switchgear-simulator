@@ -2,11 +2,12 @@
  * SwitchFixedRotary - 固定式旋转手柄开关组件
  * 对应设备类型: SWITCH_FIXED_ROTARY
  * 外观: 封闭式面板 + 黑色旋转手柄 (如 2AA5)
- * 
+ *
  * 优化: 使用 SimBridge.dispatch 获取执行结果，确保动画与状态同步
  */
 
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
+import { useActionOrchestrator } from '../../hooks/useActionOrchestrator';
 import { motion } from 'framer-motion';
 import type { SwitchState, Action, ActionResult } from '../../types';
 import { getSimBridge } from '../../bridge/SimBridge';
@@ -19,6 +20,7 @@ interface SwitchFixedRotaryProps {
     isSelected: boolean;
     onAction?: (action: Action) => ActionResult | void;  // 可选：兼容旧代码
     onClick: () => void;
+    highlightAction?: string;
 }
 
 export function SwitchFixedRotary({
@@ -28,19 +30,15 @@ export function SwitchFixedRotary({
     isSelected,
     onAction,
     onClick,
+    highlightAction,
 }: SwitchFixedRotaryProps) {
     const isClosed = state.contact === 'CLOSED';
-    const [isAnimating, setIsAnimating] = useState(false);
-    const [buttonPressed, setButtonPressed] = useState(false);
-    const [lastResult, setLastResult] = useState<ActionResult | null>(null);
-    const [shaking, setShaking] = useState(false);
-
     /**
      * 执行 dispatch 并返回结果
      */
     const dispatchAction = useCallback((action: Action): ActionResult => {
         if (onAction) {
-            return onAction(action) ?? { success: true };
+            return onAction(action) ?? { success: false, message: '动作已提交，但调用入口未返回确认结果' };
         }
         return getSimBridge().dispatch({
             type: action.type,
@@ -49,34 +47,13 @@ export function SwitchFixedRotary({
         });
     }, [deviceId, onAction]);
 
-    /**
-     * 旋转手柄操作 - 使用 dispatch 结果决定动画
-     */
-    const handleToggle = useCallback(async () => {
-        if (isAnimating) return; // 忽略连续点击
-
-        setButtonPressed(true);
-        setIsAnimating(true);
-
-        // 按钮回弹
-        setTimeout(() => setButtonPressed(false), 150);
-
-        // 等待旋转动画进行到 350ms
-        await new Promise(resolve => setTimeout(resolve, 350));
-
-        // 执行 dispatch 并获取结果
-        const actionType = isClosed ? 'SWITCH_OFF' : 'SWITCH_ON';
-        const result = dispatchAction({ type: actionType, deviceId });
-        setLastResult(result);
-
-        if (!result.success) {
-            // 执行失败 - 播放抖动动画
-            setShaking(true);
-            setTimeout(() => setShaking(false), 400);
-        }
-
-        setIsAnimating(false);
-    }, [isClosed, deviceId, dispatchAction, isAnimating]);
+    const orchestrator = useActionOrchestrator({ deviceId, onAction: dispatchAction,
+        getValidation: () => ({ allowed: true }) });
+    const isAnimating = orchestrator.isBusy;
+    const buttonPressed = isAnimating;
+    const lastResult = orchestrator.lastResult;
+    const shaking = orchestrator.phase === 'REJECTED';
+    const handleToggle = () => { void orchestrator.runAction(isClosed ? 'SWITCH_OFF' : 'SWITCH_ON'); };
 
     return (
         <motion.div
@@ -92,7 +69,7 @@ export function SwitchFixedRotary({
             </div>
 
             {/* 旋转手柄显示 */}
-            <div className="rotary-handle-container">
+            <div className={`rotary-handle-container ${highlightAction === 'SWITCH_ON' || highlightAction === 'SWITCH_OFF' ? 'highlight' : ''}`}>
                 <motion.div
                     className={`rotary-handle ${isClosed ? 'on' : 'off'}`}
                     animate={{

@@ -46,17 +46,10 @@ export class LoadManager {
     this.redundancyConfig = redundancyConfig;
     this.sheddingConfig = sheddingConfig;
 
-    // Build panel to bus mapping：优先使用配置显式声明的 busId，
-    // 未声明时才退回编号首字符推断（并告警提示补配置）
     this.panelToBusMap = new Map();
     for (const [panelId, panel] of Object.entries(loadsConfig.panels)) {
-      if (panel.busId) {
-        this.panelToBusMap.set(panelId, panel.busId);
-      } else {
-        const busNumber = panelId.charAt(0); // e.g., "1AA12" -> "1"
-        this.panelToBusMap.set(panelId, `BUS${busNumber}`);
-        console.warn(`[LoadManager] 馈线屏 ${panelId} 未声明 busId，已按编号首字符推断为 BUS${busNumber}，请在 loads 配置中显式声明`);
-      }
+      if (!panel.busId) throw new Error(`loads.panels.${panelId}.busId: 缺少显式母线归属`);
+      this.panelToBusMap.set(panelId, panel.busId);
     }
   }
 
@@ -70,7 +63,17 @@ export class LoadManager {
   /**
    * Check if a circuit is energized based on its parent bus state
    */
-  isCircuitEnergized(panelId: string, state: GlobalState): boolean {
+  isCircuitEnergized(panelId: string, state: GlobalState, circuitId?: string): boolean {
+    const circuit = this.loadsConfig.panels[panelId]?.circuits.find(c => c.circuitId === circuitId);
+    if (circuitId && !circuit) return false;
+    // Explicit series isolators remain necessary even when a modeled terminal node is live.
+    if (circuit?.switchIds?.some(id => {
+      const breaker = state.breakers[id];
+      if (breaker) return breaker.contact !== 'CLOSED' || breaker.pos !== 'CONNECTED';
+      if (state.switches[id]) return state.switches[id].contact !== 'CLOSED';
+      return state.ats[id]?.contacts.OUTPUT_ISOLATOR !== 'CLOSED';
+    })) return false;
+    if (circuit?.nodeId) return state.nodes[circuit.nodeId]?.energized === true;
     const busId = this.getBusForPanel(panelId);
     return state.nodes[busId]?.energized || false;
   }
@@ -120,8 +123,8 @@ export class LoadManager {
    * Check redundancy pair status
    */
   checkRedundancy(pair: RedundancyPair, state: GlobalState): RedundancyStatus {
-    const mainEnergized = this.isCircuitEnergized(pair.main.panelId, state);
-    const backupEnergized = this.isCircuitEnergized(pair.backup.panelId, state);
+    const mainEnergized = this.isCircuitEnergized(pair.main.panelId, state, pair.main.circuitId);
+    const backupEnergized = this.isCircuitEnergized(pair.backup.panelId, state, pair.backup.circuitId);
 
     let status: 'BOTH_OK' | 'MAIN_ONLY' | 'BACKUP_ONLY' | 'BOTH_LOST';
 
@@ -200,13 +203,13 @@ export class LoadManager {
       const circuits = this.getCircuitsByTier(strategy.tier);
 
       for (const circuit of circuits) {
-        const isEnergized = this.isCircuitEnergized(circuit.panelId, state);
+        const isEnergized = this.isCircuitEnergized(circuit.panelId, state, circuit.circuitId);
 
         if (isEnergized && strategy.action === 'SUGGEST_OPEN') {
           suggestions.push({
             circuit,
             action: 'SUGGEST_OPEN',
-            reason: strategy.note || `${strategy.tier} 级负荷建议切除`
+            reason: `教学建议，未进行真实容量校核：${strategy.note || `${strategy.tier} 级负荷建议切除`}`
           });
         } else if (strategy.action === 'KEEP') {
           suggestions.push({
@@ -236,11 +239,13 @@ export class LoadManager {
    */
   getCircuitState(circuit: CircuitConfig, state: GlobalState): CircuitState {
     return {
+      loadId: circuit.loadId,
+      origin: circuit.origin,
       panelId: circuit.panelId,
       circuitId: circuit.circuitId,
       name: circuit.name,
       tier: circuit.tier,
-      energized: this.isCircuitEnergized(circuit.panelId, state),
+      energized: this.isCircuitEnergized(circuit.panelId, state, circuit.circuitId),
       tags: circuit.tags || [],
       uncertain: circuit.uncertain
     };

@@ -1,0 +1,21 @@
+.supply-observation{position:relative;max-width:240px;border:1px solid currentColor;border-radius:6px;background:rgba(15,23,42,.94);font:12px/1.4 system-ui,sans-serif;box-shadow:0 2px 7px #0008;text-align:left;pointer-events:auto}.supply-observation-summary{display:block;background:none;border:0;color:inherit;font:inherit;font-weight:650;white-space:nowrap;padding:4px 9px;cursor:pointer}.supply-observation button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.supply-observation.selected{z-index:4}.supply-observation-details{box-sizing:border-box;width:230px;max-height:250px;overflow:auto;padding:7px 9px;color:#e2e8f0;border-top:1px solid #64748b;white-space:normal}.supply-observation-details p{margin:4px 0}.supply-observation-details ul{padding-left:16px;margin:4px 0}.supply-observation-details button{color:#e2e8f0;background:#334155;border:1px solid #94a3b8;border-radius:4px;padding:3px 6px;font:inherit}
+
+.scene-observation-rail{position:absolute;inset:8px 8px auto;z-index:30;display:grid;gap:8px;pointer-events:none;max-height:calc(100% - 52px);overflow:auto;scrollbar-gutter:stable}
+.supply-observations-dock{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.supply-observations-dock .supply-observation{max-width:100%;min-width:0}
+.supply-observations-dock .supply-observation-summary{white-space:normal;overflow-wrap:anywhere}
+.supply-observations-dock .supply-observation-details{width:min(360px,100%);max-height:240px}
+.scene-selected-safety-panel{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;pointer-events:auto;max-width:100%;width:fit-content}
+.scene-selected-safety-panel:empty{display:none}
+.scene-selected-safety-panel .safety-cabinet-heading{width:auto;max-width:100%;display:flex;flex-wrap:wrap;align-items:center}
+.scene-selected-safety-panel .safety-cabinet-heading p{display:none}
+.scene-viewport.labels-expanded .scene-selected-safety-panel .safety-cabinet-heading p{display:block;flex-basis:100%;box-sizing:border-box;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.scene-selected-safety-panel .safety-controls-3d{position:relative;max-width:100%}
+.scene-selected-safety-panel .safety-controls-3d-list{position:static!important;max-width:100%;box-sizing:border-box}
+.scene-viewport.labels-compact .scene-label.primary-label:not(.highlighted){display:none}
+
+.scene-selected-safety-panel > .scene-flow-portal{position:static!important;transform:none!important;pointer-events:auto!important;max-width:100%;}
+.scene-selected-safety-panel .safety-controls-3d[open]{width:238px}
+/* Doubled caption text may wrap to two lines; its space stays outside the
+   independently scrollable observation/action rail. */
+.scene-observation-rail{max-height:calc(100% - 100px)}

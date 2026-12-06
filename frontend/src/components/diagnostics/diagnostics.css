@@ -1,0 +1,36 @@
+.diagnostic-workspace { min-width: 0; }
+.diagnostic-workspace p, .diagnostic-workspace label { overflow-wrap: anywhere; }
+.diagnostic-workspace .check-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.diagnostic-workspace button { white-space: normal; }
+.diagnostic-workspace button:focus-visible, .diagnostic-workspace input:focus-visible,
+.diagnostic-workspace textarea:focus-visible, .diagnostic-workspace summary:focus-visible { outline: 2px solid #65baff; outline-offset: 3px; }
+.diagnostic-records { margin-block: 0.75rem; }
+.diagnostic-records ol { max-height: 18rem; overflow-y: auto; padding-inline-start: 1.75rem; }
+.diagnostic-records li { padding: 0.5rem 0; border-bottom: 1px solid #65758a55; }
+.diagnostic-records li p { margin-block: 0.35rem; }
+.diagnostic-records input { margin-inline-end: 0.4rem; }
+.diagnostic-hypothesis { display: grid; gap: 0.5rem; margin-block: 0.75rem; }
+.diagnostic-hypothesis input[type="text"], .diagnostic-hypothesis textarea { box-sizing: border-box; width: 100%; min-width: 0; resize: vertical; padding: 0.5rem; font: inherit; color: inherit; background: #101b2a; border: 1px solid #65758a; border-radius: 4px; }
+
+/* Diagnostics use the complete device dock instead of the narrow meter column. */
+.training-page.enhanced .masterpact-panel .device-diagnostics-section {
+    grid-column: 1 / -1;
+    min-width: 0;
+    border-top: 1px solid #3b5068;
+    padding-top: 0.75rem;
+}
+.device-training-tools .check-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.5rem;
+}
+.device-training-tools .check-actions button { min-width: 0; white-space: normal; }
+
+.diagnostic-hypothesis select { box-sizing: border-box; width: 100%; min-width: 0; padding: 0.5rem; font: inherit; color: inherit; background: #101b2a; border: 1px solid #65758a; border-radius: 4px; }
+.diagnostic-progress { margin-block: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid #65758a; border-radius: 4px; }
+.diagnostic-verified { color: #90e3b2; }
+.diagnostic-evidence-unusable { border-inline-start: 3px solid #d3a76b; padding-inline-start: 0.5rem !important; }
+.diagnostic-stale-note { color: #f0c68d; }
+
+.diagnostic-counter-evidence { padding: 0.5rem 0.75rem; border: 1px solid #65758a; border-radius: 4px; }
+.diagnostic-counter-evidence summary { cursor: pointer; }

@@ -1,0 +1,31 @@
+{
+  "task": "训练场景首页分类与排版",
+  "date": "2026-11-05",
+  "topics": 28,
+  "scenarios": 118,
+  "categories": {
+    "倒闸操作": 5,
+    "五防联锁": 4,
+    "基础寻障": 8,
+    "测量与趋势": 6,
+    "资料研判": 4,
+    "模型实验室": 1
+  },
+  "finalUiStats": {
+    "startTime": "2026-11-05T02:57:42.029Z",
+    "duration": 17585.828999999998,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "coverage": "6 分类/搜索/响应式专项 + 2 公开目录保护 + 18 六类代表课程模式入口 + 2 既有首页检查。不是全部课程完整流程验收。",
+  "build": "build-final.log",
+  "lint": "lint-final.log",
+  "sourceSha256": {
+    "frontend/src/pages/HomePage.tsx": "f2597edf2d5f246293a83bfab3247f97810c0c601b2b9bcbc7bfd1074c93ca1b",
+    "frontend/src/pages/homeCatalog.css": "f0a1e2d2d4d11763eca732601ab95b7eedd4742abf3a6b188711538ca23c2ea5",
+    "frontend/src/bridge/courseCategories.ts": "6cd90f2d8a47ca37546ea627b1eceafa02baa137ccd5f52c144dfbeb0d6f9f05",
+    "frontend/tests/home-categories.spec.ts": "de0470a1a0b0a04efde9467ad3feab321ac4bac760c7f2347d4df528781674c2"
+  }
+}

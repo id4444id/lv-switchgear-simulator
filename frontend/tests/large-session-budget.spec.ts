@@ -1,0 +1,20 @@
+import { evidencePath } from './helpers/evidencePath';
+import {test,expect,type Page} from '@playwright/test';
+import {readFileSync,writeFileSync,statSync} from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {openTraining,tab} from './helpers/training';
+async function interactions(page:Page){const tabs:number[]=[],expand:number[]=[];for(const name of ['任务','工具','监测','工具']as const){const start=performance.now();await tab(page,name);tabs.push(performance.now()-start);}for(let n=0;n<3;n++){const start=performance.now();await page.getByRole('button',{name:'查看核心复盘',exact:true}).click();await expect(page.getByRole('button',{name:'收起复盘',exact:true})).toBeVisible();expand.push(performance.now()-start);await page.getByRole('button',{name:'收起复盘',exact:true}).click();}return{tabSamplesMs:tabs,expandSamplesMs:expand};}
+test('固定浏览器与视口的小档/35MB长档成对交互预算',async({page},info)=>{
+ test.setTimeout(180000);await page.setViewportSize({width:1440,height:900});
+ const prefix=process.env.PRESSURE_ARCHIVE_PREFIX??'post-bank-final-result';
+ const large=path.resolve(`../docs/diagnostic-evidence/batch-g-pressure/${prefix}.json.restore.json`);
+ const bootstrap=performance.now();await openTraining(page,'DX10_DYNAMIC_NORMAL','practice');const bootstrapMs=performance.now()-bootstrap;await tab(page,'工具');
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'下载完整恢复文件',exact:true}).click();const smallFile=info.outputPath('small-restore.json');await(await download).saveAs(smallFile);
+ let start=performance.now();await page.locator('input[type="file"]').setInputFiles(smallFile);await expect(page.locator('.session-pause-banner')).toBeVisible();const smallImportMs=performance.now()-start;const small=await interactions(page);
+ await page.getByRole('button',{name:'继续会话',exact:true}).click();await expect(page.locator('.session-pause-banner')).not.toBeVisible();
+ start=performance.now();await page.locator('input[type="file"]').setInputFiles(large);await expect.poll(async()=>await page.locator('.session-pause-banner').isVisible()?'restored':(await page.locator('.toast-message').filter({hasText:/配置|不匹配|损坏|导入失败/}).count())?'rejected':'waiting',{timeout:60000}).not.toBe('waiting');if(!await page.locator('.session-pause-banner').isVisible()){const messages=await page.locator('.toast-message').allTextContents();writeFileSync(evidencePath('../docs/diagnostic-evidence/batch-g-pressure/interaction-budget-import-rejection.json'),JSON.stringify({archivePrefix:prefix,messages},null,2));await page.screenshot({path:info.outputPath('import-rejected.png')});}await expect(page.locator('.session-pause-banner')).toBeVisible();const largeImportMs=performance.now()-start;const long=await interactions(page);
+ const report={recordedAt:new Date().toISOString(),environment:{browser:page.context().browser()?.version(),viewport:page.viewportSize(),node:process.version,platform:process.platform,arch:process.arch,osRelease:os.release(),cpu:os.cpus()[0]?.model,cpuCount:os.cpus().length,totalMemoryBytes:os.totalmem(),server:'production preview 127.0.0.1:5173',cpuIsolation:false,concurrency:process.env.BUDGET_CONCURRENCY??'not declared by runner'},budgetsMs:{bootstrap:30000,import:30000,tab:2000,expand:2000},bootstrapMs,small:{snapshotBytes:statSync(smallFile).size,importMs:smallImportMs,...small},large:{snapshotBytes:statSync(large).size,importMs:largeImportMs,...long},archivePrefix:prefix,method:'Same page/context/config, 1440x900, both datasets paused during four tab and three review-expansion samples; DOM-ready end points, no runtime injection.'};
+ writeFileSync(evidencePath('../docs/diagnostic-evidence/batch-g-pressure/interaction-budget.json'),JSON.stringify(report,null,2));
+ expect(JSON.parse(readFileSync(smallFile,'utf8')).snapshot).toBeTruthy();expect(bootstrapMs).toBeLessThanOrEqual(30000);expect(smallImportMs).toBeLessThanOrEqual(30000);expect(largeImportMs).toBeLessThanOrEqual(30000);for(const value of [...small.tabSamplesMs,...long.tabSamplesMs,...small.expandSamplesMs,...long.expandSamplesMs])expect(value).toBeLessThanOrEqual(2000);
+});

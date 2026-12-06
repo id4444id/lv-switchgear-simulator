@@ -1,3 +1,4 @@
+import { getCabinetMechanismSpec } from './CabinetMechanism';
 /**
  * DeviceModelManager - Centralized management of device models
  * Provides device-level validation before actions are executed
@@ -19,6 +20,9 @@ import { ACB_DRAWOUT_WITH_LOTO } from './ACB_DRAWOUT_WITH_LOTO';
 import { SWITCH_FIXED_ROTARY } from './SWITCH_FIXED_ROTARY';
 import { ATS_ASCO_BYPASS } from './ATS_ASCO_BYPASS';
 import { KeyInterlockManager } from './KeyInterlock';
+import { IsolationDevice } from './IsolationDevice';
+import { EarthingDevice } from './EarthingDevice';
+import type { FivePreventionConfig, SafetyDeviceDefinition, SafetyDeviceProfile } from '../types';
 
 export interface DeviceCheckResult {
   canDo: boolean;
@@ -33,14 +37,73 @@ function reject(reasonCode: string, reason: string, category: import('../types')
   return { canDo: false, reasonCode, reason, category };
 }
 
+/** 有效配置保留来源，实例证据不会被误作型号或现场事实。 */
+export interface EffectiveDeviceProfile extends DeviceBehaviorProfile {
+  instanceId: string;
+  resolution: {
+    mapping: 'instance' | 'legacy';
+    parameterSources: Record<string, 'profile' | 'instance'>;
+    evidenceSources: Record<string, 'profile' | 'instance'>;
+  };
+}
+
+/** 唯一解析入口：显式实例优先；参数和证据逐字段覆盖，附件显式整表替换。 */
+export function resolveEffectiveDeviceProfile(
+  profiles: DeviceProfilesConfig,
+  device: { id: string; type: DeviceType }
+): EffectiveDeviceProfile | undefined {
+  const instance = profiles.instances.find(item => item.id === device.id);
+  const profileId = instance?.profileId ?? profiles.legacyTypeMapping?.[device.type];
+  const base = profiles.behaviors.find(item => item.id === profileId);
+  // 显式实例引用错误不能降级为 legacy 配置。
+  if (!base) return undefined;
+  const overrides = instance?.overrides;
+  const parameters = { ...base.parameters, ...overrides?.parameters };
+  const mechanism = base.mechanism || overrides?.mechanism
+    ? getCabinetMechanismSpec({ mechanism: { ...base.mechanism, ...overrides?.mechanism } as DeviceBehaviorProfile['mechanism'] }) : undefined;
+  const evidence = { ...base.evidence, ...instance?.evidence };
+  const result: EffectiveDeviceProfile = {
+    ...base,
+    instanceId: device.id,
+    parameters,
+    evidence,
+    capabilities: { ...base.capabilities, ...overrides?.capabilities },
+    ...(mechanism ? { mechanism: { chargeStrokes: mechanism.chargeStrokes, rackStageDegrees: mechanism.stageDegrees, engageThreshold: mechanism.engageThreshold } } : {}),
+    attachments: overrides?.attachments ?? base.attachments,
+    visual: overrides?.visual ?? base.visual,
+    resolution: {
+      mapping: instance ? 'instance' : 'legacy',
+      parameterSources: Object.fromEntries(Object.keys(parameters).map(key => [key,
+        Object.prototype.hasOwnProperty.call(overrides?.parameters ?? {}, key) ? 'instance' : 'profile'])),
+      evidenceSources: Object.fromEntries(Object.keys(evidence).map(key => [key,
+        Object.prototype.hasOwnProperty.call(instance?.evidence ?? {}, key) ? 'instance' : 'profile'])),
+    },
+  };
+  // 查询方不得污染共享型号、另一实例或下一次会话。
+  return JSON.parse(JSON.stringify(result)) as EffectiveDeviceProfile;
+}
+
 export class DeviceModelManager {
+  private safetyIsolations = new Map<string, IsolationDevice>();
+  private safetyEarths = new Map<string, EarthingDevice>();
+  private safetyDevices = new Map<string,SafetyDeviceDefinition>();
+  private safetyProfiles = new Map<string,SafetyDeviceProfile>();
+  initSafetyModels(config:FivePreventionConfig):void {
+    this.safetyIsolations=new Map(config.isolationDevices.map(definition=>[definition.id,new IsolationDevice(definition)]));
+    this.safetyEarths=new Map(config.earthingDevices.map(definition=>[definition.id,new EarthingDevice(definition)]));
+    this.safetyDevices=new Map(config.devices.map(definition=>[definition.id,definition]));
+    this.safetyProfiles=new Map(config.profiles.map(profile=>[profile.id,profile]));
+  }
+  getSafetyIsolation(id:string):IsolationDevice|undefined{return this.safetyIsolations.get(id);}
+  getSafetyEarthing(id:string):EarthingDevice|undefined{return this.safetyEarths.get(id);}
+  getSafetyProfile(id:string):SafetyDeviceProfile|undefined {const device=this.safetyDevices.get(id);return device?this.safetyProfiles.get(device.profileId):undefined;}
   private breakers: Map<string, ACB_DRAWOUT | ACB_DRAWOUT_WITH_LOTO> = new Map();
   private switches: Map<string, SWITCH_FIXED_ROTARY> = new Map();
   private atsDevices: Map<string, ATS_ASCO_BYPASS> = new Map();
   private deviceTypes: Map<string, DeviceType> = new Map();
   private keyManager: KeyInterlockManager = new KeyInterlockManager();
   /** 设备 → 行为配置映射（I1-04：显式教学配置，未初始化时返回 null） */
-  private deviceProfiles: Map<string, DeviceBehaviorProfile> = new Map();
+  private deviceProfiles: Map<string, EffectiveDeviceProfile> = new Map();
   private profilesVersion: string | null = null;
 
   /**
@@ -82,21 +145,16 @@ export class DeviceModelManager {
   initFromProfiles(profiles: DeviceProfilesConfig, topology: TopologyConfig): void {
     this.deviceProfiles.clear();
     this.profilesVersion = profiles.version;
-    const byId = new Map(profiles.behaviors.map(b => [b.id, b]));
-    const legacy = profiles.legacyTypeMapping ?? {};
     for (const device of topology.devices) {
-      const explicit = profiles.instances.find(i => i.id === device.id);
-      const profileId = explicit?.profileId ?? legacy[device.type];
-      const profile = profileId ? byId.get(profileId) : undefined;
-      if (profile) {
-        this.deviceProfiles.set(device.id, profile);
-      }
+      const effective = resolveEffectiveDeviceProfile(profiles, device);
+      if (effective) this.deviceProfiles.set(device.id, effective);
     }
   }
 
-  /** 查询设备的行为配置；未建立映射返回 undefined */
-  getProfileForDevice(deviceId: string): DeviceBehaviorProfile | undefined {
-    return this.deviceProfiles.get(deviceId);
+  /** 返回防御性副本；展示和动作校验消费同一有效配置。 */
+  getProfileForDevice(deviceId: string): EffectiveDeviceProfile | undefined {
+    const profile = this.deviceProfiles.get(deviceId);
+    return profile ? JSON.parse(JSON.stringify(profile)) as EffectiveDeviceProfile : undefined;
   }
 
   /** 已加载的设备配置版本（I1-04c：替换配置的版本入口） */
@@ -193,7 +251,7 @@ export class DeviceModelManager {
 
       case 'LOTO_ATTACH':
         if ('breakerId' in action) {
-          return this.validateLOTOAttach(action.breakerId, state);
+          return this.validateLOTOAttach(action.breakerId, state, action);
         }
         break;
 
@@ -212,6 +270,14 @@ export class DeviceModelManager {
       case 'ATS_CLOSE_OUTPUT':
         if ('atsId' in action) {
           return this.validateATSCloseOutput(action.atsId, state);
+        }
+        break;
+
+      case 'ATS_SET_MODE':
+        if ('atsId' in action) {
+          const model = this.atsDevices.get(action.atsId), ats = state.ats[action.atsId];
+          if (!model || !ats) return reject('UNKNOWN_DEVICE', `未知 ATS: ${action.atsId}`);
+          return model.canSetMode(ats, action.mode!);
         }
         break;
 
@@ -287,7 +353,11 @@ export class DeviceModelManager {
     }
 
     // 首先检查设备模型约束（含位置动作表与就绪条件）
-    const caps = this.getProfileForDevice(breakerId)?.capabilities;
+    const baseCaps = this.getProfileForDevice(breakerId)?.capabilities;
+    const virtualDevice=[...this.safetyDevices.values()].find(device=>device.mainSwitchId===breakerId);
+    const virtualCaps=virtualDevice?this.safetyProfiles.get(virtualDevice.profileId)?.capabilities:undefined;
+    const caps = virtualCaps?{...baseCaps,closeAtTest:virtualCaps.closeAtTest}:baseCaps;
+    if(virtualCaps?.secondaryRequiredAtTest&&breakerState.pos==='TEST'&&breakerState.engagement?.secondary_control!=='ENGAGED') return reject('TEST_SECONDARY_REQUIRED','虚拟试验位本体合闸需确认二次连接。');
     const modelCheck = model.canClose(breakerState, caps);
     if (!modelCheck.canDo) {
       return modelCheck;
@@ -387,12 +457,21 @@ export class DeviceModelManager {
 
   // ============ LOTO Validations ============
 
-  private validateLOTOAttach(breakerId: string, state: GlobalState): DeviceCheckResult {
+  private validateLOTOAttach(breakerId: string, state: GlobalState, action?: Action): DeviceCheckResult {
     const model = this.breakers.get(breakerId);
     const breakerState = state.breakers[breakerId];
 
     if (!model || !breakerState) {
       return reject('UNKNOWN_DEVICE', `未知断路器: ${breakerId}`);
+    }
+
+    // G-02：显式传空作业号/空角色时拒绝，不能悄悄落成默认值让牌面与记录不一致
+    const attachPayload = (((action as any)?.payload ?? {}) as { workId?: string; role?: string });
+    if (typeof attachPayload.workId === 'string' && !attachPayload.workId.trim()) {
+      return reject('LOTO_WORK_REQUIRED', '作业编号不能为空', 'teaching');
+    }
+    if (typeof attachPayload.role === 'string' && !attachPayload.role.trim()) {
+      return reject('LOTO_ROLE_REQUIRED', '责任角色不能为空', 'teaching');
     }
 
     // Check if device supports LOTO（能力来自设备配置）
@@ -419,11 +498,20 @@ export class DeviceModelManager {
     // I4-03c：按作业归属解除（V20）。有作业记录的牌：作业 ID 不匹配则拒绝；
     // 旧牌（LEGACY）允许无作业 ID 移除（兼容历史流程）
     const record = state.lotoRecords?.[breakerId];
-    const payload = ((action as any)?.payload ?? {}) as { workId?: string };
+    const payload = ((action as any)?.payload ?? {}) as { workId?: string; role?: string };
     if (record && record.workId !== 'LEGACY' && payload.workId !== record.workId) {
       return reject(
         'LOTO_WORK_MISMATCH',
         `断路器 ${breakerId} 的挂牌属于作业 ${record.workId}，当前作业${payload.workId ? ` ${payload.workId}` : '（未提供作业 ID）'}不能解除`,
+        'interlock'
+      );
+    }
+    // G-02：错角色不能解除别人的牌（未提供角色时按同班组处理，兼容只传作业号的入口）
+    const role = typeof payload.role === 'string' ? payload.role.trim() : '';
+    if (record && role && record.ownerRole !== role) {
+      return reject(
+        'LOTO_ROLE_MISMATCH',
+        `断路器 ${breakerId} 的挂牌由 ${record.ownerRole} 办理，当前角色 ${role} 不能解除`,
         'interlock'
       );
     }

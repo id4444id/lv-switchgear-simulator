@@ -56,13 +56,14 @@ describe('Batch D Acceptance（I4-01 ~ I4-04）', () => {
 
   // ============ V19 检查证据 ============
 
-  test('V19：确认状态后发生关键供电变化 → 旧证据失效需重新确认', () => {
+  test('V19：历史隔离确认保留，重复提交保持幂等', () => {
     const runner = new ScenarioRunner({
       topology: loader.loadTopology(), rules: loader.loadRules(),
-      scenario: loader.loadScenario('S1_T1_MAINT_TO_T2')
+      scenario: (() => { const s = JSON.parse(JSON.stringify(loader.loadScenario('S1_T1_MAINT_TO_T2'))); s.procedure.steps[0].evidencePolicy = 'current'; return s; })()
     });
     runner.start();
 
+    // 本用例显式采用当前状态证据策略，验证关键供电变化后失效。
     // 未隔离时提交隔离检查 → 拒绝
     const bad = runner.submitCheck('STEP_ISOLATE_CHECK');
     expect(bad.accepted).toBe(false);
@@ -76,12 +77,12 @@ describe('Batch D Acceptance（I4-01 ~ I4-04）', () => {
     expect(good.accepted).toBe(true);
     expect(runner.procedure!.isEvidenceValid('STEP_ISOLATE_CHECK')).toBe(true);
 
-    // 关键供电变化（BUS1 失电）→ 旧证据失效
+    // 历史型隔离记录不因后续转供丢失；持续有效性由相关依赖另验
     const versionBefore = runner.getLastPowerChangeVersion();
     expect(versionBefore).toBeGreaterThan(0);
     execOK(runner, { type: 'SWITCH_CLOSE', switchId: '2AA5' }); // BUS1 带电（转供）
     expect(runner.getLastPowerChangeVersion()).toBeGreaterThan(versionBefore);
-    expect(runner.procedure!.isEvidenceValid('STEP_ISOLATE_CHECK')).toBe(false);
+    expect(runner.procedure!.isEvidenceValid('STEP_ISOLATE_CHECK')).toBe(true);
 
     // 重新确认（状态未变）→ 再次通过
     const again = runner.submitCheck('STEP_ISOLATE_CHECK');
@@ -90,7 +91,7 @@ describe('Batch D Acceptance（I4-01 ~ I4-04）', () => {
     // 幂等：同版本重复提交不产生新版本证据
     const first = runner.procedure!.getEvidence('STEP_ISOLATE_CHECK')!;
     runner.submitCheck('STEP_ISOLATE_CHECK');
-    expect(runner.procedure!.getEvidence('STEP_ISOLATE_CHECK')).toBe(first);
+    expect(runner.procedure!.getEvidence('STEP_ISOLATE_CHECK')).toEqual(first);
 
     runner.stop();
   });

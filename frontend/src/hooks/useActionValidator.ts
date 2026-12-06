@@ -3,9 +3,7 @@
  * Provides memoized validation results for UI state
  */
 
-/* eslint-disable react-hooks/preserve-manual-memoization */
-// 预检 hooks 使用受控 memo 结构（react-hooks 编译器无法自动保留，人工保证依赖正确）
-import { useMemo } from 'react';
+import { useEffect, useReducer } from 'react';
 import { getSimBridge } from '../bridge';
 import type { BreakerState, ATSState } from '../types';
 
@@ -31,31 +29,12 @@ interface ATSActionValidations {
     canOpenOutput: ActionValidation;
 }
 
-/**
- * 获取本地阻断原因
- */
-function getLocalBlockReason(
-    action: string,
-    conditions: { isClosed: boolean; isConnected: boolean; isDisconnected: boolean; hasLOTO: boolean; isCharged: boolean }
-): string | undefined {
-    if (action === 'CLOSE') {
-        if (conditions.isClosed) return '断路器已合闸';
-        if (!conditions.isConnected) return '必须先摇入到工作位';
-        if (conditions.hasLOTO) return '已挂牌禁止合闸';
-        if (!conditions.isCharged) return '必须先储能';
-    }
-    if (action === 'OPEN') {
-        if (!conditions.isClosed) return '断路器已分闸';
-    }
-    if (action === 'RACK_IN') {
-        if (conditions.isClosed) return '必须先分闸';
-        if (conditions.isConnected) return '已在工作位';
-    }
-    if (action === 'RACK_OUT') {
-        if (conditions.isClosed) return '必须先分闸';
-        if (conditions.isDisconnected) return '已在断开位';
-    }
-    return undefined;
+/** 核心状态、跨设备联锁与暂停变化均触发重新预检。 */
+function useCoreValidation() {
+    const [, refresh] = useReducer((value: number) => value + 1, 0);
+    const bridge = getSimBridge();
+    useEffect(() => bridge.subscribe(() => refresh()), [bridge]);
+    return bridge;
 }
 
 /**
@@ -66,93 +45,23 @@ export function useBreakerValidator(
     deviceId: string,
     state: BreakerState | undefined
 ): BreakerActionValidations {
-    return useMemo(() => {
-        const bridge = getSimBridge();
-
-        // 如果状态不存在，返回全部禁用
-        if (!state) {
-            const disabledResult: ActionValidation = { allowed: false, message: '设备状态未知' };
-            return {
-                canClose: disabledResult,
-                canOpen: disabledResult,
-                canRackIn: disabledResult,
-                canRackOut: disabledResult,
-                canAttachLOTO: disabledResult,
-                canRemoveLOTO: disabledResult,
-            };
-        }
-
-        // 本地前置条件
-        const isClosed = state.contact === 'CLOSED';
-        const isConnected = state.pos === 'CONNECTED';
-        const isDisconnected = state.pos === 'DISCONNECTED';
-        const hasLOTO = state.tag_LOTO === 'ON';
-        const isCharged = state.spring_energy !== 'DISCHARGED' && state.charged !== false;
-
-        const conditions = { isClosed, isConnected, isDisconnected, hasLOTO, isCharged };
-
-        // 规则引擎检查
-        const checkClose = bridge.checkActionAllowed({ type: 'CLOSE', deviceId });
-        const checkRackIn = bridge.checkActionAllowed({ type: 'RACK_IN', deviceId });
-        const checkRackOut = bridge.checkActionAllowed({ type: 'RACK_OUT', deviceId });
-
-        // 合闸: 本地条件 + 规则检查
-        const localCloseAllowed = !isClosed && isConnected && !hasLOTO && isCharged;
-        const canClose: ActionValidation = {
-            allowed: localCloseAllowed && checkClose.allowed,
-            ruleId: checkClose.ruleId,
-            message: !localCloseAllowed
-                ? getLocalBlockReason('CLOSE', conditions)
-                : checkClose.message
-        };
-
-        // 分闸: 仅本地条件 (无规则阻断)
-        const canOpen: ActionValidation = {
-            allowed: isClosed,
-            message: !isClosed ? '断路器已分闸' : undefined
-        };
-
-        // 摇入: 本地条件 + 规则检查
-        const localRackInAllowed = !isClosed && !isConnected;
-        const canRackIn: ActionValidation = {
-            allowed: localRackInAllowed && checkRackIn.allowed,
-            ruleId: checkRackIn.ruleId,
-            message: !localRackInAllowed
-                ? getLocalBlockReason('RACK_IN', conditions)
-                : checkRackIn.message
-        };
-
-        // 摇出: 本地条件 + 规则检查
-        const localRackOutAllowed = !isClosed && !isDisconnected;
-        const canRackOut: ActionValidation = {
-            allowed: localRackOutAllowed && checkRackOut.allowed,
-            ruleId: checkRackOut.ruleId,
-            message: !localRackOutAllowed
-                ? getLocalBlockReason('RACK_OUT', conditions)
-                : checkRackOut.message
-        };
-
-        // 挂牌: 必须分闸且摇出到 DISCONNECTED
-        const canAttachLOTO: ActionValidation = {
-            allowed: !isClosed && isDisconnected && !hasLOTO,
-            message: hasLOTO ? '已挂牌' : (isClosed ? '必须先分闸' : (!isDisconnected ? '必须摇出到断开位' : undefined))
-        };
-
-        // 摘牌: 必须已挂牌
-        const canRemoveLOTO: ActionValidation = {
-            allowed: hasLOTO,
-            message: !hasLOTO ? '未挂牌' : undefined
-        };
-
-        return {
-            canClose,
-            canOpen,
-            canRackIn,
-            canRackOut,
-            canAttachLOTO,
-            canRemoveLOTO,
-        };
-    }, [deviceId, state?.contact, state?.pos, state?.tag_LOTO, state?.spring_energy, state?.charged]);
+    const bridge = useCoreValidation();
+    const disabled = { allowed: false, message: '设备状态未知' };
+    if (!state) return { canClose: disabled, canOpen: disabled, canRackIn: disabled,
+        canRackOut: disabled, canAttachLOTO: disabled, canRemoveLOTO: disabled };
+    // 本地仅排除无变化操作；位置能力、附件、挂牌归属和规程由核心决定。
+    const check = (type: string, noChange: boolean, message: string): ActionValidation => {
+        const result = bridge.checkActionAllowed({ type, deviceId });
+        return noChange && result.allowed ? { allowed: false, message } : result;
+    };
+    return {
+        canClose: check('CLOSE', state.contact === 'CLOSED', '断路器已合闸'),
+        canOpen: check('OPEN', state.contact === 'OPEN', '断路器已分闸'),
+        canRackIn: check('RACK_IN', state.pos === 'CONNECTED', '已在工作位'),
+        canRackOut: check('RACK_OUT', state.pos === 'DISCONNECTED', '已在断开位'),
+        canAttachLOTO: check('LOTO_TAG_ON', state.tag_LOTO === 'ON', '已挂牌'),
+        canRemoveLOTO: check('LOTO_TAG_OFF', state.tag_LOTO !== 'ON', '未挂牌'),
+    };
 }
 
 /**
@@ -163,8 +72,8 @@ export function useATSValidator(
     deviceId: string,
     state: ATSState | undefined
 ): ATSActionValidations {
-    return useMemo(() => {
-        const bridge = getSimBridge();
+    const bridge = useCoreValidation();
+    {
 
         // 如果状态不存在，返回全部禁用
         if (!state) {
@@ -218,10 +127,12 @@ export function useATSValidator(
             message: isOutputClosed ? '输出已闭合' : checkCloseOutput.message
         };
 
-        // 断开输出隔离器 (无规则阻断)
+        const checkOpenOutput = bridge.checkActionAllowed({ type: 'ATS_OPEN_OUTPUT', deviceId });
+
+        // 断开输出隔离器也遵循核心权限与会话暂停
         const canOpenOutput: ActionValidation = {
-            allowed: isOutputClosed,
-            message: !isOutputClosed ? '输出已断开' : undefined
+            allowed: isOutputClosed && checkOpenOutput.allowed,
+            message: !isOutputClosed ? '输出已断开' : checkOpenOutput.message
         };
 
         return {
@@ -230,7 +141,7 @@ export function useATSValidator(
             canCloseOutput,
             canOpenOutput,
         };
-    }, [deviceId, state?.contacts, state?.selectedSource]);
+    }
 }
 
 export default { useBreakerValidator, useATSValidator };

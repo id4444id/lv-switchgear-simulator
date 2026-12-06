@@ -6,6 +6,8 @@
 import { ConfigLoader } from '../config';
 import { AssessmentEngine } from '../engine/AssessmentEngine';
 import { ReplayEngine } from '../engine/ReplayEngine';
+import { ScenarioRunner } from '../engine/ScenarioRunner';
+import { ManualClock } from '../engine/SimulationClock';
 
 describe('Batch F Acceptance（I6-01 / I6-03）', () => {
   let loader: ConfigLoader;
@@ -98,7 +100,7 @@ describe('Batch F Acceptance（I6-01 / I6-03）', () => {
       { action: { type: 'BREAKER_CLOSE', breakerId: '1AA5' } as any },
       { action: { type: 'SWITCH_CLOSE', switchId: '2AA5' } as any }
     ];
-    const input = { scenarioId: 'S1_T1_MAINT_TO_T2', configVersion: 'test', steps };
+    const input = { scenarioId: 'S1_T1_MAINT_TO_T2', configVersion: new ScenarioRunner({ topology: loader.loadTopology(), rules: loader.loadRules(), scenario: loader.loadScenario('S1_T1_MAINT_TO_T2'), clock: new ManualClock(), deviceProfiles: loader.loadDeviceProfiles(loader.loadTopology()) ?? undefined, serviceMap: loader.loadServiceMap() ?? undefined }).getScenarioInfo().configVersion, steps };
 
     const { deterministic, first, second } = replay.verifyDeterminism(input);
     expect(first?.ok).toBe(true);

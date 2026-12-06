@@ -1,0 +1,74 @@
+{
+  "ui.json": {
+    "startTime": "2026-11-05T02:30:37.657Z",
+    "duration": 113735.125,
+    "expected": 35,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "ui-final.json": {
+    "startTime": "2026-11-05T02:33:49.529Z",
+    "duration": 102270.31099999999,
+    "expected": 37,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "guide-final.json": {
+    "startTime": "2026-11-05T02:36:22.833Z",
+    "duration": 17474.694,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "compact-final.json": {
+    "startTime": "2026-11-05T02:37:33.589Z",
+    "duration": 31091.679,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "performance.json": {
+    "startTime": "2026-11-05T02:39:04.288Z",
+    "duration": 208802.564,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "performanceMetrics": {
+    "frameP95Ms": 16.799999999995634,
+    "ackP95Ms": 62.30000001192093,
+    "budgets": {
+      "minimumDurationMs": 60000,
+      "inputCount": 12,
+      "inputIntervalMs": 5000,
+      "frameP95Ms": 33.3,
+      "ackP95Ms": 200
+    }
+  },
+  "sourceHashes": {
+    "frontend/src/components/training/CurrentOperationGuide.tsx": "7dde30e47da09cf1548ed11520960a920913cfb6047c81af6d5006ed6edf224e",
+    "frontend/src/components/training/operationGuidance.ts": "cbe53811a667e7283b117134651d21fe9accf6edf4c9c46b23d84a1c788346d3",
+    "frontend/src/components/training/currentOperationGuide.css": "021e73986d16b22765bf761c448b504b05b7866f38b5b735a657c69543b0b358",
+    "frontend/src/components/training/TaskPanel.tsx": "ef56ae51df056b19debc58ee8e7551fe6f41beb1c4d3317e8c9d1daba81aa26f",
+    "frontend/src/pages/TrainingPage.tsx": "4af18d833dabbb33fb44bbab1cf9b2b3cd4a9959d0b6f474adc661602b5c3929",
+    "frontend/src/components/topology/SubstationScene3D.tsx": "c5810524657db3e27e416339d59e95709977da11fb8582ac01891cd51a042d6d",
+    "frontend/src/components/topology/DemoCameraController.tsx": "bb2b58d736c5685a8aed88c626263f4faaea1216a953c50594c381ac185d83de",
+    "frontend/src/components/topology/sceneGuide.css": "3c6193fc81804615a096c05bd252f42e95a2eeac8be1bef2f8c07b2cf031d4b5",
+    "frontend/src/components/training/DeviceWorkspace.tsx": "793af0f004b884f0e36b7a386b46ed8f8e8e36111ac5ac7b9600d2f28c5cae79",
+    "frontend/src/components/devices/DemoHighlight.css": "6864544a10b54fde23b1e04e1515247c201a7467681daf0dd5b6b508726cbb5d",
+    "sim-core/src/types/CourseStep.ts": "7ce240a3f701a156d46d8a3962deeb68c2315f9c86a27da050e81850f1df5e12",
+    "sim-core/src/engine/CourseRunner.ts": "8ce80e6332cc4573a2ec26196fa40b4d5271c2d295ead8dac37fde7bb57f38c5",
+    "sim-core/src/tests/course-view-instruction.test.ts": "4a7dc16e6e0c40b88655a11bb4cb424a384c1a6bba4964d8b63fd632b28c1a35",
+    "frontend/tests/operation-guide.spec.ts": "5ab6df55a348e69f308c1a757f6f592602c88c10c2b832a9aed63dd257832f2b"
+  },
+  "coreTargeted": {
+    "suites": 3,
+    "passed": 24,
+    "log": "core.log"
+  }
+}

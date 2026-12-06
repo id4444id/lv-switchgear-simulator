@@ -1,0 +1,492 @@
+Listing tests:
+  [chromium] › 3d-components.spec.ts:39:2 › 3D 组件测试 › 3D Canvas 渲染检测
+  [chromium] › 3d-components.spec.ts:43:2 › 3D 组件测试 › 3D 场景元素存在性检测
+  [chromium] › 3d-components.spec.ts:51:2 › 3D 组件测试 › 3D 交互功能测试
+  [chromium] › 3d-components.spec.ts:61:2 › 3D 组件测试 › 控制台错误检测
+  [chromium] › 3d-components.spec.ts:67:2 › 3D 组件测试 › 3D 渲染性能测试
+  [chromium] › architecture-continuous-performance.spec.ts:41:1 › H04真实连续60秒前台交互：12次正式核验的新增提交反馈与完整帧P95
+  [chromium] › batch-c.spec.ts:5:1 › 重复分闸输入只提交一次设备变化，报告保留无变化尝试
+  [chromium] › batch-c.spec.ts:18:1 › 保存后继续操作再恢复：回到保存事实并保持暂停
+  [chromium] › batch-c.spec.ts:40:1 › 损坏JSON及跨模式存档经文件控件拒绝，当前状态和评分保持
+  [chromium] › batch-c.spec.ts:58:1 › 取消锁牌准备清理手势，不撤销已确认分闸也不伪造挂牌
+  [chromium] › batch-c.spec.ts:80:1 › 演示重置清理课程游标、已提交动作和完成记录
+  [chromium] › case-diagnostics.spec.ts:6:1 › CA01报告接受后仍需实体终点，保存恢复不越过安全作业
+  [chromium] › case-diagnostics.spec.ts:43:41 › CA02启动与资料边界
+  [chromium] › case-diagnostics.spec.ts:43:41 › CA03启动与资料边界
+  [chromium] › case-diagnostics.spec.ts:43:41 › CA04启动与资料边界
+  [chromium] › diagnostic-advanced-records.spec.ts:6:50 › DX09_RECORDS正常页面完成记录解读与恢复，不冒称动态修复
+  [chromium] › diagnostic-advanced-records.spec.ts:6:50 › DX13_RECORDS正常页面完成记录解读与恢复，不冒称动态修复
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX01_BRANCH_STOP真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX02_PUMP真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX03真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX04_COMBINED真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX05_TRANSIENT真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX06_RESPONSE_A真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX07_FEEDBACK_STOP真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX08_REPLACE_TOOL真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › CA01真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › CA02真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › CA03真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › CA04真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX09_DYNAMIC_SENSITIVE真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX10_DYNAMIC_HIGH_SOURCE真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX11_DYNAMIC_UNBALANCED_LOAD真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX12_DYNAMIC_OPEN_NEUTRAL真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX13_DYNAMIC_OVERLOAD真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-complete-courses.spec.ts:10:21 › DX14_DYNAMIC_HIGH_RESISTANCE真实可见完整课程、保存恢复与审查导出
+  [chromium] › diagnostic-condition-restoration.spec.ts:6:39 › DX03练习通过实际面板动作和新证据复核，保存恢复保留结论
+  [chromium] › diagnostic-condition-restoration.spec.ts:6:39 › DX03_RESET练习通过实际面板动作和新证据复核，保存恢复保留结论
+  [chromium] › diagnostic-condition-restoration.spec.ts:46:1 › 正常练习可提交反证，切换设备清除未提交草稿
+  [chromium] › diagnostic-condition-restoration.spec.ts:69:1 › 服务恢复练习用正式诊断下拉框、确认和重启完成新证据验收
+  [chromium] › diagnostic-dx08.spec.ts:15:1 › DX08示范30步：可信初始故障、学员更换备件、完整验电与安全释放
+  [chromium] › diagnostic-dx08.spec.ts:25:1 › DX08练习：旧新工具身份分离、漏相拒后检、备件真实故障清场不复活、新完整验电后释放
+  [chromium] › diagnostic-endpoints.spec.ts:14:3 › DX02_SERVICE_RECOVERY通过正常页面快速播放验收SERVICE_RESTORED
+  [chromium] › diagnostic-endpoints.spec.ts:14:3 › DX05_SAFE_HANDOFF通过正常页面快速播放验收SAFE_HANDOFF
+  [chromium] › diagnostic-points-3d.spec.ts:7:1 › 普通动态测点由三维设备锚点定位二维正式检查，定位不产生观测或验电
+  [chromium] › diagnostics-authorized-flow.spec.ts:11:3 › DX04授权维修示范课通过页面自动播放完成并安全恢复 1440
+  [chromium] › diagnostics-authorized-flow.spec.ts:11:3 › DX04授权维修示范课通过页面自动播放完成并安全恢复 1280
+  [chromium] › diagnostics-restored-view.spec.ts:4:1 › 已存诊断证据与复核投影可恢复，真实故障变化使旧证据禁用且复核失效
+  [chromium] › diagnostics-restored-view.spec.ts:39:5 › 诊断课工作台在1440宽度保持完整横排文字与独立场景
+  [chromium] › diagnostics-restored-view.spec.ts:39:5 › 诊断课工作台在1280宽度保持完整横排文字与独立场景
+  [chromium] › diagnostics-workspace.spec.ts:4:1 › 首批诊断工作台：检查回执、假设草稿和教员清场边界
+  [chromium] › diagnostics-workspace.spec.ts:29:1 › DX03正式观测与结构化诊断：未知不冒称正常，证据不足不冒称通过
+  [chromium] › first-person-racking.spec.ts:12:1 › 柜前模式、部件定位和退出保持所选设备
+  [chromium] › first-person-racking.spec.ts:58:1 › 锁鼠标成功路径必须真实获取并释放，失败环境不得算通过
+  [chromium] › first-person-racking.spec.ts:71:1 › 未开启环顾仍可定位部件并切柜，不要求伪造锁定失败
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF1_VIRTUAL_TRUCK demo: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF1_VIRTUAL_TRUCK practice: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF1_VIRTUAL_TRUCK exam: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF2_VIRTUAL_FIXED demo: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF2_VIRTUAL_FIXED practice: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF2_VIRTUAL_FIXED exam: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF3_VIRTUAL_RING demo: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF3_VIRTUAL_RING practice: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF3_VIRTUAL_RING exam: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF4_BACKFEED demo: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF4_BACKFEED practice: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-flow.spec.ts:6:5 › WF4_BACKFEED exam: 可见控件完成课程、实际安全事实与下载报告一致
+  [chromium] › five-prevention-negative.spec.ts:6:1 › 带负荷隔离、带电接地与隔室进入的不可用原因可见，预检不改变事实也不冒记实际事故
+  [chromium] › five-prevention-negative.spec.ts:24:1 › 选择另一柜核对只能改变该柜证据，不把选择行为或错误对象自动授权
+  [chromium] › five-prevention-negative.spec.ts:35:1 › 接地后相关送电入口保持闭锁且先显示原因，错误点击不使接地消失
+  [chromium] › five-prevention-negative.spec.ts:49:1 › 验电后母联开合使旧证据失效，恢复相同表面供电不自动复活
+  [chromium] › five-prevention-negative.spec.ts:64:1 › 门开且隔离有效时上游来电仍记录真实事实，门与接地不因教员事件消失
+  [chromium] › five-prevention-tools.spec.ts:6:1 › 部分地线连接后切柜和Esc保持已提交端，真实下载再导入仍保留同一事实
+  [chromium] › five-prevention-tools.spec.ts:23:1 › 键盘只触发聚焦的正式按钮，选柜不产生验电记录，工具与门状态均从核心显示
+  [chromium] › five-prevention-tools.spec.ts:35:44 › 连续指针取消保留已提交档位 › 可见摇柄slider小行程后原生touchCancel清理手势，不偷偷到档
+  [chromium] › five-prevention-tools.spec.ts:35:44 › 连续指针取消保留已提交档位 › 双指原生触控只让主指转动，取消不偷偷到档
+  [chromium] › graphics-lifetime.spec.ts:6:1 › 20轮实际Canvas退出后WebGL资源已删除或由真实上下文丢失释放
+  [chromium] › inspection-focus.spec.ts:6:1 › 三维测点只定位同一区域，键盘与切柜、暂停恢复和切课清理不生成验电证据
+  [chromium] › large-session-budget.spec.ts:7:1 › 固定浏览器与视口的小档/35MB长档成对交互预算
+  [chromium] › large-session-file.spec.ts:5:1 › 真实35MB长档可导入、IndexedDB保存恢复并完整下载
+  [chromium] › leak-check.spec.ts:86:1 › WF30: 20轮SPA进入/换柜/保存恢复/重置/退出，保留前台帧时间与资源原始样本
+  [chromium] › leak-check.spec.ts:187:1 › WF30稳定浏览以外：可见分区控制引起镜头旋转的前台帧时间
+  [chromium] › leak-check.spec.ts:198:1 › WF30机构操作：正式地刀动作期间前台帧时间和可见提交反馈
+  [chromium] › leak-check.spec.ts:214:1 › WF30区域供电切换：实际母联断开与BUS1失压的前台帧/反馈
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S1_T1_MAINT_TO_T2 practice: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S1_T1_MAINT_TO_T2 exam: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S2_T4_MAINT_TO_T3 practice: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S2_T4_MAINT_TO_T3 exam: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3 practice: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3 exam: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S4_UTILITY1_LOSS practice: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S4_UTILITY1_LOSS exam: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S5_UTILITY2_LOSS practice: real learner completes every configured step, independent checks and services
+  [chromium] › legacy-complete-courses.spec.ts:8:84 › S5_UTILITY2_LOSS exam: real learner completes every configured step, independent checks and services
+  [chromium] › logic-verification.spec.ts:6:5 › 操作逻辑与独立检查 › S1分闸并两档摇出后，必须另行提交隔离检查
+  [chromium] › logic-verification.spec.ts:29:5 › 操作逻辑与独立检查 › 合闸设备的摇出控件明确禁用，设备事实与日志不伪造抽架动作
+  [chromium] › logic-verification.spec.ts:42:5 › 操作逻辑与独立检查 › S3可见教员启动、就绪显示与3AA0隔离检查一致（不冒充完整回切）
+  [chromium] › logic-verification.spec.ts:73:5 › 操作逻辑与独立检查 › 演示单步提交真实动作和独立检查后推进，不只改变提示
+  [chromium] › logic-verification.spec.ts:90:5 › 操作逻辑与独立检查 › 成功提示对应分闸事实，错误检查提示对应未生成证据
+  [chromium] › masterpact-panel.spec.ts:6:5 › 断路器操作面板 › 选择指定进线柜打开对应面板，切柜不误操作原设备
+  [chromium] › masterpact-panel.spec.ts:22:5 › 断路器操作面板 › 分闸后面板、母线指示与下载报告显示同一设备事实
+  [chromium] › masterpact-panel.spec.ts:39:5 › 断路器操作面板 › 练习显示配置中的课程步骤和独立检查，不能因存在任意按钮判为通过
+  [chromium] › masterpact-panel.spec.ts:58:5 › 断路器操作面板 › 分闸、储能、合闸经可见控件实际提交并恢复供电
+  [chromium] › public-catalog.spec.ts:7:1 › 首页只请求公开症状目录，情境选择通过公开ID进入考核且摘要不含引擎真值
+  [chromium] › public-catalog.spec.ts:18:1 › 公开目录损坏时明确阻止课程选择，不回退带答案的运行目录
+  [chromium] › safety-3d-controls.spec.ts:7:1 › 三维现场操作展开后保持正式核验及禁用地刀原因，折叠不提交动作
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_B demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_B practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_B exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_C demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_C practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_C exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_D demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_D practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_D exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_E demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_E practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA01_E exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_B demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_B practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_B exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_C demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_C practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_C exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_D demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_D practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_D exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_E demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_E practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA02_E exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_B demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_B practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_B exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_C demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_C practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_C exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_D demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_D practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_D exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_E demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_E practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA03_E exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_B demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_B practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_B exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_C demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_C practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_C exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_D demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_D practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_D exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_E demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_E practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › CA04_E exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BOUNDARY_A demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BOUNDARY_A practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BOUNDARY_A exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BOUNDARY_B demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BOUNDARY_B practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BOUNDARY_B exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BRANCH_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BRANCH_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_BRANCH_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_DISPLAY_ONLY demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_DISPLAY_ONLY practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX01_DISPLAY_ONLY exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_BRANCH_OPEN demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_BRANCH_OPEN practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_BRANCH_OPEN exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_DELAY_ONLY demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_DELAY_ONLY practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_DELAY_ONLY exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_PUMP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_PUMP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_PUMP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_SERVICE_RECOVERY demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_SERVICE_RECOVERY practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX02_SERVICE_RECOVERY exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_ACTUAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_ACTUAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_ACTUAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_RELEASE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_RELEASE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_RELEASE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_KEY_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_RESET demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_RESET practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_RESET exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_TAG_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_TAG_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX03_TAG_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_AUTHORIZED demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_AUTHORIZED practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_AUTHORIZED exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_COMBINED demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_COMBINED practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_COMBINED exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_MODE_LOCAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_MODE_LOCAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_MODE_LOCAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_MOTOR demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_MOTOR practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX04_MOTOR exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_INDICATION_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_INDICATION_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_INDICATION_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_SAFE_HANDOFF demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_SAFE_HANDOFF practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_SAFE_HANDOFF exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_TRANSIENT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_TRANSIENT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX05_TRANSIENT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_ATS_RESTORE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_ATS_RESTORE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_ATS_RESTORE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_INTERLOCK_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_INTERLOCK_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_INTERLOCK_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_NORMAL_WAIT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_NORMAL_WAIT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_NORMAL_WAIT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_RESPONSE_A demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_RESPONSE_A practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_RESPONSE_A exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_RESPONSE_B demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_RESPONSE_B practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_RESPONSE_B exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_START_FAILURE_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_START_FAILURE_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX06_START_FAILURE_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_FEEDBACK_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_FEEDBACK_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_FEEDBACK_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_INDICATOR_PARTIAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_INDICATOR_PARTIAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_INDICATOR_PARTIAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_MECHANISM_STOP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_MECHANISM_STOP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_MECHANISM_STOP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_POSITION_A demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_POSITION_A practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_POSITION_A exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_POSITION_B demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_POSITION_B practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX07_POSITION_B exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX08 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX08 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX08 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX08_REPLACE_TOOL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX08_REPLACE_TOOL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX08_REPLACE_TOOL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_INSUFFICIENT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_INSUFFICIENT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_INSUFFICIENT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_LOCAL_DEVICE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_LOCAL_DEVICE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_LOCAL_DEVICE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_LONG_SAG demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_LONG_SAG practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_LONG_SAG exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_NORMAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_NORMAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_NORMAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_SENSITIVE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_SENSITIVE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_SENSITIVE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_SHORT_INTERRUPTION demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_SHORT_INTERRUPTION practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_SHORT_INTERRUPTION exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_TOLERANT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_TOLERANT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_DYNAMIC_TOLERANT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_RECORDS demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_RECORDS practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX09_RECORDS exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_HIGH_SOURCE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_HIGH_SOURCE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_HIGH_SOURCE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_INSUFFICIENT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_INSUFFICIENT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_INSUFFICIENT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_LOW_SOURCE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_LOW_SOURCE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_LOW_SOURCE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_NORMAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_NORMAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_DYNAMIC_NORMAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_EXT_BRANCH_DROP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_EXT_BRANCH_DROP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_EXT_BRANCH_DROP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_EXT_MEASUREMENT_FAULT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_EXT_MEASUREMENT_FAULT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX10_EXT_MEASUREMENT_FAULT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_INSUFFICIENT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_INSUFFICIENT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_INSUFFICIENT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_NORMAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_NORMAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_NORMAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_OPEN_POLE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_OPEN_POLE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_OPEN_POLE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_UNBALANCED_LOAD demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_UNBALANCED_LOAD practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_DYNAMIC_UNBALANCED_LOAD exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_IDEAL_BANK_OPEN_PHASE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_IDEAL_BANK_OPEN_PHASE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_IDEAL_BANK_OPEN_PHASE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_LIGHT_IMBALANCE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_LIGHT_IMBALANCE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_LIGHT_IMBALANCE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_MEASUREMENT_FAULT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_MEASUREMENT_FAULT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_MEASUREMENT_FAULT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_UPSTREAM_UNVERIFIED demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_UPSTREAM_UNVERIFIED practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX11_EXT_UPSTREAM_UNVERIFIED exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_HIGH_NEUTRAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_HIGH_NEUTRAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_HIGH_NEUTRAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_INSUFFICIENT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_INSUFFICIENT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_INSUFFICIENT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_NORMAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_NORMAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_NORMAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_OPEN_NEUTRAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_OPEN_NEUTRAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_DYNAMIC_OPEN_NEUTRAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_EXT_MEASUREMENT_DISTORTION demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_EXT_MEASUREMENT_DISTORTION practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_EXT_MEASUREMENT_DISTORTION exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_EXT_PHASE_DROP demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_EXT_PHASE_DROP practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX12_EXT_PHASE_DROP exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_FAN_FAILED demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_FAN_FAILED practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_FAN_FAILED exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_INSUFFICIENT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_INSUFFICIENT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_INSUFFICIENT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_NORMAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_NORMAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_NORMAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_OVERLOAD demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_OVERLOAD practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_DYNAMIC_OVERLOAD exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_AMBIENT_RISE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_AMBIENT_RISE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_AMBIENT_RISE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_SENSOR_BIAS demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_SENSOR_BIAS practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_SENSOR_BIAS exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_VENTILATION_RESTRICTED demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_VENTILATION_RESTRICTED practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_EXT_VENTILATION_RESTRICTED exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_RECORDS demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_RECORDS practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX13_RECORDS exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_BULK_HEATING demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_BULK_HEATING practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_BULK_HEATING exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_HIGH_RESISTANCE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_HIGH_RESISTANCE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_HIGH_RESISTANCE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_INSUFFICIENT demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_INSUFFICIENT practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_INSUFFICIENT exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_NORMAL demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_NORMAL practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_DYNAMIC_NORMAL exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_EXT_LOCAL_REFERENCE demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_EXT_LOCAL_REFERENCE practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_EXT_LOCAL_REFERENCE exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_EXT_MEASUREMENT_CONDITIONS demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_EXT_MEASUREMENT_CONDITIONS practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX14_EXT_MEASUREMENT_CONDITIONS exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX_MODEL_LAB demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX_MODEL_LAB practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › DX_MODEL_LAB exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S1_T1_MAINT_TO_T2 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S1_T1_MAINT_TO_T2 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S1_T1_MAINT_TO_T2 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S2_T4_MAINT_TO_T3 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S2_T4_MAINT_TO_T3 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S2_T4_MAINT_TO_T3 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3 demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3 practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3 exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S4_UTILITY1_LOSS demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S4_UTILITY1_LOSS practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S4_UTILITY1_LOSS exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S5_UTILITY2_LOSS demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S5_UTILITY2_LOSS practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › S5_UTILITY2_LOSS exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF1_VIRTUAL_TRUCK demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF1_VIRTUAL_TRUCK practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF1_VIRTUAL_TRUCK exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF2_VIRTUAL_FIXED demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF2_VIRTUAL_FIXED practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF2_VIRTUAL_FIXED exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF3_VIRTUAL_RING demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF3_VIRTUAL_RING practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF3_VIRTUAL_RING exam: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF4_BACKFEED demo: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF4_BACKFEED practice: directory matches config and opens selected mode
+  [chromium] › scenario-buttons.spec.ts:9:5 › WF4_BACKFEED exam: directory matches config and opens selected mode
+  [chromium] › scenario-flow.spec.ts:7:9 › 五课程演示完整页面流程 › S1_T1_MAINT_TO_T2 demo: 独立检查、服务恢复和结果报告一致
+  [chromium] › scenario-flow.spec.ts:7:9 › 五课程演示完整页面流程 › S2_T4_MAINT_TO_T3 demo: 独立检查、服务恢复和结果报告一致
+  [chromium] › scenario-flow.spec.ts:7:9 › 五课程演示完整页面流程 › S3_BLACKOUT_GEN_ATS_BACKFEED_BUS3 demo: 独立检查、服务恢复和结果报告一致
+  [chromium] › scenario-flow.spec.ts:7:9 › 五课程演示完整页面流程 › S4_UTILITY1_LOSS demo: 独立检查、服务恢复和结果报告一致
+  [chromium] › scenario-flow.spec.ts:7:9 › 五课程演示完整页面流程 › S5_UTILITY2_LOSS demo: 独立检查、服务恢复和结果报告一致
+  [chromium] › scenario-flow.spec.ts:40:5 › 五课程演示完整页面流程 › 单步执行不能只跳提示；暂停与重置有可见状态断言
+  [chromium] › student-operation.spec.ts:5:1 › 练习：选定设备后分闸更新真实报告，机械动作不自动提交独立检查
+  [chromium] › student-operation.spec.ts:19:1 › 练习：合闸设备禁止摇架；不满足合闸条件时只显示拒绝且不改变设备事实
+  [chromium] › student-operation.spec.ts:34:1 › 考核：允许正常分闸，教员工具与电源注入不可用，结束前仅开放脱敏摘要
+  [chromium] › supply-observations-3d.spec.ts:3:1 › five observable source/area markers follow an actual breaker operation without broadcasting its outage
+  [chromium] › supply-observations-3d.spec.ts:10:1 › region details support keyboard focus and fit the canvas at target sizes and 125% equivalent CSS viewport
+  [chromium] › supply-observations-3d.spec.ts:16:1 › generator running and ready are separate from source and service supply through visible teaching controls
+  [chromium] › teaching-measurements.spec.ts:4:5 › 虚拟测量实验室1440展示八点及负荷差异、正式观测与过去历史，恢复暂停后禁用
+  [chromium] › teaching-measurements.spec.ts:4:5 › 虚拟测量实验室1280展示八点及负荷差异、正式观测与过去历史，恢复暂停后禁用
+  [chromium] › tool-replacement-3d.spec.ts:7:1 › 故障工具与库存备件身份在三维更换菜单一致，未授权拒绝并切柜清理
+  [chromium] › tool-replacement-3d.spec.ts:30:1 › 实际更换后2D3D停用关联一致，多视口键盘菜单
+  [chromium] › ui.spec.ts:8:5 › 配电室倒闸仿真系统 UI 测试 › 首页加载测试
+  [chromium] › ui.spec.ts:35:5 › 配电室倒闸仿真系统 UI 测试 › 3D 训练页面加载测试
+  [chromium] › ui.spec.ts:52:5 › 配电室倒闸仿真系统 UI 测试 › UI 参数记录测试
+  [chromium] › ui.spec.ts:95:5 › 工作区 1920x1080：控件可达、上下文保留且无横向溢出
+  [chromium] › ui.spec.ts:95:5 › 工作区 1440x900：控件可达、上下文保留且无横向溢出
+  [chromium] › ui.spec.ts:95:5 › 工作区 1280x720：控件可达、上下文保留且无横向溢出
+  [chromium] › ui.spec.ts:95:5 › 工作区 1024x768：控件可达、上下文保留且无横向溢出
+  [chromium] › ui.spec.ts:95:5 › 工作区 390x844：控件可达、上下文保留且无横向溢出
+  [chromium] › ui.spec.ts:136:44 › WF26 五防布局与文本放大 › 1920x1080：普通及200%文字保留选择/状态/原因/滚动入口
+  [chromium] › ui.spec.ts:136:44 › WF26 五防布局与文本放大 › 1440x900：普通及200%文字保留选择/状态/原因/滚动入口
+  [chromium] › ui.spec.ts:136:44 › WF26 五防布局与文本放大 › 1366x768：普通及200%文字保留选择/状态/原因/滚动入口
+  [chromium] › ui.spec.ts:136:44 › WF26 五防布局与文本放大 › 1024x768：普通及200%文字保留选择/状态/原因/滚动入口
+  [chromium] › ui.spec.ts:136:44 › WF26 五防布局与文本放大 › 390x844：普通及200%文字保留选择/状态/原因/滚动入口
+  [chromium] › ui.spec.ts:194:5 › WF26 五防布局与文本放大 › 聚焦原生按钮或summary后F不切换柜前布局，Esc只中断准备而不伪造开关事实
+  [chromium] › ui.spec.ts:208:5 › WF26 触屏原生入口 › 工具状态与完整原因可触达，真实tap只核对所选教学柜
+Total: 490 tests in 34 files

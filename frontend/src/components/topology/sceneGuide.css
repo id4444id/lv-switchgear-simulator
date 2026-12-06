@@ -1,0 +1,43 @@
+.scene-guide-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;background:#17354a;border-bottom:1px solid #3c7589;color:#dceef7;flex:0 0 auto;min-width:0}
+.scene-guide-bar button{font:inherit;color:#e8f6ff;background:#244d65;border:1px solid #6998ae;border-radius:6px;min-height:44px;padding:8px 12px;cursor:pointer;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.scene-guide-bar .scene-guide-primary{background:#176876;border-color:#8ce2dc;font-weight:700}
+.scene-guide-bar button:disabled{opacity:.65;cursor:default}
+.scene-guide-bar button:focus-visible{outline:3px solid #d9f99d;outline-offset:2px}
+.scene-guide-bar span{font-size:12px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.device-inspector .inspector-guide-note{margin:0;padding:8px 12px;color:#d9f5f1;background:#193f4c;border-bottom:1px solid #386577;font-size:12px;line-height:1.5;overflow-wrap:anywhere;flex:0 0 auto}
+@media(max-width:600px){.scene-guide-bar{padding:8px 12px}.scene-guide-bar .scene-guide-primary{width:100%}}
+@media(prefers-reduced-motion:reduce){.scene-guide-bar *{scroll-behavior:auto}}
+
+/* 示范同步镜头：把“当前子动作”和“画面所在部件”一起显示出来，避免只看到步骤文字。 */
+.demo-sync-hud{position:absolute;left:12px;bottom:46px;z-index:30;display:flex;align-items:center;gap:10px;max-width:min(430px,calc(100% - 24px));padding:8px 12px;border-radius:8px;background:#0b1b2ae8;border:1px solid #3f6d84;box-shadow:0 8px 24px #02061766;color:#dceef7;pointer-events:none}
+.demo-sync-hud .demo-sync-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 4px #38bdf833}
+.demo-sync-hud.hold{border-color:#a16207;background:#251a08e8}
+.demo-sync-hud.hold .demo-sync-dot{background:#f59e0b;box-shadow:0 0 0 4px #f59e0b33;animation:demo-sync-pulse 1s ease-in-out infinite}
+.demo-sync-hud.syncing{border-color:#0e7490}
+.demo-sync-hud.syncing .demo-sync-dot{background:#22d3ee;box-shadow:0 0 0 4px #22d3ee33;animation:demo-sync-pulse .7s ease-in-out infinite}
+.demo-sync-hud.ready .demo-sync-dot{background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
+.demo-sync-hud.paused .demo-sync-dot,.demo-sync-hud.idle .demo-sync-dot{background:#64748b;box-shadow:none}
+.demo-sync-copy{display:flex;flex-direction:column;min-width:0;gap:1px}
+.demo-sync-copy strong{font-size:12px;line-height:1.35;color:#f8fafc;letter-spacing:.02em}
+.demo-sync-copy span{font-size:11px;line-height:1.4;color:#9fc4d8;overflow-wrap:anywhere}
+.demo-sync-hud.hold .demo-sync-copy strong{color:#fcd34d}
+.demo-sync-hud.syncing .demo-sync-copy strong{color:#a5f3fc}
+.demo-sync-hud.ready .demo-sync-copy strong{color:#86efac}
+@keyframes demo-sync-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+@media(max-width:600px){.demo-sync-hud{left:8px;right:8px;bottom:44px;max-width:none}.demo-sync-copy span{display:none}}
+@media(prefers-reduced-motion:reduce){.demo-sync-hud .demo-sync-dot{animation:none!important}}
+
+/* 示范步骤悬浮编号：编号与顶部“动作 x/y”一致；当前动作琥珀，已完成绿色，未到灰色。 */
+.demo-step-marker{pointer-events:none!important}
+.demo-step-pin{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;background:#0b1b2aee;border:1px solid #3f6d84;box-shadow:0 4px 14px #02061788;color:#dbeafe;white-space:nowrap;transform:translateY(-10px);pointer-events:none}
+.demo-step-pin-number{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 3px;border-radius:999px;background:#475569;color:#e2e8f0;font-size:11px;font-weight:800;line-height:1}
+.demo-step-pin-label{font-size:11px;line-height:1.2;color:#cbd5e1}
+.demo-step-pin.active{border-color:#fbbf24;background:#3b2a06f2;box-shadow:0 0 0 2px #fbbf2455,0 8px 20px #02061799;animation:demo-step-pin-pulse 1.4s ease-in-out infinite}
+.demo-step-pin.active .demo-step-pin-number{background:#fbbf24;color:#1f2937;box-shadow:0 0 0 4px #fbbf2433}
+.demo-step-pin.active .demo-step-pin-label{color:#fde68a;font-weight:700}
+.demo-step-pin.done .demo-step-pin-number{background:#166534;color:#bbf7d0}
+.demo-step-pin.done .demo-step-pin-label{color:#86efac}
+.demo-step-pin.pending{opacity:.62}
+.demo-step-pin.pending .demo-step-pin-number{background:#334155;color:#cbd5e1}
+@keyframes demo-step-pin-pulse{0%,100%{transform:translateY(-10px) scale(1)}50%{transform:translateY(-14px) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.demo-step-pin.active{animation:none}}
